@@ -8,6 +8,10 @@ export const DESIGN_WIDTH_PX = 1200;
 /** The sheet, and the mat board where no photo of one is given; Preview & Design paints with the same two */
 export const PAPER_COLOR = '#ffffff';
 export const MAT_COLOR = '#f9f9f9';
+/** Around a print saved without a frame, so the paper's edge and a white border stand out from a white page */
+export const BACKDROP_COLOR = '#e4e1dc';
+/** Width of that backdrop on every side, as a share of the sheet's width */
+export const BACKDROP_RATIO = 0.05;
 
 export interface DesignParts {
   image: HTMLImageElement;
@@ -94,8 +98,23 @@ export function composeDesign(canvasWidth: number, parts: DesignParts, layout: D
     drawFrameShadow(ctx, paper, paper.x + 0.8 * kx);
   }
 
-  // 4. Frame on top of everything
-  if (frame) ctx.drawImage(frame, 0, 0, canvas.width, canvas.height);
+  // 4. Frame on top of everything; without one, the sheet on a backdrop
+  if (frame) {
+    ctx.drawImage(frame, 0, 0, canvas.width, canvas.height);
+    return canvas;
+  }
+  return onBackdrop(canvas);
+}
+
+function onBackdrop(sheet: HTMLCanvasElement): HTMLCanvasElement {
+  const pad = Math.round(sheet.width * BACKDROP_RATIO);
+  const canvas = document.createElement('canvas');
+  canvas.width = sheet.width + 2 * pad;
+  canvas.height = sheet.height + 2 * pad;
+  const ctx = canvas.getContext('2d')!;
+  ctx.fillStyle = BACKDROP_COLOR;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(sheet, pad, pad);
   return canvas;
 }
 
