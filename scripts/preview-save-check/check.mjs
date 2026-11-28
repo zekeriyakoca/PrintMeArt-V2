@@ -29,6 +29,8 @@ const cases = [
   // Catalog product, desktop, the bare sheet
   { id: 'catalog-paper-13x18-default', steps: [['open'], ['check']] },
   { id: 'catalog-paper-13x18-contain', steps: [['open'], ['fit', 'contain'], ['check']] },
+  { id: 'catalog-contain-drag-no-jump', steps: [['open'], ['fit', 'contain'], ['noJump'], ['check']] },
+  { id: 'custom-contain-drag-no-jump', page: 'custom', upload: 'landscape', steps: [['noJump'], ['check']] },
   { id: 'catalog-paper-13x18-contain-zoom80', steps: [['open'], ['fit', 'contain'], ['zoom', 0.8], ['pan', 0.1, -0.06], ['check']] },
   { id: 'catalog-paper-13x18-free-pan', steps: [['open'], ['fit', 'free'], ['pan', 0.18, 0.11], ['check']] },
   { id: 'catalog-paper-13x18-cover-zoom140-pan', steps: [['open'], ['zoom', 1.4], ['pan', -0.12, 0.2], ['check']] },
@@ -54,7 +56,7 @@ const cases = [
   // Close, open again, save
   { id: 'catalog-reopen-after-save', steps: [['open'], ['zoom', 1.3], ['pan', 0.1, 0.15], ['check'], ['open'], ['expectSaved', true], ['shot'], ['compare'], ['pan', -0.2, -0.1], ['expectSaved', false], ['check']] },
   { id: 'catalog-reopen-after-discard', steps: [['open'], ['zoom', 1.3], ['pan', 0.1, 0.15], ['check'], ['open'], ['fit', 'contain'], ['border', 'slim'], ['close', 'discard'], ['expectDesign', true], ['open'], ['expectSaved', true], ['shot'], ['compare']] },
-  { id: 'catalog-saved-paper-then-framed', steps: [['open'], ['check'], ['open'], ['view', 'framed'], ['expectSaved', false], ['check']] },
+  { id: 'catalog-saved-paper-then-framed', steps: [['open'], ['check'], ['open'], ['view', 'framed'], ['expectSaved', true], ['shot'], ['compare']] },
   // Size changed after saving
   { id: 'catalog-size-change-in-editor-after-save', steps: [['open'], ['zoom', 1.3], ['pan', 0.1, 0.15], ['check'], ['open'], ['size', '40x60'], ['pan', 0.05, 0.05], ['check']] },
   { id: 'catalog-size-there-and-back-in-editor', steps: [['open'], ['zoom', 1.3], ['pan', 0.1, 0.15], ['check'], ['open'], ['size', '40x60'], ['size', '13x18'], ['expectSaved', true], ['shot'], ['compare'], ['close'], ['expectDesign', true]] },
@@ -147,16 +149,7 @@ async function compare(screen, saved) {
   return lab.evaluate(
     async ([screenB64, crop, savedB64]) => {
       const bitmap = async (b64) => createImageBitmap(await (await fetch('data:image/png;base64,' + b64)).blob());
-      const a = await bitmap(screenB64);
-      let b = await bitmap(savedB64);
-      // A design saved without a frame sits on a backdrop (BACKDROP_COLOR / BACKDROP_RATIO in design-composer.ts): compare the sheet only
-      const corner = new OffscreenCanvas(1, 1).getContext('2d');
-      corner.drawImage(b, 0, 0, 1, 1, 0, 0, 1, 1);
-      const [r, g, bl] = corner.getImageData(0, 0, 1, 1).data;
-      if (Math.abs(r - 0xf1) + Math.abs(g - 0xf5) + Math.abs(bl - 0xf9) < 6) {
-        const pad = Math.round((b.width * 0.05) / 1.1);
-        b = await createImageBitmap(b, pad, pad, b.width - 2 * pad, b.height - 2 * pad);
-      }
+      const [a, b] = [await bitmap(screenB64), await bitmap(savedB64)];
       const W = 400;
       const H = Math.round((W * b.height) / b.width);
       const pixels = (source, sx, sy, sw, sh) => {
@@ -375,10 +368,11 @@ async function run(testCase) {
       await page.waitForTimeout(450);
       await settle();
     },
-    /** The print on screen: the sheet on the Paper view, the print in its frame on the framed view */
+    /** The print on screen in its frame: a design is always saved framed, also from the Paper view */
     shot: async () => {
       const framed = await modal.evaluate((el) => el.classList.contains('view-framed'));
-      const box = await modal.locator(framed ? '.artboard' : '.image-viewport').evaluate((el) => {
+      if (!framed) await actions.view('framed');
+      const box = await modal.locator('.artboard').evaluate((el) => {
         const r = el.getBoundingClientRect();
         return { x: r.x, y: r.y, width: r.width, height: r.height };
       });
@@ -392,6 +386,7 @@ async function run(testCase) {
         crop: { x: (box.x - clip.x) * dpr, y: (box.y - clip.y) * dpr, w: box.width * dpr, h: box.height * dpr },
         screenPx: `${Math.round(box.width)}x${Math.round(box.height)}`,
       };
+      if (!framed) await actions.view('paper');
     },
     save: async () => {
       const before = uploadedDesigns();
@@ -430,6 +425,25 @@ async function run(testCase) {
       const diff = await compare(shot, saved);
       const ok = diff.meanDiff <= LIMITS.meanDiff && diff.offBy <= LIMITS.offBy && Math.abs(diff.aspect) <= LIMITS.aspect && diff.shiftPct.every((s) => s === 0);
       results.push({ ...diff, screenPx: shot.screenPx, ok });
+    },
+    /** A 1px drag in Contain switches to Free without the artwork changing size or place */
+    noJump: async () => {
+      await actions.shot();
+      const before = shot;
+      const box = await modal.locator('.image-viewport').boundingBox();
+      const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      await page.mouse.move(x + 1, y, { steps: 1 });
+      await page.mouse.up();
+      await settle();
+      const mode = (await modal.locator('.tool-btn.active').allInnerTexts()).join(' ');
+      if (!/free|vrij/i.test(mode)) problems.push(`a drag in Contain left the mode on "${mode}", not Free`);
+      await actions.shot();
+      const diff = await compare(before, shot.png);
+      // Only the 1px move may differ: no change of size, a shift of at most about one pixel
+      const ok = Math.abs(diff.aspect) < 0.01 && Math.abs(diff.shiftPct[0]) <= 0.75 && Math.abs(diff.shiftPct[1]) <= 0.5 && diff.meanDiff < 8;
+      results.push({ ...diff, note: 'contain → free on drag', ok });
     },
     /** The usual: look, save, compare */
     check: async () => {
