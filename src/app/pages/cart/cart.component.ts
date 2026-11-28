@@ -30,9 +30,9 @@ export class CartComponent extends BasePageComponent {
   readonly proofPrice = PRINT_PROOF.price;
   hasCollectionItems = computed(() => this.cartItems().some((item) => !isOwnImage(item)));
   hasOwnImageItems = computed(() => this.cartItems().some(isOwnImage));
-  /** The price chip: only what applies to what is in the cart */
+  /** The price chip: €4, and always that your own photo is free; only the free part when nothing costs anything */
   proofChip = computed(() =>
-    this.hasCollectionItems() ? (this.hasOwnImageItems() ? 'cart.proof.chipBoth' : 'cart.proof.chipPaid') : 'cart.proof.chipFree',
+    this.hasCollectionItems() ? 'cart.proof.chipBoth' : 'cart.proof.chipFree',
   );
 
   constructor(
