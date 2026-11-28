@@ -429,16 +429,12 @@
   }
 }
 
-// Image viewport
+// The sheet: placed by the geometry (design-geometry.ts), like every box inside it
 .image-viewport {
   position: absolute;
-  inset: 0;
   overflow: hidden;
   cursor: grab;
   touch-action: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 
   &.cover-mode {
     cursor: move;
@@ -447,13 +443,6 @@
   &:active {
     cursor: grabbing;
   }
-}
-
-.paper-behind-frame {
-  margin-top: 2%;
-  margin-bottom: 2%;
-  margin-right: 2%;
-  margin-left: 2%;
 }
 
 .paper-border {
@@ -505,55 +494,26 @@
 }
 
 
-// Mat texture (paper grain + lighting) — pseudo-elements behind the image
-.matt {
-  background: #f9f9f9;
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
-}
-
-.matt::before {
-  content: "";
+// The paper in the mat's opening
+.mat-opening {
   position: absolute;
-  inset: 0;
-  z-index: -1;
+  background: #fff;
   pointer-events: none;
-  opacity: 0.20;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
-  background-size: 160px 160px;
 }
 
-.matt::after {
-  content: "";
+// Where the artwork is cut off, and the artwork in it after zoom and pan
+.print-window,
+.print-picture {
   position: absolute;
-  inset: 0;
-  z-index: -1;
+  overflow: hidden;
   pointer-events: none;
-  background: radial-gradient(1000px 700px at 50% 35%, rgba(255, 255, 255, 0.55), rgba(0, 0, 0, 0.07));
-  opacity: 0.55;
-}
-
-.print-window {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-
-  // With a white border the artwork stops at the paper's edge, as printed
-  &.has-border {
-    overflow: hidden;
-  }
 }
 
 .preview-image {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  height: 100%;
+  position: absolute;
+  max-width: none;
   user-select: none;
   pointer-events: none;
-  will-change: transform;
   display: block;
 }
 

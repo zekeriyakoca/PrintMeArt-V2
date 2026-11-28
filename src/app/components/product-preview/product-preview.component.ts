@@ -1,5 +1,5 @@
 import { TranslatePipe } from '../../services/i18n/translate.pipe';
-import { afterNextRender, Component, computed, DestroyRef, effect, ElementRef, HostListener, inject, Injector, input, model, output, signal, untracked, viewChild } from '@angular/core';
+import { afterNextRender, Component, computed, DestroyRef, effect, ElementRef, HostListener, inject, input, model, output, signal, untracked, viewChild } from '@angular/core';
 import { CommonModule, DOCUMENT } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { firstValueFrom } from 'rxjs';
@@ -13,7 +13,8 @@ import { RoomViewComponent } from '../room-view/room-view.component';
 import { ScrollLockService } from '../../services/scroll-lock/scroll-lock.service';
 import { UnsavedChangesDialogComponent } from '../unsaved-changes-dialog/unsaved-changes-dialog.component';
 import { CommonApiService } from '../../services/api/common-api.service';
-import { DESIGN_WIDTH_PX, DesignLayout, FitMode, composeDesign, designToFile, loadCorsImage } from '../../shared/design-composer';
+import { DESIGN_WIDTH_PX, MAT_COLOR, composeDesign, designToFile, loadCorsImage } from '../../shared/design-composer';
+import { Box, DesignLayout, FitMode, MAX_SCALE, MIN_SCALE, PrintSpec, clampScale, coverPanLimit, designGeometry, imageAround, within } from '../../shared/design-geometry';
 import { NO_WHITE_BORDER, WhiteBorder, fitWhiteBorder, sameWhiteBorder } from '../../shared/white-border';
 
 
@@ -46,19 +47,19 @@ export class ProductPreviewComponent {
   viewportRef = viewChild<ElementRef<HTMLDivElement>>('viewport');
 
   // State
-  translateX = signal(0);
-  translateY = signal(0);
+  /** Pan, as a fraction of the artwork area's width / height: the same on every screen size, open or closed */
+  panX = signal(0);
+  panY = signal(0);
   scale = signal(1);
-  fitMode = signal<FitMode>('contain');
+  fitMode = signal<FitMode>('cover');
   isLandscape = signal(false);
   isDragging = signal(false);
-  showGhost = signal(false);
   showGuides = signal(false);
   showGuideInfo = signal(true);
   /** How the print is shown: the bare sheet, in its frame, or hanging in a room */
-  view = signal<'paper' | 'framed' | 'room'>('paper');
-  /** The design as the room shows it */
-  roomLayout = signal<DesignLayout | null>(null, { equal: (a, b) => JSON.stringify(a) === JSON.stringify(b) });
+  view = signal<DesignView>('paper');
+  /** The frame is on the print only in the framed and room views: a saved design shows what the view shows */
+  showsFrame = computed(() => this.view() !== 'paper');
   isSaving = signal(false);
   /** Asks to save before closing when the design changed since it was opened or last saved */
   showDiscardConfirm = signal(false);
@@ -89,8 +90,10 @@ export class ProductPreviewComponent {
   // Drag state
   private dragStartX = 0;
   private dragStartY = 0;
-  private dragStartTx = 0;
-  private dragStartTy = 0;
+  private dragStartPanX = 0;
+  private dragStartPanY = 0;
+  /** The artwork area on screen when the drag began, in px */
+  private dragArea = { w: 1, h: 1 };
   private pointerId: number | null = null;
 
   // Pinch state
@@ -134,33 +137,58 @@ export class ProductPreviewComponent {
   /** A mat comes with a chosen frame only */
   showsMat = computed(() => this.hasFrame() && this.isMatIncluded());
 
-  // Mat padding: when frame + mat → extra space for the matt texture to show; without a mat the print sits directly in the frame
-  imagePaddingPercent = computed(() => (this.showsMat() ? 10 : 0));
-
-  hasWhiteBorder = computed(() => this.whiteBorder().cm > 0);
-
-  /** Mat plus white border, as CSS % of the artboard width (what padding % resolves against) */
-  viewportPadding = computed(() => {
-    const mat = this.imagePaddingPercent();
-    const border = this.whiteBorder();
-    const width = this.effectiveSize().val1;
-    const side = mat + (border.cm / width) * 100;
-    const bottom = mat + (border.bottomCm / width) * 100;
-    return side > 0 || bottom > 0 ? `${side}% ${side}% ${bottom}%` : null;
-  });
-
-  clampedScale = computed(() => Math.max(0.7, Math.min(2, this.scale())));
+  clampedScale = computed(() => clampScale(this.scale()));
 
   zoomPercent = computed(() => Math.round(this.clampedScale() * 100));
 
-  imageTransform = computed(() => {
-    const tx = this.translateX();
-    const ty = this.translateY();
-    const s = this.clampedScale();
-    return `translate3d(${tx}px, ${ty}px, 0) scale(${s})`;
+  readonly minScale = MIN_SCALE;
+  readonly maxScale = MAX_SCALE;
+  readonly matColor = MAT_COLOR;
+
+  /** Fit, zoom, pan and white border: all of the design that is not the print itself */
+  layout = computed<DesignLayout>(() => ({
+    fitMode: this.fitMode(),
+    scale: this.clampedScale(),
+    offsetX: this.panX(),
+    offsetY: this.panY(),
+    borderCm: this.whiteBorder().cm,
+    borderBottomCm: this.whiteBorder().bottomCm,
+  }));
+
+  /** The print as the view shows it: this is what Save, the room and add to cart render */
+  print = computed<PrintSpec>(() => {
+    const size = this.effectiveSize();
+    return { width: size.val1, height: size.val2, framed: this.showsFrame(), mat: this.showsMat() };
   });
 
-  objectFit = computed(() => (this.fitMode() === 'contain' ? 'contain' : 'cover'));
+  /** Width / height of the artwork as loaded; until then, as its metadata says */
+  private loadedImage = signal<{ url: string; ratio: number } | null>(null);
+  imageRatio = computed(() => {
+    const loaded = this.loadedImage();
+    if (loaded?.url === this.imageUrl()) return loaded.ratio;
+    const meta = this.metadata();
+    const ratio = meta ? parseFloat(meta.OriginalImageWidth) / parseFloat(meta.OriginalImageHeight) : NaN;
+    return ratio > 0 && isFinite(ratio) ? ratio : null;
+  });
+
+  onImageLoad(event: Event) {
+    const image = event.target as HTMLImageElement;
+    if (image.naturalWidth && image.naturalHeight) this.loadedImage.set({ url: this.imageUrl(), ratio: image.naturalWidth / image.naturalHeight });
+  }
+
+  /**
+   * Where everything sits on screen, from the same geometry the saved design is drawn with. The artboard is
+   * always the frame's outer edge (the Paper view only hides the frame), so the sheet keeps its place between views
+   */
+  private geometry = computed(() => {
+    const print = this.print();
+    return designGeometry({ ...print, framed: true }, this.layout(), this.imageRatio() ?? print.width / print.height);
+  });
+  paperBox = computed(() => cssBox(within(this.geometry().paper, { x: 0, y: 0, w: this.geometry().width, h: this.geometry().height })));
+  openingBox = computed(() => cssBox(within(this.geometry().opening, this.geometry().paper)));
+  windowBox = computed(() => cssBox(within(this.geometry().clip, this.geometry().paper)));
+  pictureBox = computed(() => cssBox(within(this.geometry().picture, this.geometry().clip)));
+  imageBox = computed(() => cssBox(imageAround(this.geometry().source)));
 
   // Rendered at body level, above the header, cookie banner and anything else on the page: the product
   // page wraps the sidebar in its own stacking context, which would keep the overlay underneath them
@@ -176,7 +204,6 @@ export class ProductPreviewComponent {
   });
   private readonly releaseOnDestroy = inject(DestroyRef).onDestroy(() => {
     this.scrollLock.unlock(this);
-    this.stopResizeWatch();
     this.host.remove();
   });
 
@@ -191,66 +218,69 @@ export class ProductPreviewComponent {
     { allowSignalWrites: true },
   );
 
-  // Smart init: only on first open or after options change
-  private needsSmartInit = true;
-  private hasEverOpened = false;
-  private prevOpen = false;
-  private readonly initEffect = effect(
-    () => {
-      const open = this.isOpen();
-      if (open && !this.prevOpen) {
-        this.hasEverOpened = true;
-        if (this.needsSmartInit) {
-          this.smartInit();
-          this.needsSmartInit = false;
-        }
-        if (!this.baseline) this.baseline = untracked(() => this.snapshot());
-      }
-      this.prevOpen = open;
-    },
-    { allowSignalWrites: true },
-  );
-
-  // Reset view on size change (skip before first open)
-  private readonly sizeChangeEffect = effect(
-    () => {
-      this.selectedSize();
-      if (!this.hasEverOpened) return;
-      this.smartInit();
-      this.needsSmartInit = false;
-    },
-    { allowSignalWrites: true },
-  );
-
-  // Reset view on frame/mat change (skip before first open)
-  private readonly optionsChangeEffect = effect(
-    () => {
-      this.frameName();
-      this.isMatIncluded();
-      if (!this.hasEverOpened) return;
-      this.smartInit();
-      this.needsSmartInit = false;
-    },
-    { allowSignalWrites: true },
-  );
-
-  /** Everything a customer can change here, to tell whether the design was edited */
+  /**
+   * What the editor's state belongs to: the artwork and the print it sits on. Another artwork, size, frame or mat
+   * starts from the opening view, whether the editor is open or not; coming back to the saved design's brings it back
+   */
+  private context = computed(() => {
+    const size = this.selectedSize();
+    return JSON.stringify([this.imageUrl(), size.id, size.val1, size.val2, this.frameName(), this.showsMat(), this.opensLandscape()]);
+  });
+  private appliedContext: string | null = null;
+  /** Set by Discard: the state to return to once the size and mat it put back have come through */
+  private restoring: DesignSnapshot | null = null;
+  private wasOpen = false;
+  /** The design as it was when the editor opened, to tell whether it was edited and to put it back on Discard */
   private baseline: DesignSnapshot | null = null;
 
+  private readonly stateEffect = effect(
+    () => {
+      const context = this.context();
+      const open = this.isOpen();
+      untracked(() => {
+        if (context !== this.appliedContext) {
+          this.appliedContext = context;
+          const known = [this.restoring, this.savedSnapshot()].find((snapshot) => snapshot?.context === context);
+          this.restoring = null;
+          if (known) {
+            this.applyEdit(known);
+            if (!open) this.view.set(viewOf(known));
+          } else {
+            this.startOver();
+          }
+        }
+        if (open && !this.wasOpen) this.baseline = this.snapshot();
+        this.wasOpen = open;
+      });
+    },
+    { allowSignalWrites: true },
+  );
+
+  /** Everything a customer can change here */
   private snapshot(): DesignSnapshot {
     return {
+      context: this.context(),
       size: this.selectedSize(),
       matIncluded: this.isMatIncluded(),
       whiteBorder: this.whiteBorder(),
       fitMode: this.fitMode(),
       landscape: this.isLandscape(),
       scale: this.clampedScale(),
-      translateX: this.translateX(),
-      translateY: this.translateY(),
+      panX: this.panX(),
+      panY: this.panY(),
+      framed: this.showsFrame(),
     };
   }
 
-  /** The design as it was last saved; cleared when the artwork changes */
+  private applyEdit(snapshot: DesignSnapshot) {
+    this.fitMode.set(snapshot.fitMode);
+    this.isLandscape.set(snapshot.landscape);
+    this.scale.set(snapshot.scale);
+    this.panX.set(snapshot.panX);
+    this.panY.set(snapshot.panY);
+  }
+
+  /** The design as it was last saved; cleared when the artwork changes or the page lets the saved design go */
   private savedSnapshot = signal<DesignSnapshot | null>(null);
 
   private readonly artworkChangeEffect = effect(
@@ -261,116 +291,75 @@ export class ProductPreviewComponent {
     { allowSignalWrites: true },
   );
 
-  /** Save stays off until the saved design is edited */
+  /** The page dropped the saved design: what shows now is not saved any more */
+  forgetSaved() {
+    this.savedSnapshot.set(null);
+  }
+
+  /** Save stays off while what shows is what was saved, frame or no frame included */
   isAlreadySaved = computed(() => {
     const saved = this.savedSnapshot();
-    return !!saved && !differs(saved, this.snapshot());
+    return !!saved && !differs(saved, this.snapshot()) && saved.framed === this.showsFrame();
   });
 
+  /** Looking at the print in its frame or in a room is not a change; saving it that way is offered by the Save button */
   hasUnsavedChanges(): boolean {
     if (this.isAlreadySaved()) return false;
     return !!this.baseline && differs(this.baseline, this.snapshot());
   }
 
-  private smartInit() {
-    // Cover by default: the print always shows in a frame
+  /** The opening view: cover, centred, turned to the artwork, zoomed out a little under a mat */
+  private startOver() {
     this.fitMode.set('cover');
-    this.showGhost.set(true);
-    this.translateX.set(0);
-    this.translateY.set(0);
-
-    const view = this.openingView();
-    this.isLandscape.set(view.landscape);
-    this.scale.set(view.scale);
+    this.panX.set(0);
+    this.panY.set(0);
+    this.isLandscape.set(this.opensLandscape());
+    // With a mat, zoom out slightly to show the paper around the artwork; otherwise fit
+    this.scale.set(this.showsMat() ? 0.92 : 1);
   }
 
-  /** Orientation and zoom the editor opens with for the options chosen now */
-  private openingView(): { landscape: boolean; scale: number } {
+  /** The print is turned when the artwork and the size are not the same way up */
+  private opensLandscape = computed(() => {
     const meta = this.metadata();
     const size = this.selectedSize();
-    let landscape = false;
-    // Detect image orientation from metadata: turn the print when image and size orientation don't match
-    if (meta) {
-      const imgW = parseFloat(meta.OriginalImageWidth) || 1;
-      const imgH = parseFloat(meta.OriginalImageHeight) || 1;
-      landscape = imgW > imgH !== size.val1 > size.val2;
-    }
-    // If mat, zoom out slightly to show mat border; otherwise fit
-    return { landscape, scale: this.showsMat() ? 0.92 : 1 };
+    if (!meta) return false;
+    const imgW = parseFloat(meta.OriginalImageWidth) || 1;
+    const imgH = parseFloat(meta.OriginalImageHeight) || 1;
+    return imgW > imgH !== size.val1 > size.val2;
+  });
+
+  /** The design as it shows now (or would show, with the editor closed), rendered from the same geometry as the screen */
+  private async renderDesign(): Promise<File> {
+    const print = this.print();
+    const layout = this.layout();
+    const [image, frame] = await Promise.all([
+      loadCorsImage(this.imageUrl()),
+      print.framed ? loadCorsImage(frameMaskFor(this.frameName(), print.width, print.height)) : undefined,
+    ]);
+    return designToFile(composeDesign(DESIGN_WIDTH_PX, { image, frame, width: print.width, height: print.height, matIncluded: print.mat }, layout));
   }
 
   /**
-   * Renders and uploads the design as Preview & Design would show it now, without opening or closing it:
+   * Renders and uploads the design as Preview & Design shows it, without opening or closing it:
    * for a cart line added without a saved design, so print prep still sees the crop the customer saw
    */
   async uploadCurrentDesign(): Promise<string> {
-    // Not opened since the options last changed: it would open on its default view
-    const view = this.needsSmartInit ? this.openingView() : { landscape: this.isLandscape(), scale: this.clampedScale() };
-    const fitMode = this.needsSmartInit ? 'cover' : this.fitMode();
-    const size = this.selectedSize();
-    const border = this.whiteBorder();
-    // Closed, the editor cannot measure its pan; an unsaved pan is always reset on close (save or discard), so it is none
-    const layout: DesignLayout = (this.isOpen() && !this.needsSmartInit ? this.currentLayout() : null) ?? {
-      fitMode,
-      scale: view.scale,
-      offsetX: 0,
-      offsetY: 0,
-      borderCm: border.cm,
-      borderBottomCm: border.bottomCm,
-    };
-    const width = view.landscape ? size.val2 : size.val1;
-    const height = view.landscape ? size.val1 : size.val2;
-    const [image, frame] = await Promise.all([loadCorsImage(this.imageUrl()), loadCorsImage(frameMaskFor(this.frameName(), width, height))]);
-    const file = await designToFile(composeDesign(DESIGN_WIDTH_PX, { image, frame, width, height, matIncluded: this.showsMat() }, layout));
-    return firstValueFrom(this.commonApi.uploadImage(file));
-  }
-
-  /** Current fit / zoom / pan, independent of the on-screen size of the preview. */
-  currentLayout(): DesignLayout | null {
-    const viewport = this.viewportRef()?.nativeElement;
-    if (!viewport) return null;
-    // clientWidth/Height include padding; the image fills the content box
-    const style = getComputedStyle(viewport);
-    const contentW = viewport.clientWidth - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0);
-    const contentH = viewport.clientHeight - (parseFloat(style.paddingTop) || 0) - (parseFloat(style.paddingBottom) || 0);
-    return {
-      fitMode: this.fitMode(),
-      scale: this.clampedScale(),
-      offsetX: this.translateX() / contentW,
-      offsetY: this.translateY() / contentH,
-      borderCm: this.whiteBorder().cm,
-      borderBottomCm: this.whiteBorder().bottomCm,
-    };
+    return firstValueFrom(this.commonApi.uploadImage(await this.renderDesign()));
   }
 
   showRoom() {
     if (this.view() === 'room') return;
-    this.roomLayout.set(this.currentLayout());
     this.view.set('room');
     this.onViewInRoom.emit();
   }
 
-  // A size or border chosen, or the design started over, while the room shows: the room follows, once the editor underneath has laid it out
-  private readonly injector = inject(Injector);
-  private readonly roomFollowsEffect = effect(() => {
-    if (this.view() !== 'room') return;
-    this.snapshot();
-    afterNextRender(() => this.roomLayout.set(this.currentLayout()), { injector: this.injector });
-  });
-
   saveDesign() {
     if (this.isSaving() || this.isAlreadySaved()) return;
-    const layout = this.currentLayout();
-    if (!layout) return;
 
     this.isSaving.set(true);
-    const frameMaskUrl = this.frameMaskUrl();
-    const matIncluded = this.showsMat();
-    const size = this.effectiveSize();
     const saving = this.snapshot();
 
-    Promise.all([loadCorsImage(this.imageUrl()), loadCorsImage(frameMaskUrl)])
-      .then(([image, frame]) => designToFile(composeDesign(DESIGN_WIDTH_PX, { image, frame, width: size.val1, height: size.val2, matIncluded }, layout)))
+    this.renderDesign()
       .then((file) =>
         this.commonApi.uploadImage(file).subscribe({
           next: (url) => {
@@ -398,15 +387,17 @@ export class ProductPreviewComponent {
     this.showDiscardConfirm.set(false);
   }
 
-  /** Puts size, mat and border back as they were when the preview opened */
+  /** Puts the whole design back as it was when the preview opened */
   discardChanges() {
     const before = this.baseline;
     if (before) {
+      // Size and mat reach the state effect a moment later; it then returns to this design instead of starting over
+      if (before.context !== this.context()) this.restoring = before;
       this.selectedSize.set(before.size);
       this.isMatIncluded.set(before.matIncluded);
       this.whiteBorder.set(before.whiteBorder);
+      this.applyEdit(before);
     }
-    this.needsSmartInit = true;
     this.finishClose();
   }
 
@@ -417,8 +408,10 @@ export class ProductPreviewComponent {
   finishClose() {
     this.showDiscardConfirm.set(false);
     this.baseline = null;
-    // The next visit starts in the editor
-    if (this.view() === 'room') this.view.set('paper');
+    // The next visit shows the saved design the way it was saved; without one it starts on the bare sheet.
+    // Add to cart without saving renders this same view.
+    const saved = this.savedSnapshot();
+    this.view.set(saved && !differs(saved, this.snapshot()) ? viewOf(saved) : 'paper');
     this.onClose.emit();
   }
 
@@ -437,107 +430,93 @@ export class ProductPreviewComponent {
     this.sheetCollapsed.update((collapsed) => (Math.abs(pulled) < 8 ? !collapsed : pulled > 0));
   }
 
-  // The print changes size with the window and the sheet: a pan, kept in pixels, keeps its place on the print
-  private readonly keepPanOnResize = afterNextRender(() => {
-    const viewport = this.viewportRef()?.nativeElement;
-    if (!viewport) return;
-    let width = viewport.clientWidth;
-    const observer = new ResizeObserver(() => {
-      const next = viewport.clientWidth;
-      // Hidden (closed) reports 0: nothing to rescale
-      if (!next) return;
-      if (width && next !== width) {
-        const ratio = next / width;
-        this.translateX.update((x) => x * ratio);
-        this.translateY.update((y) => y * ratio);
-      }
-      width = next;
-    });
-    observer.observe(viewport);
-    this.stopResizeWatch = () => observer.disconnect();
-  });
-  private stopResizeWatch: () => void = () => {};
-
   // Fit mode
   setFitMode(mode: FitMode) {
     this.fitMode.set(mode);
-    this.translateX.set(0);
-    this.translateY.set(0);
+    this.centerImage();
     this.scale.set(1);
   }
 
   // Rotate 90° (swap orientation)
   toggleLandscape() {
     this.isLandscape.update((v) => !v);
-    this.translateX.set(0);
-    this.translateY.set(0);
+    this.centerImage();
   }
 
   /** Starts the design over: crop, zoom, position, orientation and white border back to how they first open */
   resetDesign() {
-    this.smartInit();
+    this.startOver();
     this.whiteBorder.set(NO_WHITE_BORDER);
   }
 
   // Center after drag
   centerImage() {
-    this.translateX.set(0);
-    this.translateY.set(0);
+    this.panX.set(0);
+    this.panY.set(0);
   }
 
   // Zoom
   zoomIn() {
-    this.scale.update((s) => Math.min(2, s + 0.03));
+    this.scale.update((s) => clampScale(s + 0.03));
   }
 
   zoomOut() {
-    this.scale.update((s) => Math.max(0.7, s - 0.03));
+    this.scale.update((s) => clampScale(s - 0.03));
   }
 
   resetZoom() {
     this.scale.set(1);
-    this.translateX.set(0);
-    this.translateY.set(0);
+    this.centerImage();
   }
 
   onWheel(event: WheelEvent) {
     event.preventDefault();
     const delta = event.deltaY > 0 ? -0.05 : 0.05;
-    this.scale.update((s) => Math.max(0.7, Math.min(2, s + delta)));
+    this.scale.update((s) => clampScale(s + delta));
+  }
+
+  /** The artwork area on screen, in px: what a pan is a fraction of */
+  private artAreaOnScreen(): { w: number; h: number } | null {
+    const paper = this.viewportRef()?.nativeElement.getBoundingClientRect();
+    if (!paper?.width || !paper.height) return null;
+    const { art, paper: sheet } = this.geometry();
+    return { w: (paper.width * art.w) / sheet.w, h: (paper.height * art.h) / sheet.h };
   }
 
   // Drag / Pan
   onPointerDown(event: PointerEvent) {
     if (event.button !== 0) return;
+    const area = this.artAreaOnScreen();
+    if (!area) return;
+    this.dragArea = area;
     this.isDragging.set(true);
     this.pointerId = event.pointerId;
     this.dragStartX = event.clientX;
     this.dragStartY = event.clientY;
-    this.dragStartTx = this.translateX();
-    this.dragStartTy = this.translateY();
+    this.dragStartPanX = this.panX();
+    this.dragStartPanY = this.panY();
     (event.target as HTMLElement).setPointerCapture(event.pointerId);
   }
 
   onPointerMove(event: PointerEvent) {
     if (!this.isDragging() || event.pointerId !== this.pointerId) return;
-    const dx = event.clientX - this.dragStartX;
-    const dy = event.clientY - this.dragStartY;
-    let newTx = this.dragStartTx + dx;
-    let newTy = this.dragStartTy + dy;
+    let panX = this.dragStartPanX + (event.clientX - this.dragStartX) / this.dragArea.w;
+    let panY = this.dragStartPanY + (event.clientY - this.dragStartY) / this.dragArea.h;
 
     if (this.fitMode() === 'cover') {
-      if (this.hasCoverSlack()) {
-        const clamped = this.clampTranslation(newTx, newTy);
-        newTx = clamped.x;
-        newTy = clamped.y;
+      const limit = coverPanLimit(this.clampedScale());
+      if (limit > 0) {
+        // Zoomed in past the edges: the artwork moves inside them
+        panX = Math.max(-limit, Math.min(limit, panX));
+        panY = Math.max(-limit, Math.min(limit, panY));
       } else {
         // Nothing to pan inside the edges, so the drag switches to Free and moves the artwork as it is
         this.fitMode.set('free');
       }
     }
 
-    this.translateX.set(newTx);
-    this.translateY.set(newTy);
+    this.panX.set(panX);
+    this.panY.set(panY);
   }
 
   onPointerUp(event: PointerEvent) {
@@ -561,7 +540,7 @@ export class ProductPreviewComponent {
     if (this.activeTouches.length === 2) {
       const dist = this.getTouchDist();
       const newScale = this.pinchStartScale * (dist / this.pinchStartDist);
-      this.scale.set(Math.max(0.7, Math.min(2, newScale)));
+      this.scale.set(clampScale(newScale));
     }
   }
 
@@ -575,23 +554,12 @@ export class ProductPreviewComponent {
     return Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
   }
 
-  /** Cover only pans when zoomed in past the edges */
-  private hasCoverSlack() {
-    return this.clampedScale() > 1;
-  }
-
-  private clampTranslation(tx: number, ty: number) {
-    const viewport = this.viewportRef()?.nativeElement;
-    if (!viewport) return { x: tx, y: ty };
-    const vw = viewport.clientWidth;
-    const vh = viewport.clientHeight;
-    const s = this.clampedScale();
-    const overflowX = Math.max(0, (vw * s - vw) / 2);
-    const overflowY = Math.max(0, (vh * s - vh) / 2);
-    return {
-      x: Math.max(-overflowX, Math.min(overflowX, tx)),
-      y: Math.max(-overflowY, Math.min(overflowY, ty)),
-    };
+  /** Arrow keys: ten screen pixels at a time */
+  private nudge(dx: number, dy: number) {
+    const area = this.artAreaOnScreen();
+    if (!area) return;
+    this.panX.update((x) => x + dx / area.w);
+    this.panY.update((y) => y + dy / area.h);
   }
 
   // Keyboard shortcuts
@@ -629,44 +597,61 @@ export class ProductPreviewComponent {
         break;
       case 'ArrowLeft':
         event.preventDefault();
-        this.translateX.update((x) => x - 10);
+        this.nudge(-10, 0);
         break;
       case 'ArrowRight':
         event.preventDefault();
-        this.translateX.update((x) => x + 10);
+        this.nudge(10, 0);
         break;
       case 'ArrowUp':
         event.preventDefault();
-        this.translateY.update((y) => y - 10);
+        this.nudge(0, -10);
         break;
       case 'ArrowDown':
         event.preventDefault();
-        this.translateY.update((y) => y + 10);
+        this.nudge(0, 10);
         break;
     }
   }
 }
 
+type DesignView = 'paper' | 'framed' | 'room';
+
 interface DesignSnapshot {
+  /** The artwork and print the design was made on */
+  context: string;
   size: SizeOption;
   matIncluded: boolean;
   whiteBorder: WhiteBorder;
   fitMode: FitMode;
   landscape: boolean;
   scale: number;
-  translateX: number;
-  translateY: number;
+  panX: number;
+  panY: number;
+  /** Shown (and saved) in its frame, not as the bare sheet */
+  framed: boolean;
 }
 
+/** Whether the design itself differs; the view it is looked at in is not part of it */
 function differs(before: DesignSnapshot, now: DesignSnapshot): boolean {
   return (
-    before.size.id !== now.size.id ||
+    before.context !== now.context ||
     before.matIncluded !== now.matIncluded ||
     !sameWhiteBorder(before.whiteBorder, now.whiteBorder) ||
     before.fitMode !== now.fitMode ||
     before.landscape !== now.landscape ||
     Math.abs(before.scale - now.scale) > 0.001 ||
-    Math.abs(before.translateX - now.translateX) > 1 ||
-    Math.abs(before.translateY - now.translateY) > 1
+    Math.abs(before.panX - now.panX) > 0.001 ||
+    Math.abs(before.panY - now.panY) > 0.001
   );
+}
+
+function viewOf(snapshot: DesignSnapshot): DesignView {
+  return snapshot.framed ? 'framed' : 'paper';
+}
+
+/** A box in fractions of its container, as CSS */
+function cssBox(box: Box): Record<string, string> {
+  const percent = (value: number) => `${+(value * 100).toFixed(4)}%`;
+  return { left: percent(box.x), top: percent(box.y), width: percent(box.w), height: percent(box.h) };
 }
