@@ -42,8 +42,8 @@
       [attr.aria-checked]="hasProof" (click)="toggleProof()">
       <span class="font-medium text-slate-700">{{ 'name.Print Proof' | t }}</span>
       <span class="text-slate-500">{{ (proofPrice ? 'cart.proof.itemPrice' : 'cart.proof.itemFree') | t: { price: proofPrice } }}</span>
-      <span class="relative shrink-0 block w-8 h-5 rounded-full bg-slate-300 transition-colors group-aria-checked:bg-slate-900">
-        <span class="absolute top-[3px] left-[3px] size-3.5 rounded-full bg-white shadow-sm transition-transform group-aria-checked:translate-x-3"></span>
+      <span class="relative shrink-0 block w-[32px] h-[20px] rounded-full bg-slate-300 transition-colors group-aria-checked:bg-slate-900">
+        <span class="absolute top-[3px] left-[3px] size-[14px] rounded-full bg-white shadow-sm transition-transform group-aria-checked:translate-x-[12px]"></span>
       </span>
     </button>
     }
