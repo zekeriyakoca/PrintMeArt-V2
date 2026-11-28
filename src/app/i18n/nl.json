@@ -1050,7 +1050,7 @@
   "printProcess": {
     "eyebrow": "Ons printproces",
     "title": "Zo printen we jouw kunstwerk",
-    "lead": "Van bestand tot pakket: elke stap die je print doorloopt in onze studio in Den Bosch.",
+    "lead": "Van bestand tot afgewerkte print: elke stap die je print doorloopt in onze studio in Den Bosch.",
     "intro": "We printen zelf, op een Canon imagePROGRAF PRO-2600 met twaalf pigmentinkten, op katoenpapier van Hahnemühle. Elke bestelling doorloopt dezelfde stappen en elke print wordt met de hand gecontroleerd. Hieronder lees je precies wat we doen, in de volgorde waarin het gebeurt.",
     "printerAlt": "Canon imagePROGRAF PRO-2600 grootformaatprinter met een zwart-witportret dat uit de printer rolt en daaronder de twaalf LUCIA PRO-inktkleuren",
     "printerCaption": "Canon imagePROGRAF PRO-2600 met 12 LUCIA PRO-cartridges",
@@ -1086,7 +1086,7 @@
       }
     },
     "stepsTitle": "Het proces, stap voor stap",
-    "stepsIntro": "Tien stappen, van het bestand dat binnenkomt tot het pakket dat de deur uitgaat. Alleen de digitale proef is optioneel; de rest doen we bij elke bestelling.",
+    "stepsIntro": "Negen stappen, van het bestand dat binnenkomt tot de afgewerkte print. Alleen de digitale proef is optioneel; de rest doen we bij elke bestelling.",
     "optional": "Optioneel",
     "steps": {
       "fileCheck": {
@@ -1133,11 +1133,6 @@
         "short": "Snijden",
         "title": "Met de hand op maat snijden",
         "text": "We snijden elke print met de hand op maat, met strakke, rechte randen. Heb je een witte rand gekozen, dan blijft die rondom staan."
-      },
-      "packing": {
-        "short": "Inpakken",
-        "title": "Inpakken en verzenden",
-        "text": "De print gaat opgerold in een beschermende koker. Bestel je er een lijst bij, dan lijsten we de print in en verpakken we hem ingelijst. Je kunt je bestelling ook op afspraak ophalen in de studio in Den Bosch."
       }
     },
     "proofFacts": {
@@ -1353,7 +1348,7 @@
     },
     "printProcess": {
       "title": "Printproces: zo printen we jouw kunstwerk, stap voor stap",
-      "description": "Van bestand tot pakket: bestandscontrole, ICC-profiel per papier, softproof, optionele digitale proef, giclée op de Canon imagePROGRAF PRO-2600 en handcontrole in Den Bosch."
+      "description": "Van bestand tot afgewerkte print: bestandscontrole, ICC-profiel per papier, softproof, optionele digitale proef, giclée op de Canon imagePROGRAF PRO-2600 en handcontrole in Den Bosch."
     },
     "licensing": {
       "title": "Licenties en bronnen",
