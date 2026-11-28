@@ -79,8 +79,8 @@
   }
 }
 
-// Phones: labelled, half the width of Save
-@media (max-width: 768px) {
+// Phones and tablets: labelled, half the width of Save
+@media (max-width: 1024px) {
   .reset-design-btn {
     flex: 1;
     width: auto;
