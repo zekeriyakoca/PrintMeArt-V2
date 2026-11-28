@@ -37,13 +37,17 @@
     </div>
 
     @if (showProofSwitch()) {
-    <div class="item-proof">
-      <span class="item-proof__label" [id]="'proof-label-' + cartItem()?.id">{{ 'name.Print Proof' | t }}</span>
-      <span class="item-proof__price">{{ (proofPrice ? 'cart.proof.itemPrice' : 'cart.proof.itemFree') | t: { price: proofPrice } }}</span>
-      <button type="button" class="proof-switch proof-switch--small" role="switch" [attr.aria-checked]="hasProof" [attr.aria-labelledby]="'proof-label-' + cartItem()?.id" (click)="toggleProof()">
-        <span class="proof-switch__knob"></span>
-      </button>
-    </div>
+    <!-- The whole row is the switch: the label and what it costs for this item, bottom right -->
+    <button type="button" class="proof-switch group mt-3 -mr-1 ml-auto p-1 min-h-10 max-w-full flex items-center gap-3 text-right rounded-lg cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900" role="switch"
+      [attr.aria-checked]="hasProof" (click)="toggleProof()">
+      <span class="min-w-0 leading-tight">
+        <span class="block text-[0.8rem] font-medium text-slate-700">{{ 'name.Print Proof' | t }}</span>
+        <span class="block mt-0.5 text-xs text-slate-500">{{ (proofPrice ? 'cart.proof.itemPrice' : 'cart.proof.itemFree') | t: { price: proofPrice } }}</span>
+      </span>
+      <span class="relative shrink-0 block w-9 h-[22px] rounded-full bg-slate-300 transition-colors group-aria-checked:bg-slate-900">
+        <span class="absolute top-[3px] left-[3px] size-4 rounded-full bg-white shadow-sm transition-transform group-aria-checked:translate-x-[14px]"></span>
+      </span>
+    </button>
     }
   </div>
 </article>
