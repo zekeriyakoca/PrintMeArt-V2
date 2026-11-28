@@ -24,6 +24,8 @@
   border-radius: 0.3rem;
   overflow: hidden;
   background: #f8fafc;
+  // A little of the box shows on every side, also around a picture as wide or as tall as the box
+  padding: 4px;
 
   @media (min-width: 768px) {
     width: 140px;
