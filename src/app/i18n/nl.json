@@ -87,11 +87,14 @@
   },
   "cart": {
     "proof": {
-      "title": "Digitale proef vóór het printen",
-      "text": "We mailen je eerst een proef. Geen reactie binnen 24 uur? Dan printen we.",
-      "pricePaid": "€{{price}} per print",
-      "priceFreeAlso": "gratis bij je eigen foto",
-      "priceFree": "Gratis bij je eigen foto",
+      "title": "Wil je je print eerst zien?",
+      "text": "We mailen je een proef vóór we printen.",
+      "point1": "Zo ziet je print eruit op het gekozen papier",
+      "point2": "Reageer binnen 24 uur met akkoord of wijzigingen",
+      "point3": "Niets gehoord? Dan printen we zoals getoond",
+      "chipBoth": "€{{price}} · eigen foto gratis",
+      "chipPaid": "€{{price}} per print",
+      "chipFree": "Gratis bij je eigen foto",
       "more": "Meer info",
       "itemPrice": "+ €{{price}}",
       "itemFree": "Gratis"

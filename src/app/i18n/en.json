@@ -87,11 +87,14 @@
   },
   "cart": {
     "proof": {
-      "title": "Digital proof before printing",
-      "text": "We email you a proof first. No reply within 24 hours? Then we print.",
-      "pricePaid": "€{{price}} per print",
-      "priceFreeAlso": "free with your own photo",
-      "priceFree": "Free with your own photo",
+      "title": "Want to see your print first?",
+      "text": "We email you a proof before we print.",
+      "point1": "How your print will look on the chosen paper",
+      "point2": "Reply within 24 hours with your OK or changes",
+      "point3": "No reply? Then we print as shown",
+      "chipBoth": "€{{price}} · own photo free",
+      "chipPaid": "€{{price}} per print",
+      "chipFree": "Free with your own photo",
       "more": "More info",
       "itemPrice": "+ €{{price}}",
       "itemFree": "Free"
