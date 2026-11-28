@@ -62,6 +62,8 @@ export const MAT_SHARE = 0.1;
 /** Zoom limits of Preview & Design */
 export const MIN_SCALE = 0.7;
 export const MAX_SCALE = 2;
+/** Free goes smaller than the others: a drag in Contain switches to Free at the size Contain showed */
+export const FREE_MIN_SCALE = 0.2;
 
 /**
  * @param imageRatio width / height of the artwork's image
@@ -101,7 +103,7 @@ export function designGeometry(print: PrintSpec, layout: DesignLayout, imageRati
     source = { x: (1 - shownW) / 2, y: (1 - shownH) / 2, w: shownW, h: shownH };
   }
 
-  const scale = clampScale(layout.scale);
+  const scale = clampScale(layout.scale, layout.fitMode);
   const w = base.w * scale;
   const h = base.h * scale;
   const picture: Box = {
@@ -114,8 +116,8 @@ export function designGeometry(print: PrintSpec, layout: DesignLayout, imageRati
   return { width, height, paper, opening, art, clip: border > 0 || borderBottom > 0 ? art : paper, picture, source };
 }
 
-export function clampScale(scale: number): number {
-  return Math.max(MIN_SCALE, Math.min(MAX_SCALE, scale));
+export function clampScale(scale: number, fitMode: FitMode = 'cover'): number {
+  return Math.max(fitMode === 'free' ? FREE_MIN_SCALE : MIN_SCALE, Math.min(MAX_SCALE, scale));
 }
 
 /**

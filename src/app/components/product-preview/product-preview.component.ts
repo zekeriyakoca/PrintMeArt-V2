@@ -14,7 +14,7 @@ import { ScrollLockService } from '../../services/scroll-lock/scroll-lock.servic
 import { UnsavedChangesDialogComponent } from '../unsaved-changes-dialog/unsaved-changes-dialog.component';
 import { CommonApiService } from '../../services/api/common-api.service';
 import { DESIGN_WIDTH_PX, MAT_COLOR, composeDesign, designToFile, loadCorsImage } from '../../shared/design-composer';
-import { Box, DesignLayout, FitMode, MAX_SCALE, MIN_SCALE, PrintSpec, clampScale, coverPanLimit, designGeometry, imageAround, within } from '../../shared/design-geometry';
+import { Box, DesignLayout, FREE_MIN_SCALE, FitMode, MAX_SCALE, MIN_SCALE, PrintSpec, clampScale, coverPanLimit, designGeometry, imageAround, within } from '../../shared/design-geometry';
 import { NO_WHITE_BORDER, WhiteBorder, fitWhiteBorder, sameWhiteBorder } from '../../shared/white-border';
 
 
@@ -139,11 +139,11 @@ export class ProductPreviewComponent {
   /** A mat comes with a chosen frame only */
   showsMat = computed(() => this.hasFrame() && this.isMatIncluded());
 
-  clampedScale = computed(() => clampScale(this.scale()));
+  clampedScale = computed(() => clampScale(this.scale(), this.fitMode()));
 
   zoomPercent = computed(() => Math.round(this.clampedScale() * 100));
 
-  readonly minScale = MIN_SCALE;
+  minScale = computed(() => (this.fitMode() === 'free' ? FREE_MIN_SCALE : MIN_SCALE));
   readonly maxScale = MAX_SCALE;
   readonly matColor = MAT_COLOR;
 
@@ -298,10 +298,10 @@ export class ProductPreviewComponent {
     this.savedSnapshot.set(null);
   }
 
-  /** Save stays off while what shows is what was saved, frame or no frame included */
+  /** Save stays off while the design is the one saved; the view it is looked at in does not count */
   isAlreadySaved = computed(() => {
     const saved = this.savedSnapshot();
-    return !!saved && !differs(saved, this.snapshot()) && saved.framed === this.showsFrame();
+    return !!saved && !differs(saved, this.snapshot());
   });
 
   /** Looking at the print in its frame or in a room is not a change; saving it that way is offered by the Save button */
@@ -336,8 +336,9 @@ export class ProductPreviewComponent {
     const layout = this.layout();
     const [image, frame] = await Promise.all([
       loadCorsImage(this.imageUrl()),
-      print.framed ? loadCorsImage(frameMaskFor(this.frameName(), print.width, print.height)) : undefined,
+      loadCorsImage(frameMaskFor(this.frameName(), print.width, print.height)),
     ]);
+    // Always in its frame (a rolled-up print in the frame we sell), as the In frame view shows it, also when saved from the Paper view
     return designToFile(composeDesign(DESIGN_WIDTH_PX, { image, frame, width: print.width, height: print.height, matIncluded: print.mat }, layout));
   }
 
@@ -459,11 +460,11 @@ export class ProductPreviewComponent {
 
   // Zoom
   zoomIn() {
-    this.scale.update((s) => clampScale(s + 0.03));
+    this.scale.update((s) => clampScale(s + 0.03, this.fitMode()));
   }
 
   zoomOut() {
-    this.scale.update((s) => clampScale(s - 0.03));
+    this.scale.update((s) => clampScale(s - 0.03, this.fitMode()));
   }
 
   resetZoom() {
@@ -474,7 +475,7 @@ export class ProductPreviewComponent {
   onWheel(event: WheelEvent) {
     event.preventDefault();
     const delta = event.deltaY > 0 ? -0.05 : 0.05;
-    this.scale.update((s) => clampScale(s + delta));
+    this.scale.update((s) => clampScale(s + delta, this.fitMode()));
   }
 
   /** The artwork area on screen, in px: what a pan is a fraction of */
@@ -515,6 +516,13 @@ export class ProductPreviewComponent {
         // Nothing to pan inside the edges, so the drag switches to Free and moves the artwork as it is
         this.fitMode.set('free');
       }
+    } else if (this.fitMode() === 'contain') {
+      // A drag switches to Free; Free sizes the whole image like Cover, so the zoom shrinks it back to the size Contain showed
+      const { art } = this.geometry();
+      const ratio = this.imageRatio() ?? art.w / art.h;
+      const artRatio = art.w / art.h;
+      this.scale.set(this.clampedScale() * Math.min(ratio / artRatio, artRatio / ratio));
+      this.fitMode.set('free');
     }
 
     this.panX.set(panX);
@@ -542,7 +550,7 @@ export class ProductPreviewComponent {
     if (this.activeTouches.length === 2) {
       const dist = this.getTouchDist();
       const newScale = this.pinchStartScale * (dist / this.pinchStartDist);
-      this.scale.set(clampScale(newScale));
+      this.scale.set(clampScale(newScale, this.fitMode()));
     }
   }
 
