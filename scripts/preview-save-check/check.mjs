@@ -153,7 +153,7 @@ async function compare(screen, saved) {
       const corner = new OffscreenCanvas(1, 1).getContext('2d');
       corner.drawImage(b, 0, 0, 1, 1, 0, 0, 1, 1);
       const [r, g, bl] = corner.getImageData(0, 0, 1, 1).data;
-      if (Math.abs(r - 0xe4) + Math.abs(g - 0xe1) + Math.abs(bl - 0xdc) < 6) {
+      if (Math.abs(r - 0xf1) + Math.abs(g - 0xf5) + Math.abs(bl - 0xf9) < 6) {
         const pad = Math.round((b.width * 0.05) / 1.1);
         b = await createImageBitmap(b, pad, pad, b.width - 2 * pad, b.height - 2 * pad);
       }
