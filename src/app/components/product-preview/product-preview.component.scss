@@ -298,8 +298,8 @@
   inset: 3.2rem 0 0;
 }
 
-// Wider than a phone: every tool in one dock under the print
-@media (min-width: 769px) {
+// Desktop: every tool in one dock under the print
+@media (min-width: 1025px) {
   // The toggle and the dock sit close to the print
   .preview-area {
     gap: 0.85rem;
@@ -1074,7 +1074,7 @@ $line-color: oklch(52.5% 0.223 3.958);
   transform: translateX(-50%);
 }
 
-// Tablet (769px – 1024px): side panel as bottom drawer, compact layout
+// Phones and tablets: side panel as a bottom drawer (base for the sheet below)
 @media (max-width: 1024px) {
   .preview-layout {
     flex-direction: column;
@@ -1129,8 +1129,8 @@ $line-color: oklch(52.5% 0.223 3.958);
   }
 }
 
-// Phones: view toggle, print, tools, then the options in a sheet with the actions pinned
-@media (max-width: 768px) {
+// Phones and tablets: view toggle, print, tools, then the options in a sheet with the actions pinned
+@media (max-width: 1024px) {
   .preview-layout {
     flex-direction: column;
     width: 100vw;

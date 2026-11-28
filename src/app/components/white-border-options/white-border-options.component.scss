@@ -188,8 +188,8 @@ $frame: #1f1d1a;
   display: none;
 }
 
-// Preview & Design on a phone: one row of names, the slider only for a custom width
-@media (max-width: 768px) {
+// Preview & Design on a phone or tablet: one row of names, the slider only for a custom width
+@media (max-width: 1024px) {
   :host(.phone-strip) {
     // Scrolled into view, it stays clear of the sheet's handle above and the pinned actions below
     scroll-margin: 2rem 0 5.5rem;
