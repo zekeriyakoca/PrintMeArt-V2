@@ -34,6 +34,8 @@ export class ProductPreviewComponent {
   isMatIncluded = model<boolean>(false);
   whiteBorder = model<WhiteBorder>(NO_WHITE_BORDER);
   metadata = input<ProductMetadata | null>(null);
+  /** How the artwork first sits on the print: a customer's own photo opens whole (contain), never cut to the print's shape */
+  openFit = input<FitMode>('cover');
 
   // Outputs
   onClose = output<void>();
@@ -308,9 +310,9 @@ export class ProductPreviewComponent {
     return !!this.baseline && differs(this.baseline, this.snapshot());
   }
 
-  /** The opening view: cover, centred, turned to the artwork, zoomed out a little under a mat */
+  /** The opening view: cover (or contain for an own photo), centred, turned to the artwork, zoomed out a little under a mat */
   private startOver() {
-    this.fitMode.set('cover');
+    this.fitMode.set(this.openFit());
     this.panX.set(0);
     this.panY.set(0);
     this.isLandscape.set(this.opensLandscape());
