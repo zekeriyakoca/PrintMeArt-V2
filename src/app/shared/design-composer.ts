@@ -1,25 +1,17 @@
-/** free: sized like cover, but the artwork can be dragged past the edges */
-export type FitMode = 'cover' | 'contain' | 'free';
+import { Box, DesignLayout, designGeometry } from './design-geometry';
 
-/** How the artwork sits on the print, as set in Preview & Design. */
-export interface DesignLayout {
-  fitMode: FitMode;
-  /** User zoom on top of the fit */
-  scale: number;
-  /** User pan as a fraction of the content box's width / height */
-  offsetX: number;
-  offsetY: number;
-  /** White border inside the print, in cm: top / left / right, and bottom */
-  borderCm?: number;
-  borderBottomCm?: number;
-}
+export type { DesignLayout, FitMode } from './design-geometry';
 
 /** Width the saved design is rendered at */
 export const DESIGN_WIDTH_PX = 1200;
 
+/** The sheet, and the mat board where no photo of one is given; Preview & Design paints with the same two */
+export const PAPER_COLOR = '#ffffff';
+export const MAT_COLOR = '#f9f9f9';
+
 export interface DesignParts {
   image: HTMLImageElement;
-  /** Frame mask drawn over the whole artboard; without one the design is the bare sheet, as the Paper view shows it */
+  /** Frame mask drawn over the whole design; without one the design is the bare sheet, as the Paper view shows it */
   frame?: HTMLImageElement;
   /** Print size in cm, oriented as printed (width × height) */
   width: number;
@@ -38,88 +30,73 @@ const MAT_TEXTURE_PX_PER_CM = 48;
 const MAT_BEVEL_CM = 0.25;
 
 /**
- * Renders the print exactly as Preview & Design shows it: white artboard, the artwork
- * placed by fit / zoom / pan inside the paper area, and the frame mask on top.
+ * Renders the print exactly as Preview & Design shows it, from the same geometry (design-geometry.ts):
+ * the sheet, the mat, the artwork placed by fit / zoom / pan, and the frame mask on top when there is one.
  */
 export function composeDesign(canvasWidth: number, parts: DesignParts, layout: DesignLayout): HTMLCanvasElement {
   const { image, frame } = parts;
-  const canvasW = canvasWidth;
-  const canvasH = Math.round(canvasW * (parts.height / parts.width));
+  const geometry = designGeometry(
+    { width: parts.width, height: parts.height, framed: !!frame, mat: parts.matIncluded },
+    layout,
+    image.naturalWidth / image.naturalHeight,
+  );
 
   const canvas = document.createElement('canvas');
-  canvas.width = canvasW;
-  canvas.height = canvasH;
+  canvas.width = canvasWidth;
+  canvas.height = Math.round(canvasWidth * (geometry.height / geometry.width));
   const ctx = canvas.getContext('2d')!;
+  ctx.imageSmoothingQuality = 'high';
 
-  const pxPerCm = canvasW / parts.width;
+  // Centimetres to canvas pixels
+  const kx = canvas.width / geometry.width;
+  const ky = canvas.height / geometry.height;
+  const px = (box: Box): Box => ({ x: box.x * kx, y: box.y * ky, w: box.w * kx, h: box.h * ky });
+  const paper = px(geometry.paper);
+  const opening = px(geometry.opening);
+  const fill = (box: Box, style: string | CanvasPattern) => {
+    ctx.fillStyle = style;
+    ctx.fillRect(box.x, box.y, box.w, box.h);
+  };
+
+  // 1. The sheet, on the white that shows behind a frame's mask
   const board = parts.matIncluded ? parts.matBoard : undefined;
-  ctx.fillStyle = board ? matBoardPattern(ctx, board, pxPerCm) : '#ffffff';
-  ctx.fillRect(0, 0, canvasW, canvasH);
+  fill({ x: 0, y: 0, w: canvas.width, h: canvas.height }, PAPER_COLOR);
 
-  // 1. Paper area: inset 2% of the width behind the frame on every side (CSS % margins resolve against the artboard width)
-  const margin = 0.02 * canvasW;
-  const vpX = margin;
-  const vpY = margin;
-  const vpW = canvasW - 2 * margin;
-  const vpH = canvasH - 2 * margin;
+  // 2. The mat over the sheet's edges, the paper showing in its opening
+  if (parts.matIncluded) {
+    fill(board ? { x: 0, y: 0, w: canvas.width, h: canvas.height } : paper, board ? matBoardPattern(ctx, board, kx) : MAT_COLOR);
+    fill(opening, PAPER_COLOR);
+  }
 
-  // 2. Content box: padding inside the paper area when a mat is included; without a mat the print sits directly in the frame
-  const padPercent = parts.matIncluded ? 10 : 0;
-  const pad = (padPercent / 100) * canvasW;
-  // White border: blank paper between the mat (or frame) and the artwork, in cm of the print width
-  const border = ((layout.borderCm ?? 0) / parts.width) * canvasW;
-  const borderBottom = ((layout.borderBottomCm ?? 0) / parts.width) * canvasW;
-  const cntX = vpX + pad + border;
-  const cntY = vpY + pad + border;
-  const cntW = vpW - 2 * pad - 2 * border;
-  const cntH = vpH - 2 * pad - border - borderBottom;
-
-  // 3. Clip to the paper area; with a white border the artwork stops at its edge
+  // 3. The artwork; a board of real thickness always hides what lies under it
+  const clip = px(board ? geometry.art : geometry.clip);
+  const picture = px(geometry.picture);
+  const { source } = geometry;
   ctx.save();
   ctx.beginPath();
-  if (border > 0 || board) ctx.rect(cntX, cntY, cntW, cntH);
-  else ctx.rect(vpX, vpY, vpW, vpH);
+  ctx.rect(clip.x, clip.y, clip.w, clip.h);
   ctx.clip();
-
-  // 4. Base image size from object-fit within the content box
-  const imgRatio = image.naturalWidth / image.naturalHeight;
-  const cntRatio = cntW / cntH;
-  const fillWidth = layout.fitMode === 'contain' ? imgRatio > cntRatio : imgRatio <= cntRatio;
-  const baseW = fillWidth ? cntW : cntH * imgRatio;
-  const baseH = fillWidth ? cntW / imgRatio : cntH;
-
-  // 5. User pan and zoom, centred on the content box like the CSS transform
-  const finalW = baseW * layout.scale;
-  const finalH = baseH * layout.scale;
-  const dx = cntX + cntW / 2 + layout.offsetX * cntW - finalW / 2;
-  const dy = cntY + cntH / 2 + layout.offsetY * cntH - finalH / 2;
-  ctx.drawImage(image, dx, dy, finalW, finalH);
+  ctx.drawImage(
+    image,
+    source.x * image.naturalWidth,
+    source.y * image.naturalHeight,
+    source.w * image.naturalWidth,
+    source.h * image.naturalHeight,
+    picture.x,
+    picture.y,
+    picture.w,
+    picture.h,
+  );
   ctx.restore();
 
   if (board) {
-    drawBevel(ctx, { x: cntX, y: cntY, w: cntW, h: cntH }, MAT_BEVEL_CM * pxPerCm);
-    drawFrameShadow(ctx, { x: vpX, y: vpY, w: vpW, h: vpH }, margin + 0.8 * pxPerCm);
+    drawBevel(ctx, opening, MAT_BEVEL_CM * kx);
+    drawFrameShadow(ctx, paper, paper.x + 0.8 * kx);
   }
 
-  // 6. Frame on top of everything
-  if (frame) {
-    ctx.drawImage(frame, 0, 0, canvasW, canvasH);
-    return canvas;
-  }
-
-  // No frame: only the sheet, the paper area the Paper view shows, without the margin that sits behind a frame
-  const sheet = document.createElement('canvas');
-  sheet.width = Math.round(vpW);
-  sheet.height = Math.round(vpH);
-  sheet.getContext('2d')!.drawImage(canvas, vpX, vpY, vpW, vpH, 0, 0, sheet.width, sheet.height);
-  return sheet;
-}
-
-interface Box {
-  x: number;
-  y: number;
-  w: number;
-  h: number;
+  // 4. Frame on top of everything
+  if (frame) ctx.drawImage(frame, 0, 0, canvas.width, canvas.height);
+  return canvas;
 }
 
 /** The board's photo repeated at its real scale */

@@ -1,0 +1,141 @@
+/**
+ * Where everything sits on a print: the one model behind Preview & Design on screen, the saved design,
+ * the room view and the mockups. The screen turns these boxes into CSS percentages, the composer into
+ * canvas pixels; neither measures or assumes anything of its own.
+ */
+
+/** free: sized like cover, but the artwork can be dragged past the edges */
+export type FitMode = 'cover' | 'contain' | 'free';
+
+/** How the artwork sits on the print, as set in Preview & Design. */
+export interface DesignLayout {
+  fitMode: FitMode;
+  /** User zoom on top of the fit */
+  scale: number;
+  /** User pan as a fraction of the artwork area's width / height (the print inside its mat and white border) */
+  offsetX: number;
+  offsetY: number;
+  /** White border inside the print, in cm: top / left / right, and bottom */
+  borderCm?: number;
+  borderBottomCm?: number;
+}
+
+export interface PrintSpec {
+  /** Print size in cm, oriented as printed */
+  width: number;
+  height: number;
+  /** In a frame: the design reaches to the frame's outer edge. Without: the design is the sheet */
+  framed: boolean;
+  /** A mat board lies over the print's edges */
+  mat: boolean;
+}
+
+export interface Box {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+export interface DesignGeometry {
+  /** The whole design in cm: the frame's outer edge when framed, else the sheet. Every box is in cm from its top left corner */
+  width: number;
+  height: number;
+  /** The sheet of paper */
+  paper: Box;
+  /** The mat's opening; the whole sheet without a mat */
+  opening: Box;
+  /** The artwork area: the opening less the white border */
+  art: Box;
+  /** The artwork is cut off here: at its own area when there is a white border, else at the sheet's edge */
+  clip: Box;
+  /** Where the artwork is drawn after zoom and pan */
+  picture: Box;
+  /** The part of the image the picture shows, as fractions of the image */
+  source: Box;
+}
+
+/** The frame's moulding covers this share of the design's width and height on every side, with the sheet's edge behind it */
+export const FRAME_OVERLAP = 0.02;
+/** Width of the mat on every side, as a share of the frame's outer width */
+export const MAT_SHARE = 0.1;
+/** Zoom limits of Preview & Design */
+export const MIN_SCALE = 0.7;
+export const MAX_SCALE = 2;
+
+/**
+ * @param imageRatio width / height of the artwork's image
+ */
+export function designGeometry(print: PrintSpec, layout: DesignLayout, imageRatio: number): DesignGeometry {
+  // The frame's outer edge has the print's own shape, a little larger than the sheet
+  const frameWidth = print.width / (1 - 2 * FRAME_OVERLAP);
+  const frameHeight = print.height / (1 - 2 * FRAME_OVERLAP);
+  const width = print.framed ? frameWidth : print.width;
+  const height = print.framed ? frameHeight : print.height;
+  const paper: Box = { x: (width - print.width) / 2, y: (height - print.height) / 2, w: print.width, h: print.height };
+
+  const mat = print.mat ? MAT_SHARE * frameWidth : 0;
+  const opening = inset(paper, mat, mat);
+
+  const border = Math.max(0, layout.borderCm ?? 0);
+  const borderBottom = Math.max(0, layout.borderBottomCm ?? 0);
+  const art = inset(opening, border, borderBottom);
+
+  // Contain shows the whole image. Cover and free show the middle of it, cut to the artwork area's shape;
+  // zoom and pan then act on that picture, so zooming out or dragging it away never brings back what was cut
+  const artRatio = art.w / art.h;
+  const whole = layout.fitMode === 'contain';
+  const wider = imageRatio > artRatio;
+  let base: { w: number; h: number };
+  let source: Box;
+  if (whole) {
+    base = wider ? { w: art.w, h: art.w / imageRatio } : { w: art.h * imageRatio, h: art.h };
+    source = { x: 0, y: 0, w: 1, h: 1 };
+  } else {
+    base = { w: art.w, h: art.h };
+    const shownW = wider ? artRatio / imageRatio : 1;
+    const shownH = wider ? 1 : imageRatio / artRatio;
+    source = { x: (1 - shownW) / 2, y: (1 - shownH) / 2, w: shownW, h: shownH };
+  }
+
+  const scale = clampScale(layout.scale);
+  const w = base.w * scale;
+  const h = base.h * scale;
+  const picture: Box = {
+    x: art.x + art.w / 2 + layout.offsetX * art.w - w / 2,
+    y: art.y + art.h / 2 + layout.offsetY * art.h - h / 2,
+    w,
+    h,
+  };
+
+  return { width, height, paper, opening, art, clip: border > 0 || borderBottom > 0 ? art : paper, picture, source };
+}
+
+export function clampScale(scale: number): number {
+  return Math.max(MIN_SCALE, Math.min(MAX_SCALE, scale));
+}
+
+/**
+ * How far a picture that covers the artwork area can be panned before an edge comes into view,
+ * as a fraction of the area's width / height (the unit of DesignLayout's offsets)
+ */
+export function coverPanLimit(scale: number): number {
+  return Math.max(0, (clampScale(scale) - 1) / 2);
+}
+
+/** A box seen from another box: fractions of that box's width and height, for CSS percentages */
+export function within(box: Box, outer: Box): Box {
+  return { x: (box.x - outer.x) / outer.w, y: (box.y - outer.y) / outer.h, w: box.w / outer.w, h: box.h / outer.h };
+}
+
+/** The whole image, seen from the picture that shows `source` of it */
+export function imageAround(source: Box): Box {
+  return { x: -source.x / source.w, y: -source.y / source.h, w: 1 / source.w, h: 1 / source.h };
+}
+
+/** Every side moved in by `sides`, the bottom by `bottom`; never smaller than nothing */
+function inset(box: Box, sides: number, bottom: number): Box {
+  const w = Math.max(0, box.w - 2 * sides);
+  const h = Math.max(0, box.h - sides - bottom);
+  return { x: box.x + (box.w - w) / 2, y: box.y + sides, w, h };
+}

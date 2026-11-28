@@ -1,0 +1,9 @@
+{
+  "name": "printmeart-preview-save-check",
+  "private": true,
+  "type": "module",
+  "description": "Checks that the design Preview & Design saves is the design it shows, pixel by pixel; kept apart from the app's dependencies",
+  "devDependencies": {
+    "playwright": "1.56.1"
+  }
+}

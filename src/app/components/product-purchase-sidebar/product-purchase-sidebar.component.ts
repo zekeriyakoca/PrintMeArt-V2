@@ -264,19 +264,21 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
     return design && design.key === this.designKey() ? design.url : null;
   });
   /**
-   * When the saved design stops matching: a new artwork, or a change made in Preview & Design (saved again there),
-   * drops it right away. A size, frame or mat change on the page asks first.
+   * When the saved design stops matching. A new artwork drops it right away. While Preview & Design is open nothing
+   * happens: a change there is either saved (a new design) or taken back on closing, and the design that was saved
+   * still stands. A size, frame or mat change on the page asks first.
    */
   private readonly staleDesignEffect = effect(() => {
     // Read the URL first, on every run: if it were read only once a design exists, the first run (no design yet)
     // would track nothing and the effect would never run again
     const url = this.savedDesignUrl();
+    const editing = this.showPreview();
     const design = untracked(() => this.savedDesign());
     if (!design || url) return;
     untracked(() => {
-      if (design.image !== this.designImageUrl() || this.showPreview()) {
+      if (design.image !== this.designImageUrl()) {
         this.dropSavedDesign();
-      } else {
+      } else if (!editing) {
         this.showSavedDesignChanged.set(true);
       }
     });
@@ -305,6 +307,8 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
 
   private dropSavedDesign() {
     this.savedDesign.set(null);
+    // The editor forgets it too, so Save is offered again for the same design
+    this.preview()?.forgetSaved();
     this.designSaved.emit(null);
   }
   /** White border chosen in Preview & Design */

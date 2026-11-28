@@ -32,12 +32,12 @@
               <img [src]="frameMaskUrl()" alt="frame overlay" />
             </div>
 
-            <!-- Image viewport -->
+            <!-- The sheet; every box inside comes from the same geometry the saved design is drawn with -->
             <div
               #viewport
-              class="image-viewport paper-behind-frame"
-              [class.matt]="showsMat()"
-              [style.padding]="viewportPadding()"
+              class="image-viewport"
+              [style]="paperBox()"
+              [style.background-color]="showsMat() ? matColor : null"
               [class.cover-mode]="fitMode() !== 'contain'"
               [class.paper-border]="showGuides()"
               (wheel)="onWheel($event)"
@@ -52,8 +52,15 @@
                 }
                 <span class="paper-area-label">{{ 'design.paperArea' | t }}</span>
               }
-              <div class="print-window" [class.has-border]="hasWhiteBorder()">
-                <img [src]="imageUrl()" class="preview-image" [style.transform]="imageTransform()" [style.object-fit]="objectFit()" [alt]="'design.previewAlt' | t" draggable="false" />
+              <!-- The paper showing in the mat's opening -->
+              @if (showsMat()) {
+                <div class="mat-opening" [style]="openingBox()"></div>
+              }
+              <!-- Where the artwork is cut off, the artwork after zoom and pan, and the image behind it -->
+              <div class="print-window" [style]="windowBox()">
+                <div class="print-picture" [style]="pictureBox()">
+                  <img [src]="imageUrl()" class="preview-image" [style]="imageBox()" [style.visibility]="imageRatio() ? null : 'hidden'" (load)="onImageLoad($event)" [alt]="'design.previewAlt' | t" draggable="false" />
+                </div>
               </div>
             </div>
 
@@ -109,9 +116,9 @@
           }
         </div>
 
-        <!-- The room takes the stage; the editor stays underneath, so the design can still be measured and saved -->
-        @if (view() === 'room' && roomLayout(); as layout) {
-          <app-room-view class="room-stage" [imageUrl]="imageUrl()" [frameName]="frameName()" [matIncluded]="showsMat()" [layout]="layout" [selectedSize]="selectedSize()"></app-room-view>
+        <!-- The room takes the stage, over the editor -->
+        @if (view() === 'room') {
+          <app-room-view class="room-stage" [imageUrl]="imageUrl()" [frameName]="frameName()" [matIncluded]="showsMat()" [layout]="layout()" [printSize]="print()"></app-room-view>
         }
 
         <!-- Tools: fit, turn, centre, guides and zoom in one dock -->
@@ -173,7 +180,7 @@
             <button class="zoom-btn" (click)="zoomOut()" [aria-label]="'design.zoomOut' | t">
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
             </button>
-            <input type="range" class="zoom-slider" min="0.7" max="2" step="0.01" [ngModel]="clampedScale()" (ngModelChange)="scale.set($event)" />
+            <input type="range" class="zoom-slider" [min]="minScale" [max]="maxScale" step="0.01" [ngModel]="clampedScale()" (ngModelChange)="scale.set($event)" />
             <button class="zoom-btn" (click)="zoomIn()" [aria-label]="'design.zoomIn' | t">
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <line x1="12" y1="5" x2="12" y2="19"></line>

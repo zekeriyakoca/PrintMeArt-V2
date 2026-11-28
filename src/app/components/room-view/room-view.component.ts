@@ -1,7 +1,6 @@
 import { TranslatePipe } from '../../services/i18n/translate.pipe';
 import { Component, ElementRef, PLATFORM_ID, Signal, computed, effect, inject, input, signal, viewChild } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { SizeOption } from '../../models/size-option';
 import { frameMaskFor } from '../../shared/constants';
 import { DESIGN_WIDTH_PX, DesignLayout, composeDesign, loadCorsImage } from '../../shared/design-composer';
 import { ROOM_SCENES, RoomScene } from './rooms';
@@ -27,8 +26,8 @@ export class RoomViewComponent {
   matIncluded = input(false);
   /** Crop / zoom / pan from Preview & Design */
   layout = input.required<DesignLayout>();
-  /** Size chosen in Preview & Design */
-  selectedSize = input<SizeOption | null>(null);
+  /** Print size in cm as it hangs: the size chosen in Preview & Design, turned the way it is turned there */
+  printSize = input<{ width: number; height: number } | null>(null);
 
   private readonly phone = isPlatformBrowser(inject(PLATFORM_ID)) && window.matchMedia(PHONE_QUERY).matches;
 
@@ -37,14 +36,6 @@ export class RoomViewComponent {
   readonly room = signal<RoomScene>(this.rooms[0]);
 
   private readonly art = loaded(() => loadCorsImage(this.imageUrl()));
-  /** Print size in cm, turned to match the artwork's orientation */
-  readonly printSize = computed(() => {
-    const size = this.selectedSize();
-    const art = this.art();
-    if (!size || !art) return null;
-    const landscape = art.naturalWidth > art.naturalHeight;
-    return landscape ? { width: size.val2, height: size.val1 } : { width: size.val1, height: size.val2 };
-  });
   /** Same frame as Preview & Design, for the print as it hangs (portrait or landscape) */
   private readonly frameMask = loaded(() => {
     const size = this.printSize();
