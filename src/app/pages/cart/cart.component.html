@@ -26,8 +26,29 @@
       <!-- Cart Items -->
       <div class="cart-items">
         @for (cartItem of cartItems(); track cartItem.id; let i = $index) {
-        <app-cart-item [(cartItem)]="cartItems()[i]" (cartItemChanged)="triggerRecalculateSummary()" />
+        <app-cart-item [(cartItem)]="cartItems()[i]" [showProofSwitch]="proofRequested()" (cartItemChanged)="triggerRecalculateSummary()" />
         }
+
+        <!-- Digital proof: off unless the buyer asks for it -->
+        <section class="proof-card" [class.is-on]="proofRequested()" aria-labelledby="proof-title">
+          <div class="proof-head">
+            <h2 id="proof-title" class="proof-title">{{ 'cart.proof.title' | t }}</h2>
+            <button type="button" class="proof-switch" role="switch" [attr.aria-checked]="proofRequested()" aria-labelledby="proof-title" aria-describedby="proof-text" (click)="toggleProofs()">
+              <span class="proof-switch__knob"></span>
+            </button>
+          </div>
+          <p id="proof-text" class="proof-text">{{ 'cart.proof.text' | t }}</p>
+          <ul class="proof-facts">
+            <li>{{ 'cart.proof.silence' | t }}</li>
+            @if (hasOwnImageItems()) {
+            <li>{{ 'cart.proof.priceOwn' | t }}</li>
+            }
+            @if (hasCollectionItems()) {
+            <li>{{ 'cart.proof.priceCollection' | t: { price: proofPrice } }}</li>
+            }
+          </ul>
+          <a class="proof-link" [routerLink]="'/print-process#proof' | link">{{ 'cart.proof.more' | t }}</a>
+        </section>
       </div>
 
       <!-- Order Summary -->

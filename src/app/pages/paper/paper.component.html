@@ -58,6 +58,7 @@
       <div class="tbl"><table>
         <tbody>@for (row of p.specs; track row[0]) {<tr><th scope="row">{{ row[0] }}</th><td>{{ row[1] }}</td></tr>}</tbody>
       </table></div>
+      <p><a routerLink="/print-process" fragment="color-profile">{{ 'printLinks.paper' | t }} →</a></p>
 
       <h2 id="best-for">{{ 'paperPages.bestForTitle' | t }}</h2>
       <ul class="bullets">@for (item of p.bestFor; track $index) {<li [innerHTML]="item"></li>}</ul>

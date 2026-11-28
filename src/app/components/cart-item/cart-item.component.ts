@@ -1,10 +1,13 @@
 import { TranslatePipe } from '../../services/i18n/translate.pipe';
-import { Component, inject, model, output } from '@angular/core';
+import { Component, inject, input, model, output } from '@angular/core';
 import { Router } from '@angular/router';
 import {
   CartItemDto,
+  PRINT_PROOF,
   SelectedOptionDto,
   getDisplayableOptions,
+  hasPrintProof,
+  printProofPrice,
 } from '../../models/cart-item';
 import { CartService } from '../../services/cart/cart.service';
 import { IconComponent } from '../shared/icon/icon.component';
@@ -21,14 +24,34 @@ import { isFrameOutOfStock } from '../../shared/constants';
 export class CartItemComponent {
   cartItem = model<CartItemDto>();
   cartItemChanged = output();
+  /** The cart's print proof switch is on: each item shows its own switch to leave it out */
+  showProofSwitch = input(false);
 
   private readonly router = inject(Router);
 
   constructor(private cartService: CartService) {}
 
-  /** Get displayable options (filters out internal options like CustomProductUrl) */
+  /** Get displayable options (filters out internal options like CustomProductUrl; the print proof has its own switch) */
   get displayOptions(): SelectedOptionDto[] {
-    return getDisplayableOptions(this.cartItem()?.selectedOptions);
+    return getDisplayableOptions(this.cartItem()?.selectedOptions).filter((o) => o.optionName !== PRINT_PROOF.optionName);
+  }
+
+  /** A digital proof is asked for this item */
+  get hasProof(): boolean {
+    return hasPrintProof(this.cartItem());
+  }
+
+  /** What the proof adds per print: free on the customer's own image */
+  get proofPrice(): number {
+    return printProofPrice(this.cartItem());
+  }
+
+  toggleProof() {
+    const item = this.cartItem();
+    if (!item) return;
+
+    this.cartService.setPrintProof([item], !this.hasProof);
+    this.cartItemChanged.emit();
   }
 
   /** A design made from the customer's own image */

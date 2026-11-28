@@ -1,0 +1,159 @@
+<article class="max-w-4xl margin-header mx-auto px-4 sm:py-14 md:py-24">
+
+  <!-- Hero -->
+  <header class="mb-10 sm:mb-14 md:mb-16 grid gap-8 md:grid-cols-[1fr_17rem] md:items-center">
+    <div>
+      <p class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-3">{{ 'printProcess.eyebrow' | t }}</p>
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 mb-3 sm:mb-4">{{ 'printProcess.title' | t }}</h1>
+      <p class="text-lg sm:text-xl text-slate-500 mb-5">{{ 'printProcess.lead' | t }}</p>
+      <p class="text-base sm:text-lg text-slate-600 leading-relaxed">{{ 'printProcess.intro' | t }}</p>
+    </div>
+    <figure class="mx-auto w-52 sm:w-60 md:w-full">
+      <img [src]="printerImage" [alt]="'printProcess.printerAlt' | t" width="848" height="917" fetchpriority="high" decoding="async" class="w-full h-auto" />
+      <figcaption class="mt-3 text-center text-xs text-slate-500">{{ 'printProcess.printerCaption' | t }}</figcaption>
+    </figure>
+  </header>
+
+  <!-- At a glance -->
+  <section id="at-a-glance" class="mb-14 sm:mb-16 md:mb-20 scroll-mt-32" aria-labelledby="glance-title">
+    <div class="bg-slate-50 rounded-2xl p-6 sm:p-8 md:p-10 border border-slate-100">
+      <h2 id="glance-title" class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-4">{{ 'printProcess.glanceTitle' | t }}</h2>
+      <dl class="divide-y divide-slate-200">
+        @for (row of glance; track row) {
+        <div class="py-3 sm:grid sm:grid-cols-[11rem_1fr] sm:gap-6">
+          <dt class="text-sm font-semibold text-slate-900">{{ 'printProcess.glance.' + row + '.label' | t }}</dt>
+          <dd class="text-slate-600 leading-relaxed">{{ 'printProcess.glance.' + row + '.value' | t }}</dd>
+        </div>
+        }
+      </dl>
+    </div>
+  </section>
+
+  <!-- Step by step -->
+  <section class="mb-14 sm:mb-16 md:mb-20" aria-labelledby="steps-title">
+    <h2 id="steps-title" class="text-2xl md:text-3xl font-bold text-slate-900 mb-3">{{ 'printProcess.stepsTitle' | t }}</h2>
+    <p class="text-slate-600 leading-relaxed mb-6">{{ 'printProcess.stepsIntro' | t }}</p>
+
+    <nav class="mb-10 sm:mb-12" [attr.aria-label]="'printProcess.stepsTitle' | t">
+      <ol class="flex flex-wrap gap-2">
+        @for (step of steps; track step.id; let i = $index) {
+        <li>
+          <a routerLink="." [fragment]="step.id"
+            class="inline-flex items-center gap-2 px-3 py-1.5 border border-slate-200 rounded-full text-sm text-slate-700 hover:border-slate-400 hover:bg-slate-50 transition-colors">
+            <span class="text-slate-400 tabular-nums">{{ i + 1 }}</span>{{ 'printProcess.steps.' + step.key + '.short' | t }}
+          </a>
+        </li>
+        }
+      </ol>
+    </nav>
+
+    <ol class="space-y-10 sm:space-y-12">
+      @for (step of steps; track step.id; let i = $index) {
+      <li>
+        <section [id]="step.id" class="flex gap-4 sm:gap-6 scroll-mt-32">
+          <div class="flex-shrink-0 w-8 h-8 rounded-full bg-cyan-100 text-cyan-700 flex items-center justify-center text-sm font-semibold" aria-hidden="true">{{ i + 1 }}</div>
+          <div class="min-w-0">
+            <h3 class="text-xl font-semibold text-slate-900 mb-2 flex flex-wrap items-center gap-2">
+              {{ 'printProcess.steps.' + step.key + '.title' | t }}
+              @if (step.id === 'proof') {
+              <span class="text-[0.65rem] font-semibold uppercase tracking-wide text-slate-500 bg-slate-100 px-2 py-0.5 rounded">{{ 'printProcess.optional' | t }}</span>
+              }
+            </h3>
+            <p class="text-slate-600 leading-relaxed">{{ 'printProcess.steps.' + step.key + '.text' | t }}</p>
+
+            @if (step.id === 'proof') {
+            <ul class="mt-5 grid gap-3 sm:grid-cols-3">
+              @for (fact of proofFacts; track fact) {
+              <li class="bg-slate-50 rounded-xl border border-slate-100 p-4">
+                <span class="block text-sm font-semibold text-slate-900 mb-1">{{ 'printProcess.proofFacts.' + fact + '.label' | t }}</span>
+                <span class="block text-sm text-slate-600 leading-relaxed">{{ 'printProcess.proofFacts.' + fact + '.text' | t }}</span>
+              </li>
+              }
+            </ul>
+            }
+
+            @if (step.id === 'printing') {
+            <p class="mt-5 text-sm font-semibold text-slate-900 mb-2">{{ 'printProcess.inksTitle' | t }}</p>
+            <ul class="flex flex-wrap gap-2">
+              @for (ink of inks; track ink) {
+              <li class="px-3 py-1 bg-slate-50 border border-slate-200 rounded-full text-sm text-slate-700">{{ ink }}</li>
+              }
+            </ul>
+            <p class="mt-3 text-sm text-slate-500 leading-relaxed">{{ 'printProcess.inksNote' | t }}</p>
+            }
+
+            @if (step.shots; as shots) {
+            <div class="mt-5 grid gap-3" [class.grid-cols-2]="shots.length > 1">
+              @for (shot of shots; track shot.file) {
+              <picture>
+                <source type="image/avif" [attr.srcset]="srcset(shot, 'avif')" [attr.sizes]="shots.length > 1 ? '(max-width: 900px) 45vw, 400px' : '(max-width: 900px) 90vw, 800px'" />
+                <img [src]="src(shot)" [attr.srcset]="srcset(shot, 'webp')" [attr.sizes]="shots.length > 1 ? '(max-width: 900px) 45vw, 400px' : '(max-width: 900px) 90vw, 800px'" [alt]="alt(shot)" [width]="shot.width" [height]="shot.height" loading="lazy" decoding="async"
+                  class="w-full h-auto rounded-xl border border-slate-100" />
+              </picture>
+              }
+            </div>
+            }
+          </div>
+        </section>
+      </li>
+      }
+    </ol>
+  </section>
+
+  <!-- Divider -->
+  <hr class="border-slate-200 mb-14 sm:mb-16 md:mb-20" />
+
+  <!-- Papers -->
+  <section id="papers" class="mb-14 sm:mb-16 md:mb-20 scroll-mt-32">
+    <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mb-4">{{ 'printProcess.papersTitle' | t }}</h2>
+    <p class="text-slate-600 leading-relaxed mb-4">{{ 'printProcess.papersText' | t }}</p>
+    <p class="text-slate-600 leading-relaxed mb-5">{{ 'printProcess.posterNote' | t }}</p>
+    <a [routerLink]="papersLink" class="inline-block text-sm font-semibold text-[#384f8c] hover:underline">{{ 'printProcess.papersLink' | t }} →</a>
+  </section>
+
+  <!-- Divider -->
+  <hr class="border-slate-200 mb-14 sm:mb-16 md:mb-20" />
+
+  <!-- FAQ -->
+  <section id="faq" class="mb-14 sm:mb-16 md:mb-20 scroll-mt-32">
+    <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mb-6 sm:mb-8">{{ 'info.faq.title' | t }}</h2>
+
+    <div class="divide-y divide-slate-200 border-y border-slate-200">
+      @for (item of faq; track item) {
+      <details class="group py-5">
+        <summary class="flex items-center justify-between cursor-pointer list-none select-none">
+          <span class="font-medium text-slate-900 pr-6">{{ 'printProcess.faq.' + item + '.q' | t }}</span>
+          <svg class="w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200 group-open:rotate-45"
+            fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+        </summary>
+        <p class="mt-3 text-slate-600 leading-relaxed pr-6 sm:pr-12">{{ 'printProcess.faq.' + item + '.a' | t }}</p>
+      </details>
+      }
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="mb-6 sm:mb-8">
+    <div class="border border-slate-200 rounded-2xl p-6 sm:p-8 md:p-10">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div>
+          <h2 class="text-xl md:text-2xl font-bold text-slate-900 mb-1">{{ 'how.ready' | t }}</h2>
+          <p class="text-slate-500">{{ 'how.readyText' | t }}</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a routerLink="/products"
+            class="inline-flex items-center px-5 py-2.5 bg-slate-900 text-white text-sm font-medium rounded-full hover:bg-slate-800 transition-colors">
+            {{ 'how.shop' | t }}
+          </a>
+          <a routerLink="/your-design"
+            class="inline-flex items-center px-5 py-2.5 border border-slate-300 text-slate-700 text-sm font-medium rounded-full hover:border-slate-400 hover:bg-slate-50 transition-colors">
+            {{ 'header.yourDesign' | t }}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</article>

@@ -85,6 +85,16 @@
     "signedIn": "Ingelogd"
   },
   "cart": {
+    "proof": {
+      "title": "Eerst een digitale proef zien?",
+      "text": "Dat hoeft niet: we controleren elke print met de hand. Wil je hem toch eerst zien, dan mailen we je vóór het printen een digitale proef.",
+      "silence": "Je hoeft niets te doen: horen we binnen 24 uur niets, dan printen we zoals getoond.",
+      "priceOwn": "Gratis bij je eigen ontwerpen.",
+      "priceCollection": "€{{price}} per print bij kunstwerken uit onze collectie.",
+      "more": "Meer over ons printproces",
+      "itemPrice": "+€{{price}}",
+      "itemFree": "Gratis"
+    },
     "yourBag": "Je winkelmand",
     "empty": "Je winkelmand is leeg",
     "continueShopping": "Verder winkelen",
@@ -444,6 +454,7 @@
     "English watercolours and Pre-Raphaelites": "Engelse aquarellen en prerafaëlieten",
     "Te Papa Collection": "Collectie Te Papa",
     "Landscapes of Aotearoa New Zealand": "Landschappen van Aotearoa Nieuw-Zeeland",
+    "Print Proof": "Digitale proef",
     "Image Enhancement": "Beeldverbetering",
     "Studio's choice: Premium Poster (Fujifilm)": "Keuze van de studio: Premium Poster (Fujifilm)",
     "Studio's choice: Fine Art (Hahnemühle)": "Keuze van de studio: Fine Art (Hahnemühle)"
@@ -1035,6 +1046,142 @@
     "canonAlt": "Canson Infinity Rag Photographique II papier",
     "posterAlt": "Premium Poster fotopapier"
   },
+  "printProcess": {
+    "eyebrow": "Ons printproces",
+    "title": "Zo printen we jouw kunstwerk",
+    "lead": "Van bestand tot pakket: elke stap die je print doorloopt in onze studio in Den Bosch.",
+    "intro": "We printen zelf, op een Canon imagePROGRAF PRO-2600 met twaalf pigmentinkten, op katoenpapier van Hahnemühle. Elke bestelling doorloopt dezelfde stappen en elke print wordt met de hand gecontroleerd. Hieronder lees je precies wat we doen, in de volgorde waarin het gebeurt.",
+    "printerAlt": "Canon imagePROGRAF PRO-2600 grootformaatprinter met een zwart-witportret dat uit de printer rolt en daaronder de twaalf LUCIA PRO-inktkleuren",
+    "printerCaption": "Canon imagePROGRAF PRO-2600 met 12 LUCIA PRO-cartridges",
+    "glanceTitle": "In het kort",
+    "glance": {
+      "printer": {
+        "label": "Printer",
+        "value": "Canon imagePROGRAF PRO-2600, een 24-inch (61 cm) rolprinter"
+      },
+      "inks": {
+        "label": "Inkt",
+        "value": "LUCIA PRO-pigmentinkt, 12 cartridges: 11 kleuren plus Chroma Optimizer"
+      },
+      "papers": {
+        "label": "Papier",
+        "value": "Hahnemühle Photo Rag 308 g/m² en Hahnemühle Museum Etching 350 g/m², beide 100% katoen. Hahnemühle FineArt Baryta 325 g/m² op aanvraag."
+      },
+      "color": {
+        "label": "Kleurbeheer",
+        "value": "Een eigen ICC-profiel per combinatie van papier en printer, een gekalibreerd beeldscherm en een softproof vóór het printen"
+      },
+      "lightfast": {
+        "label": "Lichtechtheid",
+        "value": "Pigmentinkt op katoenpapier: meer dan 100 jaar lichtecht"
+      },
+      "maxSize": {
+        "label": "Maximaal formaat",
+        "value": "Tot 60 × 90 cm, in eigen huis geprint"
+      },
+      "where": {
+        "label": "Waar",
+        "value": "In onze familiestudio in 's-Hertogenbosch (Den Bosch). Ophalen kan op afspraak."
+      }
+    },
+    "stepsTitle": "Het proces, stap voor stap",
+    "stepsIntro": "Tien stappen, van het bestand dat binnenkomt tot het pakket dat de deur uitgaat. Alleen de digitale proef is optioneel; de rest doen we bij elke bestelling.",
+    "optional": "Optioneel",
+    "steps": {
+      "fileCheck": {
+        "short": "Bestandscontrole",
+        "title": "Bestandscontrole",
+        "text": "Bij kunst uit onze collectie beginnen we bij het hogeresolutiebestand van het museum zelf. Bij Jouw ontwerp beginnen we bij jouw upload. We controleren de resolutie voor het gekozen formaat en bekijken uitsnede, kleur en detail. Is je upload te klein voor het formaat, dan kunnen we hem professioneel vergroten (Professionele vergroting, €5, alleen bij Jouw ontwerp)."
+      },
+      "colorProfile": {
+        "short": "Kleurprofiel",
+        "title": "Kleurprofiel per papier",
+        "text": "Elk papier neemt inkt anders op. Daarom gebruiken we voor elke combinatie van papier en printer een eigen ICC-profiel: de profielen die Hahnemühle voor de PRO-2600 maakt. Zo komen de kleuren goed uit op precies het papier dat je hebt gekozen. We beoordelen het beeld op een gekalibreerd beeldscherm."
+      },
+      "softProof": {
+        "short": "Softproof",
+        "title": "Softproof op het scherm",
+        "text": "Een professionele ontwerper bekijkt op het scherm hoe het beeld er op het gekozen papier uit gaat zien. Daarbij tellen het wit van het papier, de hoeveelheid inkt die het papier aankan en het verschil tussen mat papier en baryta. Daarna maakt de ontwerper het definitieve printbestand."
+      },
+      "questions": {
+        "short": "Overleg",
+        "title": "Overleg als er iets te kiezen valt",
+        "text": "Moet er iets beslist worden, bijvoorbeeld over de uitsnede, de kleur of een klein of beschadigd bestand? Dan nemen we contact met je op en sturen we voorbeeldontwerpen voordat we printen. Jij kiest, wij printen pas daarna."
+      },
+      "proof": {
+        "short": "Digitale proef",
+        "title": "Digitale proef vóór het printen",
+        "text": "Wil je de print eerst zien? Kies dan in de winkelmand voor een digitale proef. We mailen je een digitale proef van hoe de print er op het gekozen papier uit gaat zien. Je kunt binnen 24 uur antwoorden met wijzigingen of je akkoord. Je hoeft niets te doen: horen we binnen 24 uur niets, dan printen we zoals getoond. De proef staat standaard uit, want elke print wordt hoe dan ook gecontroleerd. Hij is er voor wie het resultaat eerst zelf wil zien."
+      },
+      "printing": {
+        "short": "Printen",
+        "title": "Printen op de Canon PRO-2600",
+        "text": "We printen in de studio in Den Bosch op de Canon imagePROGRAF PRO-2600, een 24-inch (61 cm) rolprinter met LUCIA PRO-pigmentinkt. We printen in de hoogste kwaliteitsstand en stellen de afstand tussen printkop en papier in op dik katoenpapier. In eigen huis printen we tot 60 × 90 cm."
+      },
+      "drying": {
+        "short": "Drogen",
+        "title": "Drogen",
+        "text": "Na het printen laten we de inkt rusten voordat we de print aanraken. Zo kan de inkt zich in het papier zetten en komt er bij het controleren en snijden niets op het oppervlak."
+      },
+      "handCheck": {
+        "short": "Handcontrole",
+        "title": "Controle met de hand",
+        "text": "We bekijken elke print met de hand in goed licht. We letten op scherpe randen, gelijkmatige tinten en een oppervlak zonder stof, vlekjes of strepen. Is een print niet goed, dan printen we hem opnieuw."
+      },
+      "cutting": {
+        "short": "Snijden",
+        "title": "Met de hand op maat snijden",
+        "text": "We snijden elke print met de hand op maat, met strakke, rechte randen. Heb je een witte rand gekozen, dan blijft die rondom staan."
+      },
+      "packing": {
+        "short": "Inpakken",
+        "title": "Inpakken en verzenden",
+        "text": "De print gaat opgerold in een beschermende koker. Bestel je er een lijst bij, dan lijsten we de print in en verpakken we hem ingelijst. Je kunt je bestelling ook op afspraak ophalen in de studio in Den Bosch."
+      }
+    },
+    "proofFacts": {
+      "window": {
+        "label": "24 uur",
+        "text": "Binnen 24 uur na onze mail kun je wijzigingen doorgeven of akkoord geven."
+      },
+      "silence": {
+        "label": "Geen reactie?",
+        "text": "Horen we binnen 24 uur niets, dan printen we zoals getoond."
+      },
+      "price": {
+        "label": "Kosten",
+        "text": "Gratis bij Jouw ontwerp (je eigen foto's). €4 per print bij kunstwerken uit onze collectie."
+      }
+    },
+    "inksTitle": "De 12 cartridges",
+    "inksNote": "Elf kleuren plus Chroma Optimizer, een transparante laag die de glans gelijkmatig maakt en zwart dieper maakt.",
+    "papersTitle": "Het papier waarop we printen",
+    "papersText": "Op de Canon printen we op Hahnemühle Photo Rag 308 g/m² (100% katoen, glad mat) en Hahnemühle Museum Etching 350 g/m² (100% katoen, fijne structuur, zonder optische witmakers). Hahnemühle FineArt Baryta 325 g/m² printen we op aanvraag. Canson Rag Photographique II komt binnenkort.",
+    "posterNote": "De Premium Poster is een fotografische afdruk op fotopapier en wordt apart gemaakt, niet op deze printer.",
+    "papersLink": "Bekijk alle papiersoorten",
+    "faq": {
+      "printer": {
+        "q": "Welke printer gebruiken jullie?",
+        "a": "Een Canon imagePROGRAF PRO-2600: een 24-inch (61 cm) rolprinter met LUCIA PRO-pigmentinkt in 12 cartridges, 11 kleuren plus Chroma Optimizer. De printer staat in onze studio in Den Bosch en print tot 60 × 90 cm."
+      },
+      "proof": {
+        "q": "Wat is een digitale proef en wat kost het?",
+        "a": "Een digitale proef is een voorbeeld dat we je mailen van hoe de print er op het gekozen papier uit gaat zien, voordat we printen. Je kiest hem in de winkelmand. Hij is gratis bij Jouw ontwerp (je eigen foto's) en kost €4 per print bij kunstwerken uit onze collectie. De proef is optioneel en staat standaard uit."
+      },
+      "noReply": {
+        "q": "Wat gebeurt er als ik niet op de proef reageer?",
+        "a": "Je hoeft niets te doen. Je kunt binnen 24 uur antwoorden met wijzigingen of je akkoord. Horen we binnen 24 uur niets, dan printen we zoals getoond."
+      },
+      "lifespan": {
+        "q": "Hoe lang gaan de prints mee?",
+        "a": "Pigmentinkt op katoenpapier is meer dan 100 jaar lichtecht. Dat geldt voor onze prints op Hahnemühle Photo Rag en Hahnemühle Museum Etching."
+      },
+      "smallFile": {
+        "q": "Wat als mijn eigen foto te klein is?",
+        "a": "We controleren de resolutie van elke upload voor het gekozen formaat. Is het bestand te klein, dan kunnen we het professioneel vergroten (Professionele vergroting, €5, alleen bij Jouw ontwerp). Valt er iets te beslissen, dan nemen we contact met je op en sturen we voorbeeldontwerpen voordat we printen."
+      }
+    }
+  },
   "licensing": {
     "intro": "Wij vinden dat mooie kunst voor iedereen toegankelijk moet zijn. Hier lees je waar onze collectie vandaan komt en hoe we met bronvermelding omgaan.",
     "title": "Licenties & bronnen",
@@ -1202,6 +1349,10 @@
     "legal": {
       "title": "Verzending, retourneren, voorwaarden en privacy",
       "description": "Verzendkosten en levertijden, retourneren, onze algemene voorwaarden en hoe we met je gegevens omgaan."
+    },
+    "printProcess": {
+      "title": "Printproces: zo printen we jouw kunstwerk, stap voor stap",
+      "description": "Van bestand tot pakket: bestandscontrole, ICC-profiel per papier, softproof, optionele digitale proef, giclée op de Canon imagePROGRAF PRO-2600 en handcontrole in Den Bosch."
     },
     "licensing": {
       "title": "Licenties en bronnen",
@@ -1415,5 +1566,11 @@
     "ctaPrintsKicker": "De collectie",
     "ctaPrintsTitle": "Meesterwerken uit musea, geprint op het papier dat bij ze past.",
     "ctaPrintsButton": "Bekijk alle prints"
+  },
+  "printLinks": {
+    "howWeWork": "Bekijk ons printproces stap voor stap",
+    "product": "zo printen we",
+    "yourDesign": "Zo controleren we je ontwerp →",
+    "paper": "Zo printen we op dit papier"
   }
 }

@@ -84,6 +84,10 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/how-we-work/how-we-work.component').then((m) => m.HowWeWorkComponent),
   },
   {
+    path: 'print-process',
+    loadComponent: () => import('./pages/print-process/print-process.component').then((m) => m.PrintProcessComponent),
+  },
+  {
     path: 'legal',
     loadComponent: () => import('./pages/legal/legal.component').then((m) => m.LegalComponent),
     data: { seo: 'legal' },

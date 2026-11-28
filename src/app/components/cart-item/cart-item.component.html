@@ -35,5 +35,15 @@
         <span>{{ 'cart.remove' | t }}</span>
       </button>
     </div>
+
+    @if (showProofSwitch()) {
+    <div class="item-proof">
+      <span class="item-proof__label" [id]="'proof-label-' + cartItem()?.id">{{ 'name.Print Proof' | t }}</span>
+      <span class="item-proof__price">{{ (proofPrice ? 'cart.proof.itemPrice' : 'cart.proof.itemFree') | t: { price: proofPrice } }}</span>
+      <button type="button" class="proof-switch proof-switch--small" role="switch" [attr.aria-checked]="hasProof" [attr.aria-labelledby]="'proof-label-' + cartItem()?.id" (click)="toggleProof()">
+        <span class="proof-switch__knob"></span>
+      </button>
+    </div>
+    }
   </div>
 </article>
