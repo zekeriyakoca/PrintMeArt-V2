@@ -912,7 +912,7 @@
   "printProcess": {
     "eyebrow": "Our print process",
     "title": "How we print your artwork",
-    "lead": "From file to parcel: every step your print goes through in our studio in Den Bosch.",
+    "lead": "From file to finished print: every step your print goes through in our studio in Den Bosch.",
     "intro": "We print in-house, on a Canon imagePROGRAF PRO-2600 with twelve pigment inks, on Hahnemühle cotton paper. Every order goes through the same steps, and every print is checked by hand. Below is exactly what we do, in the order it happens.",
     "printerAlt": "Canon imagePROGRAF PRO-2600 large-format printer with a black-and-white portrait coming out of it and the twelve LUCIA PRO ink colours underneath",
     "printerCaption": "Canon imagePROGRAF PRO-2600 with 12 LUCIA PRO cartridges",
@@ -948,7 +948,7 @@
       }
     },
     "stepsTitle": "The process, step by step",
-    "stepsIntro": "Ten steps, from the file coming in to the parcel going out. Only the digital proof is optional; we do the rest for every order.",
+    "stepsIntro": "Nine steps, from the file coming in to the finished print. Only the digital proof is optional; we do the rest for every order.",
     "optional": "Optional",
     "steps": {
       "fileCheck": {
@@ -995,11 +995,6 @@
         "short": "Trimming",
         "title": "Trimmed to size by hand",
         "text": "We trim every print to size by hand, with clean, straight edges. If you chose a white border, it stays all the way round."
-      },
-      "packing": {
-        "short": "Packing",
-        "title": "Packing and shipping",
-        "text": "The print is rolled into a protective tube. If you order a frame, we frame the print and pack it framed. You can also pick up your order at the studio in Den Bosch, by appointment."
       }
     },
     "proofFacts": {
@@ -1215,7 +1210,7 @@
     },
     "printProcess": {
       "title": "Print process: how we print your artwork, step by step",
-      "description": "From file to parcel: file check, an ICC profile per paper, soft-proof, optional digital proof, giclée on the Canon imagePROGRAF PRO-2600 and a hand check in Den Bosch."
+      "description": "From file to finished print: file check, an ICC profile per paper, soft-proof, optional digital proof, giclée on the Canon imagePROGRAF PRO-2600 and a hand check in Den Bosch."
     },
     "licensing": {
       "title": "Licensing and credits",

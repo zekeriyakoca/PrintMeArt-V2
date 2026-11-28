@@ -47,7 +47,6 @@ const STEPS: ProcessStep[] = [
     key: 'cutting',
     shots: [{ file: 'photo-rag-angle', widths: [480, 960], width: 960, height: 673, nl: 'Een op maat gesneden print op Photo Rag met strakke, rechte rand', en: 'A print on Photo Rag trimmed to size, with a clean, straight edge' }],
   },
-  { id: 'packing', key: 'packing' },
 ];
 
 const FAQ = ['printer', 'proof', 'noReply', 'lifespan', 'smallFile'];
