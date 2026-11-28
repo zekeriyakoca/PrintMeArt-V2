@@ -87,32 +87,14 @@
   },
   "cart": {
     "proof": {
-      "eyebrow": "Optional",
-      "title": "Digital proof first",
-      "text": "We check every print by hand. Would you still like to see yours first? Then switch the proof on.",
-      "steps": {
-        "mail": {
-          "title": "We email you the proof",
-          "text": "How your print will look on the chosen paper, before we print."
-        },
-        "reply": {
-          "title": "You take a look",
-          "text": "Reply within 24 hours with changes or your OK."
-        },
-        "silence": {
-          "title": "Doing nothing is fine too",
-          "text": "If we hear nothing within 24 hours, we print as shown."
-        }
-      },
-      "priceCollection": "Artwork from our collection",
-      "priceCollectionValue": "€{{price}} per print",
-      "priceOwn": "Your own photo",
-      "priceOwnValue": "Free",
-      "priceOwnWhy": "We already prepare your design by hand and you approve it before we print. So the proof costs you nothing extra.",
-      "more": "How the digital proof works",
-      "onHint": "On for every print. Switch it off per print, bottom right.",
+      "title": "Digital proof before printing",
+      "text": "We email you a proof first. No reply within 24 hours? Then we print.",
+      "pricePaid": "€{{price}} per print",
+      "priceFreeAlso": "free with your own photo",
+      "priceFree": "Free with your own photo",
+      "more": "More info",
       "itemPrice": "+ €{{price}}",
-      "itemFree": "Free with your own photo"
+      "itemFree": "Free"
     },
     "yourBag": "Your Bag",
     "empty": "Your bag is empty",

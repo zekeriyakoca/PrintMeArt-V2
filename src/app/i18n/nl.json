@@ -87,32 +87,14 @@
   },
   "cart": {
     "proof": {
-      "eyebrow": "Optioneel",
-      "title": "Digitale proef vooraf",
-      "text": "We controleren elke print met de hand. Wil je hem toch eerst zelf zien? Zet de proef dan aan.",
-      "steps": {
-        "mail": {
-          "title": "We mailen je de proef",
-          "text": "Zo ziet je print eruit op het gekozen papier, voordat we printen."
-        },
-        "reply": {
-          "title": "Jij kijkt mee",
-          "text": "Antwoord binnen 24 uur met wijzigingen of je akkoord."
-        },
-        "silence": {
-          "title": "Niets doen mag ook",
-          "text": "Horen we binnen 24 uur niets, dan printen we zoals getoond."
-        }
-      },
-      "priceCollection": "Kunstwerk uit onze collectie",
-      "priceCollectionValue": "€{{price}} per print",
-      "priceOwn": "Je eigen foto",
-      "priceOwnValue": "Gratis",
-      "priceOwnWhy": "Je ontwerp maken we al met de hand klaar en jij keurt het goed voordat we printen. De proef kost je daarom niets extra.",
-      "more": "Zo werkt de digitale proef",
-      "onHint": "Aan voor elke print. Per print zet je hem rechtsonder weer uit.",
+      "title": "Digitale proef vóór het printen",
+      "text": "We mailen je eerst een proef. Geen reactie binnen 24 uur? Dan printen we.",
+      "pricePaid": "€{{price}} per print",
+      "priceFreeAlso": "gratis bij je eigen foto",
+      "priceFree": "Gratis bij je eigen foto",
+      "more": "Meer info",
       "itemPrice": "+ €{{price}}",
-      "itemFree": "Gratis bij je eigen foto"
+      "itemFree": "Gratis"
     },
     "yourBag": "Je winkelmand",
     "empty": "Je winkelmand is leeg",

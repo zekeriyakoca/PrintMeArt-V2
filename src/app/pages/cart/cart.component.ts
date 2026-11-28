@@ -30,8 +30,6 @@ export class CartComponent extends BasePageComponent {
   readonly proofPrice = PRINT_PROOF.price;
   hasCollectionItems = computed(() => this.cartItems().some((item) => !isOwnImage(item)));
   hasOwnImageItems = computed(() => this.cartItems().some(isOwnImage));
-  /** What happens after asking for a proof, in order */
-  readonly proofSteps = ['mail', 'reply', 'silence'];
 
   constructor(
     private cartService: CartService,
