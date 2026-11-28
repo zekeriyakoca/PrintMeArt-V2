@@ -4,7 +4,7 @@
  * canvas pixels; neither measures or assumes anything of its own.
  */
 
-/** free: sized like cover, but the artwork can be dragged past the edges */
+/** free: the whole image, sized like cover, dragged freely: what lies past the edges comes into view */
 export type FitMode = 'cover' | 'contain' | 'free';
 
 /** How the artwork sits on the print, as set in Preview & Design. */
@@ -81,15 +81,18 @@ export function designGeometry(print: PrintSpec, layout: DesignLayout, imageRati
   const borderBottom = Math.max(0, layout.borderBottomCm ?? 0);
   const art = inset(opening, border, borderBottom);
 
-  // Contain shows the whole image. Cover and free show the middle of it, cut to the artwork area's shape;
-  // zoom and pan then act on that picture, so zooming out or dragging it away never brings back what was cut
+  // Contain shows the whole image, fitted inside the artwork area. Free shows the whole image too, sized like cover,
+  // so dragging it brings the parts beyond the edges into view. Cover shows the middle of it, cut to the artwork
+  // area's shape; zoom and pan then act on that picture
   const artRatio = art.w / art.h;
-  const whole = layout.fitMode === 'contain';
   const wider = imageRatio > artRatio;
   let base: { w: number; h: number };
   let source: Box;
-  if (whole) {
+  if (layout.fitMode === 'contain') {
     base = wider ? { w: art.w, h: art.w / imageRatio } : { w: art.h * imageRatio, h: art.h };
+    source = { x: 0, y: 0, w: 1, h: 1 };
+  } else if (layout.fitMode === 'free') {
+    base = wider ? { w: art.h * imageRatio, h: art.h } : { w: art.w, h: art.w / imageRatio };
     source = { x: 0, y: 0, w: 1, h: 1 };
   } else {
     base = { w: art.w, h: art.h };
