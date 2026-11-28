@@ -19,8 +19,8 @@ export const DESIGN_WIDTH_PX = 1200;
 
 export interface DesignParts {
   image: HTMLImageElement;
-  /** Frame mask drawn over the whole artboard */
-  frame: HTMLImageElement;
+  /** Frame mask drawn over the whole artboard; without one the design is the bare sheet, as the Paper view shows it */
+  frame?: HTMLImageElement;
   /** Print size in cm, oriented as printed (width × height) */
   width: number;
   height: number;
@@ -102,9 +102,17 @@ export function composeDesign(canvasWidth: number, parts: DesignParts, layout: D
   }
 
   // 6. Frame on top of everything
-  ctx.drawImage(frame, 0, 0, canvasW, canvasH);
+  if (frame) {
+    ctx.drawImage(frame, 0, 0, canvasW, canvasH);
+    return canvas;
+  }
 
-  return canvas;
+  // No frame: only the sheet, the paper area the Paper view shows, without the margin that sits behind a frame
+  const sheet = document.createElement('canvas');
+  sheet.width = Math.round(vpW);
+  sheet.height = Math.round(vpH);
+  sheet.getContext('2d')!.drawImage(canvas, vpX, vpY, vpW, vpH, 0, 0, sheet.width, sheet.height);
+  return sheet;
 }
 
 interface Box {

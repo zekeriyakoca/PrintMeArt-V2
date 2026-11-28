@@ -57,6 +57,8 @@ export class ProductPreviewComponent {
   showGuideInfo = signal(true);
   /** How the print is shown: the bare sheet, in its frame, or hanging in a room */
   view = signal<'paper' | 'framed' | 'room'>('paper');
+  /** The frame is on the print only in the framed and room views: a saved design shows what the view shows */
+  showsFrame = computed(() => this.view() !== 'paper');
   /** The design as the room shows it */
   roomLayout = signal<DesignLayout | null>(null, { equal: (a, b) => JSON.stringify(a) === JSON.stringify(b) });
   isSaving = signal(false);
@@ -320,7 +322,10 @@ export class ProductPreviewComponent {
     };
     const width = view.landscape ? size.val2 : size.val1;
     const height = view.landscape ? size.val1 : size.val2;
-    const [image, frame] = await Promise.all([loadCorsImage(this.imageUrl()), loadCorsImage(frameMaskFor(this.frameName(), width, height))]);
+    const [image, frame] = await Promise.all([
+      loadCorsImage(this.imageUrl()),
+      this.showsFrame() ? loadCorsImage(frameMaskFor(this.frameName(), width, height)) : undefined,
+    ]);
     const file = await designToFile(composeDesign(DESIGN_WIDTH_PX, { image, frame, width, height, matIncluded: this.showsMat() }, layout));
     return firstValueFrom(this.commonApi.uploadImage(file));
   }
@@ -364,12 +369,12 @@ export class ProductPreviewComponent {
     if (!layout) return;
 
     this.isSaving.set(true);
-    const frameMaskUrl = this.frameMaskUrl();
+    const frameMaskUrl = this.showsFrame() ? this.frameMaskUrl() : null;
     const matIncluded = this.showsMat();
     const size = this.effectiveSize();
     const saving = this.snapshot();
 
-    Promise.all([loadCorsImage(this.imageUrl()), loadCorsImage(frameMaskUrl)])
+    Promise.all([loadCorsImage(this.imageUrl()), frameMaskUrl ? loadCorsImage(frameMaskUrl) : undefined])
       .then(([image, frame]) => designToFile(composeDesign(DESIGN_WIDTH_PX, { image, frame, width: size.val1, height: size.val2, matIncluded }, layout)))
       .then((file) =>
         this.commonApi.uploadImage(file).subscribe({
