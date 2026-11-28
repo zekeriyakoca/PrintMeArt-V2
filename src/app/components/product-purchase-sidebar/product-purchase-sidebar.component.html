@@ -240,6 +240,7 @@
       [(isMatIncluded)]="isMatIncluded"
       [(whiteBorder)]="whiteBorder"
       [metadata]="imageMetadata()"
+      [openFit]="customImageUrl() ? 'contain' : 'cover'"
       (onClose)="onPreviewClosed()"
       (onDesignSaved)="onDesignSaved($event)"
       (onViewInRoom)="onViewInRoom()"
