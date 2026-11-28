@@ -147,7 +147,16 @@ async function compare(screen, saved) {
   return lab.evaluate(
     async ([screenB64, crop, savedB64]) => {
       const bitmap = async (b64) => createImageBitmap(await (await fetch('data:image/png;base64,' + b64)).blob());
-      const [a, b] = [await bitmap(screenB64), await bitmap(savedB64)];
+      const a = await bitmap(screenB64);
+      let b = await bitmap(savedB64);
+      // A design saved without a frame sits on a backdrop (BACKDROP_COLOR / BACKDROP_RATIO in design-composer.ts): compare the sheet only
+      const corner = new OffscreenCanvas(1, 1).getContext('2d');
+      corner.drawImage(b, 0, 0, 1, 1, 0, 0, 1, 1);
+      const [r, g, bl] = corner.getImageData(0, 0, 1, 1).data;
+      if (Math.abs(r - 0xe4) + Math.abs(g - 0xe1) + Math.abs(bl - 0xdc) < 6) {
+        const pad = Math.round((b.width * 0.05) / 1.1);
+        b = await createImageBitmap(b, pad, pad, b.width - 2 * pad, b.height - 2 * pad);
+      }
       const W = 400;
       const H = Math.round((W * b.height) / b.width);
       const pixels = (source, sx, sy, sw, sh) => {
