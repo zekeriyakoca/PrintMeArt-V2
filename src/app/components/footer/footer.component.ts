@@ -28,6 +28,7 @@ export class FooterComponent {
         { href: '/about', label: 'footer.aboutUs' },
         { href: '/about#contact-us', label: 'footer.contact' },
         { href: '/how-we-work', label: 'footer.howWeWork' },
+        { href: '/print-process', label: 'footer.printProcess' },
         { href: guidePath(inject(LanguageService).currentLanguageCode()), label: 'footer.guides' },
         { href: paperPath(inject(LanguageService).currentLanguageCode()), label: 'footer.papers' },
       ],
