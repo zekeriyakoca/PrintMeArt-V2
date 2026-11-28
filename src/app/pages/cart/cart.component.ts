@@ -1,19 +1,20 @@
 import { TranslatePipe } from '../../services/i18n/translate.pipe';
-import { Component, HostBinding, Input, signal, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { Component, HostBinding, Input, computed, signal, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { toObservable } from '@angular/core/rxjs-interop';
 import { first } from 'rxjs/operators';
 import { CartItemComponent } from '../../components/cart-item/cart-item.component';
 import { BasePageComponent } from '../basePageComponent';
 import { CartService } from '../../services/cart/cart.service';
-import { CartItemDto } from '../../models/cart-item';
+import { CartItemDto, PRINT_PROOF, hasPrintProof, isOwnImage } from '../../models/cart-item';
 import { Router, RouterLink } from '@angular/router';
 import { OrderSummaryComponent } from '../../components/shared/order-summary/order-summary.component';
 import { IconComponent } from '../../components/shared/icon/icon.component';
 import { AnalyticsService } from '../../services/telemetry/analytics.service';
+import { LinkPipe } from '../../shared/link.pipe';
 
 @Component({
   selector: 'app-cart',
-  imports: [TranslatePipe, CartItemComponent, OrderSummaryComponent, RouterLink, IconComponent],
+  imports: [TranslatePipe, CartItemComponent, OrderSummaryComponent, RouterLink, IconComponent, LinkPipe],
   standalone: true,
   templateUrl: './cart.component.html',
   styleUrl: './cart.component.scss',
@@ -22,6 +23,13 @@ import { AnalyticsService } from '../../services/telemetry/analytics.service';
 export class CartComponent extends BasePageComponent {
   @Input() @HostBinding('class') class: string = '';
   cartItems = signal<CartItemDto[]>([]);
+
+  /** The print proof switch: on while any item has a proof asked for */
+  proofRequested = computed(() => this.cartItems().some(hasPrintProof));
+  /** Only collection artworks cost something; a proof of the customer's own image is free */
+  readonly proofPrice = PRINT_PROOF.price;
+  hasCollectionItems = computed(() => this.cartItems().some((item) => !isOwnImage(item)));
+  hasOwnImageItems = computed(() => this.cartItems().some(isOwnImage));
 
   constructor(
     private cartService: CartService,
@@ -41,6 +49,12 @@ export class CartComponent extends BasePageComponent {
       return [...x];
     });
   }
+  /** Turning it on asks a proof for every item; each item can then be left out on its own */
+  toggleProofs() {
+    this.cartService.setPrintProof(this.cartItems(), !this.proofRequested());
+    this.triggerRecalculateSummary();
+  }
+
   navigateToCheckout() {
     this.router.navigate(['/checkout']);
   }

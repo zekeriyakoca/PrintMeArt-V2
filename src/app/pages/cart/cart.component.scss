@@ -200,3 +200,138 @@
     color: #22c55e;
   }
 }
+
+// Digital proof: a quiet card under the items
+.proof-card {
+  padding: 1rem 1.25rem;
+  background: white;
+  border: 1px solid #f1f5f9;
+  border-radius: 0.3rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: border-color 0.2s ease;
+
+  &.is-on {
+    border-color: #cbd5e1;
+  }
+
+  @media (min-width: 768px) {
+    padding: 1.25rem 1.5rem;
+  }
+}
+
+.proof-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.proof-title {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #0f172a;
+  margin: 0;
+}
+
+.proof-text {
+  margin: 0.5rem 0 0;
+  max-width: 38rem;
+  color: #64748b;
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+.proof-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0.625rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: #475569;
+  font-size: 0.8rem;
+  line-height: 1.5;
+
+  li {
+    position: relative;
+    padding-left: 0.875rem;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.6em;
+      width: 4px;
+      height: 4px;
+      background: #cbd5e1;
+      border-radius: 50%;
+    }
+  }
+}
+
+.proof-link {
+  display: inline-block;
+  margin-top: 0.75rem;
+  color: #64748b;
+  font-size: 0.8rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: #0f172a;
+  }
+}
+
+// A switch: a pill with a knob that slides to the right when on
+.proof-switch {
+  position: relative;
+  flex-shrink: 0;
+  width: 44px;
+  height: 26px;
+  padding: 0;
+  background: #cbd5e1;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+
+  &[aria-checked='true'] {
+    background: #0f172a;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #0f172a;
+    outline-offset: 2px;
+  }
+
+  &--small {
+    width: 36px;
+    height: 22px;
+  }
+}
+
+.proof-switch__knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.2);
+  transition: transform 0.2s ease;
+
+  [aria-checked='true'] > & {
+    transform: translateX(18px);
+  }
+
+  .proof-switch--small > & {
+    width: 16px;
+    height: 16px;
+  }
+
+  .proof-switch--small[aria-checked='true'] > & {
+    transform: translateX(14px);
+  }
+}

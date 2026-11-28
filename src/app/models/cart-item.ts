@@ -28,6 +28,28 @@ export interface SelectedOptionDto {
 }
 
 /**
+ * The digital proof a customer can ask for in the cart, before a print is made (the Print Proof option on every
+ * variant of the master and the custom product). Spec1 'true' charges it; a print of the customer's own image
+ * (Your design) gets it free, which the BFF decides again at checkout.
+ */
+export const PRINT_PROOF = { optionId: 12129, optionName: 'Print Proof', price: 4 } as const;
+
+/** The item is a print of the customer's own image (Your design) */
+export function isOwnImage(item: CartItemDto | undefined): boolean {
+  return !!item?.selectedOptions?.some((o) => o.optionName === 'CustomProductUrl');
+}
+
+/** A digital proof is asked for this item */
+export function hasPrintProof(item: CartItemDto | undefined): boolean {
+  return !!item?.selectedOptions?.some((o) => o.optionName === PRINT_PROOF.optionName);
+}
+
+/** What the proof adds to one print of this item */
+export function printProofPrice(item: CartItemDto | undefined): number {
+  return isOwnImage(item) ? 0 : PRINT_PROOF.price;
+}
+
+/**
  * Options that should not be displayed in the cart UI
  * (internal options used for backend tracking)
  */

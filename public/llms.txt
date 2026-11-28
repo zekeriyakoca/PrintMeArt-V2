@@ -61,7 +61,8 @@ Prices on https://printmeart.nl/en/your-design (November 2026), including Dutch 
 
 ## How it works
 
-- [How we work](https://printmeart.nl/en/how-we-work): our papers (Hahnemühle Photo Rag, Hahnemühle Museum Etching, Canson Rag Photographique (coming soon), Premium Poster), 12-colour giclée printing, quality checks, framing and care, FAQ
+- [How we work](https://printmeart.nl/en/how-we-work): our papers (Hahnemühle Photo Rag, Hahnemühle Museum Etching, Canson Rag Photographique (coming soon), Premium Poster), giclée printing with 12 pigment-ink cartridges (11 colours + Chroma Optimizer), quality checks, framing and care, FAQ
+- [How we print your artwork](https://printmeart.nl/en/print-process): the full print process from file to parcel. Printed in-house in Den Bosch on a Canon imagePROGRAF PRO-2600 (24-inch / 61 cm roll printer, up to 60 × 90 cm) with LUCIA PRO pigment inks: 12 cartridges, 11 colours (Photo Magenta, Red, Cyan, Photo Gray, Matte Black, Photo Black, Blue, Gray, Yellow, Magenta, Photo Cyan) plus Chroma Optimizer. A dedicated ICC profile per paper and printer combination (Hahnemühle's profiles for the PRO-2600), calibrated monitor, soft-proof by a designer. Optional digital proof by email, chosen in the cart: reply within 24 hours with changes or approval; if we hear nothing within 24 hours we print as shown; free for Your design, €4 per print for artworks from the collection. Every print is checked by hand in good light and trimmed to size by hand. Pigment ink on cotton paper is lightfast for more than 100 years. Step anchors: #file-check, #color-profile, #soft-proof, #questions, #proof, #printing, #drying, #hand-check, #cutting, #packing. Dutch: https://printmeart.nl/nl/print-process
 
 ## Papers
 

@@ -85,6 +85,16 @@
     "signedIn": "Signed in"
   },
   "cart": {
+    "proof": {
+      "title": "See a digital proof first?",
+      "text": "There is no need: we check every print by hand. If you would still like to see it first, we email you a digital proof before printing.",
+      "silence": "You don't have to do anything: if we hear nothing within 24 hours, we print as shown.",
+      "priceOwn": "Free for your own designs.",
+      "priceCollection": "€{{price}} per print for artworks from our collection.",
+      "more": "More about how we print",
+      "itemPrice": "+€{{price}}",
+      "itemFree": "Free"
+    },
     "yourBag": "Your Bag",
     "empty": "Your bag is empty",
     "continueShopping": "Continue Shopping",
@@ -308,6 +318,7 @@
     "No Mat": "Without passe-partout",
     "Mat": "Matte",
     "Mat & Smooth": "Matte & Smooth",
+    "Print Proof": "Digital proof",
     "Image Enhancement": "Image enhancement"
   },
   "home": {
@@ -897,6 +908,142 @@
     "canonAlt": "Canson Infinity Rag Photographique II paper",
     "posterAlt": "Premium Poster photo paper"
   },
+  "printProcess": {
+    "eyebrow": "Our print process",
+    "title": "How we print your artwork",
+    "lead": "From file to parcel: every step your print goes through in our studio in Den Bosch.",
+    "intro": "We print in-house, on a Canon imagePROGRAF PRO-2600 with twelve pigment inks, on Hahnemühle cotton paper. Every order goes through the same steps, and every print is checked by hand. Below is exactly what we do, in the order it happens.",
+    "printerAlt": "Canon imagePROGRAF PRO-2600 large-format printer with a black-and-white portrait coming out of it and the twelve LUCIA PRO ink colours underneath",
+    "printerCaption": "Canon imagePROGRAF PRO-2600 with 12 LUCIA PRO cartridges",
+    "glanceTitle": "At a glance",
+    "glance": {
+      "printer": {
+        "label": "Printer",
+        "value": "Canon imagePROGRAF PRO-2600, a 24-inch (61 cm) roll printer"
+      },
+      "inks": {
+        "label": "Inks",
+        "value": "LUCIA PRO pigment inks, 12 cartridges: 11 colours plus Chroma Optimizer"
+      },
+      "papers": {
+        "label": "Papers",
+        "value": "Hahnemühle Photo Rag 308 g/m² and Hahnemühle Museum Etching 350 g/m², both 100% cotton. Hahnemühle FineArt Baryta 325 g/m² on request."
+      },
+      "color": {
+        "label": "Colour management",
+        "value": "A dedicated ICC profile for each paper and printer combination, a calibrated monitor and a soft-proof before printing"
+      },
+      "lightfast": {
+        "label": "Lightfastness",
+        "value": "Pigment ink on cotton paper: lightfast for more than 100 years"
+      },
+      "maxSize": {
+        "label": "Maximum size",
+        "value": "Up to 60 × 90 cm, printed in-house"
+      },
+      "where": {
+        "label": "Where",
+        "value": "In our family-run studio in 's-Hertogenbosch (Den Bosch), the Netherlands. Pickup by appointment."
+      }
+    },
+    "stepsTitle": "The process, step by step",
+    "stepsIntro": "Ten steps, from the file coming in to the parcel going out. Only the digital proof is optional; we do the rest for every order.",
+    "optional": "Optional",
+    "steps": {
+      "fileCheck": {
+        "short": "File check",
+        "title": "File check",
+        "text": "For art from our collection we start from the museum's own high-resolution file. For Your design we start from your upload. We check the resolution against the size you chose and look at the crop, colour and detail. If your upload is too small for the size, we can upscale it professionally (Image Enhancement, €5, only on Your design)."
+      },
+      "colorProfile": {
+        "short": "Colour profile",
+        "title": "A colour profile for each paper",
+        "text": "Every paper takes ink differently. So we use a dedicated ICC profile for each paper and printer combination: the profiles Hahnemühle makes for the PRO-2600. That way the colours land correctly on the exact paper you chose. We judge the image on a calibrated monitor."
+      },
+      "softProof": {
+        "short": "Soft-proof",
+        "title": "Soft-proof on screen",
+        "text": "A professional designer checks on screen how the image will look on the chosen paper. That covers the white of the paper, how much ink the paper can hold, and the difference between matte paper and baryta. The designer then prepares the final print file."
+      },
+      "questions": {
+        "short": "Your call",
+        "title": "We ask when there is a choice to make",
+        "text": "Does something need a decision, for example about the crop, the colour, or a small or damaged file? Then we contact you and send preview designs before we print. You choose, and we print only after that."
+      },
+      "proof": {
+        "short": "Digital proof",
+        "title": "Digital proof before printing",
+        "text": "Want to see the print first? Choose a digital proof in the cart. We email you a digital proof of how the print will look on the chosen paper. You can reply within 24 hours with changes or your approval. You don't have to do anything: if we hear nothing within 24 hours, we print as shown. The proof is off by default, because every print is checked anyway. It is there for anyone who wants to see the result first."
+      },
+      "printing": {
+        "short": "Printing",
+        "title": "Printing on the Canon PRO-2600",
+        "text": "We print in the studio in Den Bosch on the Canon imagePROGRAF PRO-2600, a 24-inch (61 cm) roll printer with LUCIA PRO pigment inks. We print in the highest quality mode and set the platen gap, the distance between print head and paper, for thick cotton paper. In-house we print up to 60 × 90 cm."
+      },
+      "drying": {
+        "short": "Drying",
+        "title": "Drying",
+        "text": "After printing we let the ink rest before we handle the print. This gives the ink time to settle into the paper, so nothing marks the surface during checking and trimming."
+      },
+      "handCheck": {
+        "short": "Hand check",
+        "title": "Checked by hand",
+        "text": "We look at every print by hand in good light. We check for sharp edges, even tones and a surface free of dust, marks and banding. If a print is not right, we print it again."
+      },
+      "cutting": {
+        "short": "Trimming",
+        "title": "Trimmed to size by hand",
+        "text": "We trim every print to size by hand, with clean, straight edges. If you chose a white border, it stays all the way round."
+      },
+      "packing": {
+        "short": "Packing",
+        "title": "Packing and shipping",
+        "text": "The print is rolled into a protective tube. If you order a frame, we frame the print and pack it framed. You can also pick up your order at the studio in Den Bosch, by appointment."
+      }
+    },
+    "proofFacts": {
+      "window": {
+        "label": "24 hours",
+        "text": "You have 24 hours after our email to send changes or approve."
+      },
+      "silence": {
+        "label": "No reply?",
+        "text": "If we hear nothing within 24 hours, we print as shown."
+      },
+      "price": {
+        "label": "Cost",
+        "text": "Free for Your design (your own photos). €4 per print for artworks from our collection."
+      }
+    },
+    "inksTitle": "The 12 cartridges",
+    "inksNote": "Eleven colours plus Chroma Optimizer, a clear coat that evens out gloss and deepens blacks.",
+    "papersTitle": "The papers we print on",
+    "papersText": "On the Canon we print on Hahnemühle Photo Rag 308 g/m² (100% cotton, smooth matte) and Hahnemühle Museum Etching 350 g/m² (100% cotton, fine texture, no optical brighteners). Hahnemühle FineArt Baryta 325 g/m² is printed on request. Canson Rag Photographique II is coming soon.",
+    "posterNote": "The Premium Poster is a photographic print on photo paper and is made separately, not on this printer.",
+    "papersLink": "See all papers",
+    "faq": {
+      "printer": {
+        "q": "Which printer do you use?",
+        "a": "A Canon imagePROGRAF PRO-2600: a 24-inch (61 cm) roll printer with LUCIA PRO pigment inks in 12 cartridges, 11 colours plus Chroma Optimizer. It stands in our studio in Den Bosch and prints up to 60 × 90 cm."
+      },
+      "proof": {
+        "q": "What is a digital proof and what does it cost?",
+        "a": "A digital proof is a preview we email you of how the print will look on the chosen paper, before we print. You choose it in the cart. It is free for Your design (your own photos) and costs €4 per print for artworks from our collection. The proof is optional and off by default."
+      },
+      "noReply": {
+        "q": "What happens if I don't reply to the proof?",
+        "a": "You don't have to do anything. You can reply within 24 hours with changes or your approval. If we hear nothing within 24 hours, we print as shown."
+      },
+      "lifespan": {
+        "q": "How long do the prints last?",
+        "a": "Pigment ink on cotton paper is lightfast for more than 100 years. That applies to our prints on Hahnemühle Photo Rag and Hahnemühle Museum Etching."
+      },
+      "smallFile": {
+        "q": "What if my own photo is too small?",
+        "a": "We check the resolution of every upload against the size you chose. If the file is too small, we can upscale it professionally (Image Enhancement, €5, only on Your design). If there is a decision to make, we contact you and send preview designs before we print."
+      }
+    }
+  },
   "licensing": {
     "intro": "We believe great art should be accessible. Here's where our collection comes from and how we handle credits.",
     "title": "Licensing & Credits",
@@ -1064,6 +1211,10 @@
     "legal": {
       "title": "Shipping, returns, terms and privacy",
       "description": "Shipping costs and times, returns, our terms of service and how we handle your data."
+    },
+    "printProcess": {
+      "title": "Print process: how we print your artwork, step by step",
+      "description": "From file to parcel: file check, an ICC profile per paper, soft-proof, optional digital proof, giclée on the Canon imagePROGRAF PRO-2600 and a hand check in Den Bosch."
     },
     "licensing": {
       "title": "Licensing and credits",
@@ -1277,5 +1428,11 @@
     "ctaPrintsKicker": "The collection",
     "ctaPrintsTitle": "Museum masterpieces, printed on the paper that suits them.",
     "ctaPrintsButton": "See all prints"
+  },
+  "printLinks": {
+    "howWeWork": "See our print process step by step",
+    "product": "how we print",
+    "yourDesign": "How we check your design →",
+    "paper": "How we print on this paper"
   }
 }

@@ -1,6 +1,6 @@
 import { Inject, Injectable, PLATFORM_ID, signal } from '@angular/core';
 import { Observable, tap } from 'rxjs';
-import { CartItemDto, SelectedOptionDto } from '../../models/cart-item';
+import { CartItemDto, PRINT_PROOF, SelectedOptionDto, hasPrintProof, isOwnImage, printProofPrice } from '../../models/cart-item';
 import { environment } from '../../../environments/environment';
 import { HttpClient } from '@angular/common/http';
 import { AnalyticsService } from '../telemetry/analytics.service';
@@ -112,6 +112,32 @@ export class CartService {
     // Shown right away, so a second click counts from the new quantity
     this.cart.update((items) => items.map((i) => (i.id === item.id ? { ...i, quantity } : i)));
     this.save(this._httpClient.put<CartItemDto[]>(`${this.BASKET_URL}/items/${encodeURIComponent(item.id)}/quantity`, { quantity }));
+  }
+
+  /**
+   * Asks for a digital proof before printing, or stops asking, on the given items. The price shown moves by
+   * the proof's price at once; checkout prices the order itself.
+   */
+  setPrintProof(items: CartItemDto[], requested: boolean): void {
+    const changes = items
+      .filter((item) => hasPrintProof(item) !== requested)
+      .map((item) => {
+        const delta = (requested ? 1 : -1) * printProofPrice(item);
+        const selectedOptions = requested
+          ? [...item.selectedOptions, { optionId: PRINT_PROOF.optionId, optionName: PRINT_PROOF.optionName, spec1: isOwnImage(item) ? 'false' : 'true', optionValue: null }]
+          : item.selectedOptions.filter((o) => o.optionName !== PRINT_PROOF.optionName);
+        return { ...item, selectedOptions, unitPrice: item.unitPrice + delta, noDiscountUnitPrice: item.noDiscountUnitPrice + delta };
+      });
+    if (changes.length === 0) return;
+
+    const changed = new Map(changes.map((c) => [c.id, c]));
+    this.cart.update((cart) => cart.map((i) => changed.get(i.id) ?? i));
+    this.save(
+      this._httpClient.put<CartItemDto[]>(
+        `${this.BASKET_URL}/items/options`,
+        changes.map((c) => ({ itemId: c.id, selectedOptions: c.selectedOptions, unitPrice: c.unitPrice, noDiscountUnitPrice: c.noDiscountUnitPrice })),
+      ),
+    );
   }
 
   removeItemFromCart(itemId: string): void {
