@@ -48,7 +48,7 @@ Every category has its own page in both languages (Dutch: https://printmeart.nl/
 
 ## Prices: printing your own photo or artwork
 
-Prices on https://printmeart.nl/en/your-design (November 2026), including Dutch VAT, rolled up in a protective tube. Fine art paper is Hahnemühle Photo Rag (308 g/m²), Hahnemühle Museum Etching (350 g/m²) or Hahnemühle FineArt Baryta (325 g/m²), same price; Premium Poster is a photographic print on Fujifilm paper (234 g/m²). Professional upscaling for small images: €5. Free shipping in the Netherlands from €75. Every file is checked by hand; if the crop needs to change or something is unclear, we email the customer the design to approve before printing. A digital proof before printing is optional (chosen in the cart). Orders can also be picked up at the studio in Den Bosch (by appointment, via support@printmeart.nl, before or after ordering). Coming soon: Canson Rag Photographique II.
+Prices on https://printmeart.nl/en/your-design (November 2026), including Dutch VAT, rolled up in a protective tube. Fine art paper is Hahnemühle Photo Rag (308 g/m²), Hahnemühle Museum Etching (350 g/m²) or Hahnemühle FineArt Baryta (325 g/m²), same price; Premium Poster is a photographic print on Fujifilm paper (234 g/m²). Professional upscaling for small images: €5. Free shipping in the Netherlands from €75. Every file is checked by hand; if the crop needs to change or something is unclear, we email the customer the design to approve before printing. A digital proof before printing is optional (chosen in the cart). Orders can also be picked up at the studio in Den Bosch (by appointment, via support@printmeart.nl, before or after ordering). Coming soon: Canson Infinity Rag Photographique II.
 
 | Size (cm) | Premium Poster | Cotton paper |
 |---|---|---|
@@ -64,6 +64,22 @@ Prices on https://printmeart.nl/en/your-design (November 2026), including Dutch 
 - [How we work](https://printmeart.nl/en/how-we-work): our papers (Hahnemühle Photo Rag, Hahnemühle Museum Etching, Hahnemühle FineArt Baryta, Canson Rag Photographique (coming soon), Premium Poster), giclée printing with 12 pigment-ink cartridges (11 colours + Chroma Optimizer), quality checks, framing and care, FAQ
 - [How we print your artwork](https://printmeart.nl/en/print-process): the full print process from file to finished print. Printed in-house in Den Bosch on a Canon imagePROGRAF PRO-2600 (24-inch / 61 cm roll printer, up to 60 × 90 cm) with LUCIA PRO pigment inks: 12 cartridges, 11 colours (Photo Magenta, Red, Cyan, Photo Gray, Matte Black, Photo Black, Blue, Gray, Yellow, Magenta, Photo Cyan) plus Chroma Optimizer. A dedicated ICC profile per paper and printer combination (Hahnemühle's profiles for the PRO-2600), calibrated monitor, soft-proof by a designer. Optional digital proof by email, chosen in the cart: reply within 24 hours with changes or approval; if we hear nothing within 24 hours we print as shown; free for Your design, €4 per print for artworks from the collection. Every print is checked by hand in good light and trimmed to size by hand. Pigment ink on cotton paper is lightfast for more than 100 years. Step anchors: #file-check, #color-profile, #soft-proof, #questions, #proof, #printing, #drying, #hand-check, #cutting. Dutch: https://printmeart.nl/nl/print-process
 
+## Print quality: what we do for every order
+
+- Source files: for artworks from our collection we start from the museum's own high-resolution open-access file, not a web image. For Your design we start from the customer's upload and check its resolution against the chosen size.
+- Printer and ink: giclée on a Canon imagePROGRAF PRO-2600 in our studio in Den Bosch, LUCIA PRO pigment inks in 12 cartridges (11 colours + Chroma Optimizer), highest quality mode, print-head height set for thick cotton paper.
+- Paper: original Hahnemühle fine-art papers. Photo Rag (308 g/m², 100% cotton, acid- and lignin-free, very few optical brighteners), Museum Etching (350 g/m², 100% cotton, acid- and lignin-free, no optical brighteners), FineArt Baryta (325 g/m², alpha-cellulose, ISO 9706). Canson Infinity Rag Photographique II (310 g/m², 100% cotton) is coming soon.
+- Colour management: Hahnemühle's own ICC profile for each paper on the PRO-2600, a calibrated monitor, and a soft-proof by a designer who prepares the final print file for the chosen paper.
+- Done by hand: file check, cropping (no cut-off heads or edges), inspection of every print in good light (edges, even tones, no dust, spots or streaks; a print that is not right is printed again), letting the ink rest before handling, and trimming to size with straight edges.
+- What the customer sees before printing: a live preview of paper, size, passe-partout, frame and crop while ordering; a close-up view on product pages to inspect detail; preview designs by email when there is a decision to make (crop, colour, a small or damaged file); and an optional digital proof of how the print will look on the chosen paper (reply within 24 hours; free for Your design, €4 per print for collection artworks).
+- Finishing: optional acid-free, museum-grade white passe-partout. Prints are rolled in a protective tube.
+- Premium Poster is not a giclée: it is a photographic print exposed on Fujifilm Crystal Archive paper (234 g/m², matte), made separately from the Canon.
+- Lightfastness: pigment ink on cotton paper lasts more than 100 years.
+
+## About the shop
+
+PrintMeArt is a small family studio, and its online shop is new. A customer reviews page is being set up and is not live yet. Returns: 30 days on prints from our collection (longer than the 14-day legal minimum). Custom prints of your own photo are made to order and cannot be returned, but a print that arrives damaged or printed wrong is put right: email support@printmeart.nl with the order number and a photo. Legal warranty (wettelijke garantie) applies to every order.
+
 ## Papers
 
 One page per paper, with properties, what it suits and (for papers on sale) the price per size. Dutch: https://printmeart.nl/nl/papier
@@ -72,7 +88,7 @@ One page per paper, with properties, what it suits and (for papers on sale) the 
 - [Hahnemühle Museum Etching](https://printmeart.nl/en/paper/hahnemuhle-museum-etching): 350 g/m², 100% cotton, finely textured matte, no optical brighteners — available now
 - [Premium Poster](https://printmeart.nl/en/paper/premium-poster): 234 g/m², photographic print on Fujifilm Crystal Archive paper — available now
 - [Hahnemühle FineArt Baryta](https://printmeart.nl/en/paper/hahnemuhle-fineart-baryta): 325 g/m², bright white, high-gloss baryta paper — same price as the cotton papers; available now
-- [Canson Rag Photographique II](https://printmeart.nl/en/paper/canson-rag-photographique): 310 g/m², 100% cotton, very smooth matte — coming soon
+- [Canson Infinity Rag Photographique II](https://printmeart.nl/en/paper/canson-rag-photographique): 310 g/m², 100% cotton, very smooth matte — coming soon
 
 ## Guides
 
