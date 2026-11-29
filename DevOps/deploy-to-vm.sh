@@ -19,3 +19,8 @@ ssh -i "$KEY" -o StrictHostKeyChecking=accept-new "$SSH_TARGET" 'export KUBECONF
   kubectl -n printmeart rollout status deployment/storefront --timeout=3m' < "$ROOT_DIR/DevOps/k3s/storefront.yaml"
 # The mockup job picks up the new image on its next run
 ssh -i "$KEY" "$SSH_TARGET" 'KUBECONFIG=/etc/rancher/k3s/k3s.yaml kubectl apply -f -' < "$ROOT_DIR/DevOps/k3s/mockups.yaml"
+# IndexNow job: its script goes in a ConfigMap, then the job itself; the next hourly run uses both
+ssh -i "$KEY" "$SSH_TARGET" 'export KUBECONFIG=/etc/rancher/k3s/k3s.yaml
+  kubectl -n printmeart create configmap indexnow-script --from-file=indexnow.mjs=/dev/stdin --dry-run=client -o yaml | kubectl apply -f -' \
+  < "$ROOT_DIR/scripts/indexnow/indexnow.mjs"
+ssh -i "$KEY" "$SSH_TARGET" 'KUBECONFIG=/etc/rancher/k3s/k3s.yaml kubectl apply -f -' < "$ROOT_DIR/DevOps/k3s/indexnow.yaml"

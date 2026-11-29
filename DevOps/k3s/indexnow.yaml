@@ -1,0 +1,56 @@
+# IndexNow: every hour, new, changed and removed pages are sent to Bing and the other IndexNow engines
+# (scripts/indexnow/indexnow.mjs). The script itself is in the indexnow-script ConfigMap, which
+# DevOps/deploy-to-vm.sh refreshes from the repo on every deploy; what was sent last is kept on the indexnow-state volume.
+# Run it now:   kubectl -n printmeart create job --from=cronjob/indexnow indexnow-now
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: indexnow-state
+  namespace: printmeart
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: local-path
+  resources:
+    requests: { storage: 50Mi }
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: indexnow
+  namespace: printmeart
+spec:
+  # The sitemap and the product feeds are rebuilt at most once an hour
+  schedule: '20 * * * *'
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 2
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      template:
+        spec:
+          restartPolicy: Never
+          securityContext:
+            runAsUser: 1000
+            runAsGroup: 1000
+            fsGroup: 1000
+          containers:
+            - name: indexnow
+              image: node:22-alpine
+              command: [node, /script/indexnow.mjs]
+              env:
+                - name: STOREFRONT_URL
+                  value: http://storefront.printmeart.svc.cluster.local
+                - name: INDEXNOW_STATE
+                  value: /data/indexnow-state.json
+              volumeMounts:
+                - { name: script, mountPath: /script }
+                - { name: state, mountPath: /data }
+              resources:
+                requests: { cpu: 20m, memory: 64Mi }
+                limits: { cpu: 500m, memory: 256Mi }
+          volumes:
+            - name: script
+              configMap: { name: indexnow-script }
+            - name: state
+              persistentVolumeClaim: { claimName: indexnow-state }
