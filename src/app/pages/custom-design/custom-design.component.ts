@@ -111,27 +111,8 @@ export class CustomDesignComponent
       const paper = saved && window.innerWidth < 1024 ? [...document.querySelectorAll('app-paper-options')].find((el) => el.getClientRects().length > 0) : null;
       if (paper) {
         // Just under the buy bar that pins itself to the top once the price has scrolled away
-        const toPaper = () => {
-          const bar = document.querySelector('.sticky-buy')?.getBoundingClientRect().height ?? 80;
-          window.scrollTo({ top: paper.getBoundingClientRect().top + window.scrollY - bar - 12, behavior: 'smooth' });
-        };
-        toPaper();
-        // The saved design's image loads in above with another height and pushes the paper down: follow it for a moment
-        const shot = this.designPreview()?.nativeElement;
-        if (shot) {
-          let height = shot.offsetHeight;
-          const follow = new ResizeObserver(() => {
-            if (shot.offsetHeight === height) return;
-            height = shot.offsetHeight;
-            toPaper();
-          });
-          follow.observe(shot);
-          // Stops after a moment, or as soon as the customer scrolls themselves
-          const stop = () => follow.disconnect();
-          setTimeout(stop, 3000);
-          window.addEventListener('touchstart', stop, { once: true, passive: true });
-          window.addEventListener('wheel', stop, { once: true, passive: true });
-        }
+        const bar = document.querySelector('.sticky-buy')?.getBoundingClientRect().height ?? 80;
+        window.scrollTo({ top: paper.getBoundingClientRect().top + window.scrollY - bar - 12, behavior: 'smooth' });
         return;
       }
       this.designPreview()?.nativeElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
