@@ -22,7 +22,6 @@ const MAX_TITLE = 150;
 // Shopping ads match searches against the title, and people search for "poster" or "kunstprint", not just the name
 const TITLE_SUFFIX: Record<FeedLanguage, string> = { nl: ' – Kunstprint / Poster', en: ' – Art Print / Poster' };
 const MAX_DESCRIPTION = 5000;
-const MAX_ADDITIONAL_IMAGES = 10;
 /** Posters, Prints & Visual Artwork */
 const GOOGLE_CATEGORY = 500044;
 
@@ -90,8 +89,8 @@ export function productFeedXml(language: FeedLanguage): string | undefined {
       ['g:title', `${cut([product.name, painter].filter(Boolean).join(' – '), MAX_TITLE - TITLE_SUFFIX[language].length)}${TITLE_SUFFIX[language]}`],
       ['g:description', cut(description, MAX_DESCRIPTION)],
       ['g:link', `${site}/products/${productPath(product)}`],
+      // Only the artwork itself: the other images are framed room mock-ups, and frames are not sold
       ['g:image_link', images[0]],
-      ...images.slice(1, 1 + MAX_ADDITIONAL_IMAGES).map((image): [string, string] => ['g:additional_image_link', image]),
       ['g:availability', 'in_stock'],
       ['g:price', `${price.toFixed(2)} EUR`],
       ['g:brand', 'PrintMeArt'],
