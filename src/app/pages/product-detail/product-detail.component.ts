@@ -3,7 +3,8 @@ import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { takeUntil } from 'rxjs';
 import { detailUrls, ProductDto } from '../../models/product';
-import { ApiService } from '../../services/api/api.service';
+import { ApiService, PriceTableRow } from '../../services/api/api.service';
+import { SizeOptions } from '../../shared/constants';
 import { BasePageComponent } from '../basePageComponent';
 
 import { ImageGallery1Component } from '../../components/image-gallery-1/image-gallery-1.component';
@@ -44,6 +45,8 @@ export class ProductDetailComponent extends BasePageComponent implements OnInit 
   /** The product does not exist (any more); the not-found page answers 404 so search engines drop it */
   missing = signal(false);
   calculatedPrice = signal<number>(0);
+  /** Rolled-up price of every standard size on both papers, written out on the page so readers and crawlers see them without picking options */
+  prices = signal<PriceTableRow[]>([]);
   quantity = signal<number>(1);
 
   isProductHorizontal = computed(() => {
@@ -177,10 +180,22 @@ export class ProductDetailComponent extends BasePageComponent implements OnInit 
           this.storyExpanded.set(false);
           this.describeForSearch(product);
           this.analytics.trackProductViewed(product);
+          this.prices.set([]);
+          this.apiService.getPriceTable(product, SizeOptions).subscribe((rows) => {
+            // The answer for a product the visitor has already left is dropped
+            if (this.product() === product) this.prices.set(rows);
+          });
         }
       },
       error: (error) => this.missing.set(error?.status === 404),
     });
+  }
+
+  /** Euros the way the reader writes them: €10,16 in Dutch, €10.16 in English */
+  euro(value: number): string {
+    // Rounded like the currency pipe in the cart (40.305 → 40.31), not like toFixed
+    const text = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: false }).format(value);
+    return `€${this.dutch ? text.replace('.', ',') : text}`;
   }
 
   /** Shipping cost per zone and the return policy, as Google's merchant listings ask for */
