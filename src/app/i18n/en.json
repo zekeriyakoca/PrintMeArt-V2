@@ -444,7 +444,7 @@
     "printDetails": "Print details",
     "selections": "Your selections",
     "autoCentred": {
-      "label": "Auto-centred",
+      "label": "Centred, nothing cropped",
       "edit": "Edit",
       "editLabel": "Edit your design"
     },

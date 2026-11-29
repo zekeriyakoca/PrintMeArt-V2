@@ -299,6 +299,8 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
   /** Counts the renders asked for, so a slow earlier one never replaces a newer one */
   private autoRenderRun = 0;
   private autoRendering = false;
+  /** The design whose render failed, so the bare photo shows without waiting on it */
+  private autoRenderFailedKey: string | null = null;
   /** Long enough to take a run of quick option changes as one */
   private readonly AUTO_RENDER_DELAY_MS = 250;
 
@@ -326,9 +328,11 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
           return;
         }
         // Custom Design renders two sidebars (phone / desktop); only the visible one draws for the page
-        const waits = !preview || editing || this.autoRender?.key === key || this.host.nativeElement.getClientRects().length === 0;
-        this.setAutoRendering(!waits);
-        if (waits) return;
+        if (this.host.nativeElement.getClientRects().length === 0) return;
+        const done = this.autoRender?.key === key;
+        // While the bare photo is on the page, it shows as loading: the framed print is on its way
+        this.setAutoRendering(!!preview && !done && this.autoRenderFailedKey !== key);
+        if (!preview || editing || done) return;
         this.autoRenderTimer = setTimeout(() => {
           this.autoRenderTimer = null;
           preview.renderCurrentDesign().then(
@@ -338,8 +342,9 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
               this.setAutoRendering(false);
             },
             () => {
-              // The page goes back to the photo itself
+              // The page goes back to the photo itself, without the loading line
               if (run !== this.autoRenderRun) return;
+              this.autoRenderFailedKey = key;
               this.setAutoRender(null);
               this.setAutoRendering(false);
             },
