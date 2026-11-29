@@ -122,7 +122,7 @@
   },
   "cookies": {
     "message": "We use cookies to improve your experience.",
-    "messageShort": "Cookies?",
+    "messageShort": "We use cookies.",
     "learnMore": "More info",
     "reject": "Reject",
     "accept": "Accept"
