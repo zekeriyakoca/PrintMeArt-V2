@@ -186,9 +186,11 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
     afterNextRender(() => {
       const buttons = this.actionButtons()?.nativeElement;
       if (buttons) {
-        // A hidden copy of the sidebar (the other breakpoint's) measures zero and never counts as below
-        const dockObserver = new IntersectionObserver(([entry]) =>
-          this.actionsBelow.set(!entry.isIntersecting && entry.boundingClientRect.top > 0),
+        // A hidden copy of the sidebar (the other breakpoint's) measures zero and never counts as below.
+        // The 200 px below the screen let the dock slide away before the real buttons come into view.
+        const dockObserver = new IntersectionObserver(
+          ([entry]) => this.actionsBelow.set(!entry.isIntersecting && entry.boundingClientRect.top > 0),
+          { rootMargin: '0px 0px 200px 0px' },
         );
         dockObserver.observe(buttons);
         destroyRef.onDestroy(() => dockObserver.disconnect());
