@@ -399,24 +399,43 @@
 
 .sticky-buy__ghost {
   display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #e2e8f0;
+  font-size: 0.85rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+
+  &:hover {
+    border-color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+  }
+
+  // Custom design, phones and tablets: the eye alone, as tall as the buy button
+  &--compact {
+    display: inline-flex;
+    width: 2.6rem;
+    height: 2.6rem;
+
+    span {
+      display: none;
+    }
+  }
 
   @media (min-width: 1024px) {
     display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
+    width: auto;
+    height: auto;
     padding: 0.75rem 1.2rem;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    color: #e2e8f0;
-    font-size: 0.85rem;
-    font-weight: 500;
-    white-space: nowrap;
-    transition: border-color 0.2s, background 0.2s, color 0.2s;
 
-    &:hover {
-      border-color: #fff;
-      background: rgba(255, 255, 255, 0.08);
-      color: #fff;
+    span {
+      display: inline;
     }
   }
 }
