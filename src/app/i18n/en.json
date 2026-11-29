@@ -443,11 +443,10 @@
     "zoom": "Zoom",
     "printDetails": "Print details",
     "selections": "Your selections",
-    "unsavedDesign": {
-      "title": "Your design isn't saved yet",
-      "text": "Our designers will fit your photo to this size for you. Want to decide the crop yourself? Review it before adding to cart.",
-      "leave": "Leave it to us",
-      "review": "Review it myself"
+    "autoCentred": {
+      "label": "Auto-centred",
+      "edit": "Edit",
+      "editLabel": "Edit your design"
     },
     "savedChanged": {
       "title": "Change your saved design?",

@@ -15,7 +15,8 @@
 
         <!-- Preview Section -->
         <div #designPreview class="scroll-mt-24">
-          <app-custom-design-preview [imageUrl]="savedDesignImageUrl() ?? imageUrl()"></app-custom-design-preview>
+          <app-custom-design-preview [imageUrl]="savedDesignImageUrl() ?? autoDesignImageUrl() ?? imageUrl()"
+            [automatic]="showsAutoDesign()" [rendering]="designRendering()" (edit)="openPreview()"></app-custom-design-preview>
         </div>
 
         <!-- Purchase Sidebar (below lg, after preview) -->
@@ -25,6 +26,8 @@
             [customImageUrl]="uploadedImageUrl()"
             [openPreviewTrigger]="previewOpenTrigger()"
             (designSaved)="onSavedDesign($event)"
+            (designRendered)="autoDesignImageUrl.set($event)"
+            (designRendering)="designRendering.set($event)"
             (previewClosed)="focusDesign()"
             (onSelectedFrameChanged)="onSelectedFrameChanged($event)"></app-product-purchase-sidebar>
         </div>
@@ -37,6 +40,8 @@
           [customImageUrl]="uploadedImageUrl()"
           [openPreviewTrigger]="previewOpenTrigger()"
           (designSaved)="onSavedDesign($event)"
+          (designRendered)="autoDesignImageUrl.set($event)"
+          (designRendering)="designRendering.set($event)"
             (previewClosed)="focusDesign()"
           (onSelectedFrameChanged)="onSelectedFrameChanged($event)"></app-product-purchase-sidebar>
       </div>

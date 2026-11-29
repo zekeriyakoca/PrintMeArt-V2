@@ -229,10 +229,6 @@
   }
 }
 
-@if (showUnsavedDesign()) {
-  <app-unsaved-design-dialog (leaveToUs)="leaveDesignToUs()" (review)="reviewUnsavedDesign()" (dismiss)="showUnsavedDesign.set(false)"></app-unsaved-design-dialog>
-}
-
 @if (showSavedDesignChanged()) {
   <app-saved-design-changed-dialog (keepDesign)="keepSavedDesign()" (change)="changeSavedDesign()"></app-saved-design-changed-dialog>
 }
