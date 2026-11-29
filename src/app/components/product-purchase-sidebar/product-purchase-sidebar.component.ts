@@ -323,7 +323,8 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
       const editing = this.showPreview();
       // The photo's pixel size turns the print, so it counts as well
       const metadata = this.imageMetadata();
-      const key = JSON.stringify([this.designKey(), metadata?.OriginalImageWidth, metadata?.OriginalImageHeight]);
+      // Only with an upload: before the product has loaded (and on product pages) there is no design to describe
+      const key = wanted ? JSON.stringify([this.designKey(), metadata?.OriginalImageWidth, metadata?.OriginalImageHeight]) : '';
       untracked(() => {
         // Whatever was under way is for an older design
         if (this.autoRenderTimer) clearTimeout(this.autoRenderTimer);
