@@ -2694,6 +2694,13 @@
     "note": "Crop on the trees and hunters; line period 16 at 800px"
   },
   {
+    "key": "Japanese Masters",
+    "group": "category",
+    "file": "intros/collection/japanese-art.webp",
+    "type": "catalog",
+    "source": "catalog product 1182 (The Great Wave), shared with the Japanese Art collection"
+  },
+  {
     "key": "Modern Masters",
     "group": "category",
     "file": "intros/category/modern-masters.webp",
@@ -2708,7 +2715,7 @@
     "source": "catalog product 392 (Santorini Blue Gate)"
   },
   {
-    "key": "Portraits",
+    "key": "Portraits & Figures",
     "group": "category",
     "file": "intros/category/portraits.webp",
     "type": "catalog",
