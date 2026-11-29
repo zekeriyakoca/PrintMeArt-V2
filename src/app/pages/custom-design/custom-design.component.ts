@@ -93,30 +93,14 @@ export class CustomDesignComponent
   /** null: the saved design no longer matches the chosen size or options, so the page stops showing it */
   onSavedDesign(url: string | null): void {
     this.savedDesignImageUrl.set(url);
-    if (url) this.justSaved = true;
   }
-
-  /** The design was saved in the editor now closing: on phones the page goes on to the paper choice */
-  private justSaved = false;
 
   private readonly designPreview = viewChild<ElementRef<HTMLElement>>('designPreview');
 
   /** After Preview & Design closes, brings the customer's own image back into view */
   focusDesign(): void {
-    const saved = this.justSaved;
-    this.justSaved = false;
     // Wait a frame: the closing editor gives the page its scrolling back first
-    requestAnimationFrame(() => {
-      // Phones and tablets (one column): after a save, the next step is the paper, at the top of the screen
-      const paper = saved && window.innerWidth < 1024 ? [...document.querySelectorAll('app-paper-options')].find((el) => el.getClientRects().length > 0) : null;
-      if (paper) {
-        // Just under the buy bar that pins itself to the top once the price has scrolled away
-        const bar = document.querySelector('.sticky-buy')?.getBoundingClientRect().height ?? 80;
-        window.scrollTo({ top: paper.getBoundingClientRect().top + window.scrollY - bar - 12, behavior: 'smooth' });
-        return;
-      }
-      this.designPreview()?.nativeElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    });
+    requestAnimationFrame(() => this.designPreview()?.nativeElement.scrollIntoView({ behavior: 'smooth', block: 'center' }));
   }
 
   onUploadError(message: string): void {
