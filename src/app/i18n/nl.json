@@ -122,6 +122,7 @@
   },
   "cookies": {
     "message": "We gebruiken cookies om je ervaring te verbeteren.",
+    "messageShort": "Cookies?",
     "learnMore": "Meer info",
     "reject": "Weigeren",
     "accept": "Accepteren"

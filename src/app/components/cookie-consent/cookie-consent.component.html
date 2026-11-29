@@ -1,9 +1,10 @@
 @if (visible()) {
   <!-- One slim line, so it does not hide the artwork and price on a phone -->
-  <div class="fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur border-t border-neutral-200 py-2 px-3 sm:px-6 lg:px-8">
+  <div class="fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur border-t border-neutral-200 py-1.5 sm:py-2 px-3 sm:px-6 lg:px-8">
     <div class="container mx-auto flex items-center justify-between gap-3">
-      <p class="text-xs text-neutral-600 leading-snug">
-        {{ 'cookies.message' | t }}
+      <p class="min-w-0 truncate sm:whitespace-normal text-xs text-neutral-600 leading-snug">
+        <span class="sm:hidden">{{ 'cookies.messageShort' | t }} </span>
+        <span class="hidden sm:inline">{{ 'cookies.message' | t }} </span>
         <a routerLink="/legal" fragment="privacy" class="underline hover:text-black">{{ 'cookies.learnMore' | t }}</a>
       </p>
       <div class="flex shrink-0 items-center gap-2">
