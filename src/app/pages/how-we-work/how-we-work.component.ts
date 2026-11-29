@@ -33,6 +33,7 @@ export class HowWeWorkComponent {
       ['how.faqOwn', 'how.faqOwnA'],
       ['how.faqMatte', 'how.faqMatteA'],
       ...(info ? [['info.faq.shippingQ', 'how.faqShippingA']] : []),
+      ['how.faqReviews', 'how.faqReviewsA'],
     ];
     this.seo.setPage({
       title: this.i18n.t('seo.howWeWork.title'),
