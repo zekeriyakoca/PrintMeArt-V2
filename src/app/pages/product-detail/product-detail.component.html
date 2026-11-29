@@ -69,8 +69,9 @@
             <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">{{ 'product.story' | t }}</span>
             <span class="flex-1 h-px bg-slate-200 w-16"></span>
           </div>
-          <div [class.line-clamp-2]="!storyExpanded()">
-            @for (paragraph of storyExpanded() ? storyParagraphs() : storyParagraphs().slice(0, 1); track $index) {
+          <!-- Collapsed: two lines on phones, six on desktop -->
+          <div [class]="storyExpanded() ? '' : 'line-clamp-2 lg:line-clamp-6'">
+            @for (paragraph of storyParagraphs(); track $index) {
               <p class="text-[#384f8c] !leading-7 md:!leading-8 text-sm mb-3 last:mb-0">{{ paragraph }}</p>
             }
           </div>
