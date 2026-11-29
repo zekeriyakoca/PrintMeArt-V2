@@ -110,6 +110,32 @@
             <li><span class="list-marker"></span>{{ 'product.detailGuarantee' | t }}</li>
           </ul>
         </section>
+        @if (prices().length) {
+        <section id="prices" aria-labelledby="prices-title">
+          <h3 id="prices-title" class="text-lg font-semibold text-slate-800 mb-3">{{ 'product.pricesTitle' | t }}</h3>
+          <div class="overflow-hidden rounded-xl border border-slate-200">
+            <table class="w-full text-left text-sm">
+              <thead>
+                <tr class="bg-slate-50 text-[11px] uppercase tracking-wider text-slate-500">
+                  <th scope="col" class="px-4 py-3 font-semibold">{{ 'designPrices.size' | t }}</th>
+                  <th scope="col" class="px-3 py-3 font-semibold">Premium Poster</th>
+                  <th scope="col" class="px-3 py-3 font-semibold">{{ 'product.pricesCotton' | t }}</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                @for (row of prices(); track row.size) {
+                <tr>
+                  <th scope="row" class="px-4 py-2.5 font-medium text-slate-800 whitespace-nowrap">{{ row.size.replace('x', ' × ') }} cm</th>
+                  <td class="px-3 py-2.5 text-slate-700 tabular-nums">{{ euro(row.poster) }}</td>
+                  <td class="px-3 py-2.5 font-semibold text-[#384f8c] tabular-nums">{{ euro(row.cotton) }}</td>
+                </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          <p class="mt-3 text-sm text-slate-500">{{ 'product.pricesNote' | t }}</p>
+        </section>
+        }
         <section class="mb-6 md:mb-12">
           <app-accordion-info [data]="productAccordionData()" [panelClassName]="'p-4 text-slate-700 text-sm leading-relaxed'"></app-accordion-info>
         </section>
