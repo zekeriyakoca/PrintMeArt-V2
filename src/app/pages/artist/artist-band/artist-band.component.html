@@ -1,0 +1,21 @@
+<div class="band" [class.band--shown]="shown()" [attr.inert]="shown() ? null : ''">
+  <div class="band__inner">
+    <button type="button" class="band__info" (click)="go.emit()" tabindex="-1" aria-hidden="true">
+      @if (portrait()) {
+        <img class="band__portrait" [src]="portrait()" alt="" width="48" height="48" />
+      } @else if (thumb()) {
+        <span class="band__frame"><img class="band__thumb" [src]="thumb()" alt="" /></span>
+      }
+      <span class="band__text">
+        <span class="band__name">@if (first()) {{{ first() }} }<b>{{ last() }}</b></span>
+        <span class="band__meta">{{ count() }} prints@if (price()) {<span class="band__price"><i></i>{{ 'artist.from' | t }} <b>{{ price() }}</b></span>}</span>
+      </span>
+    </button>
+    <button type="button" class="band__btn" (click)="go.emit()" [attr.aria-label]="'artist.band.cta' | t: { count: count(), name: name() }">
+      <span class="band__btn-long">{{ 'artist.band.cta' | t: { count: count(), name: name() } }}</span>
+      <span class="band__btn-short">{{ 'artist.band.ctaShort' | t: { count: count() } }}</span>
+      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+  <span class="band__progress" [style.transform]="'scaleX(' + progress() + ')'"></span>
+</div>
