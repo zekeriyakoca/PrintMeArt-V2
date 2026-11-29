@@ -295,26 +295,17 @@
   <div class="buybar"><div><small>{{ count() }} prints</small><b>{{ 'artist.from' | t }} {{ money(fromPrice()) }}</b></div><a routerLink="." fragment="works">{{ 'artist.pick' | t }}</a></div>
   }
 
-  <div class="band" [class.band--shown]="bandShown()" [attr.inert]="bandShown() ? null : ''">
-    <div class="band__inner">
-      <button type="button" class="band__info" (click)="scrollToWorks()" tabindex="-1" aria-hidden="true">
-        @if (portrait()) {
-          <img class="band__portrait" [src]="portrait()" alt="" width="48" height="48" />
-        } @else if (hero(); as h) {
-          <span class="band__frame"><img class="band__thumb" [src]="h.product.image.small" alt="" /></span>
-        }
-        <span class="band__text">
-          <span class="band__name">@if (nameParts().first) {{{ nameParts().first }} }<b>{{ nameParts().last }}</b></span>
-          <span class="band__meta">{{ count() }} prints@if (hasPrice()) {<span class="band__price"><i></i>{{ 'artist.from' | t }} <b>{{ money(fromPrice()) }}</b></span>}</span>
-        </span>
-      </button>
-      <button type="button" class="band__btn" (click)="scrollToWorks()" [attr.aria-label]="'artist.band.cta' | t: { count: count(), name: a.name }">
-        <span class="band__btn-long">{{ 'artist.band.cta' | t: { count: count(), name: a.name } }}</span>
-        <span class="band__btn-short">{{ 'artist.band.ctaShort' | t: { count: count() } }}</span>
-        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-    </div>
-    <span class="band__progress" [style.transform]="'scaleX(' + progress() + ')'"></span>
-  </div>
+  <app-artist-band
+    [shown]="bandShown()"
+    [portrait]="portrait()"
+    [thumb]="heroThumb()"
+    [first]="nameParts().first"
+    [last]="nameParts().last"
+    [name]="a.name"
+    [count]="count()"
+    [price]="hasPrice() ? money(fromPrice()) : ''"
+    [progress]="progress()"
+    (go)="scrollToWorks()"
+  />
 </div>
 }
