@@ -5,7 +5,7 @@ import { takeUntil } from 'rxjs';
 import { detailUrls, ProductDto } from '../../models/product';
 import { ApiService, PriceTableRow } from '../../services/api/api.service';
 import { SizeOptions } from '../../shared/constants';
-import { PAPER_TIERS, paperBySlug, paperName, paperPath, papersOfTier } from '../../papers/papers';
+import { paperPath } from '../../papers/papers';
 import { BasePageComponent } from '../basePageComponent';
 
 import { ImageGallery1Component } from '../../components/image-gallery-1/image-gallery-1.component';
@@ -38,7 +38,6 @@ const ARTIST_GROUP = 'Artist';
 })
 export class ProductDetailComponent extends BasePageComponent implements OnInit {
   private readonly dutch = inject(LanguageService).currentLanguageCode() === 'nl';
-  private readonly language = inject(LanguageService).currentLanguageCode();
   private readonly i18n = inject(TranslationService);
   private readonly seo = inject(SeoService);
   private readonly bootstrap = inject(Bootstrap);
@@ -49,15 +48,8 @@ export class ProductDetailComponent extends BasePageComponent implements OnInit 
   calculatedPrice = signal<number>(0);
   /** Rolled-up price of every standard size on both papers, written out on the page so readers and crawlers see them without picking options */
   prices = signal<PriceTableRow[]>([]);
-  /** The paper each price column is named after, and every paper sold at that column's price, each linking to its own page */
-  readonly priceColumns = PAPER_TIERS.map((tier) => {
-    const lead = paperBySlug(tier.id === 'poster' ? 'premium-poster' : 'hahnemuhle-photo-rag')!;
-    return {
-      lead: { name: paperName(lead), path: paperPath(this.language, lead.slug) },
-      papers: papersOfTier(tier).map((paper) => ({ name: paperName(paper), path: paperPath(this.language, paper.slug) })),
-    };
-  });
-  readonly papersLink = paperPath(this.language);
+  /** The router adds the language itself */
+  readonly papersLink = paperPath(inject(LanguageService).currentLanguageCode());
   quantity = signal<number>(1);
 
   isProductHorizontal = computed(() => {
@@ -111,6 +103,7 @@ export class ProductDetailComponent extends BasePageComponent implements OnInit 
     const person = artist && !/^(unknown|anonymous|after |imitator|follower|workshop|circle of|style of|copy after|master of|attributed)/i.test(artist.name);
     return artist && person ? { name: artist.name, path: artistPath(this.language, artistSlug(artist)) } : null;
   });
+  private readonly language = inject(LanguageService).currentLanguageCode();
 
   artistBio = computed(() => {
     const artist = this.product().attributeDetails?.find((a) => a.group === ARTIST_GROUP);

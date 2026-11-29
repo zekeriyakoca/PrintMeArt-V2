@@ -118,9 +118,8 @@
               <thead>
                 <tr class="bg-slate-50 text-[11px] uppercase tracking-wider text-slate-500">
                   <th scope="col" class="px-4 py-3 font-semibold">{{ 'designPrices.size' | t }}</th>
-                  @for (column of priceColumns; track column.lead.path) {
-                  <th scope="col" class="px-3 py-3 font-semibold"><a [routerLink]="column.lead.path" class="underline underline-offset-2 decoration-slate-300 hover:decoration-slate-700">{{ column.lead.name }}</a></th>
-                  }
+                  <th scope="col" class="px-3 py-3 font-semibold">Premium Poster</th>
+                  <th scope="col" class="px-3 py-3 font-semibold">{{ 'product.pricesCotton' | t }}</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-100">
@@ -134,16 +133,7 @@
               </tbody>
             </table>
           </div>
-          <p class="mt-3 text-sm text-slate-500">
-            {{ 'product.pricesSame' | t }}
-            @for (column of priceColumns; track column.lead.path; let lastColumn = $last) {
-            <span class="font-medium text-slate-600">{{ column.lead.name }}:</span>
-            @for (paper of column.papers; track paper.path; let last = $last) {
-            <a [routerLink]="paper.path" class="underline underline-offset-2 decoration-slate-300 hover:decoration-slate-700">{{ paper.name }}</a>{{ last ? (lastColumn ? '.' : ';') : ',' }}
-            }
-            }
-          </p>
-          <p class="mt-1.5 text-sm text-slate-500">{{ 'product.pricesNote' | t }} <a [routerLink]="papersLink" class="font-medium text-[#384f8c] underline underline-offset-2 hover:no-underline">{{ 'designPrices.allPapers' | t }}</a></p>
+          <p class="mt-3 text-sm text-slate-500">{{ 'product.pricesNote' | t }} <a [routerLink]="papersLink" class="font-medium text-[#384f8c] underline underline-offset-2 hover:no-underline">{{ 'designPrices.allPapers' | t }}</a></p>
         </section>
         }
         <section class="mb-6 md:mb-12">
