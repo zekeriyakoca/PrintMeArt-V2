@@ -28,10 +28,11 @@ import { EffectiveImagePixelsResolver } from '../../utils/effective-image-pixels
 import { TooltipComponent } from '../shared/tooltip/tooltip.component';
 import { EnhancementOptionsComponent } from '../enhancement-options/enhancement-options.component';
 import { SavedDesignChangedDialogComponent } from '../saved-design-changed-dialog/saved-design-changed-dialog.component';
+import { UnsavedDesignDialogComponent } from '../unsaved-design-dialog/unsaved-design-dialog.component';
 
 @Component({
   selector: 'app-product-purchase-sidebar',
-  imports: [TranslatePipe, CommonModule, RouterLink, LinkPipe, FrameOptionsComponent, IconComponent, MatOptionsComponent, PaperOptionsComponent, SizeOptionsComponent, PpiBarComponent, ProductPreviewComponent, EnhancementOptionsComponent, TooltipComponent, SavedDesignChangedDialogComponent],
+  imports: [TranslatePipe, CommonModule, RouterLink, LinkPipe, FrameOptionsComponent, IconComponent, MatOptionsComponent, PaperOptionsComponent, SizeOptionsComponent, PpiBarComponent, ProductPreviewComponent, EnhancementOptionsComponent, TooltipComponent, SavedDesignChangedDialogComponent, UnsavedDesignDialogComponent],
   templateUrl: './product-purchase-sidebar.component.html',
   styleUrl: './product-purchase-sidebar.component.scss',
 })
@@ -388,6 +389,33 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
     });
   }
 
+  /** Share of the photo that falls off the chosen size, best orientation; null when the photo's size is unknown */
+  private cropShare = computed(() => {
+    const { widthPx, heightPx } = EffectiveImagePixelsResolver.resolve(this.imageMetadata());
+    const size = this.selectedSize();
+    if (!size || !(widthPx > 0) || !(heightPx > 0) || !(size.val1 > 0) || !(size.val2 > 0)) return null;
+    const photo = Math.max(widthPx, heightPx) / Math.min(widthPx, heightPx);
+    const print = Math.max(size.val1, size.val2) / Math.min(size.val1, size.val2);
+    return 1 - Math.min(photo, print) / Math.max(photo, print);
+  });
+  /** Up to this share falling off, an unsaved design goes to the cart without asking */
+  private readonly SMALL_CROP = 0.05;
+  /** Unsaved custom design that would lose a noticeable part: ask before it goes to the cart */
+  showUnsavedDesign = signal(false);
+  /** The design the customer left to us, so the same one is not asked about again */
+  private leftToUsKey: string | null = null;
+
+  leaveDesignToUs() {
+    this.showUnsavedDesign.set(false);
+    this.leftToUsKey = this.designKey();
+    this.addToCart();
+  }
+
+  reviewUnsavedDesign() {
+    this.showUnsavedDesign.set(false);
+    this.onPreviewClick();
+  }
+
   addToCart() {
     if (!this.hasAllOptionsSelected()) {
       // Check if it's specifically missing the custom image
@@ -403,6 +431,14 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
     if (isFrameOutOfStock(this.selectedFrameName())) {
       this.toastService.error('frames.outOfStock');
       return;
+    }
+
+    if (this.customImageUrl() && !this.savedDesignUrl() && this.leftToUsKey !== this.designKey()) {
+      const crop = this.cropShare();
+      if (crop === null || crop > this.SMALL_CROP) {
+        this.showUnsavedDesign.set(true);
+        return;
+      }
     }
 
     // An upload added without a saved design: the design is rendered as Preview & Design shows it,

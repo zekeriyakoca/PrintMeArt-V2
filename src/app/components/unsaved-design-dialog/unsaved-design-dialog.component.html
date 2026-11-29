@@ -1,0 +1,13 @@
+<div class="confirm-layer" (click)="dismiss.emit()">
+  <div class="confirm-card" role="alertdialog" aria-modal="true" aria-labelledby="unsaved-design-title" aria-describedby="unsaved-design-text" (click)="$event.stopPropagation()">
+    <div class="confirm-mark" aria-hidden="true">
+      <span class="confirm-mark-paper"><span class="confirm-mark-art"></span></span>
+    </div>
+    <h4 id="unsaved-design-title" class="confirm-title">{{ 'design.unsavedDesign.title' | t }}</h4>
+    <p id="unsaved-design-text" class="confirm-text">{{ 'design.unsavedDesign.text' | t }}</p>
+    <div class="confirm-actions">
+      <button type="button" class="confirm-save" #leaveButton (click)="leaveToUs.emit()">{{ 'design.unsavedDesign.leave' | t }}</button>
+    </div>
+    <button type="button" class="confirm-discard" (click)="review.emit()">{{ 'design.unsavedDesign.review' | t }}</button>
+  </div>
+</div>
