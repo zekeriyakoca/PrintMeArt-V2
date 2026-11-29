@@ -1397,6 +1397,8 @@
     },
     "from": "vanaf",
     "pick": "Kies een werk",
+    "seeAllBy": "Bekijk alle {{count}} werken van {{name}}",
+    "seeAllShort": "Alle {{count}} werken",
     "inFacts": "in feiten",
     "born": "Geboren",
     "died": "Overleden",

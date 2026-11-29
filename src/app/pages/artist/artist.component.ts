@@ -245,6 +245,16 @@ export class ArtistComponent extends BasePageComponent implements OnInit {
     this.progress.set(Math.min(1, root.scrollTop / Math.max(1, root.scrollHeight - root.clientHeight)));
   }
 
+  /** The subnav's way to the works: the catalogue heading lands just under the stuck subnav */
+  scrollToWorks() {
+    const head = this.document.querySelector<HTMLElement>('#works .sec__head');
+    const view = this.document.defaultView;
+    if (!head || !view) return;
+    const bar = this.document.querySelector<HTMLElement>('.artist-page .subnav')?.offsetHeight ?? 0;
+    const smooth = !view.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    view.scrollTo({ top: head.getBoundingClientRect().top + view.scrollY - bar - 24, behavior: smooth ? 'smooth' : 'auto' });
+  }
+
   money(value: number): string {
     return Number.isFinite(value) ? `€ ${value.toFixed(2).replace('.', this.dutch ? ',' : '.')}` : '';
   }
