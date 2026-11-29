@@ -17,6 +17,7 @@ import { SizeOptionsComponent } from '../size-options/size-options.component';
 import { FramedSizeNames, isFrameOutOfStock, SizeOptions } from '../../shared/constants';
 import { CUSTOM_PRINT_PRODUCT_ID, PaperChoice, defaultPaperChoice, paperChoiceName, paperName } from '../../papers/papers';
 import { TranslationService } from '../../services/i18n/translation.service';
+import { productName } from '../../shared/product-name';
 import { PpiBarComponent } from '../ppi-bar/ppi-bar.component';
 import { AnalyticsService } from '../../services/telemetry/analytics.service';
 import { ToastService } from '../../services/toast/toast.service';
@@ -68,6 +69,8 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
 
   selectedSize = model<SizeOption | null>(null);
   private readonly i18n = inject(TranslationService);
+  /** The work's title in the sticky bar: Dutch on /nl when we have it (the cart keeps the English name) */
+  name = computed(() => productName(this.product(), this.i18n.language));
   /** The customer prints an image of their own (Your design), not one from the catalog */
   readonly ownImage = computed(() => this.product().id === CUSTOM_PRINT_PRODUCT_ID);
   /**

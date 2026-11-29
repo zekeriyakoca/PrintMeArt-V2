@@ -162,7 +162,7 @@
           <span class="sticky-buy__frame"><img class="sticky-buy__thumb" [src]="thumb" alt="" /></span>
         }
         <span class="sticky-buy__text">
-          <span class="sticky-buy__name">{{ product().name }}</span>
+          <span class="sticky-buy__name">{{ name() }}</span>
           @if (product().title) {<span class="sticky-buy__title">{{ product().title }}</span>}
           <span class="sticky-buy__meta">
             @if (selectedSize(); as size) {<b>{{ size.name }} cm</b>}

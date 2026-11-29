@@ -17,7 +17,7 @@
         <div>
           <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
             <div>
-              <h1 class="text-[1.6rem] leading-tight md:text-2xl font-semibold text-slate-800 mb-1.5 md:mb-1 text-balance">{{ product().name }}</h1>
+              <h1 class="text-[1.6rem] leading-tight md:text-2xl font-semibold text-slate-800 mb-1.5 md:mb-1 text-balance">{{ name() }}</h1>
               <p class="!leading-6 md:!leading-8 font-light md:font-light text-sm md:text-base text-[#9097bb]">{{ product().title }}</p>
               @if (artistPage(); as artist) {
               <a [routerLink]="artist.path" class="text-xs font-medium uppercase tracking-wider text-[#384f8c] hover:underline">{{ 'product.allByArtist' | t: { name: artist.name } }}</a>

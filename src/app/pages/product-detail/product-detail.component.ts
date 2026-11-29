@@ -19,6 +19,7 @@ import { LanguageService } from '../../services/i18n/language.service';
 import { TranslationService } from '../../services/i18n/translation.service';
 import { SeoService, summary } from '../../services/seo/seo.service';
 import { productPath } from '../../shared/product-path';
+import { productName } from '../../shared/product-name';
 import { categoryLink } from '../../shared/category-path';
 import { Bootstrap } from '../../services/bootstrap/bootstrap';
 import { NotFoundComponent } from '../not-found/not-found.component';
@@ -81,9 +82,12 @@ export class ProductDetailComponent extends BasePageComponent implements OnInit 
     return [...images.slice(0, 3), ...tiles, ...images.slice(3)];
   });
 
+  /** The title shown and announced on this page: Dutch on /nl when we have it */
+  name = computed(() => productName(this.product(), this.language));
+
   imageAlt = computed(() => {
     const painter = (this.product().metadata as unknown as Record<string, string | undefined> | undefined)?.['Painter'];
-    return [this.product().name, painter].filter(Boolean).join(' – ');
+    return [this.name(), painter].filter(Boolean).join(' – ');
   });
 
   /** The artist's own page, e.g. /kunstenaars/winslow-homer */
@@ -217,14 +221,15 @@ export class ProductDetailComponent extends BasePageComponent implements OnInit 
     const painter = facts['Painter'];
     const path = `/products/${productPath(product)}`;
     const url = this.seo.absoluteUrl(this.i18n.language, path);
+    const name = productName(product, this.i18n.language);
     const firstParagraph = this.storyParagraphs()[0] ?? '';
-    const description = firstParagraph ? summary(firstParagraph) : this.i18n.t('seo.product.description', { name: product.name });
+    const description = firstParagraph ? summary(firstParagraph) : this.i18n.t('seo.product.description', { name });
     const images = (product.images ?? []).map((image) => image.large);
     // The panel's price arrives later; until then (and for crawlers) offer the cheapest option
     const offerPrice = price || product.cheapestPrice;
 
     this.seo.setPage({
-      title: `${product.name}${painter ? ` – ${painter}` : ''} | ${this.i18n.t('seo.product.kind')}`,
+      title: `${name}${painter ? ` – ${painter}` : ''} | ${this.i18n.t('seo.product.kind')}`,
       description,
       path,
       image: images[0],
@@ -233,7 +238,7 @@ export class ProductDetailComponent extends BasePageComponent implements OnInit 
       structuredData: [
         {
           '@type': 'Product',
-          name: product.name,
+          name,
           description,
           image: images,
           sku: String(product.id),
@@ -246,7 +251,7 @@ export class ProductDetailComponent extends BasePageComponent implements OnInit 
         },
         {
           '@type': 'VisualArtwork',
-          name: product.name,
+          name,
           ...(painter ? { creator: { '@type': 'Person', name: painter } } : {}),
           ...(facts['Date'] ? { dateCreated: facts['Date'] } : {}),
           ...(facts['Medium'] ? { artMedium: facts['Medium'] } : {}),
@@ -262,7 +267,7 @@ export class ProductDetailComponent extends BasePageComponent implements OnInit 
             ...(product.categoryName
               ? [{ '@type': 'ListItem', position: 2, name: this.i18n.t('name.' + product.categoryName), item: this.seo.absoluteUrl(this.i18n.language, categoryLink(this.i18n.language, product.categoryName)) }]
               : []),
-            { '@type': 'ListItem', position: product.categoryName ? 3 : 2, name: product.name, item: url },
+            { '@type': 'ListItem', position: product.categoryName ? 3 : 2, name, item: url },
           ],
         },
       ],

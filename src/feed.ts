@@ -1,5 +1,6 @@
 import { environment } from './environments/environment';
 import { productPath } from './app/shared/product-path';
+import { productName } from './app/shared/product-name';
 import type { ProductDto, ProductSimpleDto } from './app/models/product';
 import type { ShippingInfo } from './app/services/bootstrap/bootstrap';
 import en from './app/i18n/en.json';
@@ -77,8 +78,7 @@ export function productFeedXml(language: FeedLanguage): string | undefined {
   const items = products.map(({ price, details: product }) => {
     const facts = (product.metadata ?? {}) as unknown as Record<string, string | undefined>;
     const painter = facts['Painter'];
-    // Dutch searchers look for 'De Nachtwacht', not 'The Night Watch'
-    const name = (language === 'nl' && facts['Name_nl']) || product.name;
+    const name = productName(product, language);
     // The page's own wording: the story (Dutch on /nl when written), otherwise the short description
     const story = (language === 'nl' && facts['Story_nl']) || facts['Story'] || product.description || '';
     const description = plainText(story) || t('seo', 'product.description').replace('{{name}}', product.name);
