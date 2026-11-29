@@ -14,13 +14,14 @@ export const CATEGORY_SLUGS: Record<string, Record<string, string>> = {
   'Still Life': { nl: 'stilleven', en: 'still-life' },
   'Cityscapes & Architecture': { nl: 'stadsgezichten-architectuur', en: 'cityscapes-architecture' },
   Seascapes: { nl: 'zeegezichten', en: 'seascapes' },
-  Portraits: { nl: 'portretten', en: 'portraits' },
+  'Portraits & Figures': { nl: 'portretten', en: 'portraits' },
   'Abstract Art': { nl: 'abstracte-kunst', en: 'abstract-art' },
   'Famous Painters': { nl: 'beroemde-schilders', en: 'famous-painters' },
   'Renaissance Masters': { nl: 'renaissancemeesters', en: 'renaissance-masters' },
   'Dutch Masters': { nl: 'hollandse-meesters', en: 'dutch-masters' },
   'Modern Masters': { nl: 'moderne-meesters', en: 'modern-masters' },
   'Romantic & Realist Masters': { nl: 'romantiek-realisme-meesters', en: 'romantic-realist-masters' },
+  'Japanese Masters': { nl: 'japanse-meesters', en: 'japanese-masters' },
 };
 
 /** '/categorie/landschap' for a category with a page of its own, else undefined */
