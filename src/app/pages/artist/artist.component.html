@@ -48,7 +48,7 @@
     </div>
   </section>
 
-  <div class="subnav" [class.is-stuck]="stuck()" [class.is-covered]="stuck() && bandShown()" [attr.inert]="stuck() && bandShown() ? '' : null">
+  <div class="subnav" [class.is-stuck]="stuck()">
     <div class="wrap">
       <a class="subnav__id" routerLink="." fragment="top" [attr.aria-hidden]="!stuck()" [attr.tabindex]="stuck() ? null : -1">
         @if (portrait()) {<img [src]="portrait()" alt="" width="40" height="40" />}
@@ -62,9 +62,13 @@
         @if (museums().length) {<a routerLink="." fragment="museums" [class.on]="active() === 'museums'">{{ 'artist.nav.museums' | t }}</a>}
         <a routerLink="." fragment="faq" [class.on]="active() === 'faq'">{{ 'artist.nav.faq' | t }}</a>
       </nav>
-      @if (hasPrice()) {
-      <div class="subnav__buy"><span>{{ count() }} prints<i></i>{{ 'artist.from' | t }} <b>{{ money(fromPrice()) }}</b></span><a routerLink="." fragment="works">{{ 'artist.pick' | t }} <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-      }
+      <div class="subnav__buy">
+        @if (hasPrice()) {<span>{{ count() }} prints<i></i>{{ 'artist.from' | t }} <b>{{ money(fromPrice()) }}</b></span>}
+        <button type="button" (click)="scrollToWorks()" [attr.aria-label]="'artist.seeAllBy' | t: { count: count(), name: a.name }">
+          <span class="long">{{ 'artist.seeAllBy' | t: { count: count(), name: a.name } }}</span><span class="short">{{ 'artist.seeAllShort' | t: { count: count() } }}</span>
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
     </div>
     <span class="subnav__progress" [style.transform]="'scaleX(' + progress() + ')'"></span>
   </div>
@@ -294,18 +298,5 @@
   @if (hasPrice()) {
   <div class="buybar"><div><small>{{ count() }} prints</small><b>{{ 'artist.from' | t }} {{ money(fromPrice()) }}</b></div><a routerLink="." fragment="works">{{ 'artist.pick' | t }}</a></div>
   }
-
-  <app-artist-band
-    [shown]="bandShown()"
-    [portrait]="portrait()"
-    [thumb]="heroThumb()"
-    [first]="nameParts().first"
-    [last]="nameParts().last"
-    [name]="a.name"
-    [count]="count()"
-    [price]="hasPrice() ? money(fromPrice()) : ''"
-    [progress]="progress()"
-    (go)="scrollToWorks()"
-  />
 </div>
 }

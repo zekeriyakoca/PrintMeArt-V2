@@ -67,9 +67,11 @@ button.btn{cursor:pointer;font:inherit}
 .subnav__buy{display:flex;align-items:center;gap:1.2rem;font-size:.86rem;color:#94a3b8;white-space:nowrap;flex:none}
 .subnav__buy i{display:inline-block;width:3px;height:3px;border-radius:50%;background:#475569;margin:0 .6rem;vertical-align:middle}
 .subnav__buy b{color:#fff;font-weight:600}
-.subnav__buy a{display:inline-flex;align-items:center;gap:.5rem;background:#fff;color:var(--ink);padding:.7rem 1.3rem;border-radius:999px;font-weight:600;box-shadow:0 10px 24px -12px rgba(219,39,119,.6);transition:background .2s,color .2s,transform .2s}
-.subnav__buy a:hover{background:var(--pink);color:#fff;transform:translateY(-1px)}
-.subnav__buy a svg{transition:transform .2s}.subnav__buy a:hover svg{transform:translateX(3px)}
+.subnav__buy button{display:inline-flex;align-items:center;gap:.5rem;background:#fff;color:var(--ink);padding:.7rem 1.3rem;border-radius:999px;font-weight:600;box-shadow:0 10px 24px -12px rgba(219,39,119,.6);transition:background .2s,color .2s,transform .2s}
+.subnav__buy button:hover{background:var(--pink);color:#fff;transform:translateY(-1px)}
+.subnav__buy button svg{transition:transform .2s}.subnav__buy button:hover svg{transform:translateY(2px)}
+.subnav__buy .short{display:none}
+@media(max-width:1279px){.subnav__buy>span{display:none}}
 .subnav__progress{position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,var(--accent-soft),var(--pink));transform-origin:left;transform:scaleX(0)}
 /* generic section */
 section{scroll-margin-top:110px}
@@ -193,10 +195,10 @@ td.num{white-space:nowrap;color:var(--price)}
  .plate--flip .plate__art{order:0}
  .plates{gap:4.5rem}.sec{padding:4.5rem 0}
  .sec__head{flex-direction:column;align-items:flex-start;margin-bottom:2.2rem}
- .subnav__buy{display:none}
+ .subnav__buy .long{display:none}.subnav__buy .short{display:inline}
 }
 @media(max-width:640px){
- .subnav .wrap{height:64px;gap:.8rem}.subnav__id img{width:32px;height:32px}.subnav__id span{display:none}.subnav nav a{padding:.5rem .8rem;font-size:.82rem}
+ .subnav .wrap{height:64px;gap:.8rem}.subnav__buy button{padding:.55rem .9rem;font-size:.8rem;gap:.35rem}.subnav__id img{width:32px;height:32px}.subnav__id span{display:none}.subnav nav a{padding:.5rem .8rem;font-size:.82rem}
  .works-grid{columns:2;column-gap:1rem}.work{margin-bottom:1.5rem}
  .hero h1 .n{font-size:3.5rem}.hero__lead{font-size:1.02rem}
  .hero__cta .btn{width:100%}.hero__stats{gap:1.4rem;justify-content:space-between}.hero__stats b{font-size:1.5rem}.hero__stats span{font-size:.62rem;letter-spacing:.1em}
@@ -212,8 +214,3 @@ td.num{white-space:nowrap;color:var(--price)}
  .buybar a{background:var(--ink);color:#fff;border-radius:999px;padding:.75rem 1.3rem;font-size:.9rem;font-weight:500}
  .artist-page{padding-bottom:64px}
 }
-
-/* The stuck subnav fades out under the top band (artist-band) while that shows */
-.subnav{transition:box-shadow .3s,opacity .25s}
-.subnav.is-covered{opacity:0}
-@media (prefers-reduced-motion: reduce){.subnav{transition:none}}

@@ -15,7 +15,6 @@ import { environment } from '../../../environments/environment';
 import { BasePageComponent } from '../basePageComponent';
 import { INTRO_IMAGES } from '../../shared/intro-images';
 import { NotFoundComponent } from '../not-found/not-found.component';
-import { ArtistBandComponent } from './artist-band/artist-band.component';
 
 /** The technique groups the catalogue can be filtered on, recognised in the museum's medium text */
 const TECHNIQUES: { key: string; pattern: RegExp }[] = [
@@ -40,14 +39,11 @@ export interface Work {
   image: string;
 }
 
-/** How far the page scrolls before the top band comes in */
-const BAND_AFTER = 180;
-
 const SECTIONS = ['facts', 'featured', 'biography', 'works', 'museums', 'faq'];
 
 @Component({
   selector: 'app-artist',
-  imports: [TranslatePipe, RouterLink, DecimalPipe, NotFoundComponent, ArtistBandComponent],
+  imports: [TranslatePipe, RouterLink, DecimalPipe, NotFoundComponent],
   templateUrl: './artist.component.html',
   styleUrl: './artist.component.scss',
 })
@@ -69,8 +65,6 @@ export class ArtistComponent extends BasePageComponent implements OnInit {
   stuck = signal(false);
   active = signal('');
   progress = signal(0);
-  /** The top band: in after a little scroll, out again once the works grid is on screen */
-  bandShown = signal(false);
   private readonly document = inject(DOCUMENT);
 
   readonly indexPath = artistPath(this.language);
@@ -109,9 +103,6 @@ export class ArtistComponent extends BasePageComponent implements OnInit {
     const id = this.artist()?.facts['HeroProductId'];
     return this.works().find((w) => String(w.product.id) === id) ?? this.works()[0];
   });
-
-  /** The lead artwork's thumbnail, for the top band when there is no portrait (an artist without works has none) */
-  heroThumb = computed(() => this.hero()?.image as string | undefined);
 
   featured = computed(() => {
     const picks = (this.artist()?.facts['FeaturedProductIds'] ?? '').split(',').map((id) => id.trim());
@@ -252,11 +243,9 @@ export class ArtistComponent extends BasePageComponent implements OnInit {
     }
     const root = this.document.documentElement;
     this.progress.set(Math.min(1, root.scrollTop / Math.max(1, root.scrollHeight - root.clientHeight)));
-    const grid = this.document.querySelector<HTMLElement>('.artist-page .works-grid');
-    this.bandShown.set(root.scrollTop > BAND_AFTER && !!grid && grid.getBoundingClientRect().top > root.clientHeight * 0.85);
   }
 
-  /** The band's way to the works: the catalogue heading lands just under the bar that stays (the subnav) */
+  /** The subnav's way to the works: the catalogue heading lands just under the stuck subnav */
   scrollToWorks() {
     const head = this.document.querySelector<HTMLElement>('#works .sec__head');
     const view = this.document.defaultView;

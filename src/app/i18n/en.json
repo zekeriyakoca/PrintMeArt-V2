@@ -1258,10 +1258,8 @@
     },
     "from": "from",
     "pick": "Choose a work",
-    "band": {
-      "cta": "See all {{count}} works by {{name}}",
-      "ctaShort": "See all {{count}} works"
-    },
+    "seeAllBy": "See all {{count}} works by {{name}}",
+    "seeAllShort": "All {{count}} works",
     "inFacts": "in facts",
     "born": "Born",
     "died": "Died",

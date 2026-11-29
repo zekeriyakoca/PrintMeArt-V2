@@ -1397,10 +1397,8 @@
     },
     "from": "vanaf",
     "pick": "Kies een werk",
-    "band": {
-      "cta": "Bekijk alle {{count}} werken van {{name}}",
-      "ctaShort": "Bekijk alle {{count}} werken"
-    },
+    "seeAllBy": "Bekijk alle {{count}} werken van {{name}}",
+    "seeAllShort": "Alle {{count}} werken",
     "inFacts": "in feiten",
     "born": "Geboren",
     "died": "Overleden",
