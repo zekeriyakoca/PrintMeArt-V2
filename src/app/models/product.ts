@@ -60,6 +60,8 @@ export class ProductMetadata {
   Dimensions: string = '';
   Story?: string;
   Story_nl?: string;
+  /** The Dutch title, used by the Dutch product feed */
+  Name_nl?: string;
   CreditLine?: string;
   ObjectNumber?: string;
 }

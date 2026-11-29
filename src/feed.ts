@@ -77,6 +77,8 @@ export function productFeedXml(language: FeedLanguage): string | undefined {
   const items = products.map(({ price, details: product }) => {
     const facts = (product.metadata ?? {}) as unknown as Record<string, string | undefined>;
     const painter = facts['Painter'];
+    // Dutch searchers look for 'De Nachtwacht', not 'The Night Watch'
+    const name = (language === 'nl' && facts['Name_nl']) || product.name;
     // The page's own wording: the story (Dutch on /nl when written), otherwise the short description
     const story = (language === 'nl' && facts['Story_nl']) || facts['Story'] || product.description || '';
     const description = plainText(story) || t('seo', 'product.description').replace('{{name}}', product.name);
@@ -86,7 +88,7 @@ export function productFeedXml(language: FeedLanguage): string | undefined {
 
     const fields: [string, string | number][] = [
       ['g:id', product.id],
-      ['g:title', `${cut([product.name, painter].filter(Boolean).join(' – '), MAX_TITLE - TITLE_SUFFIX[language].length)}${TITLE_SUFFIX[language]}`],
+      ['g:title', `${cut([name, painter].filter(Boolean).join(' – '), MAX_TITLE - TITLE_SUFFIX[language].length)}${TITLE_SUFFIX[language]}`],
       ['g:description', cut(description, MAX_DESCRIPTION)],
       ['g:link', `${site}/products/${productPath(product)}`],
       // Only the artwork itself: the other images are framed room mock-ups, and frames are not sold
