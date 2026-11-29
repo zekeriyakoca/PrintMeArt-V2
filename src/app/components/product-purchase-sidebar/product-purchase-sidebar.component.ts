@@ -139,11 +139,9 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
     { allowSignalWrites: true },
   );
 
-  private readonly actionButtons = viewChild<ElementRef<HTMLElement>>('actionButtons');
   private readonly priceBlock = viewChild<ElementRef<HTMLElement>>('priceBlock');
   showStickyBar = signal(false);
-  /** Custom design: the bottom dock with the buttons takes over while it is up, so the two never show at once */
-  stickyBarShown = computed(() => this.showStickyBar() && !this.showActionDock() && !this.showPreview());
+  stickyBarShown = computed(() => this.showStickyBar() && !this.showPreview());
   /** The uploaded image on the custom design page, else the product's own */
   stickyThumb = computed(() => this.customImageUrl() || this.product().images?.[0]?.thumb || null);
   /** How far down the page we are, for the sticky bar's progress line */
@@ -163,18 +161,6 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
     const top = this.host.nativeElement.getBoundingClientRect().top + window.scrollY - 96;
     window.scrollTo({ top, behavior: 'smooth' });
   }
-  /** The action buttons are still below the screen */
-  private actionsBelow = signal(false);
-  /** Custom design: once an image is uploaded and every option is chosen, the buttons wait at the bottom of the screen until the customer scrolls to them */
-  showActionDock = computed(
-    () =>
-      !!this.customImageUrl() &&
-      this.hasAllOptionsSelected() &&
-      this.calculatedPrice() > 0 &&
-      this.actionsBelow() &&
-      !this.showPreview(),
-  );
-
   constructor(
     private apiService: ApiService,
     private cartService: CartService,
@@ -184,17 +170,6 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
     super();
     const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
-      const buttons = this.actionButtons()?.nativeElement;
-      if (buttons) {
-        // A hidden copy of the sidebar (the other breakpoint's) measures zero and never counts as below.
-        // The 200 px below the screen let the dock slide away before the real buttons come into view.
-        const dockObserver = new IntersectionObserver(
-          ([entry]) => this.actionsBelow.set(!entry.isIntersecting && entry.boundingClientRect.top > 0),
-          { rootMargin: '0px 0px 200px 0px' },
-        );
-        dockObserver.observe(buttons);
-        destroyRef.onDestroy(() => dockObserver.disconnect());
-      }
       const price = this.priceBlock()?.nativeElement;
       if (!this.stickyBar() || !price) return;
       // Shown as soon as the price has gone up under the site header (80 px); a hidden copy of the sidebar measures zero and never shows it
