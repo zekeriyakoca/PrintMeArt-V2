@@ -21,7 +21,7 @@
 
         <!-- Purchase Sidebar (below lg, after preview) -->
         <div class="lg:hidden mt-8">
-          <app-product-purchase-sidebar [(isMatIncluded)]="isMatIncluded" [product]="customProduct()" [stickyBar]="true"
+          <app-product-purchase-sidebar [(isMatIncluded)]="isMatIncluded" [product]="customProduct()" [stickyBar]="true" [stickyAnchor]="designPreview"
             [customImageMetadata]="imageMetadata()"
             [customImageUrl]="uploadedImageUrl()"
             [openPreviewTrigger]="previewOpenTrigger()"

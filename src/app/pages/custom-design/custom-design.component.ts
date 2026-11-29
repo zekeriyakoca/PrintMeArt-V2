@@ -100,7 +100,18 @@ export class CustomDesignComponent
   /** After Preview & Design closes, brings the customer's own image back into view */
   focusDesign(): void {
     // Wait a frame: the closing editor gives the page its scrolling back first
-    requestAnimationFrame(() => this.designPreview()?.nativeElement.scrollIntoView({ behavior: 'smooth', block: 'center' }));
+    requestAnimationFrame(() => {
+      const design = this.designPreview()?.nativeElement;
+      if (!design) return;
+      // Phones and tablets: the sticky bar comes in at the design, so the design goes just under it, never beneath it
+      if (window.innerWidth < 1024) {
+        // Two sidebars each carry one; the hidden copy's measures 0
+        const bar = Math.max(0, ...[...document.querySelectorAll('.sticky-buy')].map((el) => el.getBoundingClientRect().height)) || 80;
+        window.scrollTo({ top: design.getBoundingClientRect().top + window.scrollY - bar - 12, behavior: 'smooth' });
+        return;
+      }
+      design.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
   }
 
   onUploadError(message: string): void {
