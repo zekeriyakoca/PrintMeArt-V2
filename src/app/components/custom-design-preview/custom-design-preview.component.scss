@@ -13,3 +13,197 @@
     transform: scale(1);
   }
 }
+
+// The print as it will be made, with a quiet label and a progress line over it
+.design-shot {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.5rem;
+}
+
+.design-shot__image {
+  display: block;
+  transition: opacity 0.4s ease;
+}
+
+// A thin line of light along the bottom edge while the next render is made; a quick render never shows it
+.design-shot__progress {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  overflow: hidden;
+  background: rgba(15, 23, 42, 0.08);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, #384f8c 35%, #db2877 65%, transparent);
+    transform: translateX(-100%);
+  }
+}
+
+.design-shot--rendering {
+  .design-shot__image {
+    opacity: 0.86;
+    transition-delay: 0.2s;
+  }
+
+  .design-shot__progress {
+    opacity: 1;
+    transition-delay: 0.2s;
+
+    &::before {
+      animation: designShotSweep 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+  }
+}
+
+// Frosted glass in a corner of the image: reads on a black, an oak and a white frame alike
+.design-shot__badge {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  max-width: calc(100% - 1.5rem);
+  padding: 0.3rem 0.35rem 0.3rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow:
+    0 10px 28px -14px rgba(15, 23, 42, 0.45),
+    0 0 0 1px rgba(15, 23, 42, 0.04);
+  color: #334155;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  white-space: nowrap;
+  animation: designShotBadgeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.design-shot__dot {
+  width: 5px;
+  height: 5px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #db2877;
+  box-shadow: 0 0 0 3px rgba(219, 40, 119, 0.14);
+}
+
+.design-shot__sep {
+  color: #94a3b8;
+}
+
+.design-shot__edit {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  background: #0f172a;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+
+  // A finger gets the usual 44 px, the pill stays small
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -0.5rem;
+  }
+
+  &:hover,
+  &:active {
+    background: #db2877;
+    color: #fff;
+  }
+
+  &:active {
+    transform: scale(0.96);
+  }
+
+  &:focus-visible {
+    outline: 2px solid rgba(56, 79, 140, 0.45);
+    outline-offset: 2px;
+  }
+}
+
+// Phones: the pencil alone
+.design-shot__edit-text {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .design-shot__badge {
+    left: 1rem;
+    bottom: 1rem;
+    padding: 0.5rem 0.85rem;
+    font-size: 0.75rem;
+  }
+
+  .design-shot__edit {
+    width: auto;
+    height: auto;
+    border-radius: 2px;
+    background: none;
+    color: #0f172a;
+
+    &:hover,
+    &:active {
+      background: none;
+      color: #db2877;
+    }
+  }
+
+  .design-shot__edit-text {
+    display: inline;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+    padding-bottom: 2px;
+  }
+
+  .design-shot__edit-icon {
+    display: none;
+  }
+}
+
+@keyframes designShotSweep {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes designShotBadgeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .design-shot__badge {
+    animation: none;
+  }
+
+  .design-shot__image,
+  .design-shot__progress {
+    transition: none;
+  }
+
+  // No sweep: the line stays, evenly lit
+  .design-shot--rendering .design-shot__progress::before {
+    animation: none;
+    transform: none;
+    opacity: 0.6;
+  }
+}

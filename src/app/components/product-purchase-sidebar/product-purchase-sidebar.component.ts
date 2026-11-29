@@ -28,11 +28,10 @@ import { EffectiveImagePixelsResolver } from '../../utils/effective-image-pixels
 import { TooltipComponent } from '../shared/tooltip/tooltip.component';
 import { EnhancementOptionsComponent } from '../enhancement-options/enhancement-options.component';
 import { SavedDesignChangedDialogComponent } from '../saved-design-changed-dialog/saved-design-changed-dialog.component';
-import { UnsavedDesignDialogComponent } from '../unsaved-design-dialog/unsaved-design-dialog.component';
 
 @Component({
   selector: 'app-product-purchase-sidebar',
-  imports: [TranslatePipe, CommonModule, RouterLink, LinkPipe, FrameOptionsComponent, IconComponent, MatOptionsComponent, PaperOptionsComponent, SizeOptionsComponent, PpiBarComponent, ProductPreviewComponent, EnhancementOptionsComponent, TooltipComponent, SavedDesignChangedDialogComponent, UnsavedDesignDialogComponent],
+  imports: [TranslatePipe, CommonModule, RouterLink, LinkPipe, FrameOptionsComponent, IconComponent, MatOptionsComponent, PaperOptionsComponent, SizeOptionsComponent, PpiBarComponent, ProductPreviewComponent, EnhancementOptionsComponent, TooltipComponent, SavedDesignChangedDialogComponent],
   templateUrl: './product-purchase-sidebar.component.html',
   styleUrl: './product-purchase-sidebar.component.scss',
 })
@@ -56,6 +55,10 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
   onSelectedFrameChanged = output<string>();
   /** The saved design's snapshot, or null once it no longer matches the options chosen (size, frame, mat, border, artwork) */
   designSaved = output<string | null>();
+  /** The print as it will be made, while no design is saved: a local image of the editor's own render, or null for none */
+  designRendered = output<string | null>();
+  /** That image is being made */
+  designRendering = output<boolean>();
   /** Preview & Design closed */
   previewClosed = output<void>();
   /** The price of the options chosen now, for the page's search engine description */
@@ -289,6 +292,90 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
     this.preview()?.forgetSaved();
     this.designSaved.emit(null);
   }
+
+  /** The render the page shows now, with the design it was made for */
+  private autoRender: { key: string; url: string } | null = null;
+  private autoRenderTimer: ReturnType<typeof setTimeout> | null = null;
+  /** Counts the renders asked for, so a slow earlier one never replaces a newer one */
+  private autoRenderRun = 0;
+  private autoRendering = false;
+  /** The design whose render failed, so the bare photo shows without waiting on it */
+  private autoRenderFailedKey: string | null = null;
+  /** Long enough to take a run of quick option changes as one */
+  private readonly AUTO_RENDER_DELAY_MS = 250;
+
+  /**
+   * An upload without a saved design: the page shows the print as the editor would make it now (frame, mat, the
+   * opening crop), not the bare photo. Rendered again when the size, frame, mat, border or photo changes. The editor
+   * is left alone while it is open: what it shows then is saved or taken back on closing.
+   */
+  private readonly autoRenderEffect = effect(
+    () => {
+      const preview = this.preview();
+      const wanted = !!this.customImageUrl() && !this.savedDesignUrl();
+      const editing = this.showPreview();
+      // The photo's pixel size turns the print, so it counts as well
+      const metadata = this.imageMetadata();
+      const key = JSON.stringify([this.designKey(), metadata?.OriginalImageWidth, metadata?.OriginalImageHeight]);
+      untracked(() => {
+        // Whatever was under way is for an older design
+        if (this.autoRenderTimer) clearTimeout(this.autoRenderTimer);
+        this.autoRenderTimer = null;
+        const run = ++this.autoRenderRun;
+        if (!wanted) {
+          this.setAutoRender(null);
+          this.setAutoRendering(false);
+          return;
+        }
+        // Custom Design renders two sidebars (phone / desktop); only the visible one draws for the page
+        if (this.host.nativeElement.getClientRects().length === 0) return;
+        const done = this.autoRender?.key === key;
+        // While the bare photo is on the page, it shows as loading: the framed print is on its way
+        this.setAutoRendering(!!preview && !done && this.autoRenderFailedKey !== key);
+        if (!preview || editing || done) return;
+        this.autoRenderTimer = setTimeout(() => {
+          this.autoRenderTimer = null;
+          preview.renderCurrentDesign().then(
+            (url) => {
+              if (run !== this.autoRenderRun) return URL.revokeObjectURL(url);
+              this.setAutoRender({ key, url });
+              this.setAutoRendering(false);
+            },
+            () => {
+              // The page goes back to the photo itself, without the loading line
+              if (run !== this.autoRenderRun) return;
+              this.autoRenderFailedKey = key;
+              this.setAutoRender(null);
+              this.setAutoRendering(false);
+            },
+          );
+        }, this.AUTO_RENDER_DELAY_MS);
+      });
+    },
+    { allowSignalWrites: true },
+  );
+
+  private setAutoRender(render: { key: string; url: string } | null) {
+    const old = this.autoRender;
+    if (old === render) return;
+    this.autoRender = render;
+    this.designRendered.emit(render?.url ?? null);
+    // After the page has the new one: an image already on screen stays until the next has loaded
+    if (old) URL.revokeObjectURL(old.url);
+  }
+
+  private setAutoRendering(rendering: boolean) {
+    if (rendering === this.autoRendering) return;
+    this.autoRendering = rendering;
+    this.designRendering.emit(rendering);
+  }
+
+  private readonly releaseAutoRender = inject(DestroyRef).onDestroy(() => {
+    if (this.autoRenderTimer) clearTimeout(this.autoRenderTimer);
+    this.autoRenderRun++;
+    if (this.autoRender) URL.revokeObjectURL(this.autoRender.url);
+  });
+
   /** White border chosen in Preview & Design */
   whiteBorder = signal<WhiteBorder>(NO_WHITE_BORDER);
   selectedFrameName = signal<string | null>(null);
@@ -389,33 +476,6 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
     });
   }
 
-  /** Share of the photo that falls off the chosen size, best orientation; null when the photo's size is unknown */
-  private cropShare = computed(() => {
-    const { widthPx, heightPx } = EffectiveImagePixelsResolver.resolve(this.imageMetadata());
-    const size = this.selectedSize();
-    if (!size || !(widthPx > 0) || !(heightPx > 0) || !(size.val1 > 0) || !(size.val2 > 0)) return null;
-    const photo = Math.max(widthPx, heightPx) / Math.min(widthPx, heightPx);
-    const print = Math.max(size.val1, size.val2) / Math.min(size.val1, size.val2);
-    return 1 - Math.min(photo, print) / Math.max(photo, print);
-  });
-  /** Up to this share falling off, an unsaved design goes to the cart without asking */
-  private readonly SMALL_CROP = 0.05;
-  /** Unsaved custom design that would lose a noticeable part: ask before it goes to the cart */
-  showUnsavedDesign = signal(false);
-  /** The design the customer left to us, so the same one is not asked about again */
-  private leftToUsKey: string | null = null;
-
-  leaveDesignToUs() {
-    this.showUnsavedDesign.set(false);
-    this.leftToUsKey = this.designKey();
-    this.addToCart();
-  }
-
-  reviewUnsavedDesign() {
-    this.showUnsavedDesign.set(false);
-    this.onPreviewClick();
-  }
-
   addToCart() {
     if (!this.hasAllOptionsSelected()) {
       // Check if it's specifically missing the custom image
@@ -431,14 +491,6 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
     if (isFrameOutOfStock(this.selectedFrameName())) {
       this.toastService.error('frames.outOfStock');
       return;
-    }
-
-    if (this.customImageUrl() && !this.savedDesignUrl() && this.leftToUsKey !== this.designKey()) {
-      const crop = this.cropShare();
-      if (crop === null || crop > this.SMALL_CROP) {
-        this.showUnsavedDesign.set(true);
-        return;
-      }
     }
 
     // An upload added without a saved design: the design is rendered as Preview & Design shows it,

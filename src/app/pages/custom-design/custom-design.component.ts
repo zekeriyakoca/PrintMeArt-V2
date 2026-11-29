@@ -38,6 +38,9 @@ export class CustomDesignComponent
   imageUrl = signal<string | null>(null);
   uploadedImageUrl = signal<string | null>(null);
   savedDesignImageUrl = signal<string | null>(null);
+  /** Without a saved design: the print as it will be made, rendered in the browser by the visible sidebar */
+  autoDesignImageUrl = signal<string | null>(null);
+  designRendering = signal(false);
   previewOpenTrigger = signal(0);
   customProduct = signal<ProductDto>({} as ProductDto);
   imageMetadata = signal<ProductMetadata | null>(null);
@@ -56,6 +59,9 @@ export class CustomDesignComponent
       : null;
   });
 
+  /** The page shows the automatic render, not a design the customer saved */
+  showsAutoDesign = computed(() => !this.savedDesignImageUrl() && !!this.autoDesignImageUrl());
+
   ngOnInit(): void {
     this.apiService
       .getProductById(CUSTOM_PRINT_PRODUCT_ID.toString())
@@ -68,12 +74,19 @@ export class CustomDesignComponent
     this.imageUrl.set(url);
     this.uploadedImageUrl.set(null);
     this.savedDesignImageUrl.set(null);
+    // The render of the photo before goes at once; the sidebar lets go of it a moment later
+    this.autoDesignImageUrl.set(null);
     this.imageMetadata.set(null);
     if (url) this.setMetadataFromImage(url);
   }
 
   onImageUploaded(url: string): void {
     this.uploadedImageUrl.set(url);
+    this.openPreview();
+  }
+
+  /** Opens Preview & Design in the visible sidebar */
+  openPreview(): void {
     this.previewOpenTrigger.update((v) => v + 1);
   }
 

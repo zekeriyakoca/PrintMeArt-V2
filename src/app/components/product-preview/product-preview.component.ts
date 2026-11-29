@@ -342,6 +342,11 @@ export class ProductPreviewComponent {
     return designToFile(composeDesign(DESIGN_WIDTH_PX, { image, frame, width: print.width, height: print.height, matIncluded: print.mat }, layout));
   }
 
+  /** The design as it shows now, as a local image for the page: nothing is uploaded, and the caller revokes the URL */
+  async renderCurrentDesign(): Promise<string> {
+    return URL.createObjectURL(await this.renderDesign());
+  }
+
   /**
    * Renders and uploads the design as Preview & Design shows it, without opening or closing it:
    * for a cart line added without a saved design, so print prep still sees the crop the customer saw

@@ -581,11 +581,10 @@
     "zoom": "Zoom",
     "printDetails": "Printdetails",
     "selections": "Jouw keuzes",
-    "unsavedDesign": {
-      "title": "Je ontwerp is nog niet opgeslagen",
-      "text": "Onze ontwerpers passen je foto voor je op dit formaat aan. Wil je zelf bepalen wat er wegvalt? Bekijk het dan voordat je het in je winkelmand legt.",
-      "leave": "Laat het aan ons over",
-      "review": "Zelf bekijken"
+    "autoCentred": {
+      "label": "Gecentreerd, niets bijgesneden",
+      "edit": "Bewerken",
+      "editLabel": "Je ontwerp bewerken"
     },
     "savedChanged": {
       "title": "Opgeslagen ontwerp wijzigen?",

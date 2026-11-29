@@ -1,5 +1,19 @@
 @if (imageUrl()) {
   <div class="w-full max-w-xl mx-auto mt-6">
-    <img [src]="imageUrl()!" class="w-full h-auto object-contain rounded-lg" [alt]="'upload.imageAlt' | t" />
+    <div class="design-shot" [class.design-shot--rendering]="rendering()" [attr.aria-busy]="rendering()">
+      <img [src]="imageUrl()!" class="design-shot__image w-full h-auto object-contain rounded-lg" [alt]="'upload.imageAlt' | t" />
+      <span class="design-shot__progress" aria-hidden="true"></span>
+      @if (automatic()) {
+        <div class="design-shot__badge">
+          <span class="design-shot__dot" aria-hidden="true"></span>
+          <span>{{ 'design.autoCentred.label' | t }}</span>
+          <span class="design-shot__sep" aria-hidden="true">·</span>
+          <button type="button" class="design-shot__edit" (click)="edit.emit()" [attr.aria-label]="'design.autoCentred.editLabel' | t">
+            <span class="design-shot__edit-text">{{ 'design.autoCentred.edit' | t }}</span>
+            <svg class="design-shot__edit-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+          </button>
+        </div>
+      }
+    </div>
   </div>
 }
