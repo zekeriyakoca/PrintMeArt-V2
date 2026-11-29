@@ -48,7 +48,7 @@
     </div>
   </section>
 
-  <div class="subnav" [class.is-stuck]="stuck()" [class.is-covered]="stuck() && bandShown()" [attr.inert]="stuck() && bandShown() ? '' : null">
+  <div class="subnav" [class.is-stuck]="stuck()">
     <div class="wrap">
       <a class="subnav__id" routerLink="." fragment="top" [attr.aria-hidden]="!stuck()" [attr.tabindex]="stuck() ? null : -1">
         @if (portrait()) {<img [src]="portrait()" alt="" width="40" height="40" />}
@@ -294,18 +294,5 @@
   @if (hasPrice()) {
   <div class="buybar"><div><small>{{ count() }} prints</small><b>{{ 'artist.from' | t }} {{ money(fromPrice()) }}</b></div><a routerLink="." fragment="works">{{ 'artist.pick' | t }}</a></div>
   }
-
-  <app-artist-band
-    [shown]="bandShown()"
-    [portrait]="portrait()"
-    [thumb]="heroThumb()"
-    [first]="nameParts().first"
-    [last]="nameParts().last"
-    [name]="a.name"
-    [count]="count()"
-    [price]="hasPrice() ? money(fromPrice()) : ''"
-    [progress]="progress()"
-    (go)="scrollToWorks()"
-  />
 </div>
 }
