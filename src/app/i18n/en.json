@@ -443,6 +443,12 @@
     "zoom": "Zoom",
     "printDetails": "Print details",
     "selections": "Your selections",
+    "unsavedDesign": {
+      "title": "Your design isn't saved yet",
+      "text": "Our designers will fit your photo to this size for you. Want to decide the crop yourself? Review it before adding to cart.",
+      "leave": "Leave it to us",
+      "review": "Review it myself"
+    },
     "savedChanged": {
       "title": "Change your saved design?",
       "text": "Your saved design was made for the size and frame you had. If you change them, the saved design goes and you design it again.",
