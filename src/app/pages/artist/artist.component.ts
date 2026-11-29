@@ -39,6 +39,9 @@ export interface Work {
   image: string;
 }
 
+/** How far the page scrolls before the top band comes in */
+const BAND_AFTER = 180;
+
 const SECTIONS = ['facts', 'featured', 'biography', 'works', 'museums', 'faq'];
 
 @Component({
@@ -65,6 +68,8 @@ export class ArtistComponent extends BasePageComponent implements OnInit {
   stuck = signal(false);
   active = signal('');
   progress = signal(0);
+  /** The top band: in after a little scroll, out again once the works grid is on screen */
+  bandShown = signal(false);
   private readonly document = inject(DOCUMENT);
 
   readonly indexPath = artistPath(this.language);
@@ -243,6 +248,18 @@ export class ArtistComponent extends BasePageComponent implements OnInit {
     }
     const root = this.document.documentElement;
     this.progress.set(Math.min(1, root.scrollTop / Math.max(1, root.scrollHeight - root.clientHeight)));
+    const grid = this.document.querySelector<HTMLElement>('.artist-page .works-grid');
+    this.bandShown.set(root.scrollTop > BAND_AFTER && !!grid && grid.getBoundingClientRect().top > root.clientHeight * 0.85);
+  }
+
+  /** The band's way to the works: the catalogue heading lands just under the bar that stays (the subnav) */
+  scrollToWorks() {
+    const head = this.document.querySelector<HTMLElement>('#works .sec__head');
+    const view = this.document.defaultView;
+    if (!head || !view) return;
+    const bar = this.document.querySelector<HTMLElement>('.artist-page .subnav')?.offsetHeight ?? 0;
+    const smooth = !view.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    view.scrollTo({ top: head.getBoundingClientRect().top + view.scrollY - bar - 24, behavior: smooth ? 'smooth' : 'auto' });
   }
 
   money(value: number): string {
