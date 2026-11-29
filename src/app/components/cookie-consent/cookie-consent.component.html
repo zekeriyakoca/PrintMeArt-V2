@@ -1,19 +1,19 @@
 @if (visible()) {
-  <!-- One slim line, so it does not hide the artwork and price on a phone -->
-  <div class="fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur border-t border-neutral-200 py-1.5 sm:py-2 px-3 sm:px-6 lg:px-8">
+  <!-- Compact, so it does not hide the artwork and price on a phone -->
+  <div class="fixed bottom-0 inset-x-0 z-50 bg-white border-t border-neutral-200 py-2.5 px-4 sm:px-6 lg:px-8">
     <div class="container mx-auto flex items-center justify-between gap-3">
-      <p class="min-w-0 truncate sm:whitespace-normal text-xs text-neutral-600 leading-snug">
+      <p class="min-w-0 text-sm text-neutral-600 leading-snug">
         <span class="sm:hidden">{{ 'cookies.messageShort' | t }} </span>
         <span class="hidden sm:inline">{{ 'cookies.message' | t }} </span>
         <a routerLink="/legal" fragment="privacy" class="underline hover:text-black">{{ 'cookies.learnMore' | t }}</a>
       </p>
       <div class="flex shrink-0 items-center gap-2">
         <button (click)="decide('denied')" type="button"
-          class="py-1.5 px-3 text-xs font-medium text-neutral-700 border border-neutral-200 rounded-full hover:bg-neutral-50 transition-colors">
+          class="py-2 px-4 text-sm font-medium text-neutral-700 border border-neutral-200 rounded-full hover:bg-neutral-50 transition-colors">
           {{ 'cookies.reject' | t }}
         </button>
         <button (click)="decide('granted')" type="button"
-          class="py-1.5 px-3 text-xs font-medium text-slate-50 bg-slate-900 hover:bg-slate-800 rounded-full transition-colors">
+          class="py-2 px-4 text-sm font-medium text-slate-50 bg-slate-900 hover:bg-slate-800 rounded-full transition-colors">
           {{ 'cookies.accept' | t }}
         </button>
       </div>
