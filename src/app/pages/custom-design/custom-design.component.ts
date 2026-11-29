@@ -93,48 +93,24 @@ export class CustomDesignComponent
   /** null: the saved design no longer matches the chosen size or options, so the page stops showing it */
   onSavedDesign(url: string | null): void {
     this.savedDesignImageUrl.set(url);
-    if (url) this.justSaved = true;
   }
-
-  /** The design was saved in the editor now closing: on phones the page goes on to the paper choice */
-  private justSaved = false;
 
   private readonly designPreview = viewChild<ElementRef<HTMLElement>>('designPreview');
 
   /** After Preview & Design closes, brings the customer's own image back into view */
   focusDesign(): void {
-    const saved = this.justSaved;
-    this.justSaved = false;
     // Wait a frame: the closing editor gives the page its scrolling back first
     requestAnimationFrame(() => {
-      // Phones and tablets (one column): after a save, the next step is the paper, at the top of the screen
-      const paper = saved && window.innerWidth < 1024 ? [...document.querySelectorAll('app-paper-options')].find((el) => el.getClientRects().length > 0) : null;
-      if (paper) {
-        // Just under the buy bar that pins itself to the top once the price has scrolled away
-        const toPaper = () => {
-          const bar = document.querySelector('.sticky-buy')?.getBoundingClientRect().height ?? 80;
-          window.scrollTo({ top: paper.getBoundingClientRect().top + window.scrollY - bar - 12, behavior: 'smooth' });
-        };
-        toPaper();
-        // The saved design's image loads in above with another height and pushes the paper down: follow it for a moment
-        const shot = this.designPreview()?.nativeElement;
-        if (shot) {
-          let height = shot.offsetHeight;
-          const follow = new ResizeObserver(() => {
-            if (shot.offsetHeight === height) return;
-            height = shot.offsetHeight;
-            toPaper();
-          });
-          follow.observe(shot);
-          // Stops after a moment, or as soon as the customer scrolls themselves
-          const stop = () => follow.disconnect();
-          setTimeout(stop, 3000);
-          window.addEventListener('touchstart', stop, { once: true, passive: true });
-          window.addEventListener('wheel', stop, { once: true, passive: true });
-        }
+      const design = this.designPreview()?.nativeElement;
+      if (!design) return;
+      // Phones and tablets: the sticky bar comes in at the design, so the design goes just under it, never beneath it
+      if (window.innerWidth < 1024) {
+        // Two sidebars each carry one; the hidden copy's measures 0
+        const bar = Math.max(0, ...[...document.querySelectorAll('.sticky-buy')].map((el) => el.getBoundingClientRect().height)) || 80;
+        window.scrollTo({ top: design.getBoundingClientRect().top + window.scrollY - bar - 12, behavior: 'smooth' });
         return;
       }
-      this.designPreview()?.nativeElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      design.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
   }
 

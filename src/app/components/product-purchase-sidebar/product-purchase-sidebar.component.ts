@@ -51,6 +51,8 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
   openPreviewTrigger = input<number>(0);
   /** Phones: a bar pinned to the bottom with the price and add to cart, once the buttons have scrolled away */
   stickyBar = input<boolean>(false);
+  /** Custom design on phones: the design above the options; the sticky bar comes in once it reaches the top */
+  stickyAnchor = input<HTMLElement | null>(null);
 
   onSelectedFrameChanged = output<string>();
   /** The saved design's snapshot, or null once it no longer matches the options chosen (size, frame, mat, border, artwork) */
@@ -145,7 +147,9 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
 
   private readonly priceBlock = viewChild<ElementRef<HTMLElement>>('priceBlock');
   showStickyBar = signal(false);
-  stickyBarShown = computed(() => this.showStickyBar() && !this.showPreview());
+  /** The anchor (the customer's design) has reached the top of the screen */
+  private anchorReached = signal(false);
+  stickyBarShown = computed(() => (this.showStickyBar() || (this.anchorReached() && !!this.customImageUrl())) && !this.showPreview());
   /** The uploaded image on the custom design page, else the product's own */
   stickyThumb = computed(() => this.customImageUrl() || this.product().images?.[0]?.thumb || null);
   /** How far down the page we are, for the sticky bar's progress line */
@@ -183,6 +187,9 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
       );
       observer.observe(price);
       const onScroll = () => {
+        const anchor = this.stickyAnchor();
+        // Below the site header (80 px) plus a little, so the design placed just under the bar counts as reached
+        if (anchor) this.anchorReached.set(anchor.getBoundingClientRect().top < 120);
         const root = document.documentElement;
         this.scrollProgress.set(Math.min(1, root.scrollTop / Math.max(1, root.scrollHeight - root.clientHeight)));
       };
@@ -316,7 +323,8 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
       const editing = this.showPreview();
       // The photo's pixel size turns the print, so it counts as well
       const metadata = this.imageMetadata();
-      const key = JSON.stringify([this.designKey(), metadata?.OriginalImageWidth, metadata?.OriginalImageHeight]);
+      // Only with an upload: before the product has loaded (and on product pages) there is no design to describe
+      const key = wanted ? JSON.stringify([this.designKey(), metadata?.OriginalImageWidth, metadata?.OriginalImageHeight]) : '';
       untracked(() => {
         // Whatever was under way is for an older design
         if (this.autoRenderTimer) clearTimeout(this.autoRenderTimer);
