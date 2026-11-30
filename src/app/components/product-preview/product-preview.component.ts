@@ -5,7 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { firstValueFrom } from 'rxjs';
 import { SizeOption } from '../../models/size-option';
 import { ProductMetadata } from '../../models/product';
-import { FrameOptionsByValue, frameMaskFor } from '../../shared/constants';
+import { FrameOptionsByValue, PreviewFrameNames, frameMaskFor } from '../../shared/constants';
 import { SizeOptionsComponent } from '../size-options/size-options.component';
 import { WhiteBorderOptionsComponent } from '../white-border-options/white-border-options.component';
 import { DesignActionsComponent } from '../design-actions/design-actions.component';
@@ -130,10 +130,16 @@ export class ProductPreviewComponent {
     return FrameOptionsByValue[name] ?? null;
   });
 
+  /** Frames the print can be tried in, from the swatches under In frame */
+  readonly previewFrames = PreviewFrameNames.map((name) => FrameOptionsByValue[name]).filter((frame) => !!frame);
+  /** The frame picked from the swatches; until then the chosen frame option, else the first of them */
+  chosenFrame = signal<string | null>(null);
+  shownFrame = computed(() => this.chosenFrame() ?? this.frameName() ?? PreviewFrameNames[0]);
+
   /** The print always shows framed (a rolled-up print in the frame we sell); the saved design is what is shown */
   frameMaskUrl = computed(() => {
     const size = this.effectiveSize();
-    return frameMaskFor(this.frameName(), size.val1, size.val2);
+    return frameMaskFor(this.shownFrame(), size.val1, size.val2, this.showsMat());
   });
 
   /** A mat comes with a chosen frame only */
@@ -336,7 +342,7 @@ export class ProductPreviewComponent {
     const layout = this.layout();
     const [image, frame] = await Promise.all([
       loadCorsImage(this.imageUrl()),
-      loadCorsImage(frameMaskFor(this.frameName(), print.width, print.height)),
+      loadCorsImage(frameMaskFor(this.shownFrame(), print.width, print.height, print.mat)),
     ]);
     // Always in its frame (a rolled-up print in the frame we sell), as the In frame view shows it, also when saved from the Paper view
     return designToFile(composeDesign(DESIGN_WIDTH_PX, { image, frame, width: print.width, height: print.height, matIncluded: print.mat }, layout));

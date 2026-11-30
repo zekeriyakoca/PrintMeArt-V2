@@ -19,6 +19,8 @@ export interface DesignFrame {
   name: string;
   description: string;
   thumbnail: string;
+  /** Round sample of the moulding's finish, for the frame picker in Preview & Design */
+  swatch?: string;
   mask: string;
   maskWithoutMat: string;
   /** Not offered on the storefront for now; set to false (or remove) to offer it again */
@@ -36,6 +38,40 @@ export interface FrameMask {
   /** Same frame turned on its side, for landscape prints */
   maskLandscape: string;
   maskWithoutMatLandscape: string;
+}
+
+const FRAME_BLOB = 'https://genstorageaccount3116.blob.core.windows.net/printme-images';
+
+/**
+ * Masks of a frame for every print ratio (short side / long side), portrait and landscape: the moulding with its inner
+ * wall and the shadow it throws on the print, and, for the ratios a frame is sold in, a version with the mat, its bevel
+ * and its shadows, the window placed where design-geometry.ts puts the opening
+ */
+function masksFor(prefix: string): FrameMask[] {
+  const plain: [string, number][] = [
+    ['2x3', 2 / 3],
+    ['7x10', 0.7],
+    ['5x7', 5 / 7],
+    ['13x18', 13 / 18],
+    ['3x4', 3 / 4],
+    ['4x5', 4 / 5],
+  ];
+  // Frames come in 21x30, 30x40, 40x60 and 50x70 only, so only those ratios have a matted mask
+  const matted = new Set(['2x3', '7x10', '5x7', '3x4']);
+  const url = (name: string) => `${FRAME_BLOB}/${prefix}-${name}.webp`;
+  const masks = plain.map(([tag, ratio]) => {
+    const withMat = matted.has(tag);
+    return {
+      ratio,
+      mask: url(withMat ? `${tag}-mat` : tag),
+      maskWithoutMat: url(tag),
+      maskLandscape: url(withMat ? `${tag}-landscape-mat` : `${tag}-landscape`),
+      maskWithoutMatLandscape: url(`${tag}-landscape`),
+    };
+  });
+  // Square, for room mockups only (no frame is sold square); there's no matted square mask
+  const square = url('1x1');
+  return [...masks, { ratio: 1, mask: square, maskWithoutMat: square, maskLandscape: square, maskWithoutMatLandscape: square }];
 }
 
 export const FrameOptions: DesignFrame[] = [
@@ -111,94 +147,22 @@ export const FrameOptions: DesignFrame[] = [
     name: 'Natural Oak',
     description: 'Natural oak frame with a warm, visible wood grain.',
     outOfStock: true,
-    thumbnail: 'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame-oak-thumb.webp',
-    mask: 'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame11-oak-3x4-mat.png',
-    maskWithoutMat: 'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame11-oak-3x4-v2.png',
-    masksByRatio: [
-      {
-        ratio: 2 / 3,
-        mask: 'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame11-oak-2x3-mat.png',
-        maskWithoutMat: 'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame11-oak-2x3-v2.png',
-        maskLandscape: 'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame11-oak-2x3-landscape-mat.png',
-        maskWithoutMatLandscape: 'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame11-oak-2x3-landscape-v2.png',
-      },
-      {
-        ratio: 0.7,
-        mask: 'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame11-oak-7x10-mat.png',
-        maskWithoutMat: 'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame11-oak-7x10-v2.png',
-        maskLandscape: 'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame11-oak-7x10-landscape-mat.png',
-        maskWithoutMatLandscape: 'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame11-oak-7x10-landscape-v2.png',
-      },
-      {
-        ratio: 13 / 18,
-        mask: 'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame11-oak-13x18-mat.png',
-        maskWithoutMat: 'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame11-oak-13x18-v2.png',
-        maskLandscape: 'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame11-oak-13x18-landscape-mat.png',
-        maskWithoutMatLandscape: 'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame11-oak-13x18-landscape-v2.png',
-      },
-      {
-        ratio: 3 / 4,
-        mask: 'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame11-oak-3x4-mat.png',
-        maskWithoutMat: 'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame11-oak-3x4-v2.png',
-        maskLandscape: 'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame11-oak-3x4-landscape-mat.png',
-        maskWithoutMatLandscape: 'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame11-oak-3x4-landscape-v2.png',
-      },
-      // Square, for room mockups only (no frame is sold square); there's no matted square mask
-      {
-        ratio: 1,
-        mask: 'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame11-oak-1x1-v2.png',
-        maskWithoutMat: 'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame11-oak-1x1-v2.png',
-        maskLandscape: 'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame11-oak-1x1-v2.png',
-        maskWithoutMatLandscape: 'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame11-oak-1x1-v2.png',
-      },
-    ],
+    thumbnail: `${FRAME_BLOB}/frame21-oak-thumb.webp`,
+    swatch: `${FRAME_BLOB}/frame21-oak-swatch.webp`,
+    mask: `${FRAME_BLOB}/frame21-oak-3x4-mat.webp`,
+    maskWithoutMat: `${FRAME_BLOB}/frame21-oak-3x4.webp`,
+    masksByRatio: masksFor('frame21-oak'),
   },
   {
     id: 10,
     name: 'Dark Walnut',
     description: 'Dark walnut frame with a fine, straight grain and a flat 1.5 cm deep profile.',
     outOfStock: true,
-    thumbnail: 'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame12-walnut-thumb.webp',
-    mask: 'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame12-walnut-3x4-mat.png',
-    maskWithoutMat: 'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame12-walnut-3x4.png',
-    masksByRatio: [
-      {
-        ratio: 2 / 3,
-        mask: 'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame12-walnut-2x3-mat.png',
-        maskWithoutMat: 'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame12-walnut-2x3.png',
-        maskLandscape: 'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame12-walnut-2x3-landscape-mat.png',
-        maskWithoutMatLandscape: 'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame12-walnut-2x3-landscape.png',
-      },
-      {
-        ratio: 0.7,
-        mask: 'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame12-walnut-7x10-mat.png',
-        maskWithoutMat: 'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame12-walnut-7x10.png',
-        maskLandscape: 'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame12-walnut-7x10-landscape-mat.png',
-        maskWithoutMatLandscape: 'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame12-walnut-7x10-landscape.png',
-      },
-      {
-        ratio: 13 / 18,
-        mask: 'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame12-walnut-13x18-mat.png',
-        maskWithoutMat: 'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame12-walnut-13x18.png',
-        maskLandscape: 'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame12-walnut-13x18-landscape-mat.png',
-        maskWithoutMatLandscape: 'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame12-walnut-13x18-landscape.png',
-      },
-      {
-        ratio: 3 / 4,
-        mask: 'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame12-walnut-3x4-mat.png',
-        maskWithoutMat: 'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame12-walnut-3x4.png',
-        maskLandscape: 'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame12-walnut-3x4-landscape-mat.png',
-        maskWithoutMatLandscape: 'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame12-walnut-3x4-landscape.png',
-      },
-      // Square, for room mockups only (no frame is sold square); there's no matted square mask
-      {
-        ratio: 1,
-        mask: 'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame12-walnut-1x1.png',
-        maskWithoutMat: 'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame12-walnut-1x1.png',
-        maskLandscape: 'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame12-walnut-1x1.png',
-        maskWithoutMatLandscape: 'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame12-walnut-1x1.png',
-      },
-    ],
+    thumbnail: `${FRAME_BLOB}/frame22-walnut-thumb.webp`,
+    swatch: `${FRAME_BLOB}/frame22-walnut-swatch.webp`,
+    mask: `${FRAME_BLOB}/frame22-walnut-3x4-mat.webp`,
+    maskWithoutMat: `${FRAME_BLOB}/frame22-walnut-3x4.webp`,
+    masksByRatio: masksFor('frame22-walnut'),
   },
 ];
 
@@ -221,13 +185,18 @@ const SoldFrame = FrameOptionsByValue['Natural Oak'];
 /**
  * The frame mask drawn around a print of this size (cm, as printed) in Preview & Design, the room view
  * and the saved design: the chosen frame, or the sold frame when none is chosen, so a print always shows
- * framed and what is shown is what is saved. Takes the frame's mask for the closest ratio and orientation.
+ * framed and what is shown is what is saved. Takes the frame's mask for the closest ratio and orientation;
+ * with `mat`, the one that carries the mat board, its bevel and shadows over the mat the design draws.
  */
-export function frameMaskFor(frameName: string | null, width: number, height: number): string {
+export function frameMaskFor(frameName: string | null, width: number, height: number, mat = false): string {
   const frame = (frameName && FrameOptionsByValue[frameName]) || SoldFrame;
   const variants = frame.masksByRatio;
-  if (!variants?.length || !width || !height) return frame.maskWithoutMat;
+  if (!variants?.length || !width || !height) return mat ? frame.mask : frame.maskWithoutMat;
   const ratio = Math.min(width, height) / Math.max(width, height);
   const best = variants.reduce((a, v) => (Math.abs(v.ratio - ratio) < Math.abs(a.ratio - ratio) ? v : a));
-  return width > height ? best.maskWithoutMatLandscape : best.maskWithoutMat;
+  if (width > height) return mat ? best.maskLandscape : best.maskWithoutMatLandscape;
+  return mat ? best.mask : best.maskWithoutMat;
 }
+
+/** Frames a print can be tried in, in Preview & Design; the first shows by default */
+export const PreviewFrameNames = ['Natural Oak', 'Dark Walnut'];
