@@ -1,5 +1,5 @@
 import { TranslatePipe } from '../../services/i18n/translate.pipe';
-import { Component, ElementRef, output, ViewChild, signal, inject } from '@angular/core';
+import { Component, ElementRef, input, output, ViewChild, signal, inject } from '@angular/core';
 import { IconComponent } from '../shared/icon/icon.component';
 import { AnalyticsService } from '../../services/telemetry/analytics.service';
 import { CommonApiService } from '../../services/api/common-api.service';
@@ -16,6 +16,9 @@ export class CustomDesignUploadComponent {
   private readonly commonApiService = inject(CommonApiService);
 
   @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
+
+  /** The page already shows a photo (also one remembered from an earlier visit): the big placeholder stays away */
+  hasImage = input(false);
 
   /** Emits local blob URL for immediate preview */
   imageUrlSelected = output<string | null>();
