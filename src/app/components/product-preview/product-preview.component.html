@@ -20,9 +20,15 @@
         <div class="view-toggle" role="group">
           <button type="button" class="view-btn" [class.active]="view() === 'paper'" [attr.aria-pressed]="view() === 'paper'" (click)="view.set('paper')">{{ 'design.viewPaper' | t }}</button>
           <!-- In frame; hovering it swings down the frames to try the print in -->
-          <span class="frame-pick">
-            <button type="button" class="view-btn" [class.active]="view() === 'framed'" [attr.aria-pressed]="view() === 'framed'" (click)="view.set('framed')">{{ 'design.viewFramed' | t }}</button>
-            <span class="frame-ring" role="radiogroup" [attr.aria-label]="'design.frameChoice' | t">
+          <span class="frame-pick" [class.open]="ringOpen()">
+            <button type="button" class="view-btn" [class.active]="view() === 'framed'" [attr.aria-pressed]="view() === 'framed'" (click)="onFramedClick()">
+              {{ 'design.viewFramed' | t }}
+              <!-- The frame the print is shown in; it pops in anew when another is picked -->
+              @for (frame of shownFrameInfo(); track frame.name) {
+                <img class="frame-dot" [src]="frame.swatch" [alt]="'name.' + frame.name | t" draggable="false" />
+              }
+            </button>
+            <span class="frame-ring" role="radiogroup" [attr.aria-label]="'design.frameChoice' | t" [style.--radius]="swatchRadius() + 'rem'">
               @for (frame of previewFrames; track frame.name; let i = $index) {
                 <button
                   type="button"

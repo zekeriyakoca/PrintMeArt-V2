@@ -395,26 +395,64 @@
 .frame-pick {
   position: relative;
   display: inline-flex;
+
+  .view-btn {
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+// The frame the print is shown in, right next to In frame
+.frame-dot {
+  width: 1.05rem;
+  height: 1.05rem;
+  margin: -0.2rem -0.35rem -0.2rem 0.5rem;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1.5px #fff,
+    0 1px 3px rgba(0, 0, 0, 0.35);
+  animation: framePop 0.45s cubic-bezier(0.34, 1.7, 0.5, 1);
+}
+
+@keyframes framePop {
+  from {
+    transform: scale(0.2) rotate(-90deg);
+    opacity: 0;
+  }
+
+  to {
+    transform: none;
+    opacity: 1;
+  }
 }
 
 .frame-ring {
   --size: 2.1rem;
-  --radius: 4.2rem;
+  // Just past the button's lower edge, measured from its centre, where the ring hangs from
+  --edge: 1.15rem;
   position: absolute;
-  // Right under the button, never over it: the button stays clickable while the ring is open
-  top: 100%;
+  top: 50%;
   left: 50%;
-  // Covers the way down to the samples, so the pointer can travel there without the ring closing
-  width: calc(2 * var(--radius) + var(--size));
-  height: calc(var(--radius) + var(--size));
-  transform: translateX(-50%);
+  width: 0;
+  height: 0;
   pointer-events: none;
+
+  // The way down to the samples, under the button and never over it: the pointer travels there without the ring
+  // closing, and the button stays clickable
+  &::before {
+    content: '';
+    position: absolute;
+    top: var(--edge);
+    left: calc(-1 * (var(--radius) + var(--size) / 2));
+    width: calc(2 * var(--radius) + var(--size));
+    height: calc(var(--radius) + var(--size) / 2 - var(--edge) + 0.4rem);
+  }
 }
 
 .swatch {
   position: absolute;
   top: 0;
-  left: 50%;
+  left: 0;
   width: var(--size);
   height: var(--size);
   margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
@@ -424,8 +462,10 @@
   background: transparent;
   cursor: pointer;
   opacity: 0;
-  // Folded: hanging straight down at the button, tiny; open: swung out to its hour on the dial
-  transform: rotate(90deg) translateX(0) rotate(-90deg) scale(0.3);
+  pointer-events: none;
+  // Folded: hanging straight down just under the button (never over it, so a tap on the button stays the button's),
+  // tiny; open: swung out to its hour on the dial
+  transform: rotate(90deg) translateX(calc(var(--edge) + var(--size) / 2)) rotate(-90deg) scale(0.3);
   transition:
     transform 0.25s ease calc(var(--back, 0) * 40ms + 0.1s),
     opacity 0.2s ease calc(var(--back, 0) * 40ms + 0.1s),
@@ -455,12 +495,13 @@
   }
 }
 
-.frame-pick:hover .frame-ring,
-// Keyboard focus keeps it open too; a click's focus does not, so it folds as soon as the pointer leaves
-.frame-pick:has(:focus-visible) .frame-ring {
-  pointer-events: auto;
+@mixin ring-open {
+  &::before {
+    pointer-events: auto;
+  }
 
   .swatch {
+    pointer-events: auto;
     opacity: 1;
     transform: rotate(var(--a)) translateX(var(--radius)) rotate(calc(-1 * var(--a))) scale(1);
     // A pendulum's swing: past its place and back, one after another
@@ -476,11 +517,29 @@
   }
 }
 
+// Opened by hovering (with a mouse only: a touch screen's tap would leave it stuck open), by keyboard focus (a click's
+// focus does not count, so it folds as soon as the pointer leaves), or on touch screens by a tap on In frame
+@media (hover: hover) {
+  .frame-pick:hover .frame-ring {
+    @include ring-open;
+  }
+}
+
+.frame-pick:has(:focus-visible) .frame-ring,
+.frame-pick.open .frame-ring {
+  @include ring-open;
+}
+
+
 @media (prefers-reduced-motion: reduce) {
   .swatch,
-  .frame-pick:hover .frame-ring .swatch,
-  .frame-pick:has(:focus-visible) .frame-ring .swatch {
-    transition: opacity 0.15s ease;
+  .frame-pick .frame-ring .swatch,
+  .frame-pick.open .frame-ring .swatch {
+    transition: opacity 0.15s ease !important;
+  }
+
+  .frame-dot {
+    animation: none;
   }
 }
 
