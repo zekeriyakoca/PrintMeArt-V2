@@ -399,8 +399,8 @@
     "searchIn": "Search {{group}}..."
   },
   "pagination": {
-    "first": "First",
-    "last": "Last"
+    "previous": "Previous",
+    "next": "Next"
   },
   "collectionCard": {
     "category": "Category",

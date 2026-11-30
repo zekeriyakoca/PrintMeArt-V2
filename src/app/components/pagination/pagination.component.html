@@ -1,38 +1,27 @@
-<nav [class]="'nc-Pagination inline-flex space-x-1 text-base font-medium ' + className">
-  <!-- First Button -->
-  <button
-    class="inline-flex w-[50px] h-[50px] items-center justify-center rounded-full bg-white text-slate-600 disabled:text-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-300 focus:ring-offset-2 transition-colors cursor-pointer"
-    [disabled]="isFirstButtonDisabled()"
-    (click)="goToFirstPage()"
-  >
-    {{ 'pagination.first' | t }}
-  </button>
+<nav [class]="'pm-pagination ' + className()" aria-label="Pagination">
+  <div class="pm-row">
+    <button type="button" class="pm-nav pm-prev" [disabled]="isFirst()" (click)="setPageIndex(pageIndex() - 1)">
+      <span aria-hidden="true">&larr;</span>
+      <span class="pm-nav-label">{{ 'pagination.previous' | t }}</span>
+    </button>
 
-  <!-- Page Numbers -->
-  @for (index of getVisiblePages(); track index) {
-    @if (isCurrentPage(index)) {
-      <!-- Current Page -->
-      <span class="inline-flex w-[40px] h-[40px] items-center justify-center rounded-full bg-[#384f8cd9] text-white focus:outline-none focus:ring-2 focus:ring-indigo-300 focus:ring-offset-2">
-        {{ index + 1 }}
+    <div class="pm-pages">
+      @for (i of before(); track i) {
+        <button type="button" class="pm-num" (click)="setPageIndex(i)">{{ i + 1 }}</button>
+      }
+      <span class="pm-current" aria-current="page">
+        {{ pad(pageIndex() + 1) }}<span class="pm-total"> / {{ totalPages() }}</span>
       </span>
-    } @else {
-      <!-- Other Pages -->
-      <button
-        class="inline-flex w-[40px] h-[40px] items-center justify-center rounded-full bg-white hover:bg-[#f8f8f8] text-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-300 focus:ring-offset-2 transition-colors cursor-pointer"
-        (click)="setPageIndex(index)"
-      >
-        {{ index + 1 }}
-      </button>
-    }
-  }
+      @for (i of after(); track i) {
+        <button type="button" class="pm-num" (click)="setPageIndex(i)">{{ i + 1 }}</button>
+      }
+    </div>
 
-  <!-- Last Button -->
-  <button
-    class="relative w-[50px] h-[50px] items-center justify-center rounded-full bg-white text-slate-600 disabled:text-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-300 focus:ring-offset-2 transition-colors cursor-pointer"
-    [disabled]="isLastButtonDisabled()"
-    (click)="goToLastPage()"
-  >
-    {{ 'pagination.last' | t }}
-    <span class="absolute top-0 right-0 text-md text-[#a8bae9] z-10 shadow-none">{{ totalPages() }}</span>
-  </button>
+    <button type="button" class="pm-nav pm-next" [disabled]="isLast()" (click)="setPageIndex(pageIndex() + 1)">
+      <span class="pm-nav-label">{{ 'pagination.next' | t }}</span>
+      <span aria-hidden="true">&rarr;</span>
+    </button>
+  </div>
+
+  <div class="pm-line"><div class="pm-line-fill" [style.width.%]="progress()"></div></div>
 </nav>
