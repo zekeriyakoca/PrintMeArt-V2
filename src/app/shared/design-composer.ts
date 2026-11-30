@@ -36,6 +36,8 @@ export interface DesignParts {
    * with its texture, a bevelled opening and the frame's shadow, and the artwork stays inside the opening
    */
   matBoard?: CanvasImageSource & { width: number; height: number };
+  /** The frame's reach past the sheet (PrintSpec.frameOverlap), for frames that grow outwards around the print */
+  frameOverlap?: number;
   /** SHEET_IN_FRAME_URL's tile: in a frame, the sheet around the artwork is drawn as mat board instead of white paper */
   sheet?: CanvasImageSource & { width: number; height: number };
 }
@@ -52,7 +54,7 @@ const MAT_BEVEL_CM = 0.25;
 export function composeDesign(canvasWidth: number, parts: DesignParts, layout: DesignLayout): HTMLCanvasElement {
   const { image, frame } = parts;
   const geometry = designGeometry(
-    { width: parts.width, height: parts.height, framed: !!frame, mat: parts.matIncluded },
+    { width: parts.width, height: parts.height, framed: !!frame, mat: parts.matIncluded, frameOverlap: parts.frameOverlap },
     layout,
     image.naturalWidth / image.naturalHeight,
   );
