@@ -11,6 +11,13 @@ export const DESIGN_WIDTH_PX = 1200;
  */
 export const PAPER_COLOR = '#ffffff';
 export const MAT_COLOR = '#efe9df';
+/**
+ * In a frame, the sheet around the artwork shows as ivory mat board (the Paper view keeps it white paper): a seamless
+ * tile at MAT_TEXTURE_PX_PER_CM, 10 cm wide. Preview & Design lays the same tile on screen
+ */
+export const SHEET_IN_FRAME_URL = 'https://genstorageaccount3116.blob.core.windows.net/printme-images/mat-ivory-tile.webp';
+export const SHEET_TILE_CM = 10;
+
 /** Around a print saved without a frame, so the paper's edge and a white border stand out from a white page */
 export const BACKDROP_COLOR = '#f1f5f9';
 /** Width of that backdrop on every side, as a share of the sheet's width */
@@ -29,6 +36,8 @@ export interface DesignParts {
    * with its texture, a bevelled opening and the frame's shadow, and the artwork stays inside the opening
    */
   matBoard?: CanvasImageSource & { width: number; height: number };
+  /** SHEET_IN_FRAME_URL's tile: in a frame, the sheet around the artwork is drawn as mat board instead of white paper */
+  sheet?: CanvasImageSource & { width: number; height: number };
 }
 
 /** Scale of the mat board photo */
@@ -65,14 +74,15 @@ export function composeDesign(canvasWidth: number, parts: DesignParts, layout: D
     ctx.fillRect(box.x, box.y, box.w, box.h);
   };
 
-  // 1. The sheet, on the white that shows behind a frame's mask
+  // 1. The sheet, on the white that shows behind a frame's mask; in a frame, as mat board where the artwork leaves it bare
   const board = parts.matIncluded ? parts.matBoard : undefined;
-  fill({ x: 0, y: 0, w: canvas.width, h: canvas.height }, PAPER_COLOR);
+  const sheet = frame && parts.sheet ? matBoardPattern(ctx, parts.sheet, kx) : PAPER_COLOR;
+  fill({ x: 0, y: 0, w: canvas.width, h: canvas.height }, sheet);
 
-  // 2. The mat over the sheet's edges, the paper showing in its opening
+  // 2. The mat over the sheet's edges, the sheet showing in its opening
   if (parts.matIncluded) {
     fill(board ? { x: 0, y: 0, w: canvas.width, h: canvas.height } : paper, board ? matBoardPattern(ctx, board, kx) : MAT_COLOR);
-    fill(opening, PAPER_COLOR);
+    fill(opening, sheet);
   }
 
   // 3. The artwork; a board of real thickness always hides what lies under it
@@ -172,6 +182,17 @@ function drawFrameShadow(ctx: CanvasRenderingContext2D, paper: Box, reach: numbe
     ctx.fillStyle = shade;
     ctx.fillRect(paper.x, paper.y, paper.w, paper.h);
   }
+}
+
+let sheetTexture: Promise<HTMLImageElement | null> | null = null;
+
+/** The tile for the sheet in a frame, fetched once; null if it cannot be had, and the sheet stays white paper */
+export function loadSheetTexture(): Promise<HTMLImageElement | null> {
+  sheetTexture ??= loadCorsImage(SHEET_IN_FRAME_URL).catch(() => {
+    sheetTexture = null;
+    return null;
+  });
+  return sheetTexture;
 }
 
 export function loadCorsImage(url: string): Promise<HTMLImageElement> {
