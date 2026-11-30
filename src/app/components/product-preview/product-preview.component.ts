@@ -13,7 +13,7 @@ import { RoomViewComponent } from '../room-view/room-view.component';
 import { ScrollLockService } from '../../services/scroll-lock/scroll-lock.service';
 import { UnsavedChangesDialogComponent } from '../unsaved-changes-dialog/unsaved-changes-dialog.component';
 import { CommonApiService } from '../../services/api/common-api.service';
-import { DESIGN_WIDTH_PX, MAT_COLOR, composeDesign, designToFile, loadCorsImage } from '../../shared/design-composer';
+import { DESIGN_WIDTH_PX, MAT_COLOR, SHEET_IN_FRAME_URL, SHEET_TILE_CM, composeDesign, designToFile, loadCorsImage, loadSheetTexture } from '../../shared/design-composer';
 import { Box, DesignLayout, FREE_MIN_SCALE, FitMode, MAX_SCALE, MIN_SCALE, PrintSpec, clampScale, coverPanLimit, designGeometry, imageAround, within } from '../../shared/design-geometry';
 import { NO_WHITE_BORDER, WhiteBorder, fitWhiteBorder, sameWhiteBorder } from '../../shared/white-border';
 
@@ -254,6 +254,13 @@ export class ProductPreviewComponent {
     const print = this.print();
     return designGeometry({ ...print, framed: true }, this.layout(), this.imageRatio() ?? print.width / print.height);
   });
+  /**
+   * In frame, the sheet around the artwork shows as ivory mat board, the tile at its real size (the saved design
+   * draws the same); the Paper view keeps it white paper
+   */
+  readonly sheetImage = `url(${SHEET_IN_FRAME_URL})`;
+  sheetTile = computed(() => `${+((SHEET_TILE_CM / this.geometry().paper.w) * 100).toFixed(4)}% auto`);
+  openingTile = computed(() => `${+((SHEET_TILE_CM / Math.max(0.01, this.geometry().opening.w)) * 100).toFixed(4)}% auto`);
   paperBox = computed(() => cssBox(within(this.geometry().paper, { x: 0, y: 0, w: this.geometry().width, h: this.geometry().height })));
   openingBox = computed(() => cssBox(within(this.geometry().opening, this.geometry().paper)));
   windowBox = computed(() => cssBox(within(this.geometry().clip, this.geometry().paper)));
@@ -402,12 +409,15 @@ export class ProductPreviewComponent {
   private async renderDesign(): Promise<File> {
     const print = this.print();
     const layout = this.layout();
-    const [image, frame] = await Promise.all([
+    const [image, frame, sheet] = await Promise.all([
       loadCorsImage(this.imageUrl()),
       loadCorsImage(frameMaskFor(this.shownFrame(), print.width, print.height, print.mat)),
+      loadSheetTexture(),
     ]);
     // Always in its frame (a rolled-up print in the frame we sell), as the In frame view shows it, also when saved from the Paper view
-    return designToFile(composeDesign(DESIGN_WIDTH_PX, { image, frame, width: print.width, height: print.height, matIncluded: print.mat }, layout));
+    return designToFile(
+      composeDesign(DESIGN_WIDTH_PX, { image, frame, sheet: sheet ?? undefined, width: print.width, height: print.height, matIncluded: print.mat }, layout),
+    );
   }
 
   /** The design as it shows now, as a local image for the page: nothing is uploaded, and the caller revokes the URL */

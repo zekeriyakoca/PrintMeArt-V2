@@ -2,7 +2,7 @@ import { TranslatePipe } from '../../services/i18n/translate.pipe';
 import { Component, ElementRef, PLATFORM_ID, Signal, computed, effect, inject, input, signal, viewChild } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { frameMaskFor } from '../../shared/constants';
-import { DESIGN_WIDTH_PX, DesignLayout, composeDesign, loadCorsImage } from '../../shared/design-composer';
+import { DESIGN_WIDTH_PX, DesignLayout, composeDesign, loadCorsImage, loadSheetTexture } from '../../shared/design-composer';
 import { ROOM_SCENES, RoomScene } from './rooms';
 import { RoomCrop, RoomRenderer } from './room-renderer';
 import { PreparingStateComponent } from '../shared/preparing-state/preparing-state.component';
@@ -50,20 +50,24 @@ export class RoomViewComponent {
 
   private readonly stage = viewChild<ElementRef<HTMLCanvasElement>>('stage');
   private readonly renderer = new RoomRenderer();
+  /** The mat board tile for the sheet around the artwork; undefined until fetched, null if it could not be */
+  private readonly sheet = signal<HTMLImageElement | null | undefined>(undefined);
 
   constructor() {
+    if (isPlatformBrowser(inject(PLATFORM_ID))) loadSheetTexture().then((sheet) => this.sheet.set(sheet));
     effect(() => {
       const canvas = this.stage()?.nativeElement;
       const art = this.art();
       const frame = this.frameMask();
       const photo = this.roomPhoto();
       const size = this.printSize();
-      if (!canvas || !art || !frame || !photo || !size) return;
+      const sheet = this.sheet();
+      if (!canvas || !art || !frame || !photo || !size || sheet === undefined) return;
 
       const room = this.room();
       const design = composeDesign(
         DESIGN_WIDTH_PX,
-        { image: art, frame, width: size.width, height: size.height, matIncluded: this.matIncluded() },
+        { image: art, frame, sheet: sheet ?? undefined, width: size.width, height: size.height, matIncluded: this.matIncluded() },
         this.layout(),
       );
       this.renderer.render(canvas, room, photo, { design, widthCm: size.width, heightCm: size.height }, this.crop(size));

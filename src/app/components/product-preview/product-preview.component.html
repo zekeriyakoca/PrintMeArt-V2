@@ -66,6 +66,8 @@
               class="image-viewport"
               [style]="paperBox()"
               [style.background-color]="showsMat() ? matColor : null"
+              [style.background-image]="view() === 'framed' ? sheetImage : null"
+              [style.background-size]="sheetTile()"
               [class.cover-mode]="fitMode() !== 'contain'"
               [class.paper-border]="showGuides()"
               (wheel)="onWheel($event)"
@@ -82,7 +84,12 @@
               }
               <!-- The paper showing in the mat's opening -->
               @if (showsMat()) {
-                <div class="mat-opening" [style]="openingBox()"></div>
+                <div
+                  class="mat-opening"
+                  [style]="openingBox()"
+                  [style.background-image]="view() === 'framed' ? sheetImage : null"
+                  [style.background-size]="openingTile()"
+                ></div>
               }
               <!-- Where the artwork is cut off, the artwork after zoom and pan, and the image behind it -->
               <div class="print-window" [style]="windowBox()">
