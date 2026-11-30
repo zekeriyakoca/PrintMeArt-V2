@@ -136,6 +136,22 @@ export class ProductPreviewComponent {
   chosenFrame = signal<string | null>(null);
   shownFrame = computed(() => this.chosenFrame() ?? this.frameName() ?? PreviewFrameNames[0]);
 
+  /**
+   * Where a sample hangs on the ring under In frame: straight down is 90°, the others fan out to both sides like
+   * hours on a dial, the first on the left
+   */
+  swatchAngle(index: number): number {
+    const count = this.previewFrames.length;
+    const step = count <= 3 ? 40 : 32;
+    return 90 - (index - (count - 1) / 2) * step;
+  }
+
+  /** A frame picked from the ring; from the bare sheet it shows the print in it */
+  pickFrame(name: string) {
+    this.chosenFrame.set(name);
+    if (this.view() === 'paper') this.view.set('framed');
+  }
+
   /** The print always shows framed (a rolled-up print in the frame we sell); the saved design is what is shown */
   frameMaskUrl = computed(() => {
     const size = this.effectiveSize();
