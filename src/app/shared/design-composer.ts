@@ -85,6 +85,10 @@ export function composeDesign(canvasWidth: number, parts: DesignParts, layout: D
     fill(opening, sheet);
   }
 
+  // 2b. In a frame the sheet is white paper; a white border shows as the board lying on it, the paper inside it
+  const onMat = !!frame && !!parts.sheet && ((layout.borderXCm ?? 0) > 0 || (layout.borderYCm ?? 0) > 0);
+  if (frame && parts.sheet) fill(px(geometry.clip), PAPER_COLOR);
+
   // 3. The artwork; a board of real thickness always hides what lies under it
   const clip = px(board ? geometry.art : geometry.clip);
   const picture = px(geometry.picture);
@@ -105,6 +109,8 @@ export function composeDesign(canvasWidth: number, parts: DesignParts, layout: D
     picture.h,
   );
   ctx.restore();
+
+  if (onMat) drawBoardEdge(ctx, px(geometry.clip), kx);
 
   if (board) {
     drawBevel(ctx, opening, MAT_BEVEL_CM * kx);
@@ -129,6 +135,37 @@ function onBackdrop(sheet: HTMLCanvasElement): HTMLCanvasElement {
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.drawImage(sheet, pad, pad);
   return canvas;
+}
+
+/**
+ * The board's cut edge around the paper a white border leaves (as Preview & Design draws it with CSS): its white core,
+ * a fine crease, and a soft shadow on the paper, deeper at the top and left where the light comes from
+ */
+function drawBoardEdge(ctx: CanvasRenderingContext2D, paper: Box, pxPerCm: number) {
+  const core = 0.12 * pxPerCm;
+  ctx.save();
+  ctx.strokeStyle = '#fbf9f4';
+  ctx.lineWidth = core;
+  ctx.strokeRect(paper.x - core / 2, paper.y - core / 2, paper.w + core, paper.h + core);
+  ctx.strokeStyle = 'rgba(70, 55, 35, 0.22)';
+  ctx.lineWidth = 1;
+  ctx.strokeRect(paper.x - core - 0.5, paper.y - core - 0.5, paper.w + 2 * core + 1, paper.h + 2 * core + 1);
+  const edges: [number, number, number, number, number, number][] = [
+    // from x, y to x, y; reach (cm); opacity
+    [paper.x, paper.y, paper.x, paper.y + 1, 0.32, 0.34],
+    [paper.x, paper.y, paper.x + 1, paper.y, 0.26, 0.28],
+    [paper.x + paper.w, paper.y, paper.x + paper.w - 1, paper.y, 0.1, 0.12],
+    [paper.x, paper.y + paper.h, paper.x, paper.y + paper.h - 1, 0.1, 0.12],
+  ];
+  for (const [x0, y0, x1, y1, reachCm, opacity] of edges) {
+    const reach = reachCm * pxPerCm;
+    const shade = ctx.createLinearGradient(x0, y0, x0 + (x1 - x0) * reach, y0 + (y1 - y0) * reach);
+    shade.addColorStop(0, `rgba(40, 28, 16, ${opacity})`);
+    shade.addColorStop(1, 'rgba(40, 28, 16, 0)');
+    ctx.fillStyle = shade;
+    ctx.fillRect(paper.x, paper.y, paper.w, paper.h);
+  }
+  ctx.restore();
 }
 
 /** The board's photo repeated at its real scale */
