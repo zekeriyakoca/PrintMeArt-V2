@@ -661,6 +661,35 @@
   pointer-events: none;
 }
 
+// In frame, the sheet is white paper. A white border shows as ivory mat board lying on it: the board's cut edge shows
+// its white core and throws a soft shadow onto the paper, deeper at the top and left where the light comes from.
+// Sizes follow the print: --cm is one centimetre of the frame on screen
+.artboard {
+  container-type: size;
+  --cm: calc(100cqw / var(--frame-cm, 40));
+}
+
+.view-framed .print-window {
+  background: #fff;
+
+  &.on-mat {
+    box-shadow:
+      0 0 0 calc(var(--cm) * 0.12) #fbf9f4,
+      0 0 0 calc(var(--cm) * 0.12 + 1px) rgba(70, 55, 35, 0.22);
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      box-shadow:
+        inset calc(var(--cm) * 0.12) calc(var(--cm) * 0.16) calc(var(--cm) * 0.3) calc(var(--cm) * -0.06) rgba(40, 28, 16, 0.34),
+        inset calc(var(--cm) * -0.04) calc(var(--cm) * -0.04) calc(var(--cm) * 0.12) calc(var(--cm) * -0.04) rgba(40, 28, 16, 0.12);
+    }
+  }
+}
+
 .preview-image {
   position: absolute;
   max-width: none;

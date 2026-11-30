@@ -54,7 +54,7 @@
         <!-- Artboard area -->
         <div class="artboard-container">
           <!-- Artboard -->
-          <div class="artboard" [style.aspect-ratio]="artboardRatio()" [style.--ratio]="artboardRatioNum()">
+          <div class="artboard" [style.aspect-ratio]="artboardRatio()" [style.--ratio]="artboardRatioNum()" [style.--frame-cm]="geometry().width">
             <!-- Frame mask overlay -->
             <div class="frame-overlay" [class.ghost-active]="showGuides()">
               <img [src]="frameMaskUrl()" alt="frame overlay" />
@@ -92,7 +92,7 @@
                 ></div>
               }
               <!-- Where the artwork is cut off, the artwork after zoom and pan, and the image behind it -->
-              <div class="print-window" [style]="windowBox()">
+              <div class="print-window" [class.on-mat]="hasWhiteBorder()" [style]="windowBox()">
                 <div class="print-picture" [style]="pictureBox()">
                   <img [src]="imageUrl()" class="preview-image" [style]="imageBox()" [style.visibility]="imageRatio() ? null : 'hidden'" (load)="onImageLoad($event)" [alt]="'design.previewAlt' | t" draggable="false" />
                 </div>

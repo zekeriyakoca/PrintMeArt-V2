@@ -250,7 +250,7 @@ export class ProductPreviewComponent {
    * Where everything sits on screen, from the same geometry the saved design is drawn with. The artboard is
    * always the frame's outer edge (the Paper view only hides the frame), so the sheet keeps its place between views
    */
-  private geometry = computed(() => {
+  geometry = computed(() => {
     const print = this.print();
     return designGeometry({ ...print, framed: true }, this.layout(), this.imageRatio() ?? print.width / print.height);
   });
@@ -259,6 +259,8 @@ export class ProductPreviewComponent {
    * draws the same); the Paper view keeps it white paper
    */
   readonly sheetImage = `url(${SHEET_IN_FRAME_URL})`;
+  /** A white border shows In frame as mat board lying on the sheet, with the white paper inside it */
+  hasWhiteBorder = computed(() => this.whiteBorder().xCm > 0 || this.whiteBorder().yCm > 0);
   sheetTile = computed(() => `${+((SHEET_TILE_CM / this.geometry().paper.w) * 100).toFixed(4)}% auto`);
   openingTile = computed(() => `${+((SHEET_TILE_CM / Math.max(0.01, this.geometry().opening.w)) * 100).toFixed(4)}% auto`);
   paperBox = computed(() => cssBox(within(this.geometry().paper, { x: 0, y: 0, w: this.geometry().width, h: this.geometry().height })));
