@@ -1,4 +1,4 @@
-import { Component, signal, computed, OnDestroy, inject, viewChild, ElementRef } from '@angular/core';
+import { Component, signal, computed, OnDestroy, inject, viewChild, ElementRef, afterNextRender } from '@angular/core';
 import { BasePageComponent } from '../basePageComponent';
 import { ProductPurchaseSidebarComponent } from '../../components/product-purchase-sidebar/product-purchase-sidebar.component';
 import { ProductDto, ProductMetadata } from '../../models/product';
@@ -11,6 +11,7 @@ import { CustomDesignHowItWorksComponent } from '../../components/custom-design-
 import { ToastService } from '../../services/toast/toast.service';
 import { ApiService } from '../../services/api/api.service';
 import { CUSTOM_PRINT_PRODUCT_ID } from '../../papers/papers';
+import { customDesignMemory } from '../../shared/custom-design-memory';
 
 @Component({
   selector: 'app-custom-design',
@@ -70,7 +71,28 @@ export class CustomDesignComponent
       });
   }
 
+  /** Back on the page (or a new tab, a reload): the upload from before shows again; its saved design comes back in the sidebar */
+  private readonly restoreUpload = afterNextRender(() => {
+    const upload = customDesignMemory.read()?.upload;
+    if (!upload || this.imageUrl()) return;
+    this.imageUrl.set(upload);
+    this.uploadedImageUrl.set(upload);
+    this.setMetadataFromImage(upload);
+    // Uploads are deleted after the order or 90 days: a file gone from storage is forgotten, not shown broken
+    const probe = new Image();
+    probe.onerror = () => {
+      if (this.uploadedImageUrl() !== upload) return;
+      customDesignMemory.forget();
+      this.imageUrl.set(null);
+      this.uploadedImageUrl.set(null);
+      this.savedDesignImageUrl.set(null);
+    };
+    probe.src = upload;
+  });
+
   onImageUrlSelected(url: string | null): void {
+    // A new photo: the one remembered from before goes
+    if (url) customDesignMemory.forget();
     this.imageUrl.set(url);
     this.uploadedImageUrl.set(null);
     this.savedDesignImageUrl.set(null);
@@ -81,6 +103,7 @@ export class CustomDesignComponent
   }
 
   onImageUploaded(url: string): void {
+    customDesignMemory.rememberUpload(url);
     this.uploadedImageUrl.set(url);
     this.openPreview();
   }

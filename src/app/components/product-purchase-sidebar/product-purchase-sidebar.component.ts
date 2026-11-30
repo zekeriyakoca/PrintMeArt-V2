@@ -29,6 +29,7 @@ import { EffectiveImagePixelsResolver } from '../../utils/effective-image-pixels
 import { TooltipComponent } from '../shared/tooltip/tooltip.component';
 import { EnhancementOptionsComponent } from '../enhancement-options/enhancement-options.component';
 import { SavedDesignChangedDialogComponent } from '../saved-design-changed-dialog/saved-design-changed-dialog.component';
+import { customDesignMemory, SavedDesign } from '../../shared/custom-design-memory';
 
 @Component({
   selector: 'app-product-purchase-sidebar',
@@ -213,7 +214,7 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
 
   onDesignSaved(url: string) {
     const frameGroupIndex = this.product().optionGroups.findIndex((g) => g.name.toLowerCase() === 'frame');
-    this.savedDesign.set({
+    const design: SavedDesign = {
       url,
       key: this.designKey(),
       image: this.designImageUrl(),
@@ -222,7 +223,9 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
       frameOptionId: frameGroupIndex >= 0 ? (this.product().optionGroups[frameGroupIndex].selectedOptionId ?? null) : null,
       mat: this.isMatIncluded(),
       whiteBorder: this.whiteBorder(),
-    });
+    };
+    this.savedDesign.set(design);
+    if (this.ownImage()) customDesignMemory.rememberDesign(design);
     this.designSaved.emit(url);
     this.analytics.trackCustomDesignSaved(this.product().id, {
       custom_image: !!this.customImageUrl(),
@@ -298,9 +301,33 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
 
   private dropSavedDesign() {
     this.savedDesign.set(null);
+    if (this.ownImage()) customDesignMemory.rememberDesign(null);
     // The editor forgets it too, so Save is offered again for the same design
     this.preview()?.forgetSaved();
     this.designSaved.emit(null);
+  }
+
+  private designRestored = false;
+  /** Your design, with the upload from before back on the page: the design saved for it comes back too, with its options */
+  private readonly restoreDesignEffect = effect(() => {
+    const ready = this.ownImage() && !!this.product().optionGroups?.length && !!this.customImageUrl();
+    if (!ready || this.designRestored) return;
+    this.designRestored = true;
+    // After the options have taken their defaults (the frame picks its first one as it renders)
+    setTimeout(() => this.restoreSavedDesign());
+  });
+
+  private restoreSavedDesign() {
+    const design = customDesignMemory.read()?.design;
+    if (!design || design.image !== this.designImageUrl() || this.savedDesign()) return;
+    // Custom Design renders two sidebars (phone / desktop); the visible one holds the design
+    if (this.host.nativeElement.getClientRects().length === 0) return;
+    // A frame out of stock since cannot be chosen again: the upload comes back, the design does not
+    const frame = this.product().optionGroups[design.frameGroupIndex]?.options.find((o) => o.id === design.frameOptionId)?.value;
+    if (isFrameOutOfStock(frame ?? null)) return;
+    this.savedDesign.set(design);
+    this.keepSavedDesign();
+    this.designSaved.emit(design.url);
   }
 
   /** The render the page shows now, with the design it was made for */
@@ -624,16 +651,4 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
 
     return selectedOptions;
   }
-}
-
-interface SavedDesign {
-  url: string;
-  /** designKey when saved */
-  key: string;
-  image: string;
-  size: SizeOption | null;
-  frameGroupIndex: number;
-  frameOptionId: number | null;
-  mat: boolean;
-  whiteBorder: WhiteBorder;
 }
