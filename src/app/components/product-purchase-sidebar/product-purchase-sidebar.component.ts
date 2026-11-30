@@ -52,7 +52,7 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
   openPreviewTrigger = input<number>(0);
   /** Phones: a bar pinned to the bottom with the price and add to cart, once the buttons have scrolled away */
   stickyBar = input<boolean>(false);
-  /** Custom design on phones: the design above the options; the sticky bar comes in once it reaches the top */
+  /** Phones: the sticky bar comes in once this reaches the top (the design on Custom design, the end of the gallery on artworks) */
   stickyAnchor = input<HTMLElement | null>(null);
 
   onSelectedFrameChanged = output<string>();
@@ -152,7 +152,7 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
   showStickyBar = signal(false);
   /** The anchor (the customer's design) has reached the top of the screen */
   private anchorReached = signal(false);
-  stickyBarShown = computed(() => (this.showStickyBar() || (this.anchorReached() && !!this.customImageUrl())) && !this.showPreview());
+  stickyBarShown = computed(() => (this.showStickyBar() || (this.anchorReached() && !this.awaitingUpload())) && !this.showPreview());
   /** The uploaded image on the custom design page, else the product's own */
   stickyThumb = computed(() => this.customImageUrl() || this.product().images?.[0]?.thumb || null);
   /** How far down the page we are, for the sticky bar's progress line */
