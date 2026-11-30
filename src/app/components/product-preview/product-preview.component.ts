@@ -563,12 +563,12 @@ export class ProductPreviewComponent {
     this.scale.update((s) => clampScale(s + delta, this.fitMode()));
   }
 
-  /** The artwork area on screen, in px: what a pan is a fraction of */
+  /** The placing area on screen, in px: what a pan is a fraction of */
   private artAreaOnScreen(): { w: number; h: number } | null {
     const paper = this.viewportRef()?.nativeElement.getBoundingClientRect();
     if (!paper?.width || !paper.height) return null;
-    const { art, paper: sheet } = this.geometry();
-    return { w: (paper.width * art.w) / sheet.w, h: (paper.height * art.h) / sheet.h };
+    const { area, paper: sheet } = this.geometry();
+    return { w: (paper.width * area.w) / sheet.w, h: (paper.height * area.h) / sheet.h };
   }
 
   // Drag / Pan
@@ -603,9 +603,9 @@ export class ProductPreviewComponent {
       }
     } else if (this.fitMode() === 'contain') {
       // A drag switches to Free; Free sizes the whole image like Cover, so the zoom shrinks it back to the size Contain showed
-      const { art } = this.geometry();
-      const ratio = this.imageRatio() ?? art.w / art.h;
-      const artRatio = art.w / art.h;
+      const { area } = this.geometry();
+      const ratio = this.imageRatio() ?? area.w / area.h;
+      const artRatio = area.w / area.h;
       this.scale.set(this.clampedScale() * Math.min(ratio / artRatio, artRatio / ratio));
       this.fitMode.set('free');
     }

@@ -12,7 +12,7 @@ export interface DesignLayout {
   fitMode: FitMode;
   /** User zoom on top of the fit */
   scale: number;
-  /** User pan as a fraction of the artwork area's width / height (the print inside its mat and white border) */
+  /** User pan as a fraction of the placing area's width / height (the print inside its mat; a white border does not change it) */
   offsetX: number;
   offsetY: number;
   /** White border inside the print, in cm: left and right, top and bottom */
@@ -45,6 +45,11 @@ export interface DesignGeometry {
   paper: Box;
   /** The mat's opening; the whole sheet without a mat */
   opening: Box;
+  /**
+   * Where the picture is fitted, zoomed and panned: the opening. A white border lies over its edges like a mat, so
+   * adding or widening one leaves the picture where it was placed and only covers more of it
+   */
+  area: Box;
   /** The artwork area: the opening less the white border */
   art: Box;
   /** The artwork is cut off here: at its own area when there is a white border, else at the sheet's edge */
@@ -83,21 +88,23 @@ export function designGeometry(print: PrintSpec, layout: DesignLayout, imageRati
   const borderY = Math.max(0, layout.borderYCm ?? 0);
   const art = inset(opening, borderX, borderY);
 
-  // Contain shows the whole image, fitted inside the artwork area. Free shows the whole image too, sized like cover,
-  // so dragging it brings the parts beyond the edges into view. Cover shows the middle of it, cut to the artwork
-  // area's shape; zoom and pan then act on that picture
-  const artRatio = art.w / art.h;
+  // The picture is placed in the opening, whatever the white border: the border lies over its edges like a mat.
+  // Contain shows the whole image, fitted inside the opening. Free shows the whole image too, sized like cover,
+  // so dragging it brings the parts beyond the edges into view. Cover shows the middle of it, cut to the opening's
+  // shape; zoom and pan then act on that picture
+  const area = opening;
+  const artRatio = area.w / area.h;
   const wider = imageRatio > artRatio;
   let base: { w: number; h: number };
   let source: Box;
   if (layout.fitMode === 'contain') {
-    base = wider ? { w: art.w, h: art.w / imageRatio } : { w: art.h * imageRatio, h: art.h };
+    base = wider ? { w: area.w, h: area.w / imageRatio } : { w: area.h * imageRatio, h: area.h };
     source = { x: 0, y: 0, w: 1, h: 1 };
   } else if (layout.fitMode === 'free') {
-    base = wider ? { w: art.h * imageRatio, h: art.h } : { w: art.w, h: art.w / imageRatio };
+    base = wider ? { w: area.h * imageRatio, h: area.h } : { w: area.w, h: area.w / imageRatio };
     source = { x: 0, y: 0, w: 1, h: 1 };
   } else {
-    base = { w: art.w, h: art.h };
+    base = { w: area.w, h: area.h };
     const shownW = wider ? artRatio / imageRatio : 1;
     const shownH = wider ? 1 : imageRatio / artRatio;
     source = { x: (1 - shownW) / 2, y: (1 - shownH) / 2, w: shownW, h: shownH };
@@ -107,13 +114,13 @@ export function designGeometry(print: PrintSpec, layout: DesignLayout, imageRati
   const w = base.w * scale;
   const h = base.h * scale;
   const picture: Box = {
-    x: art.x + art.w / 2 + layout.offsetX * art.w - w / 2,
-    y: art.y + art.h / 2 + layout.offsetY * art.h - h / 2,
+    x: area.x + area.w / 2 + layout.offsetX * area.w - w / 2,
+    y: area.y + area.h / 2 + layout.offsetY * area.h - h / 2,
     w,
     h,
   };
 
-  return { width, height, paper, opening, art, clip: borderX > 0 || borderY > 0 ? art : paper, picture, source };
+  return { width, height, paper, opening, area, art, clip: borderX > 0 || borderY > 0 ? art : paper, picture, source };
 }
 
 export function clampScale(scale: number, fitMode: FitMode = 'cover'): number {
