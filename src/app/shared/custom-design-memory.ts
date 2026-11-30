@@ -1,5 +1,5 @@
 import { SizeOption } from '../models/size-option';
-import { WhiteBorder } from './white-border';
+import { WhiteBorder, readWhiteBorder } from './white-border';
 
 /** A design saved in Preview & Design, with the print it was made for */
 export interface SavedDesign {
@@ -35,6 +35,7 @@ export const customDesignMemory = {
     try {
       const memory = JSON.parse(localStorage.getItem(KEY) ?? 'null') as CustomDesignMemory | null;
       if (!memory?.upload || Date.now() - memory.savedAt > MAX_AGE_MS) return null;
+      if (memory.design) memory.design.whiteBorder = readWhiteBorder(memory.design.whiteBorder);
       return memory;
     } catch {
       return null;

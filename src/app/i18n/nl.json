@@ -611,7 +611,10 @@
       "slim": "Smal",
       "classic": "Klassiek",
       "gallery": "Galerie",
-      "custom": "Eigen"
+      "custom": "Eigen",
+      "sides": "Zijkanten",
+      "topBottom": "Boven en onder",
+      "link": "Samen verschuiven"
     },
     "matIncluded": "Hoogwaardig passe-partout inbegrepen",
     "noMat": "Geen passe-partout",

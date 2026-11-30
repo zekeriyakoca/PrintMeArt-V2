@@ -26,9 +26,18 @@ export class WhiteBorderOptionsComponent {
 
   maxCm = computed(() => whiteBorderMaxCm(this.widthCm(), this.heightCm()));
 
-  fillPercent = computed(() => (this.border().cm / this.maxCm()) * 100);
+  fillX = computed(() => (this.border().xCm / this.maxCm()) * 100);
+  fillY = computed(() => (this.border().yCm / this.maxCm()) * 100);
 
-  valueText = computed(() => formatCm(this.border().cm));
+  hasBorder = computed(() => this.border().xCm > 0 || this.border().yCm > 0);
+
+  xText = computed(() => formatCm(this.border().xCm));
+  yText = computed(() => formatCm(this.border().yCm));
+  /** 5, or 5 × 6.5 when the axes differ */
+  valueText = computed(() => (this.border().xCm === this.border().yCm ? this.xText() : `${this.xText()} × ${this.yText()}`));
+
+  /** Locked: both sliders move together, keeping the difference between them */
+  locked = signal(true);
 
   /** Each tile draws its preset at the real proportion of the chosen size */
   tiles = computed(() => {
@@ -36,9 +45,10 @@ export class WhiteBorderOptionsComponent {
     const h = this.heightCm();
     return WHITE_BORDER_PRESETS.map((preset) => {
       const border = whiteBorderFromPreset(preset.id, w, h);
-      const side = (border.cm / w) * 100;
-      const bottom = (border.bottomCm / w) * 100;
-      return { id: preset.id, padding: `${side}% ${side}% ${bottom}%` };
+      // Padding percentages are of the width, on every side
+      const x = (border.xCm / w) * 100;
+      const y = (border.yCm / w) * 100;
+      return { id: preset.id, padding: `${y}% ${x}%` };
     });
   });
 
@@ -49,10 +59,10 @@ export class WhiteBorderOptionsComponent {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly injector = inject(Injector);
 
-  /** Shows the slider and brings it into view, where the sheet is too short to show it */
+  /** Shows the sliders and brings them into view, clear of the pinned actions; the block is taller than a short sheet */
   openCustom() {
     this.customOpen.set(true);
-    afterNextRender(() => this.host.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), { injector: this.injector });
+    afterNextRender(() => this.host.scrollIntoView({ block: 'end', behavior: 'smooth' }), { injector: this.injector });
   }
 
   isCustom = computed(() => this.customOpen() || this.border().presetId === null);
@@ -62,9 +72,30 @@ export class WhiteBorderOptionsComponent {
     this.border.set(whiteBorderFromPreset(id, this.widthCm(), this.heightCm()));
   }
 
-  onSlide(event: Event) {
-    const cm = parseFloat((event.target as HTMLInputElement).value);
-    this.border.set(whiteBorderFromCm(cm, this.widthCm(), this.heightCm()));
+  toggleLock() {
+    this.locked.update((locked) => !locked);
+  }
+
+  onSlide(axis: 'x' | 'y', event: Event) {
+    const slider = event.target as HTMLInputElement;
+    const cm = parseFloat(slider.value);
+    let { xCm: x, yCm: y } = this.border();
+    if (this.locked()) {
+      // Both move by the same amount, stopping where either one meets its end
+      const max = this.maxCm();
+      const wanted = cm - (axis === 'x' ? x : y);
+      const delta = Math.min(Math.max(wanted, -Math.min(x, y)), max - Math.max(x, y));
+      x += delta;
+      y += delta;
+    } else if (axis === 'x') {
+      x = cm;
+    } else {
+      y = cm;
+    }
+    const border = whiteBorderFromCm(x, y, this.widthCm(), this.heightCm());
+    this.border.set(border);
+    // Held back at an end: the thumb goes back to the value kept, even when the binding does not change
+    slider.value = `${axis === 'x' ? border.xCm : border.yCm}`;
   }
 }
 
