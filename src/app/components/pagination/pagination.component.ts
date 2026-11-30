@@ -1,5 +1,5 @@
 import { TranslatePipe } from '../../services/i18n/translate.pipe';
-import { Component, effect, input, model, OnInit, output } from '@angular/core';
+import { Component, computed, effect, input, model, output } from '@angular/core';
 import { isDesktopViewport } from '../../shared/device';
 
 @Component({
@@ -8,7 +8,7 @@ import { isDesktopViewport } from '../../shared/device';
   templateUrl: './pagination.component.html',
   styleUrls: ['./pagination.component.scss'],
 })
-export class PaginationComponent implements OnInit {
+export class PaginationComponent {
   className = input<string>('');
   totalPages = input<number>(1);
 
@@ -17,6 +17,11 @@ export class PaginationComponent implements OnInit {
   paginationChanged = output<void>();
 
   private _initialized = false;
+
+  /** Neighbouring page indexes shown left and right of the current page. */
+  before = computed(() => this.range(Math.max(0, this.pageIndex() - this.reach()), this.pageIndex()));
+  after = computed(() => this.range(this.pageIndex() + 1, Math.min(this.totalPages(), this.pageIndex() + 1 + this.reach())));
+  progress = computed(() => (this.totalPages() > 0 ? ((this.pageIndex() + 1) / this.totalPages()) * 100 : 0));
 
   constructor() {
     effect(() => {
@@ -31,37 +36,29 @@ export class PaginationComponent implements OnInit {
       this.paginationChanged.emit();
     });
   }
-  ngOnInit() {}
 
   setPageIndex(index: number) {
+    if (index < 0 || index >= this.totalPages() || index === this.pageIndex()) return;
     this.pageIndex.set(index);
   }
 
-  getVisiblePages(): number[] {
-    const visibleRange = isDesktopViewport() ? 4 : 2;
-    const start = this.pageIndex() - visibleRange;
-    const end = this.pageIndex() + visibleRange;
-
-    return Array.from({ length: this.totalPages() }, (_, i) => i).filter((i) => i >= start && i <= end);
-  }
-
-  isFirstButtonDisabled(): boolean {
+  isFirst(): boolean {
     return this.pageIndex() <= 0;
   }
 
-  isLastButtonDisabled(): boolean {
-    return this.totalPages() <= this.pageIndex() + 1;
+  isLast(): boolean {
+    return this.pageIndex() + 1 >= this.totalPages();
   }
 
-  goToFirstPage() {
-    this.setPageIndex(0);
+  pad(n: number): string {
+    return String(n).padStart(2, '0');
   }
 
-  goToLastPage() {
-    this.setPageIndex(this.totalPages() - 1);
+  private reach(): number {
+    return isDesktopViewport() ? 3 : 1;
   }
 
-  isCurrentPage(index: number): boolean {
-    return index === this.pageIndex();
+  private range(from: number, to: number): number[] {
+    return Array.from({ length: Math.max(0, to - from) }, (_, i) => from + i);
   }
 }

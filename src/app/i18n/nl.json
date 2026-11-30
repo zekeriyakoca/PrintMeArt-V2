@@ -538,8 +538,8 @@
     "searchIn": "Zoek in {{group}}..."
   },
   "pagination": {
-    "first": "Eerste",
-    "last": "Laatste"
+    "previous": "Vorige",
+    "next": "Volgende"
   },
   "collectionCard": {
     "category": "Categorie",

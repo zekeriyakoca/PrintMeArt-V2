@@ -1,36 +1,106 @@
-/* filepath: src/app/components/pagination/pagination.component.scss */
+:host {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+}
 
-.nc-Pagination {
-  button {
-    transition: all 0.2s ease;
+.pm-pagination {
+  display: block;
+  width: 100%;
+}
 
-    &:hover:not(:disabled) {
-      transform: translateY(-1px);
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    }
+.pm-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
 
-    &:disabled {
-      cursor: not-allowed;
-      opacity: 0.5;
-    }
+.pm-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  font-size: 14px;
+  color: #1e293b;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: color 0.2s ease;
 
-    &:focus {
-      outline: none;
-    }
+  &.pm-prev {
+    color: #64748b;
   }
 
-  span {
-    box-shadow: none;
+  &:hover:not(:disabled) {
+    color: #0f172a;
+  }
+
+  &:disabled {
+    color: #cbd5e1;
+    cursor: default;
   }
 }
 
-// Responsive adjustments
+.pm-pages {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.pm-num {
+  padding: 2px 6px;
+  font-size: 14px;
+  color: #94a3b8;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: color 0.15s ease;
+
+  &:hover {
+    color: #0f172a;
+  }
+}
+
+.pm-current {
+  padding: 0 14px;
+  font-size: 28px;
+  letter-spacing: 1px;
+  color: #0f172a;
+}
+
+.pm-total {
+  font-size: 18px;
+  color: #94a3b8;
+}
+
+.pm-line {
+  position: relative;
+  height: 2px;
+  margin-top: 14px;
+  background: #e2e8f0;
+}
+
+.pm-line-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: #0f172a;
+  transition: width 0.4s ease;
+}
+
 @media (max-width: 640px) {
-  .nc-Pagination {
-    button, span {
-      width: 40px;
-      height: 40px;
-      font-size: 0.875rem;
-    }
+  .pm-nav-label {
+    display: none;
+  }
+
+  .pm-nav {
+    font-size: 20px;
+    padding: 8px 4px;
+  }
+
+  .pm-current {
+    font-size: 24px;
   }
 }
