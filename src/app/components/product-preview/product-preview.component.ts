@@ -112,15 +112,10 @@ export class ProductPreviewComponent {
     return size;
   });
 
-  artboardRatioNum = computed(() => {
-    const s = this.effectiveSize();
-    return s.val1 / s.val2;
-  });
+  /** The artboard is the frame's outer edge: the print's shape, or wider around it for a frame that grows outwards */
+  artboardRatioNum = computed(() => this.geometry().width / this.geometry().height);
 
-  artboardRatio = computed(() => {
-    const s = this.effectiveSize();
-    return `${s.val1} / ${s.val2}`;
-  });
+  artboardRatio = computed(() => `${this.geometry().width} / ${this.geometry().height}`);
 
   hasFrame = computed(() => !!this.frameName());
 
@@ -142,8 +137,8 @@ export class ProductPreviewComponent {
     return frame?.swatch ? [frame] : [];
   });
 
-  /** Degrees between two samples on the ring under In frame: wide while there are few */
-  private readonly swatchStep = this.previewFrames.length <= 2 ? 60 : 40;
+  /** Degrees between two samples on the ring under In frame: wide while there are few, the whole fan within 120° */
+  private readonly swatchStep = this.previewFrames.length <= 2 ? 60 : 120 / (this.previewFrames.length - 1);
 
   /**
    * Where a sample hangs on the ring: straight down is 90°, the others fan out to both sides like hours on a dial,
@@ -156,7 +151,9 @@ export class ProductPreviewComponent {
   /** The ring's radius (rem, from the button's centre): close under the toggle, wide enough that samples never touch */
   swatchRadius(): number {
     const apart = 2.7; // a sample (2.1rem) and the gap to the next
-    return Math.max(3.1, apart / (2 * Math.sin((this.swatchStep * Math.PI) / 360)));
+    const clear = 2.65; // the outermost samples' centres stay this far under the button's centre, clear of the toggle
+    const outermost = 90 - ((this.previewFrames.length - 1) / 2) * this.swatchStep;
+    return Math.max(3.1, apart / (2 * Math.sin((this.swatchStep * Math.PI) / 360)), clear / Math.sin((outermost * Math.PI) / 180));
   }
 
   /**
@@ -228,7 +225,8 @@ export class ProductPreviewComponent {
   /** The print as the view shows it: this is what Save, the room and add to cart render */
   print = computed<PrintSpec>(() => {
     const size = this.effectiveSize();
-    return { width: size.val1, height: size.val2, framed: this.showsFrame(), mat: this.showsMat() };
+    const frameOverlap = FrameOptionsByValue[this.shownFrame()]?.overlap;
+    return { width: size.val1, height: size.val2, framed: this.showsFrame(), mat: this.showsMat(), frameOverlap };
   });
 
   /** Width / height of the artwork as loaded; until then, as its metadata says */
@@ -418,7 +416,11 @@ export class ProductPreviewComponent {
     ]);
     // Always in its frame (a rolled-up print in the frame we sell), as the In frame view shows it, also when saved from the Paper view
     return designToFile(
-      composeDesign(DESIGN_WIDTH_PX, { image, frame, sheet: sheet ?? undefined, width: print.width, height: print.height, matIncluded: print.mat }, layout),
+      composeDesign(
+        DESIGN_WIDTH_PX,
+        { image, frame, sheet: sheet ?? undefined, width: print.width, height: print.height, matIncluded: print.mat, frameOverlap: print.frameOverlap },
+        layout,
+      ),
     );
   }
 

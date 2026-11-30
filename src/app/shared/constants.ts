@@ -21,6 +21,11 @@ export interface DesignFrame {
   thumbnail: string;
   /** Round sample of the moulding's finish, for the frame picker in Preview & Design */
   swatch?: string;
+  /**
+   * How far the frame reaches past the sheet, as a share of the print's short side (PrintSpec.frameOverlap): set for
+   * frames that grow outwards around the print, whose masks are made for that outer shape
+   */
+  overlap?: number;
   mask: string;
   maskWithoutMat: string;
   /** Not offered on the storefront for now; set to false (or remove) to offer it again */
@@ -164,6 +169,55 @@ export const FrameOptions: DesignFrame[] = [
     maskWithoutMat: `${FRAME_BLOB}/frame22-walnut-3x4.webp`,
     masksByRatio: masksFor('frame22-walnut'),
   },
+  // Preview only (not sold): frames that grow outwards around the print, their reach measured from their masks
+  {
+    id: 11,
+    name: 'Smoked Oak',
+    description: 'Smoked oak frame with a warm, pronounced grain and a stepped inner edge.',
+    outOfStock: true,
+    thumbnail: `${FRAME_BLOB}/frame23-smoked-oak-thumb.webp`,
+    swatch: `${FRAME_BLOB}/frame23-smoked-oak-swatch.webp`,
+    mask: `${FRAME_BLOB}/frame23-smoked-oak-3x4-mat.webp`,
+    maskWithoutMat: `${FRAME_BLOB}/frame23-smoked-oak-3x4.webp`,
+    masksByRatio: masksFor('frame23-smoked-oak'),
+    overlap: 0.02473,
+  },
+  {
+    id: 12,
+    name: 'White Metal',
+    description: 'Slim white powder-coated aluminium frame.',
+    outOfStock: true,
+    thumbnail: `${FRAME_BLOB}/frame24-white-metal-thumb.webp`,
+    swatch: `${FRAME_BLOB}/frame24-white-metal-swatch.webp`,
+    mask: `${FRAME_BLOB}/frame24-white-metal-3x4-mat.webp`,
+    maskWithoutMat: `${FRAME_BLOB}/frame24-white-metal-3x4.webp`,
+    masksByRatio: masksFor('frame24-white-metal'),
+    overlap: 0.01207,
+  },
+  {
+    id: 13,
+    name: 'Black Metal',
+    description: 'Slim matte black anodised aluminium frame.',
+    outOfStock: true,
+    thumbnail: `${FRAME_BLOB}/frame25-black-metal-thumb.webp`,
+    swatch: `${FRAME_BLOB}/frame25-black-metal-swatch.webp`,
+    mask: `${FRAME_BLOB}/frame25-black-metal-3x4-mat.webp`,
+    maskWithoutMat: `${FRAME_BLOB}/frame25-black-metal-3x4.webp`,
+    masksByRatio: masksFor('frame25-black-metal'),
+    overlap: 0.01207,
+  },
+  {
+    id: 14,
+    name: 'Museum Gold',
+    description: 'Wide antique gilded museum frame with a bead-and-reel inner moulding.',
+    outOfStock: true,
+    thumbnail: `${FRAME_BLOB}/frame26-museum-gilt-thumb.webp`,
+    swatch: `${FRAME_BLOB}/frame26-museum-gilt-swatch.webp`,
+    mask: `${FRAME_BLOB}/frame26-museum-gilt-3x4-mat.webp`,
+    maskWithoutMat: `${FRAME_BLOB}/frame26-museum-gilt-3x4.webp`,
+    masksByRatio: masksFor('frame26-museum-gilt'),
+    overlap: 0.13345,
+  },
 ];
 
 export const FrameOptionsByValue: Record<string, DesignFrame> = FrameOptions.reduce(
@@ -199,4 +253,4 @@ export function frameMaskFor(frameName: string | null, width: number, height: nu
 }
 
 /** Frames a print can be tried in, in Preview & Design; the first shows by default */
-export const PreviewFrameNames = ['Natural Oak', 'Dark Walnut'];
+export const PreviewFrameNames = ['Natural Oak', 'Dark Walnut', 'Smoked Oak', 'White Metal', 'Black Metal', 'Museum Gold'];

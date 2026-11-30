@@ -1,7 +1,7 @@
 import { TranslatePipe } from '../../services/i18n/translate.pipe';
 import { Component, ElementRef, PLATFORM_ID, Signal, computed, effect, inject, input, signal, viewChild } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { frameMaskFor } from '../../shared/constants';
+import { FrameOptionsByValue, frameMaskFor } from '../../shared/constants';
 import { DESIGN_WIDTH_PX, DesignLayout, composeDesign, loadCorsImage, loadSheetTexture } from '../../shared/design-composer';
 import { ROOM_SCENES, RoomScene } from './rooms';
 import { RoomCrop, RoomRenderer } from './room-renderer';
@@ -65,12 +65,15 @@ export class RoomViewComponent {
       if (!canvas || !art || !frame || !photo || !size || sheet === undefined) return;
 
       const room = this.room();
+      // A frame that grows outwards around the print hangs at its own outer size
+      const frameOverlap = FrameOptionsByValue[this.frameName() ?? '']?.overlap;
+      const reach = frameOverlap != null ? frameOverlap * Math.min(size.width, size.height) : 0;
       const design = composeDesign(
         DESIGN_WIDTH_PX,
-        { image: art, frame, sheet: sheet ?? undefined, width: size.width, height: size.height, matIncluded: this.matIncluded() },
+        { image: art, frame, sheet: sheet ?? undefined, width: size.width, height: size.height, matIncluded: this.matIncluded(), frameOverlap },
         this.layout(),
       );
-      this.renderer.render(canvas, room, photo, { design, widthCm: size.width, heightCm: size.height }, this.crop(size));
+      this.renderer.render(canvas, room, photo, { design, widthCm: size.width + 2 * reach, heightCm: size.height + 2 * reach }, this.crop(size));
       this.renderedRoom.set(room.id);
     });
   }

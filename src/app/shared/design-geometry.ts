@@ -28,6 +28,11 @@ export interface PrintSpec {
   framed: boolean;
   /** A mat board lies over the print's edges */
   mat: boolean;
+  /**
+   * How far the frame reaches past the sheet on every side, as a share of the print's short side: the frame grows
+   * outwards around the print (wide mouldings). Without it the frame covers FRAME_OVERLAP of each side of the design
+   */
+  frameOverlap?: number;
 }
 
 export interface Box {
@@ -75,8 +80,9 @@ export const FREE_MIN_SCALE = 0.2;
  */
 export function designGeometry(print: PrintSpec, layout: DesignLayout, imageRatio: number): DesignGeometry {
   // The frame's outer edge has the print's own shape, a little larger than the sheet
-  const frameWidth = print.width / (1 - 2 * FRAME_OVERLAP);
-  const frameHeight = print.height / (1 - 2 * FRAME_OVERLAP);
+  const reach = print.frameOverlap != null ? print.frameOverlap * Math.min(print.width, print.height) : null;
+  const frameWidth = reach != null ? print.width + 2 * reach : print.width / (1 - 2 * FRAME_OVERLAP);
+  const frameHeight = reach != null ? print.height + 2 * reach : print.height / (1 - 2 * FRAME_OVERLAP);
   const width = print.framed ? frameWidth : print.width;
   const height = print.framed ? frameHeight : print.height;
   const paper: Box = { x: (width - print.width) / 2, y: (height - print.height) / 2, w: print.width, h: print.height };
