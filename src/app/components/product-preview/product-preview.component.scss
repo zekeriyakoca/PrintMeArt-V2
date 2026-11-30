@@ -437,15 +437,16 @@
   height: 0;
   pointer-events: none;
 
-  // The way down to the samples, under the button and never over it: the pointer travels there without the ring
-  // closing, and the button stays clickable
+  // The way down to the samples, from the button's middle over the toggle's edge: the pointer travels there without
+  // leaving the ring. It lies under the toggle's buttons (z-index -1), so they all stay clickable
   &::before {
     content: '';
     position: absolute;
-    top: var(--edge);
-    left: calc(-1 * (var(--radius) + var(--size) / 2));
-    width: calc(2 * var(--radius) + var(--size));
-    height: calc(var(--radius) + var(--size) / 2 - var(--edge) + 0.4rem);
+    z-index: -1;
+    top: 0;
+    left: calc(-1 * (var(--radius) + var(--size) / 2 + 0.6rem));
+    width: calc(2 * var(--radius) + var(--size) + 1.2rem);
+    height: calc(var(--radius) + var(--size) / 2 + 0.6rem);
   }
 }
 
@@ -517,19 +518,12 @@
   }
 }
 
-// Opened by hovering (with a mouse only: a touch screen's tap would leave it stuck open), by keyboard focus (a click's
-// focus does not count, so it folds as soon as the pointer leaves), or on touch screens by a tap on In frame
-@media (hover: hover) {
-  .frame-pick:hover .frame-ring {
-    @include ring-open;
-  }
-}
-
+// Opened by the mouse coming over In frame (and folded a moment after it leaves, in the component), by keyboard focus
+// (a click's focus does not count), or on touch screens by a tap on In frame
 .frame-pick:has(:focus-visible) .frame-ring,
 .frame-pick.open .frame-ring {
   @include ring-open;
 }
-
 
 @media (prefers-reduced-motion: reduce) {
   .swatch,

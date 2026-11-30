@@ -59,7 +59,7 @@ export class ProductPreviewComponent {
   showGuides = signal(false);
   showGuideInfo = signal(true);
   /** How the print is shown: the bare sheet, in its frame, or hanging in a room */
-  view = signal<DesignView>('paper');
+  view = signal<DesignView>('framed');
   /** The frame is on the print only in the framed and room views: a saved design shows what the view shows */
   showsFrame = computed(() => this.view() !== 'paper');
   isSaving = signal(false);
@@ -159,9 +159,27 @@ export class ProductPreviewComponent {
     return Math.max(3.1, apart / (2 * Math.sin((this.swatchStep * Math.PI) / 360)));
   }
 
-  /** Touch screens have no hover: a tap on In frame opens the ring, a tap anywhere else folds it */
+  /**
+   * The ring of frames under In frame. A mouse opens it by coming over In frame and folds it a moment after leaving,
+   * so the way down to the samples never closes it; touch screens open and fold it with taps on In frame
+   */
   ringOpen = signal(false);
   private readonly touchOnly = !!inject(DOCUMENT).defaultView?.matchMedia?.('(hover: none)').matches;
+  private ringCloseTimer: ReturnType<typeof setTimeout> | null = null;
+  private readonly RING_CLOSE_DELAY_MS = 450;
+
+  onRingEnter(event: PointerEvent) {
+    if (event.pointerType !== 'mouse') return;
+    if (this.ringCloseTimer) clearTimeout(this.ringCloseTimer);
+    this.ringCloseTimer = null;
+    this.ringOpen.set(true);
+  }
+
+  onRingLeave(event: PointerEvent) {
+    if (event.pointerType !== 'mouse') return;
+    if (this.ringCloseTimer) clearTimeout(this.ringCloseTimer);
+    this.ringCloseTimer = setTimeout(() => this.ringOpen.set(false), this.RING_CLOSE_DELAY_MS);
+  }
 
   onFramedClick() {
     this.view.set('framed');
@@ -466,10 +484,10 @@ export class ProductPreviewComponent {
   finishClose() {
     this.showDiscardConfirm.set(false);
     this.baseline = null;
-    // The next visit shows the saved design the way it was saved; without one it starts on the bare sheet.
+    // The next visit shows the saved design the way it was saved; without one it opens In frame.
     // Add to cart without saving renders this same view.
     const saved = this.savedSnapshot();
-    this.view.set(saved && !differs(saved, this.snapshot()) ? viewOf(saved) : 'paper');
+    this.view.set(saved && !differs(saved, this.snapshot()) ? viewOf(saved) : 'framed');
     this.onClose.emit();
   }
 

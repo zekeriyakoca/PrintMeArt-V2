@@ -20,7 +20,7 @@
         <div class="view-toggle" role="group">
           <button type="button" class="view-btn" [class.active]="view() === 'paper'" [attr.aria-pressed]="view() === 'paper'" (click)="view.set('paper')">{{ 'design.viewPaper' | t }}</button>
           <!-- In frame; hovering it swings down the frames to try the print in -->
-          <span class="frame-pick" [class.open]="ringOpen()">
+          <span class="frame-pick" [class.open]="ringOpen()" (pointerenter)="onRingEnter($event)" (pointerleave)="onRingLeave($event)">
             <button type="button" class="view-btn" [class.active]="view() === 'framed'" [attr.aria-pressed]="view() === 'framed'" (click)="onFramedClick()">
               {{ 'design.viewFramed' | t }}
               <!-- The frame the print is shown in; it pops in anew when another is picked -->
