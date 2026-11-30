@@ -19,32 +19,40 @@
         <!-- How the print is shown -->
         <div class="view-toggle" role="group">
           <button type="button" class="view-btn" [class.active]="view() === 'paper'" [attr.aria-pressed]="view() === 'paper'" (click)="view.set('paper')">{{ 'design.viewPaper' | t }}</button>
-          <button type="button" class="view-btn" [class.active]="view() === 'framed'" [attr.aria-pressed]="view() === 'framed'" (click)="view.set('framed')">{{ 'design.viewFramed' | t }}</button>
+          <!-- In frame; hovering it swings down the frames to try the print in -->
+          <span class="frame-pick" [class.open]="ringOpen()">
+            <button type="button" class="view-btn" [class.active]="view() === 'framed'" [attr.aria-pressed]="view() === 'framed'" (click)="onFramedClick()">
+              {{ 'design.viewFramed' | t }}
+              <!-- The frame the print is shown in; it pops in anew when another is picked -->
+              @for (frame of shownFrameInfo(); track frame.name) {
+                <img class="frame-dot" [src]="frame.swatch" [alt]="'name.' + frame.name | t" draggable="false" />
+              }
+            </button>
+            <span class="frame-ring" role="radiogroup" [attr.aria-label]="'design.frameChoice' | t" [style.--radius]="swatchRadius() + 'rem'">
+              @for (frame of previewFrames; track frame.name; let i = $index) {
+                <button
+                  type="button"
+                  class="swatch"
+                  role="radio"
+                  [class.selected]="shownFrame() === frame.name"
+                  [attr.aria-checked]="shownFrame() === frame.name"
+                  [attr.aria-label]="'name.' + frame.name | t"
+                  [title]="'name.' + frame.name | t"
+                  [style.--a]="swatchAngle(i) + 'deg'"
+                  [style.--i]="i"
+                  [style.--back]="previewFrames.length - 1 - i"
+                  (click)="pickFrame(frame.name)"
+                >
+                  <img [src]="frame.swatch" alt="" draggable="false" />
+                </button>
+              }
+            </span>
+          </span>
           <button type="button" class="view-btn" [class.active]="view() === 'room'" [attr.aria-pressed]="view() === 'room'" (click)="showRoom()">{{ 'design.inRoom' | t }}</button>
         </div>
 
         <!-- Artboard area -->
         <div class="artboard-container">
-          <!-- Frames to try the print in: they open under In frame -->
-          <div class="frame-swatches" [class.open]="view() === 'framed'" role="radiogroup" [attr.aria-label]="'design.frameChoice' | t" [attr.aria-hidden]="view() !== 'framed'">
-            @for (frame of previewFrames; track frame.name; let i = $index) {
-              <button
-                type="button"
-                class="swatch"
-                role="radio"
-                [class.selected]="shownFrame() === frame.name"
-                [attr.aria-checked]="shownFrame() === frame.name"
-                [attr.aria-label]="'name.' + frame.name | t"
-                [title]="'name.' + frame.name | t"
-                [attr.tabindex]="view() === 'framed' ? 0 : -1"
-                [style.--i]="i"
-                (click)="chosenFrame.set(frame.name)"
-              >
-                <img [src]="frame.swatch" alt="" draggable="false" />
-              </button>
-            }
-          </div>
-
           <!-- Artboard -->
           <div class="artboard" [style.aspect-ratio]="artboardRatio()" [style.--ratio]="artboardRatioNum()">
             <!-- Frame mask overlay -->

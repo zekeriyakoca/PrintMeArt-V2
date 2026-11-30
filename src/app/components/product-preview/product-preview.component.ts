@@ -136,6 +136,50 @@ export class ProductPreviewComponent {
   chosenFrame = signal<string | null>(null);
   shownFrame = computed(() => this.chosenFrame() ?? this.frameName() ?? PreviewFrameNames[0]);
 
+  /** The shown frame, as a one-item list so its sample next to In frame is made anew (and pops in) on every change */
+  shownFrameInfo = computed(() => {
+    const frame = FrameOptionsByValue[this.shownFrame()];
+    return frame?.swatch ? [frame] : [];
+  });
+
+  /** Degrees between two samples on the ring under In frame: wide while there are few */
+  private readonly swatchStep = this.previewFrames.length <= 2 ? 60 : 40;
+
+  /**
+   * Where a sample hangs on the ring: straight down is 90°, the others fan out to both sides like hours on a dial,
+   * the first on the left
+   */
+  swatchAngle(index: number): number {
+    return 90 - (index - (this.previewFrames.length - 1) / 2) * this.swatchStep;
+  }
+
+  /** The ring's radius (rem, from the button's centre): close under the toggle, wide enough that samples never touch */
+  swatchRadius(): number {
+    const apart = 2.7; // a sample (2.1rem) and the gap to the next
+    return Math.max(3.1, apart / (2 * Math.sin((this.swatchStep * Math.PI) / 360)));
+  }
+
+  /** Touch screens have no hover: a tap on In frame opens the ring, a tap anywhere else folds it */
+  ringOpen = signal(false);
+  private readonly touchOnly = !!inject(DOCUMENT).defaultView?.matchMedia?.('(hover: none)').matches;
+
+  onFramedClick() {
+    this.view.set('framed');
+    // First tap opens the ring, the next folds it
+    if (this.touchOnly) this.ringOpen.update((open) => !open);
+  }
+
+  @HostListener('document:pointerdown', ['$event'])
+  onPointerDownAnywhere(event: PointerEvent) {
+    if (this.ringOpen() && !(event.target as Element | null)?.closest?.('.frame-pick')) this.ringOpen.set(false);
+  }
+
+  /** A frame picked from the ring; from the bare sheet it shows the print in it */
+  pickFrame(name: string) {
+    this.chosenFrame.set(name);
+    if (this.view() === 'paper') this.view.set('framed');
+  }
+
   /** The print always shows framed (a rolled-up print in the frame we sell); the saved design is what is shown */
   frameMaskUrl = computed(() => {
     const size = this.effectiveSize();
