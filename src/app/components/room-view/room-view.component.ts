@@ -39,7 +39,7 @@ export class RoomViewComponent {
   /** Same frame as Preview & Design, for the print as it hangs (portrait or landscape) */
   private readonly frameMask = loaded(() => {
     const size = this.printSize();
-    return size ? loadCorsImage(frameMaskFor(this.frameName(), size.width, size.height)) : null;
+    return size ? loadCorsImage(frameMaskFor(this.frameName(), size.width, size.height, this.matIncluded())) : null;
   });
   private readonly roomPhotos = new Map<string, Promise<HTMLImageElement>>();
   private readonly roomPhoto = loaded(() => this.photoOf(this.room()));

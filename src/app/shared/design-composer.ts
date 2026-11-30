@@ -5,9 +5,12 @@ export type { DesignLayout, FitMode } from './design-geometry';
 /** Width the saved design is rendered at */
 export const DESIGN_WIDTH_PX = 1200;
 
-/** The sheet, and the mat board where no photo of one is given; Preview & Design paints with the same two */
+/**
+ * The sheet, and the mat board where no photo of one is given; Preview & Design paints with the same two.
+ * The mat is warm ivory, as the frame masks with a mat draw it
+ */
 export const PAPER_COLOR = '#ffffff';
-export const MAT_COLOR = '#f9f9f9';
+export const MAT_COLOR = '#efe9df';
 /** Around a print saved without a frame, so the paper's edge and a white border stand out from a white page */
 export const BACKDROP_COLOR = '#f1f5f9';
 /** Width of that backdrop on every side, as a share of the sheet's width */

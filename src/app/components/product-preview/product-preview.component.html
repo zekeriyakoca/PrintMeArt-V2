@@ -25,6 +25,26 @@
 
         <!-- Artboard area -->
         <div class="artboard-container">
+          <!-- Frames to try the print in: they open under In frame -->
+          <div class="frame-swatches" [class.open]="view() === 'framed'" role="radiogroup" [attr.aria-label]="'design.frameChoice' | t" [attr.aria-hidden]="view() !== 'framed'">
+            @for (frame of previewFrames; track frame.name; let i = $index) {
+              <button
+                type="button"
+                class="swatch"
+                role="radio"
+                [class.selected]="shownFrame() === frame.name"
+                [attr.aria-checked]="shownFrame() === frame.name"
+                [attr.aria-label]="'name.' + frame.name | t"
+                [title]="'name.' + frame.name | t"
+                [attr.tabindex]="view() === 'framed' ? 0 : -1"
+                [style.--i]="i"
+                (click)="chosenFrame.set(frame.name)"
+              >
+                <img [src]="frame.swatch" alt="" draggable="false" />
+              </button>
+            }
+          </div>
+
           <!-- Artboard -->
           <div class="artboard" [style.aspect-ratio]="artboardRatio()" [style.--ratio]="artboardRatioNum()">
             <!-- Frame mask overlay -->
@@ -118,7 +138,7 @@
 
         <!-- The room takes the stage, over the editor -->
         @if (view() === 'room') {
-          <app-room-view class="room-stage" [imageUrl]="imageUrl()" [frameName]="frameName()" [matIncluded]="showsMat()" [layout]="layout()" [printSize]="print()"></app-room-view>
+          <app-room-view class="room-stage" [imageUrl]="imageUrl()" [frameName]="shownFrame()" [matIncluded]="showsMat()" [layout]="layout()" [printSize]="print()"></app-room-view>
         }
 
         <!-- Tools: fit, turn, centre, guides and zoom in one dock -->
