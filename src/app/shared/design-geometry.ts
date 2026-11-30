@@ -15,9 +15,9 @@ export interface DesignLayout {
   /** User pan as a fraction of the artwork area's width / height (the print inside its mat and white border) */
   offsetX: number;
   offsetY: number;
-  /** White border inside the print, in cm: top / left / right, and bottom */
-  borderCm?: number;
-  borderBottomCm?: number;
+  /** White border inside the print, in cm: left and right, top and bottom */
+  borderXCm?: number;
+  borderYCm?: number;
 }
 
 export interface PrintSpec {
@@ -79,9 +79,9 @@ export function designGeometry(print: PrintSpec, layout: DesignLayout, imageRati
   const mat = print.mat ? MAT_SHARE * frameWidth : 0;
   const opening = inset(paper, mat, mat);
 
-  const border = Math.max(0, layout.borderCm ?? 0);
-  const borderBottom = Math.max(0, layout.borderBottomCm ?? 0);
-  const art = inset(opening, border, borderBottom);
+  const borderX = Math.max(0, layout.borderXCm ?? 0);
+  const borderY = Math.max(0, layout.borderYCm ?? 0);
+  const art = inset(opening, borderX, borderY);
 
   // Contain shows the whole image, fitted inside the artwork area. Free shows the whole image too, sized like cover,
   // so dragging it brings the parts beyond the edges into view. Cover shows the middle of it, cut to the artwork
@@ -113,7 +113,7 @@ export function designGeometry(print: PrintSpec, layout: DesignLayout, imageRati
     h,
   };
 
-  return { width, height, paper, opening, art, clip: border > 0 || borderBottom > 0 ? art : paper, picture, source };
+  return { width, height, paper, opening, art, clip: borderX > 0 || borderY > 0 ? art : paper, picture, source };
 }
 
 export function clampScale(scale: number, fitMode: FitMode = 'cover'): number {
@@ -139,8 +139,8 @@ export function imageAround(source: Box): Box {
 }
 
 /** Every side moved in by `sides`, the bottom by `bottom`; never smaller than nothing */
-function inset(box: Box, sides: number, bottom: number): Box {
-  const w = Math.max(0, box.w - 2 * sides);
-  const h = Math.max(0, box.h - sides - bottom);
-  return { x: box.x + (box.w - w) / 2, y: box.y + sides, w, h };
+function inset(box: Box, x: number, y: number): Box {
+  const w = Math.max(0, box.w - 2 * x);
+  const h = Math.max(0, box.h - 2 * y);
+  return { x: box.x + (box.w - w) / 2, y: box.y + (box.h - h) / 2, w, h };
 }

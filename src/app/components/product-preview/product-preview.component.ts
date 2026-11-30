@@ -221,8 +221,8 @@ export class ProductPreviewComponent {
     scale: this.clampedScale(),
     offsetX: this.panX(),
     offsetY: this.panY(),
-    borderCm: this.whiteBorder().cm,
-    borderBottomCm: this.whiteBorder().bottomCm,
+    borderXCm: this.whiteBorder().xCm,
+    borderYCm: this.whiteBorder().yCm,
   }));
 
   /** The print as the view shows it: this is what Save, the room and add to cart render */

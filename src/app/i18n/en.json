@@ -471,7 +471,10 @@
       "slim": "Slim",
       "classic": "Classic",
       "gallery": "Gallery",
-      "custom": "Custom"
+      "custom": "Custom",
+      "sides": "Sides",
+      "topBottom": "Top and bottom",
+      "link": "Move both together"
     },
     "matIncluded": "High quality passe-partout included",
     "noMat": "No passe-partout",

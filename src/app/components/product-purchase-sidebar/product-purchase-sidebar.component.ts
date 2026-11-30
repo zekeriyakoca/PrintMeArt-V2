@@ -642,8 +642,8 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
             optionId: snapshotOption.id,
             optionName: 'PreviewSnapshotUrl',
             spec1: designUrl,
-            // White border in cm (top / left / right, bottom), for print prep
-            ...(border.cm > 0 ? { spec2: `${border.cm}`, spec3: `${border.bottomCm}` } : {}),
+            // White border in cm (left and right, top and bottom), for print prep
+            ...(border.xCm > 0 || border.yCm > 0 ? { spec2: `${border.xCm}`, spec3: `${border.yCm}` } : {}),
           } as SelectedOptionDto);
         }
       }

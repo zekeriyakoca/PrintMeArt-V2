@@ -1,8 +1,8 @@
 <div class="white-border" [class.custom-open]="isCustom()">
   <div class="wb-head">
     <span class="wb-title">{{ 'design.whiteBorder' | t }}</span>
-    <span class="wb-value" [class.is-none]="border().cm === 0">
-      @if (border().cm > 0) {
+    <span class="wb-value" [class.is-none]="!hasBorder()">
+      @if (hasBorder()) {
         {{ valueText() }}<span class="wb-unit">cm</span>
       } @else {
         {{ 'design.border.none' | t }}
@@ -11,7 +11,7 @@
   </div>
 
   <div class="wb-tiles" role="radiogroup" [attr.aria-label]="'design.whiteBorder' | t">
-    <!-- Preview & Design on a phone: the slider waits behind this one -->
+    <!-- Preview & Design on a phone: the sliders wait behind this one -->
     <button type="button" role="radio" class="wb-tile wb-custom" [class.selected]="isCustom()" [attr.aria-checked]="isCustom()" (click)="openCustom()">
       <span class="wb-tile-label">{{ 'design.border.custom' | t }}</span>
     </button>
@@ -32,20 +32,65 @@
     }
   </div>
 
-  <input
-    type="range"
-    class="wb-slider"
-    min="0"
-    [max]="maxCm()"
-    [step]="step"
-    [value]="border().cm"
-    [style.--fill]="fillPercent() + '%'"
-    [attr.aria-label]="'design.whiteBorder' | t"
-    [attr.aria-valuetext]="valueText() + ' cm'"
-    (input)="onSlide($event)"
-  />
-  <div class="wb-scale">
-    <span>0</span>
-    <span>{{ maxCm() }} cm</span>
+  <!-- Left and right, top and bottom: side by side, stacked on phones; the lock between moves them together -->
+  <div class="wb-axes" [class.unlocked]="!locked()">
+    <div class="wb-axis wb-axis-x">
+      <div class="wb-axis-head">
+        <span class="wb-axis-label">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4" /></svg>
+          {{ 'design.border.sides' | t }}
+        </span>
+        <span class="wb-axis-value">{{ xText() }}<span class="wb-unit">cm</span></span>
+      </div>
+      <input
+        type="range"
+        class="wb-slider"
+        min="0"
+        [max]="maxCm()"
+        [step]="step"
+        [value]="border().xCm"
+        [style.--fill]="fillX() + '%'"
+        [attr.aria-label]="'design.border.sides' | t"
+        [attr.aria-valuetext]="xText() + ' cm'"
+        (input)="onSlide('x', $event)"
+      />
+    </div>
+
+    <div class="wb-link">
+      <span class="wb-link-box">
+        <button type="button" class="wb-lock" [attr.aria-pressed]="locked()" [attr.aria-label]="'design.border.link' | t" [attr.title]="'design.border.link' | t" (click)="toggleLock()">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="5" y="11" width="14" height="10" rx="2" />
+            @if (locked()) {
+              <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+            } @else {
+              <path d="M8 11V7a4 4 0 0 1 7.6-1.75" />
+            }
+          </svg>
+        </button>
+      </span>
+    </div>
+
+    <div class="wb-axis wb-axis-y">
+      <div class="wb-axis-head">
+        <span class="wb-axis-label">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4" /></svg>
+          {{ 'design.border.topBottom' | t }}
+        </span>
+        <span class="wb-axis-value">{{ yText() }}<span class="wb-unit">cm</span></span>
+      </div>
+      <input
+        type="range"
+        class="wb-slider"
+        min="0"
+        [max]="maxCm()"
+        [step]="step"
+        [value]="border().yCm"
+        [style.--fill]="fillY() + '%'"
+        [attr.aria-label]="'design.border.topBottom' | t"
+        [attr.aria-valuetext]="yText() + ' cm'"
+        (input)="onSlide('y', $event)"
+      />
+    </div>
   </div>
 </div>
