@@ -10,7 +10,7 @@
   }
 
   <!-- PRODUCT INFO AND PURCHASE SIDEBAR -->
-  <div class="relative z-10 mt-6 sm:mt-11 flex flex-col lg:flex-row gap-10 lg:gap-0">
+  <div #belowGallery class="relative z-10 mt-6 sm:mt-11 flex flex-col lg:flex-row gap-10 lg:gap-0">
     <!-- PRODUCT DETAILS -->
     <div class="w-full lg:w-3/5 xl:w-2/3">
       <div class="space-y-8 md:space-y-10 max-w-4xl lg:pr-12">
@@ -96,7 +96,7 @@
         </div>
         <!-- PURCHASE SIDEBAR (mobile/tablet) -->
         <div class="lg:hidden">
-          <app-product-purchase-sidebar [product]="product()" [stickyBar]="true" (priceChange)="describeForSearch(product(), $event)"></app-product-purchase-sidebar>
+          <app-product-purchase-sidebar [product]="product()" [stickyBar]="true" [stickyAnchor]="belowGallery" (priceChange)="describeForSearch(product(), $event)"></app-product-purchase-sidebar>
         </div>
 
         <section class="product-details">
