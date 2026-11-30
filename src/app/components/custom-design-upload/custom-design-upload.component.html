@@ -50,7 +50,7 @@
 <!-- Disclaimer or Upload Placeholder -->
 <div
   class="flex flex-col lg:flex-col space-y-14 lg:space-y-0 lg:space-x-10 items-center relative text-center lg:text-left">
-  @if (selectedFile()) {
+  @if (selectedFile() || hasImage()) {
   <div class="w-screen max-w-full xl:max-w-3xl space-y-5 fit-disclaimer p-2 mb-3">
     <div class="mb-4 mx-auto max-w-2xl lg:text-center">
       <p class="text-base font-semibold leading-7 text-pink-600 flex items-center justify-center">
