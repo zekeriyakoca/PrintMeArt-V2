@@ -23,11 +23,11 @@ export class EffectiveImagePixelsResolver {
    */
   static readonly UPSCALED_CREDIT_FACTOR = 0.7;
   /** The paid image enhancement upscales the upload this many times */
-  static readonly ENHANCEMENT_SCALE = 3;
+  static readonly ENHANCEMENT_SCALE = 4;
   static readonly TRUSTED_FALLBACK_LONG_EDGE_PX = 12_000;
   static readonly ASPECT_RATIO_TOLERANCE = 0.08;
 
-  /** Pixels the print is judged on after the paid enhancement: the full 3x upscale */
+  /** Pixels the print is judged on after the paid enhancement: the full 4x upscale */
   static enhance(pixels: EffectiveImagePixels): EffectiveImagePixels {
     const factor = EffectiveImagePixelsResolver.ENHANCEMENT_SCALE;
     return {
