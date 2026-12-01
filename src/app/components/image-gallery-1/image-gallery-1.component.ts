@@ -25,7 +25,6 @@ export class ImageGallery1Component {
   showGallery = false;
   galleryStartIndex = signal(0);
 
-  frameGuideImage = 'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame-guide.avif';
   paperImage = 'https://genstorageaccount3116.blob.core.windows.net/printme-images/paper-art-1.webp';
 
   galleryImages = computed(() => {
@@ -37,7 +36,6 @@ export class ImageGallery1Component {
         isDetail: item.isDetail,
       })),
       { id: -1, url: this.paperImage },
-      { id: -2, url: this.frameGuideImage },
     ];
   });
 
