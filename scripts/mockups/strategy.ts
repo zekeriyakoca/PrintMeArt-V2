@@ -101,7 +101,6 @@ export interface Wall {
 }
 
 export const WALLS: Wall[] = [
-  { name: 'peach-clay', hex: '#e8b29a', weight: 3 },
   { name: 'powder-blue-light', hex: '#d9e0e6', weight: 3 },
   { name: 'navy', hex: '#46566b', weight: 3 },
   { name: 'linen', hex: '#e9e2d6', weight: 3 },
@@ -109,10 +108,7 @@ export const WALLS: Wall[] = [
   { name: 'forest', hex: '#5f6b55', weight: 3 },
   { name: 'butter-light', hex: '#f2e8ca', weight: 1 },
   { name: 'sage', hex: '#b8c2a8', weight: 1 },
-  { name: 'apricot', hex: '#efc3a2', weight: 1 },
-  { name: 'rose-clay', hex: '#dca79c', weight: 1 },
   { name: 'navy-light', hex: '#909aa6', weight: 1 },
-  { name: 'terracotta-light', hex: '#dcb4a1', weight: 1 },
 ];
 
 /** A wall too close to the artwork's own colour swallows it: those are chosen rarely */
@@ -136,9 +132,6 @@ export const FRAMES: FrameChoice[] = [
   { name: 'Natural Oak', weight: 3, tone: 68 },
   { name: 'Dark Walnut', weight: 3, tone: 28 },
   { name: 'Smoked Oak', weight: 3, tone: 40 },
-  { name: 'White Metal', weight: 1.5, tone: 93 },
-  { name: 'Black Metal', weight: 1.5, tone: 18 },
-  { name: 'Museum Gold', weight: 0.3, tone: 62 },
 ];
 
 /**
