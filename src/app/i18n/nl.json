@@ -141,7 +141,7 @@
     "detailGuarantee": "Meer dan 100 jaar lichtecht op katoenpapier",
     "pricesTitle": "Prijzen per formaat",
     "pricesCotton": "Hahnemühle Photo Rag",
-    "pricesNote": "Prijzen inclusief btw, opgerold zonder lijst. Photo Rag, Museum Etching en FineArt Baryta van Hahnemühle kosten hetzelfde; een lijst of passe-partout kost extra.",
+    "pricesNote": "Prijzen inclusief btw, zonder lijst. Photo Rag, Museum Etching en FineArt Baryta van Hahnemühle kosten hetzelfde; een lijst of passe-partout kost extra.",
     "publicDomainTitle": "Dit kunstwerk is publiek domein (CC0)",
     "taxIncluded": "Incl. btw",
     "from": "Vanaf",
@@ -166,7 +166,7 @@
     "changeOptions": "Opties wijzigen",
     "chooseOptions": "Kies opties",
     "frame": "Lijst",
-    "rolledUp": "Opgerold"
+    "rolledUp": "Zonder lijst"
   },
   "sizes": {
     "original": "Originele afmeting",
@@ -320,7 +320,7 @@
     "refundsText": "{{days}} dagen retour, om welke reden dan ook"
   },
   "name": {
-    "Rolled-up": "Opgerold",
+    "Rolled-up": "Zonder lijst",
     "No frame": "Geen lijst",
     "Black | EDSBRUK": "Zwart | EDSBRUK",
     "White Pine | PLOMMONTRÄD": "Wit grenen | PLOMMONTRÄD",
@@ -625,7 +625,7 @@
     "matBoard": "Zuurvrij wit passe-partout van museumkwaliteit",
     "directInFrame": "De print zit direct in de lijst",
     "noFrame": "Geen lijst",
-    "rolledUp": "Opgerold in een beschermende koker",
+    "rolledUp": "Plat verpakt verstuurd",
     "saving": "Opslaan...",
     "save": "Opslaan",
     "saved": "Al opgeslagen",
@@ -1523,7 +1523,7 @@
     "pricesTitle": "Prijzen",
     "price": "Prijs",
     "pricesIntro": "Dit kost een print van je eigen foto of kunstwerk op {{paper}}, per formaat:",
-    "pricesNote": "Prijzen zijn inclusief btw, de controle van je bestand en het bijsnijden met de hand. Prints worden opgerold verstuurd in een stevige koker.",
+    "pricesNote": "Prijzen zijn inclusief btw, de controle van je bestand en het bijsnijden met de hand. Prints worden plat verpakt verstuurd.",
     "soonText": "{{paper}} is binnenkort te bestellen in de webshop. Wil je er nu al op laten printen? Mail naar support@printmeart.nl, dan kijken we wat er kan.",
     "ctaTitle": "Upload je foto en kies {{paper}} als papier.",
     "ctaSoonTitle": "Upload je foto en kies uit de papieren die nu al te bestellen zijn.",
@@ -1561,7 +1561,7 @@
       "filesQ": "Welke bestanden kan ik uploaden?",
       "filesA": "PNG, JPG of GIF, tot 150 MB. Een foto rechtstreeks van je telefoon of camera werkt prima; hoe groter het origineel, hoe groter je kunt printen.",
       "processQ": "Wat gebeurt er nadat ik bestel?",
-      "processA": "We bekijken elk bestand zelf: de uitsnede, de uitlijning en de witte rand. Moet je afbeelding anders worden bijgesneden om te passen, dan sturen we je eerst het definitieve ontwerp ter goedkeuring, zodat jij het laatste woord hebt. Daarna printen we het, controleren we randen en kleuren en verpakken we het opgerold in een stevige koker.",
+      "processA": "We bekijken elk bestand zelf: de uitsnede, de uitlijning en de witte rand. Moet je afbeelding anders worden bijgesneden om te passen, dan sturen we je eerst het definitieve ontwerp ter goedkeuring, zodat jij het laatste woord hebt. Daarna printen we het, controleren we randen en kleuren en verpakken we het plat.",
       "paperQ": "Welk papier kies ik?",
       "paperA": "Voor foto’s waarbij kleur echt telt kies je Hahnemühle Photo Rag: glad katoenpapier met fijn detail, giclée-gedrukt met pigmentinkt en meer dan 100 jaar lichtecht. Premium Poster is een echte fotoafdruk op Fujifilm-papier met levendige kleuren en diep zwart, voor de beste prijs.",
       "deliveryQ": "Hoe snel heb ik het in huis?",
