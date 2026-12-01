@@ -256,7 +256,7 @@ export const GUIDES: Guide[] = [
       title: 'Van je foto tot kunstprint: zo maken wij hem',
       description: 'Wat er gebeurt nadat je je foto uploadt: controle van de resolutie, bijsnijden met de hand, je goedkeuring, printen, controleren en verpakken.',
       eyebrow: 'Ons werk',
-      lead: 'Bij ons druk je niet op “print” en komt er een vel uit de machine. Tussen je upload en de koker op je deurmat zitten een paar stappen die het verschil maken. Dit is hoe wij werken.',
+      lead: 'Bij ons druk je niet op “print” en komt er een vel uit de machine. Tussen je upload en het pakket op je deurmat zitten een paar stappen die het verschil maken. Dit is hoe wij werken.',
       summary: [
         'We controleren elk bestand zelf: scherpte, uitsnede, uitlijning en witte rand.',
         'Moet je foto anders worden bijgesneden, dan krijg je eerst het ontwerp ter goedkeuring.',
@@ -274,7 +274,7 @@ export const GUIDES: Guide[] = [
         { t: 'h2', id: 'printen', text: '5. Printen en controleren' },
         { t: 'p', html: 'Op katoenpapier drukken we je print als giclée met pigmentinkt; op Premium Poster wordt hij belicht op Fujifilm-fotopapier. Daarna controleren we wat je zelf meteen zou zien: schone randen, gelijkmatige kleuren, geen vlekjes of krassen. Wat niet aan onze standaard voldoet, gaat de deur niet uit.' },
         { t: 'h2', id: 'verzenden', text: '6. Verpakt en verzonden' },
-        { t: 'p', html: 'Je print gaat opgerold in een stevige koker, zodat hij zonder knikken aankomt. We verzenden altijd met track-and-trace. Laat de print na het uitpakken een dag plat liggen onder een paar boeken; daarna ligt hij weer mooi vlak.' },
+        { t: 'p', html: 'Je print gaat plat en stevig verpakt op weg, zodat hij zonder knikken aankomt. We verzenden altijd met track-and-trace.' },
         { t: 'tip', title: 'Je foto’s blijven van jou', html: 'We gebruiken je afbeelding alleen om je print te maken. Je afbeeldingen worden binnen 90 dagen verwijderd, of zodra je bestelling is afgerond.' },
         { t: 'h2', id: 'verzorgen', text: 'Lang plezier van je print' },
         { t: 'ul', items: [
@@ -289,7 +289,7 @@ export const GUIDES: Guide[] = [
       title: 'From your photo to an art print: how we make it',
       description: 'What happens after you upload your photo: checking the resolution, cropping by hand, your approval, printing, checking and packing.',
       eyebrow: 'Our work',
-      lead: 'With us you don’t press “print” and get a sheet out of a machine. Between your upload and the tube on your doormat there are a few steps that make the difference. This is how we work.',
+      lead: 'With us you don’t press “print” and get a sheet out of a machine. Between your upload and the parcel on your doormat there are a few steps that make the difference. This is how we work.',
       summary: [
         'We check every file ourselves: sharpness, crop, alignment and white border.',
         'If your photo needs a different crop, you approve the design first.',
@@ -307,7 +307,7 @@ export const GUIDES: Guide[] = [
         { t: 'h2', id: 'print', text: '5. Printing and checking' },
         { t: 'p', html: 'On cotton paper we print as a giclée with pigment inks; Premium Poster is exposed on Fujifilm photo paper. Then we check what you would notice yourself right away: clean edges, even colours, no specks or scratches. Anything that doesn’t meet our standard doesn’t go out.' },
         { t: 'h2', id: 'shipping', text: '6. Packed and shipped' },
-        { t: 'p', html: 'Your print travels rolled up in a sturdy tube, so it arrives without creases. We always ship with tracking. After unpacking, let the print lie flat under a few books for a day; after that it lies nicely flat again.' },
+        { t: 'p', html: 'Your print travels flat in sturdy packaging, so it arrives without creases. We always ship with tracking.' },
         { t: 'tip', title: 'Your photos stay yours', html: 'We only use your image to make your print. Your images are deleted within 90 days, or once your order is completed.' },
         { t: 'h2', id: 'care', text: 'Enjoying your print for years' },
         { t: 'ul', items: [
