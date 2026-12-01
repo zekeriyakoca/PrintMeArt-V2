@@ -1,17 +1,16 @@
 /**
- * Room mockups for the product images: the print framed, hung at real size in the Show in Room photos and drawn
- * by the same renderer, frames and mat as Preview & Design shows them. Per product, after the main image:
- *   hover  - the artwork's own ratio, walnut frame, the print centred (product card hover)
- *   room-1 - 5:3, oak frame in an ivory mat (product page)
- *   room-2 - 5:3, smoked oak frame; museum gold for about one product in four
- *   room-3 - 5:3, walnut frame in an ivory mat
+ * Mockups for the product images, frames and mat as Preview & Design draws them. Per product, after the main image:
+ *   hover  - a close-up: the framed print alone on a painted plaster wall, in the artwork's own shape (also the
+ *            product card's hover image); frame, wall colour, mat and window sun vary per product (closeup.ts)
+ *   room-1 - 5:3, the print hung at real size in a Show in Room photo; room-2 and room-3 the same in other rooms
+ * What each shows is chosen per product, weighted and the same on every run (strategy.ts): frames and walls that stand
+ * apart from the artwork, the preferred rooms more often, no frame twice, the mat switching between room-1 and room-2.
  * Rendered large (2400 px on the long side) and lightly compressed: the shop's image service makes its own sizes
  * from them, so they must not be the soft link in the chain.
  *
  *   npx tsx generate.ts --ids 933,519 --out ~/Desktop/mockups   render to a folder
  *   npx tsx generate.ts --ids 933,519 --apply                   render and set them on the products
  *   npx tsx generate.ts --missing --apply --limit 40            the first 40 products whose images are not these mockups yet
- *   add --museum to hang room-2 in the museum frame whatever the product (to look at it)
  *
  * --apply uploads to MOCKUP_BLOB_SAS (a writable SAS URL of the image container) and sets the images through the
  * catalog API at CATALOG_INTERNAL_API (internal only: in the cluster, or through a port-forward).
@@ -29,6 +28,11 @@ const { ROOM_SCENES } = await import('../../src/app/components/room-view/rooms')
 const { RoomRenderer, printFits } = await import('../../src/app/components/room-view/room-renderer');
 const { composeDesign, DESIGN_WIDTH_PX } = await import('../../src/app/shared/design-composer');
 const { frameMaskFor, FrameOptionsByValue } = await import('../../src/app/shared/constants');
+const { FRAME_OVERLAP } = await import('../../src/app/shared/design-geometry');
+const { renderCloseUp, WALL_RELIEF_URL, SUN_LEAVES_URL } = await import('./closeup');
+const { seeded, weightedOrder, artTone, chooseWall, chooseFrame, hexToLab, PREFERRED_ROOMS, PREFERRED_ROOM_WEIGHT } = await import('./strategy');
+type ArtTone = import('./strategy').ArtTone;
+type Wall = import('./strategy').Wall;
 type RoomScene = (typeof ROOM_SCENES)[number];
 type Framing = import('../../src/app/components/room-view/room-renderer').Framing;
 
@@ -52,18 +56,14 @@ const MOCKUP_PX = 2400;
 /** WebP quality: high, as the shop's image service compresses again */
 const WEBP_QUALITY = 95;
 
-const WALNUT = 'Dark Walnut';
-const OAK = 'Natural Oak';
-const SMOKED_OAK = 'Smoked Oak';
-const MUSEUM = 'Museum Gold';
-/** Share of products whose room-2 hangs in the museum frame instead of smoked oak */
-const MUSEUM_SHARE = 0.25;
 /** Folder of the uploaded mockups; a product whose images after the main one are all in it is done */
 const MOCKUP_FOLDER = '/mockups/';
 
 export interface Mockup {
   name: string;
   room: string;
+  /** Frame, and mat when there is one */
+  look?: string;
   sizeCm: [number, number];
   webp: Buffer;
 }
@@ -103,17 +103,9 @@ function sizesFor(art: Image): [number, number][] {
     .flatMap(([w, h]): [number, number][] => [[w, h], [Math.round(w * SMALLER), Math.round(h * SMALLER)]]);
 }
 
-/** Rooms in a fixed order per product, so neighbouring cards differ and a re-run gives the same result */
+/** Rooms in a weighted order per product: the preferred rooms come up more often, neighbouring cards differ, a re-run is the same */
 function roomsFor(productId: number): RoomScene[] {
-  // mulberry32, seeded with the product id
-  let seed = productId;
-  const next = () => {
-    seed = (seed + 0x6d2b79f5) | 0;
-    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 2 ** 32;
-  };
-  return [...ROOM_SCENES].map((room) => ({ room, key: next() })).sort((a, b) => a.key - b.key).map((x) => x.room);
+  return weightedOrder(seeded(productId, 'rooms'), [...ROOM_SCENES], (room) => (PREFERRED_ROOMS.includes(room.id) ? PREFERRED_ROOM_WEIGHT : 1));
 }
 
 /** How much the room photo is enlarged to fill the image */
@@ -145,38 +137,91 @@ async function render(art: Image, room: RoomScene, sizeCm: [number, number], fra
   return (canvas as Canvas).encode('webp', WEBP_QUALITY);
 }
 
-/** About one product in four gets the museum frame, the same ones on every run */
-function getsMuseum(productId: number): boolean {
-  const t = Math.imul(productId ^ 0x9e3779b9, 0x85ebca6b) >>> 0;
-  return ((t ^ (t >>> 13)) >>> 0) / 2 ** 32 < MUSEUM_SHARE;
+/** What one product's mockups show (see strategy.ts) */
+export interface MockupPlan {
+  closeUp: { frame: string; wall: Wall; mat: boolean; sun: boolean };
+  rooms: { frame: string; mat: boolean }[];
 }
 
-export async function mockupsFor(productId: number, museum = getsMuseum(productId)): Promise<Mockup[]> {
-  const art = await productArt(productId);
-  const room = (widthCm: number): Framing => ({ widthPx: MOCKUP_PX, aspect: 5 / 3, printShare: widthCm / ROOM_VIEW_CM, printY: 0.4 });
-  const artRatio = art.width / art.height;
-  const shots: { name: string; frame: string; mat?: boolean; framing: (widthCm: number) => Framing }[] = [
-    // The print stays where the artwork was, with the furniture just in view below; the long side MOCKUP_PX
-    { name: 'hover', frame: WALNUT, framing: () => ({ widthPx: Math.round(artRatio >= 1 ? MOCKUP_PX : MOCKUP_PX * artRatio), aspect: artRatio, printShare: 0.5, printY: 0.42 }) },
-    // The room around it, about 2.6 m of wall wide whatever the print's size
-    { name: 'room-1', frame: OAK, mat: true, framing: room },
-    { name: 'room-2', frame: museum ? MUSEUM : SMOKED_OAK, framing: room },
-    { name: 'room-3', frame: WALNUT, mat: true, framing: room },
-  ];
+export function planFor(productId: number, tone: ArtTone, square: boolean): MockupPlan {
+  // A square print has no matted mask
+  const close = seeded(productId, 'close-up');
+  const wall = chooseWall(close, tone);
+  const frame = chooseFrame(close, tone, hexToLab(wall.hex)[0]).name;
+  const mat = !square && close() < 0.5;
+  const sun = close() < 1 / 3;
+  // The rooms: each in a frame not used yet for the product, the second's mat the opposite of the first's
+  const pick = seeded(productId, 'rooms-look');
+  const firstMat = !square && pick() < 0.5;
+  const used = [frame];
+  const rooms = [firstMat, !square && !firstMat, !square && pick() < 0.5].map((roomMat) => {
+    const roomFrame = chooseFrame(pick, tone, null, used).name;
+    used.push(roomFrame);
+    return { frame: roomFrame, mat: roomMat };
+  });
+  return { closeUp: { frame, wall, mat, sun }, rooms };
+}
 
-  // The preferred size in the first rooms it fits, then the next size down in the remaining rooms
+/** The frame's outer width in cm around a print of this width: past the sheet by its overlap, or FRAME_OVERLAP of the design */
+function frameWidthCm(frameName: string, sizeCm: [number, number]): number {
+  return FrameOptionsByValue[frameName]?.overlap != null ? outerSize(frameName, sizeCm)[0] : sizeCm[0] / (1 - 2 * FRAME_OVERLAP);
+}
+
+export async function mockupsFor(productId: number): Promise<Mockup[]> {
+  const art = await productArt(productId);
+  const tone = artTone(art);
+  const sizes = sizesFor(art);
+  const plan = planFor(productId, tone, sizes[0][0] === sizes[0][1]);
   const mockups: Mockup[] = [];
+
+  // The close-up, in the artwork's own shape so a product card keeps its shape; it is also the card's hover image
+  const look = plan.closeUp;
+  const [w, h] = sizes[0];
+  const frameMask = await image(frameMaskFor(look.frame, w, h, look.mat));
+  const design = composeDesign(
+    MOCKUP_PX,
+    { image: art as unknown as HTMLImageElement, frame: frameMask as unknown as HTMLImageElement, width: w, height: h, matIncluded: look.mat, frameOverlap: FrameOptionsByValue[look.frame]?.overlap },
+    { fitMode: 'cover', scale: 1, offsetX: 0, offsetY: 0 },
+  );
+  const closeUp = renderCloseUp({
+    design: design as unknown as Canvas,
+    frameWidthCm: frameWidthCm(look.frame, sizes[0]),
+    wallHex: look.wall.hex,
+    aspect: art.width / art.height,
+    relief: await image(WALL_RELIEF_URL),
+    sun: look.sun ? await image(SUN_LEAVES_URL) : null,
+    longSidePx: MOCKUP_PX,
+  });
+  mockups.push({
+    name: 'hover',
+    room: `${look.wall.name} wall${look.sun ? ', sun' : ''}`,
+    look: `${look.frame}${look.mat ? ' + mat' : ''}`,
+    sizeCm: sizes[0],
+    webp: await closeUp.encode('webp', WEBP_QUALITY),
+  });
+
+  // The rooms, about 2.6 m of wall wide whatever the print's size: the preferred size in the first rooms it fits,
+  // then the next size down in the remaining rooms
+  const framing = (widthCm: number): Framing => ({ widthPx: MOCKUP_PX, aspect: 5 / 3, printShare: widthCm / ROOM_VIEW_CM, printY: 0.4 });
   const rooms = roomsFor(productId);
-  for (const sizeCm of sizesFor(art)) {
+  for (const sizeCm of sizes) {
     for (const room of [...rooms]) {
-      const shot = shots[mockups.length];
+      const shot = plan.rooms[mockups.length - 1];
       if (!shot) return mockups;
       const photo = await image(room.image);
       const [outerW, outerH] = outerSize(shot.frame, sizeCm);
-      const framing = shot.framing(outerW);
-      if (!printFits(room, photo.width, photo.height, outerW, outerH) || upscale(room, photo, outerW, framing) > MAX_UPSCALE) continue;
+      const roomFraming = framing(outerW);
+      if (!printFits(room, photo.width, photo.height, outerW, outerH) || upscale(room, photo, outerW, roomFraming) > MAX_UPSCALE) continue;
       rooms.splice(rooms.indexOf(room), 1);
-      mockups.push({ name: shot.name, room: room.id, sizeCm, webp: await render(art, room, sizeCm, framing, shot.frame, !!shot.mat) });
+      // A square size has no matted mask
+      const mat = shot.mat && sizeCm[0] !== sizeCm[1];
+      mockups.push({
+        name: `room-${mockups.length}`,
+        room: room.id,
+        look: `${shot.frame}${mat ? ' + mat' : ''}`,
+        sizeCm,
+        webp: await render(art, room, sizeCm, roomFraming, shot.frame, mat),
+      });
     }
   }
   return mockups;
@@ -234,7 +279,7 @@ async function apply(productId: number, mockups: Mockup[]) {
 
 async function main() {
   const { values } = parseArgs({
-    options: { ids: { type: 'string' }, missing: { type: 'boolean' }, limit: { type: 'string' }, out: { type: 'string' }, apply: { type: 'boolean' }, museum: { type: 'boolean' } },
+    options: { ids: { type: 'string' }, missing: { type: 'boolean' }, limit: { type: 'string' }, out: { type: 'string' }, apply: { type: 'boolean' } },
   });
   // The renderer's native memory builds up over a long run, so the job does a batch at a time and the next run goes on
   const ids = (values.missing ? await productsWithoutMockups() : (values.ids ?? '').split(',').map(Number).filter(Boolean)).slice(0, Number(values.limit) || undefined);
@@ -247,12 +292,11 @@ async function main() {
   let failed = 0;
   for (const id of ids) {
     try {
-      // --museum: room-2 in the museum frame whatever the product, to look at it
-      const mockups = await mockupsFor(id, values.museum || undefined);
+      const mockups = await mockupsFor(id);
       if (mockups.length < 4) throw new Error(`only ${mockups.length} rooms fit`);
       if (values.out) for (const m of mockups) await writeFile(join(values.out, `${id}-${m.name}.webp`), m.webp);
       if (values.apply) await apply(id, mockups);
-      console.log(id, mockups.map((m) => `${m.name}: ${m.room} ${m.sizeCm.join('x')}`).join(' | '));
+      console.log(id, mockups.map((m) => `${m.name}: ${m.room}, ${m.look} ${m.sizeCm.join('x')}`).join(' | '));
     } catch (error) {
       failed++;
       console.error(id, 'skipped:', (error as Error).message);
