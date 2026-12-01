@@ -43,6 +43,7 @@ export class ImageGallery2Component {
       ...this.images().map((item, index) => ({
         id: index,
         url: item.large,
+        full: item.xLarge || undefined,
         isDetail: item.isDetail,
       })),
       { id: -1, url: this.paperImage },

@@ -33,7 +33,7 @@
         (mousemove)="onZoomMouseMove($event)" (touchstart)="onTouchStart($event)" (touchmove)="onTouchMove($event)"
         (touchend)="onTouchEnd($event)">
         <div class="relative inline-flex">
-          <img [src]="images()[currentIndex()].url" [alt]="'Image ' + (currentIndex() + 1)"
+          <img [src]="srcFor(images()[currentIndex()])" [alt]="'Image ' + (currentIndex() + 1)"
             class="max-w-[94vw] max-h-[78vh] md:max-w-[calc(100vw-15rem)] md:max-h-[calc(100dvh-2rem)] object-contain transition-transform duration-150 ease-out"
             [class.cursor-zoom-in]="!isZoomed()" [class.cursor-zoom-out]="isZoomed()" [style.transform]="zoomTransform()"
             (click)="toggleZoom($event)">

@@ -5,6 +5,8 @@ import { IconComponent } from '../shared/icon/icon.component';
 export interface GalleryImage {
   id: number;
   url: string;
+  /** The same image at full size (2400 px), shown where the screen has the pixels for it and when zoomed in */
+  full?: string;
   /** A close-up crop of the artwork, labelled as such */
   isDetail?: boolean;
 }
@@ -36,6 +38,13 @@ export class ImageGalleryModalComponent {
       this.thumbs()?.nativeElement.querySelector(`[data-thumb="${index}"]`)?.scrollIntoView(
         column ? { block: 'center', inline: 'nearest', behavior: 'smooth' } : { inline: 'center', block: 'nearest', behavior: 'smooth' });
     });
+  }
+
+  /** Screens with more device pixels across than the 1200 px image (desktops, retina, tablets) get the full size */
+  private readonly wideScreen = typeof window !== 'undefined' && window.innerWidth * window.devicePixelRatio > 1300;
+
+  srcFor(image: GalleryImage): string {
+    return image.full && (this.wideScreen || this.isZoomed()) ? image.full : image.url;
   }
 
   // Zoom state

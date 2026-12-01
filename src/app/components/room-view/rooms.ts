@@ -3,8 +3,10 @@
  * photo's width/height, so a room can be replaced by another photo by re-measuring.
  */
 export interface RoomScene {
-  /** Also the photo's file name in blob storage */
+  /** Also the photo's file name in blob storage, unless `file` names another */
   id: string;
+  /** The photo's file name when it differs from the id (a sharper version uploaded under a new name: photos are cached as immutable) */
+  file?: string;
   name: string;
   image: string;
   /** Small copy of the photo for the room picker */
@@ -25,7 +27,7 @@ const ROOMS_URL = 'https://genstorageaccount3116.blob.core.windows.net/printme-i
 
 const room = (scene: Omit<RoomScene, 'image' | 'thumb'>): RoomScene => ({
   ...scene,
-  image: `${ROOMS_URL}${scene.id}.webp`,
+  image: `${ROOMS_URL}${scene.file ?? scene.id}.webp`,
   thumb: `${ROOMS_URL}thumbs/${scene.id}.webp`,
 });
 
@@ -36,6 +38,8 @@ export const ROOM_SCENES: RoomScene[] = [
     // Earlier room, 1536 px wide
     // ~50 cm cushion and ~88 cm back cushions (~5.3 px/cm); low lamp on the left
     id: 'evening-sofa',
+    // Enlarged and sharpened with Topaz Gigapixel from the earlier 1536 px photo
+    file: 'evening-sofa-hd',
     name: 'Evening',
     widthCm: 242,
     anchor: { x: 0.575, y: 0.53, align: 'bottom' },
@@ -47,6 +51,8 @@ export const ROOM_SCENES: RoomScene[] = [
     // Earlier room, 1536 px wide
     // ~24 cm books and ~77 cm middle compartment (~6.6 px/cm); sun from the left
     id: 'sage-reading-corner',
+    // Enlarged and sharpened with Topaz Gigapixel from the earlier 1536 px photo
+    file: 'sage-reading-corner-hd',
     name: 'Bookcase',
     widthCm: 233,
     anchor: { x: 0.5, y: 0.59, align: 'bottom' },
@@ -69,6 +75,8 @@ export const ROOM_SCENES: RoomScene[] = [
     // Earlier room, 1536 px wide
     // Bench seat ~45 cm high, ~50 cm cushion (~5.4 px/cm); sun from the right
     id: 'ochre-hallway',
+    // Enlarged and sharpened with Topaz Gigapixel from the earlier 1536 px photo
+    file: 'ochre-hallway-hd',
     name: 'Ochre hallway',
     widthCm: 282,
     anchor: { x: 0.574, y: 0.497, align: 'bottom' },
@@ -80,6 +88,8 @@ export const ROOM_SCENES: RoomScene[] = [
     // Earlier room, 1536 px wide
     // Two-drawer dresser ~160 cm wide, ~35 cm table lamp (~9.5 px/cm); lamp on the left
     id: 'lamp-dresser',
+    // Enlarged and sharpened with Topaz Gigapixel from the earlier 1536 px photo
+    file: 'lamp-dresser-hd',
     name: 'Lamp light',
     widthCm: 162,
     anchor: { x: 0.52, y: 0.566, align: 'bottom' },
@@ -124,6 +134,8 @@ export const ROOM_SCENES: RoomScene[] = [
     // Earlier room, 1536 px wide
     // Three-drawer sideboard ~170 cm wide, 14 cm handles (~8.7 px/cm)
     id: 'oak-sideboard',
+    // Enlarged and sharpened with Topaz Gigapixel from the earlier 1536 px photo
+    file: 'oak-sideboard-hd',
     name: 'Oak sideboard',
     widthCm: 177,
     anchor: { x: 0.5, y: 0.62, align: 'bottom' },
@@ -135,6 +147,8 @@ export const ROOM_SCENES: RoomScene[] = [
     // Earlier room, 1536 px wide
     // Back cushions ~74 cm wide and ~41 cm high (~7.7 px/cm)
     id: 'linen-sofa',
+    // Enlarged and sharpened with Topaz Gigapixel from the earlier 1536 px photo
+    file: 'linen-sofa-hd',
     name: 'Linen sofa',
     widthCm: 200,
     anchor: { x: 0.49, y: 0.523, align: 'bottom' },
@@ -157,6 +171,8 @@ export const ROOM_SCENES: RoomScene[] = [
     // Earlier room, 1536 px wide
     // Low bookcase ~75 cm high, ~24 cm books (~3.3 px/cm); sun from the window on the left
     id: 'sage-reading-room',
+    // Enlarged and sharpened with Topaz Gigapixel from the earlier 1536 px photo
+    file: 'sage-reading-room-hd',
     name: 'Reading room',
     widthCm: 470,
     anchor: { x: 0.576, y: 0.53, align: 'bottom' },
@@ -179,6 +195,8 @@ export const ROOM_SCENES: RoomScene[] = [
     // Earlier room, 1536 px wide
     // Antique sideboard ~80 cm high (300 px) and the ~25 cm jug on it (~3.75 px/cm)
     id: 'ivory-sideboard',
+    // Enlarged and sharpened with Topaz Gigapixel from the earlier 1536 px photo
+    file: 'ivory-sideboard-hd',
     name: 'Ivory wall',
     widthCm: 410,
     anchor: { x: 0.545, y: 0.525, align: 'bottom' },
