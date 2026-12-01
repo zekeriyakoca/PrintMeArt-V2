@@ -70,13 +70,19 @@
   top: max(0.5rem, env(safe-area-inset-top));
 }
 
-.safe-bottom {
+// Row underneath on phones, column on the left (below the counter) from tablets up
+.rail {
   padding-bottom: max(1rem, env(safe-area-inset-bottom));
+
+  @media (min-width: 768px) {
+    height: 100%;
+    padding-top: 4rem;
+  }
 }
 
 .thumbs {
   scrollbar-width: none;
-  overscroll-behavior-x: contain;
+  overscroll-behavior: contain;
 
   &::-webkit-scrollbar {
     display: none;

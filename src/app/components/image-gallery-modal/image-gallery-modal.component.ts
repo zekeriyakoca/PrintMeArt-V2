@@ -29,9 +29,12 @@ export class ImageGalleryModalComponent {
 
   constructor() {
     // Keep the current thumbnail in view when the strip is wider than the screen
+    // From tablets up the thumbnails stand in a column on the left; on phones they run in a row underneath
     effect(() => {
       const index = this.currentIndex();
-      this.thumbs()?.nativeElement.querySelector(`[data-thumb="${index}"]`)?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+      const column = typeof window !== 'undefined' && window.matchMedia('(min-width: 768px)').matches;
+      this.thumbs()?.nativeElement.querySelector(`[data-thumb="${index}"]`)?.scrollIntoView(
+        column ? { block: 'center', inline: 'nearest', behavior: 'smooth' } : { inline: 'center', block: 'nearest', behavior: 'smooth' });
     });
   }
 
@@ -146,10 +149,13 @@ export class ImageGalleryModalComponent {
       } else {
         this.closeModal();
       }
-    } else if (event.key === 'ArrowRight') {
+    } else if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+      // Up and down follow the thumbnail column on tablets and desktops
+      event.preventDefault();
       this.nextSelectedImage();
       this.resetZoom();
-    } else if (event.key === 'ArrowLeft') {
+    } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+      event.preventDefault();
       this.prevSelectedImage();
       this.resetZoom();
     }
