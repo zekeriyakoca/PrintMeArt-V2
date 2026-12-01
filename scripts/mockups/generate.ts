@@ -26,13 +26,15 @@ import { createCanvas, loadImage, type Canvas, type Image } from '@napi-rs/canva
 
 const { ROOM_SCENES } = await import('../../src/app/components/room-view/rooms');
 const { RoomRenderer, printFits } = await import('../../src/app/components/room-view/room-renderer');
-const { composeDesign, DESIGN_WIDTH_PX } = await import('../../src/app/shared/design-composer');
+const { composeDesign, DESIGN_WIDTH_PX, SHEET_IN_FRAME_URL } = await import('../../src/app/shared/design-composer');
+const { whiteBorderFromPreset } = await import('../../src/app/shared/white-border');
 const { frameMaskFor, FrameOptionsByValue } = await import('../../src/app/shared/constants');
 const { FRAME_OVERLAP } = await import('../../src/app/shared/design-geometry');
 const { renderCloseUp, WALL_RELIEF_URL, SUN_LEAVES_URL } = await import('./closeup');
-const { seeded, weightedOrder, artTone, chooseWall, chooseFrame, hexToLab, PREFERRED_ROOMS, PREFERRED_ROOM_WEIGHT } = await import('./strategy');
+const { seeded, weightedOrder, artTone, chooseWall, chooseFrame, hexToLab, ROOM_LOOKS } = await import('./strategy');
 type ArtTone = import('./strategy').ArtTone;
 type Wall = import('./strategy').Wall;
+type RoomLook = import('./strategy').RoomLook;
 type RoomScene = (typeof ROOM_SCENES)[number];
 type Framing = import('../../src/app/components/room-view/room-renderer').Framing;
 
@@ -50,7 +52,9 @@ const SMALLER = 0.8;
 /** Width of wall shown around the print in the room images */
 const ROOM_VIEW_CM = 260;
 /** A room photo may be enlarged at most this much to fill an image: barely, so the room stays sharp */
-const MAX_UPSCALE = 1.15;
+const MAX_UPSCALE = 1.2;
+/** Room images per product, after the close-up */
+const ROOM_MOCKUPS = 3;
 /** Long side of every mockup, and the width the framed design is drawn at before it goes into the room */
 const MOCKUP_PX = 2400;
 /** WebP quality: high, as the shop's image service compresses again */
@@ -103,10 +107,16 @@ function sizesFor(art: Image): [number, number][] {
     .flatMap(([w, h]): [number, number][] => [[w, h], [Math.round(w * SMALLER), Math.round(h * SMALLER)]]);
 }
 
-/** Rooms in a weighted order per product: the preferred rooms come up more often, neighbouring cards differ, a re-run is the same */
-function roomsFor(productId: number): RoomScene[] {
-  return weightedOrder(seeded(productId, 'rooms'), [...ROOM_SCENES], (room) => (PREFERRED_ROOMS.includes(room.id) ? PREFERRED_ROOM_WEIGHT : 1));
+/** The room looks in an order of the product's own: neighbouring cards differ, a re-run is the same */
+function roomLooksFor(productId: number): RoomLook[] {
+  return weightedOrder(seeded(productId, 'rooms'), [...ROOM_LOOKS], () => 1);
 }
+
+const roomScene = (id: string): RoomScene => {
+  const room = ROOM_SCENES.find((r) => r.id === id);
+  if (!room) throw new Error(`No room ${id}`);
+  return room;
+};
 
 /** How much the room photo is enlarged to fill the image */
 function upscale(room: RoomScene, photo: Image, widthCm: number, framing: Framing): number {
@@ -121,15 +131,25 @@ function outerSize(frameName: string, [widthCm, heightCm]: [number, number]): [n
   return [widthCm + 2 * reach, heightCm + 2 * reach];
 }
 
-async function render(art: Image, room: RoomScene, sizeCm: [number, number], framing: Framing, frameName: string, mat: boolean): Promise<Buffer> {
+async function render(art: Image, room: RoomScene, sizeCm: [number, number], framing: Framing, frameName: string, mat: boolean, border?: 'slim'): Promise<Buffer> {
   const [widthCm, heightCm] = sizeCm;
   const frameOverlap = FrameOptionsByValue[frameName]?.overlap;
   // The frame's own mask, with the ivory mat, its bevel and shadows when there is a mat: as Preview & Design draws it
   const frame = await image(frameMaskFor(frameName, widthCm, heightCm, mat));
+  // A white border shows in a frame as ivory board around the artwork, as Preview & Design draws it
+  const edge = border ? whiteBorderFromPreset(border, widthCm, heightCm) : null;
   const design = composeDesign(
     Math.max(DESIGN_WIDTH_PX, MOCKUP_PX),
-    { image: art as unknown as HTMLImageElement, frame: frame as unknown as HTMLImageElement, width: widthCm, height: heightCm, matIncluded: mat, frameOverlap },
-    { fitMode: 'cover', scale: 1, offsetX: 0, offsetY: 0 },
+    {
+      image: art as unknown as HTMLImageElement,
+      frame: frame as unknown as HTMLImageElement,
+      width: widthCm,
+      height: heightCm,
+      matIncluded: mat,
+      frameOverlap,
+      sheet: edge ? ((await image(SHEET_IN_FRAME_URL)) as unknown as HTMLImageElement) : undefined,
+    },
+    { fitMode: 'cover', scale: 1, offsetX: 0, offsetY: 0, borderXCm: edge?.xCm, borderYCm: edge?.yCm },
   );
   const [outerW, outerH] = outerSize(frameName, sizeCm);
   const canvas = createCanvas(1, 1);
@@ -137,10 +157,9 @@ async function render(art: Image, room: RoomScene, sizeCm: [number, number], fra
   return (canvas as Canvas).encode('webp', WEBP_QUALITY);
 }
 
-/** What one product's mockups show (see strategy.ts) */
+/** What one product's close-up shows (see strategy.ts); the rooms keep their own looks */
 export interface MockupPlan {
   closeUp: { frame: string; wall: Wall; mat: boolean; sun: boolean };
-  rooms: { frame: string; mat: boolean }[];
 }
 
 export function planFor(productId: number, tone: ArtTone, square: boolean): MockupPlan {
@@ -150,16 +169,7 @@ export function planFor(productId: number, tone: ArtTone, square: boolean): Mock
   const frame = chooseFrame(close, tone, hexToLab(wall.hex)[0]).name;
   const mat = !square && close() < 0.5;
   const sun = close() < 1 / 3;
-  // The rooms: each in a frame not used yet for the product, the second's mat the opposite of the first's
-  const pick = seeded(productId, 'rooms-look');
-  const firstMat = !square && pick() < 0.5;
-  const used = [frame];
-  const rooms = [firstMat, !square && !firstMat, !square && pick() < 0.5].map((roomMat) => {
-    const roomFrame = chooseFrame(pick, tone, null, used).name;
-    used.push(roomFrame);
-    return { frame: roomFrame, mat: roomMat };
-  });
-  return { closeUp: { frame, wall, mat, sun }, rooms };
+  return { closeUp: { frame, wall, mat, sun } };
 }
 
 /** The frame's outer width in cm around a print of this width: past the sheet by its overlap, or FRAME_OVERLAP of the design */
@@ -203,24 +213,24 @@ export async function mockupsFor(productId: number): Promise<Mockup[]> {
   // The rooms, about 2.6 m of wall wide whatever the print's size: the preferred size in the first rooms it fits,
   // then the next size down in the remaining rooms
   const framing = (widthCm: number): Framing => ({ widthPx: MOCKUP_PX, aspect: 5 / 3, printShare: widthCm / ROOM_VIEW_CM, printY: 0.4 });
-  const rooms = roomsFor(productId);
+  const looks = roomLooksFor(productId);
   for (const sizeCm of sizes) {
-    for (const room of [...rooms]) {
-      const shot = plan.rooms[mockups.length - 1];
-      if (!shot) return mockups;
+    for (const look of [...looks]) {
+      if (mockups.length > ROOM_MOCKUPS) return mockups;
+      const room = roomScene(look.room);
       const photo = await image(room.image);
-      const [outerW, outerH] = outerSize(shot.frame, sizeCm);
+      const [outerW, outerH] = outerSize(look.frame, sizeCm);
       const roomFraming = framing(outerW);
       if (!printFits(room, photo.width, photo.height, outerW, outerH) || upscale(room, photo, outerW, roomFraming) > MAX_UPSCALE) continue;
-      rooms.splice(rooms.indexOf(room), 1);
+      looks.splice(looks.indexOf(look), 1);
       // A square size has no matted mask
-      const mat = shot.mat && sizeCm[0] !== sizeCm[1];
+      const mat = look.mat && sizeCm[0] !== sizeCm[1];
       mockups.push({
         name: `room-${mockups.length}`,
         room: room.id,
-        look: `${shot.frame}${mat ? ' + mat' : ''}`,
+        look: `${look.frame}${mat ? ' + mat' : ''}${look.border ? ` + ${look.border} border` : ''}`,
         sizeCm,
-        webp: await render(art, room, sizeCm, roomFraming, shot.frame, mat),
+        webp: await render(art, room, sizeCm, roomFraming, look.frame, mat, look.border),
       });
     }
   }

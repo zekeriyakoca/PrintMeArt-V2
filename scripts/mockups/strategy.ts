@@ -1,7 +1,7 @@
 /**
  * What each product's mockups show, chosen per product: weighted, and the same on every run (seeded by the product id).
  *   - the close-up: a frame and a wall colour that stand apart from the artwork, with or without a mat, sometimes sunlit
- *   - the rooms: the preferred rooms more often, each in another frame, the mat switching between them
+ *   - the rooms: three of ROOM_LOOKS, each in its own fixed frame and mat
  */
 import type { Image } from '@napi-rs/canvas';
 import { createCanvas } from '@napi-rs/canvas';
@@ -157,6 +157,25 @@ export function chooseFrame(random: () => number, tone: ArtTone, wallL: number |
 
 // ---- Rooms ----------------------------------------------------------------------------------------------------------
 
-/** Rooms hung in more often: the first five of the picker and Oak sideboard */
-export const PREFERRED_ROOMS = ['evening-sofa', 'sage-reading-corner', 'terracotta-hallway', 'ochre-hallway', 'lamp-dresser', 'oak-sideboard'];
-export const PREFERRED_ROOM_WEIGHT = 3;
+/**
+ * The only rooms the mockups use, each always in its own frame and mat (chosen by eye, 2026-12-01). The other rooms are
+ * for "In a room" in Preview & Design only. `border: 'slim'` is Preview & Design's Slim white border: in a frame, a thin
+ * strip of ivory board around the artwork.
+ */
+export interface RoomLook {
+  room: string;
+  frame: string;
+  mat: boolean;
+  border?: 'slim';
+}
+
+export const ROOM_LOOKS: RoomLook[] = [
+  { room: 'evening-sofa', frame: 'Natural Oak', mat: false },
+  { room: 'sage-reading-corner', frame: 'Dark Walnut', mat: true },
+  { room: 'lamp-dresser', frame: 'Dark Walnut', mat: true },
+  { room: 'oak-sideboard', frame: 'Dark Walnut', mat: false },
+  { room: 'ochre-hallway', frame: 'Smoked Oak', mat: true },
+  { room: 'terracotta-hallway', frame: 'Dark Walnut', mat: false },
+  { room: 'sage-reading-room', frame: 'Dark Walnut', mat: false },
+  { room: 'walnut-sideboard', frame: 'Smoked Oak', mat: false, border: 'slim' },
+];
