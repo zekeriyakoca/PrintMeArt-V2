@@ -104,6 +104,7 @@ export class AnalyticsService {
     startSessionRecording: () => void;
     stopSessionRecording: () => void;
     get_session_id: () => string;
+    captureException: (error: unknown) => void;
   };
   private sessionRecordingStarted = false;
   // Name and email a guest typed at checkout, waiting for PostHog to load
@@ -483,6 +484,8 @@ export class AnalyticsService {
       // Off by default when capture_pageview is false; bounce rate and session duration need it
       capture_pageleave: true,
       disable_session_recording: true,
+      // Uncaught errors and failed promises go to Error tracking; Angular's own errors come in through AppErrorHandler
+      capture_exceptions: true,
       persistence: 'localStorage+cookie',
       loaded: (client) => {
         if (this.config.tenant) {
@@ -497,6 +500,12 @@ export class AnalyticsService {
     this.applyUserId();
     this.applyCheckoutContact();
     this.maybeStartSessionRecording();
+  }
+
+  /** An error Angular caught (it never reaches the window), for PostHog Error tracking */
+  captureException(error: unknown): void {
+    // PostHog loads in the browser only; on the server there is nothing to send to
+    this.posthog?.captureException(error);
   }
 
   private trackGa4(name: string, properties: AnalyticsProperties): void {

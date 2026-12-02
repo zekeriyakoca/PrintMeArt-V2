@@ -1,4 +1,5 @@
-import { ErrorHandler, Injectable } from '@angular/core';
+import { ErrorHandler, Injectable, Injector, inject } from '@angular/core';
+import { AnalyticsService } from '../services/telemetry/analytics.service';
 import { NavigationError } from '@angular/router';
 
 /**
@@ -28,12 +29,20 @@ export function reloadForStaleChunks(url?: string): boolean {
   return true;
 }
 
-/** A page section loaded later (`@defer`) that fails the same way */
+/** Every error Angular catches: a stale script file (a `@defer` section) reloads the page; the rest goes to PostHog Error tracking */
 @Injectable()
-export class StaleChunkErrorHandler extends ErrorHandler {
+export class AppErrorHandler extends ErrorHandler {
+  private readonly injector = inject(Injector);
+
   override handleError(error: unknown): void {
     if (isStaleChunkError(error) && reloadForStaleChunks()) return;
     super.handleError(error);
+    try {
+      // Looked up on use: the error handler is made before the services it would depend on
+      this.injector.get(AnalyticsService).captureException(error);
+    } catch {
+      // Reporting must never break the page
+    }
   }
 }
 
