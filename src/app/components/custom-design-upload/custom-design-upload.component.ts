@@ -3,6 +3,7 @@ import { Component, ElementRef, input, output, ViewChild, signal, inject } from 
 import { IconComponent } from '../shared/icon/icon.component';
 import { AnalyticsService } from '../../services/telemetry/analytics.service';
 import { CommonApiService } from '../../services/api/common-api.service';
+import { isImageFile } from '../../shared/web-image-file';
 
 @Component({
   selector: 'app-custom-design-upload',
@@ -49,7 +50,7 @@ export class CustomDesignUploadComponent {
     const files = event.dataTransfer?.files;
     if (files && files.length > 0) {
       const file = files[0];
-      if (file.type.startsWith('image/')) {
+      if (isImageFile(file)) {
         this.processFile(file);
       } else {
         this.analytics.trackCustomUpload('custom_upload_rejected', {

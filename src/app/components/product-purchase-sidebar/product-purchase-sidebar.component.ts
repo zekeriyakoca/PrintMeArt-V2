@@ -86,7 +86,11 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
   });
 
   /** The artwork Preview & Design and the room view show and save: the uploaded image, or the product's 2400 px copy */
-  designImageUrl = computed(() => this.customImageUrl() || this.product().images[0].xLarge || this.product().images[0].large);
+  designImageUrl = computed(() => {
+    // Your design has no image of its own: until a photo is uploaded (or after it is taken away) there is none
+    const image = this.product().images?.[0];
+    return this.customImageUrl() || image?.xLarge || image?.large || '';
+  });
 
   /** What print quality and the preview are judged on: the uploaded image, or the product's own image */
   imageMetadata = computed(() => this.customImageMetadata() ?? this.product().metadata);
@@ -458,14 +462,13 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
     const needsImageUrl = isCustomProduct && hasCustomProductDetails;
     const hasImageUrl = !needsImageUrl || !!this.customImageUrl();
 
-    const isAllSelected = isFrameSelected && this.selectedSize() && hasImageUrl;
-
-    if (isAllSelected) {
-      this.calculatePrice();
-    }
-
-    return isAllSelected;
+    return isFrameSelected && !!this.selectedSize() && hasImageUrl;
   });
+
+  /** Prices the chosen options; an effect, since a computed may not write the price back (NG0600) */
+  private readonly priceEffect = effect(() => {
+    if (this.hasAllOptionsSelected()) this.calculatePrice();
+  }, { allowSignalWrites: true });
 
   selectFrame(groupIndex: number, optionId: number) {
     this.selectOption(groupIndex, optionId);

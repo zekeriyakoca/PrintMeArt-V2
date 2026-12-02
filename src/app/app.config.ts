@@ -1,6 +1,7 @@
-import { provideRouter, withInMemoryScrolling } from '@angular/router';
+import { provideRouter, withInMemoryScrolling, withNavigationErrorHandler } from '@angular/router';
 import {
   ApplicationConfig,
+  ErrorHandler,
   provideZoneChangeDetection,
   APP_INITIALIZER,
   inject,
@@ -16,6 +17,7 @@ import { routes } from './app.routes';
 import { AuthenticationInterceptor } from './interceptors/authentication.interceptor';
 import { ErrorInterceptor } from './interceptors/error.interceptor';
 import { AuthenticationService } from './services/authentication/authentication.service';
+import { handleStaleChunkNavigation, StaleChunkErrorHandler } from './shared/stale-chunk-reload';
 
 /**
  * App initializer that checks auth state on startup.
@@ -45,7 +47,10 @@ export const appConfig: ApplicationConfig = {
         anchorScrolling: 'enabled',
         scrollPositionRestoration: 'top',
       }),
+      // A tab from before the last deploy asks for script files that are gone: reload once to the page it was opening
+      withNavigationErrorHandler(handleStaleChunkNavigation),
     ),
+    { provide: ErrorHandler, useClass: StaleChunkErrorHandler },
     // Initialize auth state on app startup
     {
       provide: APP_INITIALIZER,

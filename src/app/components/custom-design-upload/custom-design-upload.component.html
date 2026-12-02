@@ -19,7 +19,7 @@
               <app-icon iconName="photo" class="w-4 h-4"></app-icon>
               {{ 'upload.choose' | t }}
             </span>
-            <input #fileInput id="file-upload" name="file-upload" type="file" class="sr-only" accept="image/*"
+            <input #fileInput id="file-upload" name="file-upload" type="file" class="sr-only" accept="image/*,.heic,.heif,.dng,.avif,.tif,.tiff"
               (change)="handleFileChange($event)" />
           </label>
           <p class="text-slate-500">{{ 'upload.drag' | t }}</p>
