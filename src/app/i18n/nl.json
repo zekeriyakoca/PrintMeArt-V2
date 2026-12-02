@@ -679,7 +679,8 @@
     "guarantee": "Garantie op een perfecte pasvorm",
     "guaranteeText": "Onze ontwerpers zorgen dat elke afbeelding, ook liggende, perfect in je lijst past. Moet er iets merkbaar anders, dan sturen we je eerst het ontwerp ter goedkeuring.",
     "imageAlt": "Je geüploade afbeelding",
-    "retention": "Je afbeeldingen worden binnen 90 dagen verwijderd of zodra je bestelling is afgerond, wat het eerst gebeurt."
+    "retention": "Je afbeeldingen worden binnen 90 dagen verwijderd of zodra je bestelling is afgerond, wat het eerst gebeurt.",
+    "tooLarge": "Je bestand is groter dan 150 MB. Kies een kleinere versie."
   },
   "howCustom": {
     "eyebrow": "Print je ontwerp",
