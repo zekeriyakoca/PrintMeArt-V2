@@ -87,7 +87,7 @@ export class CustomDesignUploadComponent {
         sizeMb,
         mimeType: file.type,
       });
-      alert('File size must be less than 150MB');
+      this.uploadError.emit('upload.tooLarge');
       return;
     }
 

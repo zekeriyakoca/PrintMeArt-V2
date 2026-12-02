@@ -536,7 +536,8 @@
     "guarantee": "Perfect Fit Guarantee",
     "guaranteeText": "Our professional designers ensure every image, even horizontal ones, is perfectly tailored to fit your frame. If something needs to change noticeably, we send you the design for approval first.",
     "imageAlt": "Your uploaded image",
-    "retention": "Your images are deleted within 90 days or once your order is completed, whichever comes first."
+    "retention": "Your images are deleted within 90 days or once your order is completed, whichever comes first.",
+    "tooLarge": "Your file is larger than 150 MB. Please choose a smaller version."
   },
   "howCustom": {
     "eyebrow": "Print Your Design",

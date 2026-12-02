@@ -65,9 +65,10 @@
   } @else {
 
   <div
-    class="flex items-center justify-center w-full rounded-lg border border-dashed border-gray-900/25 mx-6 py-10 max-w-full xl:max-w-3xl min-h-[60vh] cursor-pointer"
-    (click)="openFileDialog()">
-    <app-icon iconName="cloud-upload" class="text-gray-200 max-w-[60%] w-full h-auto"></app-icon>
+    class="flex items-center justify-center w-full rounded-lg border border-dashed border-gray-900/25 mx-6 py-6 md:py-10 max-w-full xl:max-w-3xl min-h-[25vh] md:min-h-[60vh] cursor-pointer"
+    [class.border-[#384f8cd9]]="isDragging()" (click)="openFileDialog()" (drop)="handleDrop($event)"
+    (dragover)="handleDragOver($event)" (dragleave)="handleDragLeave($event)">
+    <app-icon iconName="cloud-upload" class="text-gray-200 max-w-[35%] md:max-w-[60%] w-full h-auto"></app-icon>
   </div>
   }
 </div>
