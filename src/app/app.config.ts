@@ -17,7 +17,7 @@ import { routes } from './app.routes';
 import { AuthenticationInterceptor } from './interceptors/authentication.interceptor';
 import { ErrorInterceptor } from './interceptors/error.interceptor';
 import { AuthenticationService } from './services/authentication/authentication.service';
-import { handleStaleChunkNavigation, StaleChunkErrorHandler } from './shared/stale-chunk-reload';
+import { handleStaleChunkNavigation, AppErrorHandler } from './shared/stale-chunk-reload';
 
 /**
  * App initializer that checks auth state on startup.
@@ -50,7 +50,7 @@ export const appConfig: ApplicationConfig = {
       // A tab from before the last deploy asks for script files that are gone: reload once to the page it was opening
       withNavigationErrorHandler(handleStaleChunkNavigation),
     ),
-    { provide: ErrorHandler, useClass: StaleChunkErrorHandler },
+    { provide: ErrorHandler, useClass: AppErrorHandler },
     // Initialize auth state on app startup
     {
       provide: APP_INITIALIZER,
