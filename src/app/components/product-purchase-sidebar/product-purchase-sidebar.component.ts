@@ -448,26 +448,29 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
   quantity = signal<number>(1);
   isFrameSelected = signal(false);
 
-  hasAllOptionsSelected = computed(() => {
+  /** A size and a frame are chosen: enough to price, also on the custom design page before an upload */
+  canPrice = computed(() => {
     if (this.selectedSize() == null || this.product().optionGroups == null || this.product().optionGroups.length === 0) {
       return false;
     }
 
     const frameGroup = this.product().optionGroups.find((group) => group.name.toLowerCase().includes('frame'));
-    const isFrameSelected = frameGroup?.selectedOptionId !== undefined;
+    return frameGroup?.selectedOptionId !== undefined;
+  });
 
-    // For custom products, require uploaded image URL
+  /** Everything the cart needs: on the custom design page that includes the uploaded image, always */
+  hasAllOptionsSelected = computed(() => {
+    if (!this.canPrice()) return false;
+
     const isCustomProduct = this.product().hasCustomOptions;
     const hasCustomProductDetails = this.product().optionGroups.some((g) => g.name === 'CustomProductDetails');
     const needsImageUrl = isCustomProduct && hasCustomProductDetails;
-    const hasImageUrl = !needsImageUrl || !!this.customImageUrl();
-
-    return isFrameSelected && !!this.selectedSize() && hasImageUrl;
+    return !needsImageUrl || !!this.customImageUrl();
   });
 
   /** Prices the chosen options; an effect, since a computed may not write the price back (NG0600) */
   private readonly priceEffect = effect(() => {
-    if (this.hasAllOptionsSelected()) this.calculatePrice();
+    if (this.canPrice()) this.calculatePrice();
   }, { allowSignalWrites: true });
 
   selectFrame(groupIndex: number, optionId: number) {

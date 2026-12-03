@@ -72,73 +72,64 @@
           }
         </div>
 
-        <!-- Custom size: short side first, long side second -->
+        <!-- Custom size: two sides in any order -->
         <form class="custom-size" [class.active]="isCustomSelected()" novalidate (submit)="applyCustom($event)">
-          <div class="custom-head">
+          <span class="custom-stage" aria-hidden="true">
+            <span class="sheet" [class]="'sheet ' + customSheet().state" [style.width.px]="customSheet().w" [style.height.px]="customSheet().h"></span>
+          </span>
+
+          <div class="custom-body">
             <span class="custom-title">{{ 'sizes.customTitle' | t }}</span>
-          </div>
 
-          <div class="custom-row">
-            <span class="custom-preview" aria-hidden="true">
-              <span class="sheet" [class.empty]="customSheet().empty" [style.width.px]="customSheet().w" [style.height.px]="customSheet().h"></span>
-            </span>
-
-            <label class="custom-field" [class.invalid]="shortTouched() && shortError()">
-              <span class="field-cap">{{ 'sizes.customShort' | t }}</span>
-              <span class="field-box">
+            <div class="custom-row">
+              <div class="custom-field" [class.invalid]="customError()">
                 <input
+                  #first
                   type="text"
                   inputmode="numeric"
                   autocomplete="off"
                   enterkeyhint="next"
-                  [placeholder]="CUSTOM_MIN_SHORT + '–' + CUSTOM_MAX_SHORT"
-                  [value]="customShort()"
-                  [attr.aria-invalid]="!!(shortTouched() && shortError())"
+                  [class.bad]="customError()?.a"
+                  [placeholder]="'sizes.customWidth' | t"
+                  [attr.aria-label]="'sizes.customWidth' | t"
+                  [value]="customA()"
+                  [attr.aria-invalid]="!!customError()?.a"
                   [attr.aria-describedby]="customError() ? 'custom-size-msg' : null"
-                  (input)="onCustomInput('short', $any($event.target).value); $any($event.target).value = customShort()"
-                  (blur)="shortTouched.set(true)"
+                  (input)="onCustomInput('a', first)"
+                  (keydown.enter)="onFirstEnter($event, second)"
+                  (focus)="customFocus.set('a')"
+                  (blur)="onCustomBlur('a')"
                 />
-                <span class="field-unit">cm</span>
-              </span>
-            </label>
-
-            <span class="custom-times" aria-hidden="true">×</span>
-
-            <label class="custom-field" [class.invalid]="longTouched() && longError()">
-              <span class="field-cap">{{ 'sizes.customLong' | t }}</span>
-              <span class="field-box">
+                <span class="custom-times" aria-hidden="true">×</span>
                 <input
+                  #second
                   type="text"
                   inputmode="numeric"
                   autocomplete="off"
                   enterkeyhint="done"
-                  [placeholder]="customMaxLong() ? customShort() + '–' + customMaxLong() : ''"
-                  [value]="customLong()"
-                  [attr.aria-invalid]="!!(longTouched() && longError())"
+                  [class.bad]="customError()?.b"
+                  [placeholder]="'sizes.customHeight' | t"
+                  [attr.aria-label]="'sizes.customHeight' | t"
+                  [value]="customB()"
+                  [attr.aria-invalid]="!!customError()?.b"
                   [attr.aria-describedby]="customError() ? 'custom-size-msg' : null"
-                  (input)="onCustomInput('long', $any($event.target).value); $any($event.target).value = customLong()"
-                  (blur)="longTouched.set(true)"
+                  (input)="onCustomInput('b', second)"
+                  (focus)="customFocus.set('b')"
+                  (blur)="onCustomBlur('b')"
                 />
-                <span class="field-unit">cm</span>
-              </span>
-            </label>
+                <span class="custom-unit" aria-hidden="true">cm</span>
+              </div>
 
-            <button type="submit" class="custom-apply" [class.ready]="customValid()" [attr.aria-disabled]="!customValid()">
-              {{ 'sizes.customApply' | t }}
-            </button>
+              <button type="submit" class="custom-apply" [class.ready]="customValid()" [attr.aria-disabled]="!customValid()">
+                {{ 'sizes.customApply' | t }}
+              </button>
+            </div>
+
+            <!-- Only when something is wrong -->
+            @if (customError(); as err) {
+              <p id="custom-size-msg" class="custom-msg" role="alert">{{ err.key | t: err.params }}</p>
+            }
           </div>
-
-          <!-- Only when something is wrong -->
-          @if (customError(); as err) {
-            <p id="custom-size-msg" class="custom-msg" role="alert">
-              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="12" y1="8" x2="12" y2="12.5"></line>
-                <line x1="12" y1="16" x2="12.01" y2="16"></line>
-              </svg>
-              {{ err.key | t: err.params }}
-            </p>
-          }
         </form>
       </div>
     </div>

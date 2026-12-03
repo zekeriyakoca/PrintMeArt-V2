@@ -177,16 +177,13 @@
     "moreShort": "Meer",
     "more": "Meer formaten",
     "customTitle": "Eigen formaat",
-    "customShort": "Korte zijde",
-    "customLong": "Lange zijde",
     "customApply": "Kiezen",
-    "customErrShortEmpty": "Vul de korte zijde in",
-    "customErrLongEmpty": "Vul de lange zijde in",
-    "customErrWhole": "Alleen hele centimeters",
-    "customErrShortMin": "De korte zijde is minstens {{min}} cm",
     "customErrShortMax": "De korte zijde is hoogstens {{max}} cm",
-    "customErrLongShorter": "De lange zijde kan niet korter zijn dan {{short}} cm",
-    "customErrRatio": "De lange zijde is hoogstens 3× de korte: {{max}} cm"
+    "customErrRatio": "Hoogstens 1:3: lange zijde tot {{max}} cm",
+    "customWidth": "breedte",
+    "customHeight": "hoogte",
+    "customErrMin": "Elke zijde is minstens {{min}} cm",
+    "customErrBoth": "Vul beide zijden in"
   },
   "frames": {
     "select": "Kies je lijst",

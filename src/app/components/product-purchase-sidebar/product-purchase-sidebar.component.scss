@@ -397,6 +397,27 @@
   }
 }
 
+// Before the upload there is no cart button to carry the price, so on a phone it stands on its own, small
+.sticky-buy__price--upload {
+  @media (max-width: 1023.98px) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+
+    b {
+      font-size: 1.05rem;
+      font-weight: 400;
+      color: #fff;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    small {
+      display: none;
+    }
+  }
+}
+
 .sticky-buy__ghost {
   display: none;
   align-items: center;
