@@ -121,12 +121,12 @@ export interface PaperChoice {
 const CATALOG_PAPER_SLUG = 'hahnemuhle-fineart-baryta';
 
 /**
- * What a page opens with: fine art in both cases. For the customer's own image our studio picks the paper,
- * a print from the catalog opens on FineArt Baryta.
+ * What a page opens with. The customer's own image opens on Premium Poster with our studio picking the paper;
+ * a print from the catalog opens on fine art, FineArt Baryta.
  */
 export function defaultPaperChoice(ownImage: boolean): PaperChoice {
-  const tier = PAPER_TIERS[PAPER_TIERS.length - 1];
-  return { tier, paper: ownImage ? null : (paperBySlug(CATALOG_PAPER_SLUG) ?? null) };
+  if (ownImage) return { tier: PAPER_TIERS.find((t) => t.id === 'poster')!, paper: null };
+  return { tier: PAPER_TIERS.find((t) => t.id === 'cotton')!, paper: paperBySlug(CATALOG_PAPER_SLUG) ?? null };
 }
 
 /** The papers of a tier the customer can pick themselves */
