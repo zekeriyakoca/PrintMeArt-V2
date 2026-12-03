@@ -101,12 +101,15 @@ app.use('/ph', (req, res, next) => {
 // Pictures in our mails through our own address: a picture on the storage host next to a printmeart.nl sender looks
 // like phishing to spam filters. Only these folders can be reached, and nothing is kept on this server.
 // `source` is the blob address the matched path is appended to; `strip` is the part of our path that is ours only
-// `download` files are offered to save rather than shown, and may be larger and of more types
+// `download` files are offered to save rather than shown, and may be of more types; `maxBytes` caps each source
+const MEDIA_MAX_BYTES = 25 * 1024 * 1024;
+const MEDIA_LARGE_MAX_BYTES = 300 * 1024 * 1024;
 const MEDIA_SOURCES: {
   pattern: RegExp;
   source: string;
   strip?: string;
   cache: string;
+  maxBytes: number;
   noindex?: boolean;
   download?: boolean;
 }[] = [
@@ -115,12 +118,14 @@ const MEDIA_SOURCES: {
     pattern: /^\/email\/[a-z0-9][a-z0-9-]{0,63}\.(?:png|jpe?g|gif|webp)$/,
     source: 'https://genstorageaccount3116.blob.core.windows.net/printme-images',
     cache: 'public, max-age=86400',
+    maxBytes: MEDIA_MAX_BYTES,
   },
   // One customer's preview, under a random 128-bit name
   {
     pattern: /^\/previews\/[0-9a-f]{32}\.(?:png|jpe?g|webp)$/,
     source: 'https://genstorageaccount3116.blob.core.windows.net/printme-images',
     cache: 'public, max-age=31536000, immutable',
+    maxBytes: MEDIA_MAX_BYTES,
     noindex: true,
   },
   // The same preview at full size, linked from the mail for the customer to download
@@ -128,29 +133,31 @@ const MEDIA_SOURCES: {
     pattern: /^\/previews\/[0-9a-f]{32}-full\.(?:png|jpe?g|webp|tiff?|pdf)$/,
     source: 'https://genstorageaccount3116.blob.core.windows.net/printme-images',
     cache: 'public, max-age=31536000, immutable',
+    maxBytes: MEDIA_LARGE_MAX_BYTES,
     noindex: true,
     download: true,
   },
-  // The picture of an ordered item, shown in the order mails
+  // The picture of an ordered item, shown in the order mails; the print files can be large
   {
     pattern: /^\/orders\/\d{1,10}\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(?:png|jpe?g|webp)$/,
     source: 'https://ecombone.blob.core.windows.net/ecommbone-order-images',
     strip: '/orders',
     cache: 'public, max-age=31536000, immutable',
+    maxBytes: MEDIA_LARGE_MAX_BYTES,
     noindex: true,
   },
+  // A customer's own upload, linked from the order mails; uploads run to about 50 MB
   {
     pattern: /^\/uploads\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(?:png|jpe?g|webp)$/,
     source: 'https://ecombone.blob.core.windows.net/ecommbone-catalog-product-image-uploads',
     strip: '/uploads',
     cache: 'public, max-age=31536000, immutable',
+    maxBytes: MEDIA_LARGE_MAX_BYTES,
     noindex: true,
   },
 ];
 const MEDIA_TYPES = ['image/png', 'image/jpeg', 'image/gif', 'image/webp'];
 const MEDIA_DOWNLOAD_TYPES = [...MEDIA_TYPES, 'image/tiff', 'application/pdf'];
-const MEDIA_MAX_BYTES = 25 * 1024 * 1024;
-const MEDIA_DOWNLOAD_MAX_BYTES = 300 * 1024 * 1024;
 
 // Opens of our customer replies. The signature logo of each reply is /media/email/logo.png?m=<random mail id>;
 // loading it sends `email_opened` to PostHog, joined to the `email_sent` the mail skill records by that id.
@@ -250,8 +257,7 @@ app.use('/media', (req, res) => {
       const type = upstream.headers.get('content-type') ?? '';
       const length = upstream.headers.get('content-length');
       const types = media.download ? MEDIA_DOWNLOAD_TYPES : MEDIA_TYPES;
-      const maxBytes = media.download ? MEDIA_DOWNLOAD_MAX_BYTES : MEDIA_MAX_BYTES;
-      if (upstream.status !== 200 || !types.includes(type) || Number(length ?? 0) > maxBytes) {
+      if (upstream.status !== 200 || !types.includes(type) || Number(length ?? 0) > media.maxBytes) {
         await upstream.body?.cancel();
         return plain(502, 'Media unavailable');
       }
