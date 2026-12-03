@@ -64,56 +64,67 @@ export class SizeOptionsComponent {
     return this.moreSizes().find((s) => s.val1 === current.val1 && s.val2 === current.val2) ?? (current.id === 'custom' ? current : null);
   });
 
-  // Custom size: the first box is always the short side, the second the long side
-  readonly CUSTOM_MIN_SHORT = 10;
+  // Custom size: two sides in any order; stored short side first, like every other size
+  readonly CUSTOM_MIN_SIDE = 10;
   readonly CUSTOM_MAX_SHORT = 90;
   readonly CUSTOM_MAX_RATIO = 3;
 
-  private msg(key: string, params?: Record<string, number>): CustomMessage {
-    return params ? { key, params } : { key };
+  customA = signal('');
+  customB = signal('');
+  aTouched = signal(false);
+  bTouched = signal(false);
+  /** The box being typed in; its problems wait until it is left */
+  customFocus = signal<'a' | 'b' | null>(null);
+  private customSubmitted = signal(false);
+
+  private problem(key: string, a: boolean, b: boolean, params?: Record<string, number>): CustomMessage & { a: boolean; b: boolean } {
+    return params ? { key, params, a, b } : { key, a, b };
   }
 
-  customShort = signal('');
-  customLong = signal('');
-  shortTouched = signal(false);
-  longTouched = signal(false);
+  private customNums = computed(() => ({ a: this.toNumber(this.customA()), b: this.toNumber(this.customB()) }));
 
-  private parsed = computed(() => ({ short: this.toNumber(this.customShort()), long: this.toNumber(this.customLong()) }));
-
-  /** Longest long side the short side allows, or null while the short side is not valid */
-  customMaxLong = computed(() => (this.shortError() ? null : this.parsed().short! * this.CUSTOM_MAX_RATIO));
-
-  shortError = computed<CustomMessage | null>(() => {
-    const { short } = this.parsed();
-    if (short === null) return this.msg('sizes.customErrShortEmpty');
-    if (!Number.isInteger(short)) return this.msg('sizes.customErrWhole');
-    if (short < this.CUSTOM_MIN_SHORT) return this.msg('sizes.customErrShortMin', { min: this.CUSTOM_MIN_SHORT });
-    if (short > this.CUSTOM_MAX_SHORT) return this.msg('sizes.customErrShortMax', { max: this.CUSTOM_MAX_SHORT });
+  /** What is wrong with the two sides, and which box it is about; null when they make a size we print */
+  private customProblem = computed<(CustomMessage & { a: boolean; b: boolean }) | null>(() => {
+    const { a, b } = this.customNums();
+    const min = this.CUSTOM_MIN_SIDE;
+    const tooSmallA = a !== null && a < min;
+    const tooSmallB = b !== null && b < min;
+    if (tooSmallA || tooSmallB) return this.problem('sizes.customErrMin', tooSmallA, tooSmallB, { min });
+    if (a === null || b === null) return this.problem('sizes.customErrBoth', a === null, b === null);
+    const short = Math.min(a, b);
+    const long = Math.max(a, b);
+    if (short > this.CUSTOM_MAX_SHORT) return this.problem('sizes.customErrShortMax', true, true, { max: this.CUSTOM_MAX_SHORT });
+    if (long > short * this.CUSTOM_MAX_RATIO) return this.problem('sizes.customErrRatio', a === long, b === long, { max: short * this.CUSTOM_MAX_RATIO });
     return null;
   });
 
-  longError = computed<CustomMessage | null>(() => {
-    const { short, long } = this.parsed();
-    if (long === null) return this.msg('sizes.customErrLongEmpty');
-    if (!Number.isInteger(long)) return this.msg('sizes.customErrWhole');
-    if (this.shortError()) return null;
-    if (long < short!) return this.msg('sizes.customErrLongShorter', { short: short! });
-    if (long > this.customMaxLong()!) return this.msg('sizes.customErrRatio', { max: this.customMaxLong()! });
-    return null;
+  customValid = computed(() => !this.customProblem());
+
+  /**
+   * The problem once the customer has earned it: never about the box being typed in, a side under the minimum
+   * once that box is left, the pair once both boxes are left and neither is being typed in; on Use, all of it
+   */
+  customError = computed(() => {
+    const problem = this.customProblem();
+    if (!problem) return null;
+    if (this.customSubmitted()) return problem;
+    const focus = this.customFocus();
+    if (problem.key === 'sizes.customErrMin') {
+      const a = problem.a && this.aTouched() && focus !== 'a';
+      const b = problem.b && this.bTouched() && focus !== 'b';
+      return a || b ? { ...problem, a, b } : null;
+    }
+    if (problem.key === 'sizes.customErrBoth' || focus) return null;
+    return this.aTouched() && this.bTouched() ? problem : null;
   });
 
-  customValid = computed(() => !this.shortError() && !this.longError());
-
-  /** The first error the customer has earned by leaving a field; nothing otherwise */
-  customError = computed<CustomMessage | null>(() => (this.shortTouched() && this.shortError()) || (this.longTouched() && this.longError()) || null);
-
-  /** The sheet beside the boxes, upright, at the typed proportions; a square placeholder until both sides make sense */
+  /** The sheet in the little stage: upright at the typed proportions, a dashed square until both sides are there */
   customSheet = computed(() => {
-    const BOX_PX = 30;
-    const { short, long } = this.parsed();
-    if (!short || !long || short <= 0 || long <= 0) return { w: 21, h: 21, empty: true };
-    const ratio = Math.min(Math.max(short / long, 1 / 4), 1);
-    return { w: Math.round(BOX_PX * ratio), h: BOX_PX, empty: !this.customValid() };
+    const STAGE_PX = 34;
+    const { a, b } = this.customNums();
+    if (!a || !b) return { w: 22, h: 22, state: 'empty' as const };
+    const ratio = Math.min(Math.max(Math.min(a, b) / Math.max(a, b), 1 / 4), 1);
+    return { w: Math.round(STAGE_PX * ratio), h: STAGE_PX, state: this.customValid() ? ('ok' as const) : ('off' as const) };
   });
 
   isCustomSelected = computed(() => {
@@ -121,27 +132,42 @@ export class SizeOptionsComponent {
     return !!current && current.id === 'custom' && !this.moreSizes().some((s) => s.val1 === current.val1 && s.val2 === current.val2);
   });
 
-  onCustomInput(field: 'short' | 'long', value: string): void {
-    // Digits only; a comma or point would only ever lead to the whole-centimetre message
-    const clean = value.replace(/[^\d]/g, '').slice(0, 3);
-    (field === 'short' ? this.customShort : this.customLong).set(clean);
+  onCustomInput(box: 'a' | 'b', input: HTMLInputElement): void {
+    // Whole centimetres only, up to three digits
+    const clean = input.value.replace(/\D/g, '').slice(0, 3);
+    input.value = clean;
+    (box === 'a' ? this.customA : this.customB).set(clean);
+    this.customSubmitted.set(false);
+  }
+
+  /** Enter in the first box goes on to the second while that one is still empty */
+  onFirstEnter(event: Event, next: HTMLInputElement): void {
+    if (this.customB()) return;
+    event.preventDefault();
+    next.focus();
+  }
+
+  onCustomBlur(box: 'a' | 'b'): void {
+    (box === 'a' ? this.aTouched : this.bTouched).set(true);
+    if (this.customFocus() === box) this.customFocus.set(null);
   }
 
   applyCustom(event?: Event): void {
     event?.preventDefault();
-    this.shortTouched.set(true);
-    this.longTouched.set(true);
+    this.customSubmitted.set(true);
     if (!this.customValid()) return;
-    const { short, long } = this.parsed();
-    this.sizeSelected.set({ id: 'custom', name: `${short}x${long}`, val1: short!, val2: long! });
+    const { a, b } = this.customNums();
+    const short = Math.min(a!, b!);
+    const long = Math.max(a!, b!);
+    this.sizeSelected.set({ id: 'custom', name: `${short}x${long}`, val1: short, val2: long });
     this.showMoreSizes.set(false);
   }
 
   private prefillCustom(): void {
-    if (this.customShort() || this.customLong() || !this.isCustomSelected()) return;
+    if (this.customA() || this.customB() || !this.isCustomSelected()) return;
     const current = this.sizeSelected()!;
-    this.customShort.set(String(Math.min(current.val1, current.val2)));
-    this.customLong.set(String(Math.max(current.val1, current.val2)));
+    this.customA.set(String(current.val1));
+    this.customB.set(String(current.val2));
   }
 
   private toNumber(value: string): number | null {

@@ -177,16 +177,13 @@
     "moreShort": "More",
     "more": "More sizes",
     "customTitle": "Custom size",
-    "customShort": "Short side",
-    "customLong": "Long side",
     "customApply": "Use size",
-    "customErrShortEmpty": "Enter the short side",
-    "customErrLongEmpty": "Enter the long side",
-    "customErrWhole": "Whole centimetres only",
-    "customErrShortMin": "The short side is at least {{min}} cm",
     "customErrShortMax": "The short side is at most {{max}} cm",
-    "customErrLongShorter": "The long side can't be shorter than {{short}} cm",
-    "customErrRatio": "The long side is at most 3× the short side: {{max}} cm"
+    "customErrRatio": "At most 1:3: long side up to {{max}} cm",
+    "customWidth": "width",
+    "customHeight": "height",
+    "customErrMin": "Each side is at least {{min}} cm",
+    "customErrBoth": "Enter both sides"
   },
   "frames": {
     "select": "Select your frame",

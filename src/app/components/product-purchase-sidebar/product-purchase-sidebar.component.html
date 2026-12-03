@@ -6,7 +6,7 @@
       render in the browser have none: they show the catalog's from price, the one the product data offers.
       Never render calculatedPrice() before it is known, or the server HTML says €0.00 to Google.
     -->
-    @if (hasAllOptionsSelected() && calculatedPrice() > 0) {
+    @if (canPrice() && calculatedPrice() > 0) {
       <div class="price-row">
         <span class="price">{{ calculatedPrice() | currency: 'EUR' : 'symbol' : '1.2-2' }}</span>
         <span class="tax-note">{{ 'product.taxIncluded' | t }}</span>
@@ -195,6 +195,9 @@
             <span class="sticky-buy__btn-text">{{ 'product.addToCart' | t }}</span>
           </button>
         } @else if (awaitingUpload()) {
+          @if (canPrice() && calculatedPrice() > 0) {
+            <span class="sticky-buy__price sticky-buy__price--upload"><b>{{ calculatedPrice() | currency: 'EUR' : 'symbol' : '1.2-2' }}</b><small>{{ 'product.taxIncluded' | t }}</small></span>
+          }
           <button type="button" class="sticky-buy__btn" (click)="scrollToUpload()">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>
             <span>{{ 'howCustom.uploadTitle' | t }}</span>
