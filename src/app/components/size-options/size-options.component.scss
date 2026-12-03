@@ -296,6 +296,223 @@ $teal: rgb(22, 122, 146);
   }
 }
 
+// Custom size: a small card under the chips, short side first, long side second
+$error: #c2413b;
+
+.custom-size {
+  margin: 0.55rem 0.2rem 0.2rem;
+  padding: 0.7rem 0.75rem 0.6rem;
+  border: 1px solid $line;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #fbfcfd 0%, #f6f8fa 100%);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+  &.active {
+    border-color: rgba($ink, 0.55);
+    box-shadow: inset 0 0 0 1px rgba($ink, 0.25);
+  }
+}
+
+.custom-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.55rem;
+}
+
+.custom-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: $text;
+}
+
+.custom-rule {
+  font-size: 0.66rem;
+  color: $muted;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.custom-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 0.4rem;
+}
+
+// The sheet stands upright at the typed proportions and morphs as the numbers change
+.custom-preview {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 1.9rem;
+  height: 2.25rem;
+  padding-bottom: 0.1rem;
+
+  .sheet {
+    border: 1px solid $ink;
+    border-radius: 2px;
+    background: rgba($ink, 0.1);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+    transition:
+      width 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+      height 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+      background-color 0.15s ease,
+      border-color 0.15s ease;
+
+    &.empty {
+      border: 1px dashed $line-hover;
+      background: transparent;
+      box-shadow: none;
+    }
+  }
+}
+
+.custom-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  cursor: text;
+}
+
+.field-cap {
+  margin: 0 0 0.25rem 0.1rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.field-box {
+  position: relative;
+  display: block;
+
+  input {
+    box-sizing: border-box;
+    width: 100%;
+    height: 2.25rem;
+    padding: 0 1.85rem 0 0.6rem;
+    border: 1px solid $line;
+    border-radius: 8px;
+    background: #ffffff;
+    // 16px, so iOS does not zoom in on focus
+    font-size: 16px;
+    font-weight: 500;
+    color: $text;
+    font-variant-numeric: tabular-nums;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+    &::placeholder {
+      font-weight: 400;
+      font-size: 0.78rem;
+      color: #b6c0cd;
+    }
+
+    &:hover {
+      border-color: $line-hover;
+    }
+
+    &:focus {
+      border-color: $ink;
+      box-shadow: 0 0 0 3px rgba($ink, 0.12);
+    }
+  }
+}
+
+.field-unit {
+  position: absolute;
+  top: 50%;
+  right: 0.6rem;
+  transform: translateY(-50%);
+  font-size: 0.66rem;
+  color: $muted;
+  pointer-events: none;
+}
+
+.custom-field.invalid {
+  .field-cap {
+    color: $error;
+  }
+
+  input,
+  input:hover {
+    border-color: $error;
+  }
+
+  input:focus {
+    box-shadow: 0 0 0 3px rgba($error, 0.12);
+  }
+}
+
+.custom-times {
+  height: 2.25rem;
+  display: flex;
+  align-items: center;
+  font-size: 0.85rem;
+  color: $muted;
+}
+
+.custom-apply {
+  height: 2.25rem;
+  padding: 0 0.85rem;
+  border: none;
+  border-radius: 8px;
+  background: #e2e8f0;
+  color: #94a3b8;
+  font-size: 0.76rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: not-allowed;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+
+  &.ready {
+    background: $ink;
+    color: #ffffff;
+    cursor: pointer;
+
+    @media (hover: hover) {
+      &:hover {
+        background: #2f4378;
+      }
+    }
+
+    &:active {
+      transform: translateY(1px);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid rgba($ink, 0.45);
+    outline-offset: 2px;
+  }
+}
+
+.custom-msg {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 1rem;
+  margin: 0.5rem 0 0 0.1rem;
+  font-size: 0.7rem;
+  line-height: 1.3;
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+
+  &.error {
+    color: $error;
+  }
+
+  svg {
+    flex: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .size-tile,
   .sheet,
@@ -303,7 +520,11 @@ $teal: rgb(22, 122, 146);
   .more-toggle,
   .more-toggle .chevron,
   .more-panel,
-  .more-chip {
+  .more-chip,
+  .custom-size,
+  .custom-preview .sheet,
+  .field-box input,
+  .custom-apply {
     transition: none;
   }
 }
