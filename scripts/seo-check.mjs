@@ -44,8 +44,16 @@ const REDIRECTS = [
 /** Mail pictures through /media: only the allowed folders answer, and nothing else falls through to the shop */
 const ZERO_ID = '0'.repeat(32);
 const ZERO_UUID = '00000000-0000-0000-0000-000000000000';
+// The optional fourth value is the expected Cache-Control: a logo with a mail id (?m=, which records an open) is
+// never cached, so every open reaches us; an invalid id is just the plain, cacheable logo. ZERO_ID records nothing.
+const LOGO_CACHE = 'public, max-age=86400';
 const MEDIA = [
-  ['/media/email/logo.png', 200, 'image/png'],
+  ['/media/email/logo.png', 200, 'image/png', LOGO_CACHE],
+  [`/media/email/logo.png?m=${ZERO_ID}`, 200, 'image/png', 'no-store'],
+  [`/media/email/logo.png?m=${ZERO_ID}&utm_source=x`, 200, 'image/png', 'no-store'],
+  ['/media/email/logo.png?m=not-a-mail-id', 200, 'image/png', LOGO_CACHE],
+  [`/media/email/logo.png?m=${'A'.repeat(32)}`, 200, 'image/png', LOGO_CACHE],
+  [`/media/email/logo.png?m=${ZERO_ID}&m=${ZERO_ID}`, 200, 'image/png', LOGO_CACHE],
   ['/media/email/logo.png?restype=container&comp=list', 200, 'image/png'],
   ['/media/email/nope.png', 404],
   ['/media/other/logo.png', 404],
@@ -120,13 +128,16 @@ async function run() {
     if (!ok) fail('redirect', `${from} answered ${response.status} ${location ?? ''}, expected 301 to ${to}`);
   }
 
-  for (const [path, status, type] of MEDIA) {
+  for (const [path, status, type, cache] of MEDIA) {
     const response = await fetch(base + path, { redirect: 'manual' });
     await response.arrayBuffer();
     const contentType = response.headers.get('content-type') ?? '';
-    const ok = response.status === status && (!type || contentType === type);
-    console.log(`${ok ? '✓' : '✗'} ${path} → ${response.status} ${contentType}`);
-    if (!ok) fail('media', `${path} answered ${response.status} ${contentType}, expected ${status}${type ? ` ${type}` : ''}`);
+    const cacheControl = response.headers.get('cache-control') ?? '';
+    const ok = response.status === status && (!type || contentType === type) && (!cache || cacheControl === cache);
+    console.log(`${ok ? '✓' : '✗'} ${path} → ${response.status} ${contentType} ${cache ? cacheControl : ''}`);
+    if (!ok) {
+      fail('media', `${path} answered ${response.status} ${contentType} ${cacheControl}, expected ${status}${type ? ` ${type}` : ''}${cache ? ` ${cache}` : ''}`);
+    }
   }
   const post = await fetch(base + '/media/email/logo.png', { method: 'POST', redirect: 'manual' });
   if (post.status !== 405) fail('media', `POST /media/email/logo.png answered ${post.status}, expected 405`);

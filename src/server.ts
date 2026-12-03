@@ -12,6 +12,7 @@ import { artistPath } from './app/shared/artist-path';
 import { categoryBySlug, categoryPath } from './app/shared/category-path';
 import { guideBySlug, guidePath, guideText } from './app/guides/guides';
 import { PAPERS_SEGMENT, paperPath } from './app/papers/papers';
+import { environment } from './environments/environment';
 
 const browserDistFolder = join(dirname(fileURLToPath(import.meta.url)), '../browser');
 
@@ -151,14 +152,80 @@ const MEDIA_DOWNLOAD_TYPES = [...MEDIA_TYPES, 'image/tiff', 'application/pdf'];
 const MEDIA_MAX_BYTES = 25 * 1024 * 1024;
 const MEDIA_DOWNLOAD_MAX_BYTES = 300 * 1024 * 1024;
 
+// Opens of our customer replies. The signature logo of each reply is /media/email/logo.png?m=<random mail id>;
+// loading it sends `email_opened` to PostHog, joined to the `email_sent` the mail skill records by that id.
+// No pixel and no redirect: the logo is the only picture. The event goes out on the side, so a slow or failing
+// PostHog never holds up or breaks the logo. The all-zero id is for the CI check and records nothing.
+const MAIL_LOGO_PATH = '/email/logo.png';
+const MAIL_ID = /^[0-9a-f]{32}$/;
+const CHECK_MAIL_ID = '0'.repeat(32);
+
+/** Who most likely fetched the logo, from the user agent; automatic fetches are not a person reading the mail */
+function mailOpener(userAgent: string): string {
+  if (/GoogleImageProxy/i.test(userAgent)) return 'gmail_proxy';
+  if (/YahooMailProxy/i.test(userAgent)) return 'yahoo_proxy';
+  // Apple Mail Privacy Protection loads every picture ahead of time through Apple's servers with this bare agent
+  if (userAgent.trim() === 'Mozilla/5.0') return 'apple_mpp';
+  if (/Microsoft Outlook|ms-office|Outlook-(iOS|Android)|OneOutlook|MSOffice/i.test(userAgent)) return 'outlook';
+  if (/bot|crawl|spider|scan|proofpoint|mimecast|barracuda|headless|python|curl|wget|go-http|java\/|okhttp|axios|node-fetch|undici/i.test(userAgent)) return 'scanner';
+  // Apple Mail itself shows pictures in a web view that does not call itself Safari
+  if (/AppleWebKit/.test(userAgent) && !/Safari|Chrome/.test(userAgent)) return 'apple_mail';
+  if (/Mozilla\/5\.0 .*(Chrome|Firefox|Safari|Edg)\//.test(userAgent)) return 'browser';
+  return 'unknown';
+}
+
+/** The mail id of a logo request, or undefined when it is the plain logo or the id is not a valid one */
+function mailIdOf(req: express.Request): string | undefined {
+  if (req.path !== MAIL_LOGO_PATH) return undefined;
+  const m = req.query['m'];
+  return typeof m === 'string' && MAIL_ID.test(m) ? m : undefined;
+}
+
+function recordMailOpen(req: express.Request, mailId: string): void {
+  if (mailId === CHECK_MAIL_ID) return;
+  try {
+    // The reader's address as Traefik passed it on, like the /ph proxy
+    const clientIps = req.get('x-forwarded-for') || req.socket.remoteAddress?.replace(/^::ffff:/, '') || '';
+    const userAgent = req.get('user-agent') ?? '';
+    const body = JSON.stringify({
+      api_key: environment.analytics.posthogKey,
+      event: 'email_opened',
+      distinct_id: `mail:${mailId}`,
+      properties: {
+        mail_id: mailId,
+        user_agent: userAgent,
+        opener: mailOpener(userAgent),
+        method: req.method,
+        $ip: clientIps.split(',')[0].trim(),
+        $process_person_profile: false,
+      },
+      timestamp: new Date().toISOString(),
+    });
+    fetch(`${POSTHOG_HOST}/capture/`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-forwarded-for': clientIps },
+      body,
+      signal: AbortSignal.timeout(10000),
+    })
+      .then((r) => r.body?.cancel())
+      .catch(() => undefined);
+  } catch {
+    // An open that cannot be recorded is simply not recorded
+  }
+}
+
 app.use('/media', (req, res) => {
   const plain = (status: number, text: string) =>
     res.status(status).set('Cache-Control', 'no-store').type('text/plain').send(text);
   if (req.method !== 'GET' && req.method !== 'HEAD') return res.status(405).set('Allow', 'GET, HEAD').end();
   // req.path is not percent-decoded, so %2e%2e, encoded slashes and anything else outside a pattern stop here;
-  // the query string is never passed on
+  // the query string is never passed on (only the logo's `m` is read, below)
   const media = MEDIA_SOURCES.find((m) => m.pattern.test(req.path));
   if (!media) return plain(404, 'Not found');
+  // A tracked logo is never kept by a cache, or a second open, or one on another device, would not reach us
+  const mailId = mailIdOf(req);
+  if (mailId) recordMailOpen(req, mailId);
+  const cache = mailId ? 'no-store' : media.cache;
   const headers: Record<string, string> = {};
   for (const name of ['if-none-match', 'if-modified-since']) {
     const value = req.get(name);
@@ -175,7 +242,7 @@ app.use('/media', (req, res) => {
         const value = upstream.headers.get(name);
         if (value) res.set(name, value);
       }
-      if (upstream.status === 304) return res.status(304).set('Cache-Control', media.cache).end();
+      if (upstream.status === 304) return res.status(304).set('Cache-Control', cache).end();
       if (upstream.status === 404) {
         await upstream.body?.cancel();
         return plain(404, 'Not found');
@@ -188,7 +255,7 @@ app.use('/media', (req, res) => {
         await upstream.body?.cancel();
         return plain(502, 'Media unavailable');
       }
-      res.status(200).set({ 'Content-Type': type, 'Cache-Control': media.cache });
+      res.status(200).set({ 'Content-Type': type, 'Cache-Control': cache });
       if (length) res.set('Content-Length', length);
       if (media.noindex) res.set('X-Robots-Tag', 'noindex');
       if (media.download) res.set('Content-Disposition', `attachment; filename="PrintMeArt-preview${extname(req.path)}"`);
