@@ -1,6 +1,6 @@
 import { AngularNodeAppEngine, createNodeRequestHandler, isMainModule, writeResponseToNodeResponse } from '@angular/ssr/node';
 import express from 'express';
-import { dirname, join } from 'node:path';
+import { dirname, extname, join } from 'node:path';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import type { ReadableStream as WebStream } from 'node:stream/web';
@@ -100,7 +100,15 @@ app.use('/ph', (req, res, next) => {
 // Pictures in our mails through our own address: a picture on the storage host next to a printmeart.nl sender looks
 // like phishing to spam filters. Only these folders can be reached, and nothing is kept on this server.
 // `source` is the blob address the matched path is appended to; `strip` is the part of our path that is ours only
-const MEDIA_SOURCES: { pattern: RegExp; source: string; strip?: string; cache: string; noindex?: boolean }[] = [
+// `download` files are offered to save rather than shown, and may be larger and of more types
+const MEDIA_SOURCES: {
+  pattern: RegExp;
+  source: string;
+  strip?: string;
+  cache: string;
+  noindex?: boolean;
+  download?: boolean;
+}[] = [
   // Fixed pictures for mails: the logo, explainers
   {
     pattern: /^\/email\/[a-z0-9][a-z0-9-]{0,63}\.(?:png|jpe?g|gif|webp)$/,
@@ -113,6 +121,14 @@ const MEDIA_SOURCES: { pattern: RegExp; source: string; strip?: string; cache: s
     source: 'https://genstorageaccount3116.blob.core.windows.net/printme-images',
     cache: 'public, max-age=31536000, immutable',
     noindex: true,
+  },
+  // The same preview at full size, linked from the mail for the customer to download
+  {
+    pattern: /^\/previews\/[0-9a-f]{32}-full\.(?:png|jpe?g|webp|tiff?|pdf)$/,
+    source: 'https://genstorageaccount3116.blob.core.windows.net/printme-images',
+    cache: 'public, max-age=31536000, immutable',
+    noindex: true,
+    download: true,
   },
   // The picture of an ordered item, shown in the order mails
   {
@@ -131,7 +147,9 @@ const MEDIA_SOURCES: { pattern: RegExp; source: string; strip?: string; cache: s
   },
 ];
 const MEDIA_TYPES = ['image/png', 'image/jpeg', 'image/gif', 'image/webp'];
+const MEDIA_DOWNLOAD_TYPES = [...MEDIA_TYPES, 'image/tiff', 'application/pdf'];
 const MEDIA_MAX_BYTES = 25 * 1024 * 1024;
+const MEDIA_DOWNLOAD_MAX_BYTES = 300 * 1024 * 1024;
 
 app.use('/media', (req, res) => {
   const plain = (status: number, text: string) =>
@@ -147,8 +165,12 @@ app.use('/media', (req, res) => {
     if (value) headers[name] = value;
   }
   const blobPath = media.strip ? req.path.slice(media.strip.length) : req.path;
-  return fetch(media.source + blobPath, { method: req.method, headers, redirect: 'error', signal: AbortSignal.timeout(30000) })
+  // The time limit is for storage to start answering; a large download may then take as long as the customer needs
+  const abort = new AbortController();
+  const timer = setTimeout(() => abort.abort(), 30000);
+  return fetch(media.source + blobPath, { method: req.method, headers, redirect: 'error', signal: abort.signal })
     .then(async (upstream) => {
+      clearTimeout(timer);
       for (const name of ['etag', 'last-modified']) {
         const value = upstream.headers.get(name);
         if (value) res.set(name, value);
@@ -160,17 +182,23 @@ app.use('/media', (req, res) => {
       }
       const type = upstream.headers.get('content-type') ?? '';
       const length = upstream.headers.get('content-length');
-      if (upstream.status !== 200 || !MEDIA_TYPES.includes(type) || Number(length ?? 0) > MEDIA_MAX_BYTES) {
+      const types = media.download ? MEDIA_DOWNLOAD_TYPES : MEDIA_TYPES;
+      const maxBytes = media.download ? MEDIA_DOWNLOAD_MAX_BYTES : MEDIA_MAX_BYTES;
+      if (upstream.status !== 200 || !types.includes(type) || Number(length ?? 0) > maxBytes) {
         await upstream.body?.cancel();
         return plain(502, 'Media unavailable');
       }
       res.status(200).set({ 'Content-Type': type, 'Cache-Control': media.cache });
       if (length) res.set('Content-Length', length);
       if (media.noindex) res.set('X-Robots-Tag', 'noindex');
+      if (media.download) res.set('Content-Disposition', `attachment; filename="PrintMeArt-preview${extname(req.path)}"`);
       if (req.method === 'HEAD' || !upstream.body) return res.end();
       return pipeline(Readable.fromWeb(upstream.body as WebStream), res);
     })
-    .catch(() => (res.headersSent ? res.destroy() : plain(502, 'Media unavailable')));
+    .catch(() => {
+      clearTimeout(timer);
+      return res.headersSent ? res.destroy() : plain(502, 'Media unavailable');
+    });
 });
 
 // Every page lives under /en or /nl, and the language of the last page opened is remembered.
