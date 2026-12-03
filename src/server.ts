@@ -1,6 +1,9 @@
 import { AngularNodeAppEngine, createNodeRequestHandler, isMainModule, writeResponseToNodeResponse } from '@angular/ssr/node';
 import express from 'express';
 import { dirname, join } from 'node:path';
+import { Readable } from 'node:stream';
+import { pipeline } from 'node:stream/promises';
+import type { ReadableStream as WebStream } from 'node:stream/web';
 import { fileURLToPath } from 'node:url';
 import { DEFAULT_LANGUAGE, isLanguage, LANGUAGE_COOKIE } from './app/services/i18n/languages';
 import { productFeedXml, refreshProductFeed } from './feed';
@@ -92,6 +95,82 @@ app.use('/ph', (req, res, next) => {
       res.send(Buffer.from(await upstream.arrayBuffer()));
     })
     .catch(next);
+});
+
+// Pictures in our mails through our own address: a picture on the storage host next to a printmeart.nl sender looks
+// like phishing to spam filters. Only these folders can be reached, and nothing is kept on this server.
+// `source` is the blob address the matched path is appended to; `strip` is the part of our path that is ours only
+const MEDIA_SOURCES: { pattern: RegExp; source: string; strip?: string; cache: string; noindex?: boolean }[] = [
+  // Fixed pictures for mails: the logo, explainers
+  {
+    pattern: /^\/email\/[a-z0-9][a-z0-9-]{0,63}\.(?:png|jpe?g|gif|webp)$/,
+    source: 'https://genstorageaccount3116.blob.core.windows.net/printme-images',
+    cache: 'public, max-age=86400',
+  },
+  // One customer's preview, under a random 128-bit name
+  {
+    pattern: /^\/previews\/[0-9a-f]{32}\.(?:png|jpe?g|webp)$/,
+    source: 'https://genstorageaccount3116.blob.core.windows.net/printme-images',
+    cache: 'public, max-age=31536000, immutable',
+    noindex: true,
+  },
+  // The picture of an ordered item, shown in the order mails
+  {
+    pattern: /^\/orders\/\d{1,10}\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(?:png|jpe?g|webp)$/,
+    source: 'https://ecombone.blob.core.windows.net/ecommbone-order-images',
+    strip: '/orders',
+    cache: 'public, max-age=31536000, immutable',
+    noindex: true,
+  },
+  {
+    pattern: /^\/uploads\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(?:png|jpe?g|webp)$/,
+    source: 'https://ecombone.blob.core.windows.net/ecommbone-catalog-product-image-uploads',
+    strip: '/uploads',
+    cache: 'public, max-age=31536000, immutable',
+    noindex: true,
+  },
+];
+const MEDIA_TYPES = ['image/png', 'image/jpeg', 'image/gif', 'image/webp'];
+const MEDIA_MAX_BYTES = 25 * 1024 * 1024;
+
+app.use('/media', (req, res) => {
+  const plain = (status: number, text: string) =>
+    res.status(status).set('Cache-Control', 'no-store').type('text/plain').send(text);
+  if (req.method !== 'GET' && req.method !== 'HEAD') return res.status(405).set('Allow', 'GET, HEAD').end();
+  // req.path is not percent-decoded, so %2e%2e, encoded slashes and anything else outside a pattern stop here;
+  // the query string is never passed on
+  const media = MEDIA_SOURCES.find((m) => m.pattern.test(req.path));
+  if (!media) return plain(404, 'Not found');
+  const headers: Record<string, string> = {};
+  for (const name of ['if-none-match', 'if-modified-since']) {
+    const value = req.get(name);
+    if (value) headers[name] = value;
+  }
+  const blobPath = media.strip ? req.path.slice(media.strip.length) : req.path;
+  return fetch(media.source + blobPath, { method: req.method, headers, redirect: 'error', signal: AbortSignal.timeout(30000) })
+    .then(async (upstream) => {
+      for (const name of ['etag', 'last-modified']) {
+        const value = upstream.headers.get(name);
+        if (value) res.set(name, value);
+      }
+      if (upstream.status === 304) return res.status(304).set('Cache-Control', media.cache).end();
+      if (upstream.status === 404) {
+        await upstream.body?.cancel();
+        return plain(404, 'Not found');
+      }
+      const type = upstream.headers.get('content-type') ?? '';
+      const length = upstream.headers.get('content-length');
+      if (upstream.status !== 200 || !MEDIA_TYPES.includes(type) || Number(length ?? 0) > MEDIA_MAX_BYTES) {
+        await upstream.body?.cancel();
+        return plain(502, 'Media unavailable');
+      }
+      res.status(200).set({ 'Content-Type': type, 'Cache-Control': media.cache });
+      if (length) res.set('Content-Length', length);
+      if (media.noindex) res.set('X-Robots-Tag', 'noindex');
+      if (req.method === 'HEAD' || !upstream.body) return res.end();
+      return pipeline(Readable.fromWeb(upstream.body as WebStream), res);
+    })
+    .catch(() => (res.headersSent ? res.destroy() : plain(502, 'Media unavailable')));
 });
 
 // Every page lives under /en or /nl, and the language of the last page opened is remembered.

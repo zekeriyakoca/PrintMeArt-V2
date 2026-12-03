@@ -41,6 +41,25 @@ const REDIRECTS = [
   ['/en/categorie/landschap', '/en/category/landscape'],
 ];
 
+/** Mail pictures through /media: only the allowed folders answer, and nothing else falls through to the shop */
+const ZERO_ID = '0'.repeat(32);
+const ZERO_UUID = '00000000-0000-0000-0000-000000000000';
+const MEDIA = [
+  ['/media/email/logo.png', 200, 'image/png'],
+  ['/media/email/logo.png?restype=container&comp=list', 200, 'image/png'],
+  ['/media/email/nope.png', 404],
+  ['/media/other/logo.png', 404],
+  ['/media/logo.png', 404],
+  ['/media/email/logo.svg', 404],
+  ['/media/email/..%2Flogo.png', 404],
+  ['/media/email/%2e%2e/logo.png', 404],
+  ['/media/previews/abc.jpg', 404],
+  [`/media/previews/${ZERO_ID}.jpg`, 404],
+  [`/media/orders/1/${ZERO_UUID}.png`, 404],
+  [`/media/uploads/${ZERO_UUID}.png`, 404],
+  ['/media/', 404],
+];
+
 /** The shop started by this script, when no SEO_BASE_URL is given */
 let server;
 const failures = [];
@@ -97,6 +116,17 @@ async function run() {
     console.log(`${ok ? '✓' : '✗'} ${from} → ${response.status} ${location ?? ''}`);
     if (!ok) fail('redirect', `${from} answered ${response.status} ${location ?? ''}, expected 301 to ${to}`);
   }
+
+  for (const [path, status, type] of MEDIA) {
+    const response = await fetch(base + path, { redirect: 'manual' });
+    await response.arrayBuffer();
+    const contentType = response.headers.get('content-type') ?? '';
+    const ok = response.status === status && (!type || contentType === type);
+    console.log(`${ok ? '✓' : '✗'} ${path} → ${response.status} ${contentType}`);
+    if (!ok) fail('media', `${path} answered ${response.status} ${contentType}, expected ${status}${type ? ` ${type}` : ''}`);
+  }
+  const post = await fetch(base + '/media/email/logo.png', { method: 'POST', redirect: 'manual' });
+  if (post.status !== 405) fail('media', `POST /media/email/logo.png answered ${post.status}, expected 405`);
 }
 
 /** The page's SEO essentials, or undefined when it could not be read */
