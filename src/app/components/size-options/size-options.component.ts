@@ -104,16 +104,8 @@ export class SizeOptionsComponent {
 
   customValid = computed(() => !this.shortError() && !this.longError());
 
-  /** The message under the boxes: the first error the customer has earned, else the rule that applies right now */
-  customMessage = computed<CustomMessage & { error: boolean }>(() => {
-    const shortErr = this.shortTouched() ? this.shortError() : null;
-    if (shortErr) return { ...shortErr, error: true };
-    const longErr = this.longTouched() ? this.longError() : null;
-    if (longErr) return { ...longErr, error: true };
-    const maxLong = this.customMaxLong();
-    if (maxLong !== null) return { ...this.msg('sizes.customHintLong', { min: this.parsed().short!, max: maxLong }), error: false };
-    return { ...this.msg('sizes.customHint'), error: false };
-  });
+  /** The first error the customer has earned by leaving a field; nothing otherwise */
+  customError = computed<CustomMessage | null>(() => (this.shortTouched() && this.shortError()) || (this.longTouched() && this.longError()) || null);
 
   /** The sheet beside the boxes, upright, at the typed proportions; a square placeholder until both sides make sense */
   customSheet = computed(() => {

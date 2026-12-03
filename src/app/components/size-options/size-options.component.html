@@ -76,7 +76,6 @@
         <form class="custom-size" [class.active]="isCustomSelected()" novalidate (submit)="applyCustom($event)">
           <div class="custom-head">
             <span class="custom-title">{{ 'sizes.customTitle' | t }}</span>
-            <span class="custom-rule">{{ 'sizes.customRule' | t: { min: CUSTOM_MIN_SHORT, max: CUSTOM_MAX_SHORT, ratio: CUSTOM_MAX_RATIO } }}</span>
           </div>
 
           <div class="custom-row">
@@ -95,7 +94,7 @@
                   [placeholder]="CUSTOM_MIN_SHORT + '–' + CUSTOM_MAX_SHORT"
                   [value]="customShort()"
                   [attr.aria-invalid]="!!(shortTouched() && shortError())"
-                  aria-describedby="custom-size-msg"
+                  [attr.aria-describedby]="customError() ? 'custom-size-msg' : null"
                   (input)="onCustomInput('short', $any($event.target).value); $any($event.target).value = customShort()"
                   (blur)="shortTouched.set(true)"
                 />
@@ -116,7 +115,7 @@
                   [placeholder]="customMaxLong() ? customShort() + '–' + customMaxLong() : ''"
                   [value]="customLong()"
                   [attr.aria-invalid]="!!(longTouched() && longError())"
-                  aria-describedby="custom-size-msg"
+                  [attr.aria-describedby]="customError() ? 'custom-size-msg' : null"
                   (input)="onCustomInput('long', $any($event.target).value); $any($event.target).value = customLong()"
                   (blur)="longTouched.set(true)"
                 />
@@ -129,16 +128,17 @@
             </button>
           </div>
 
-          <p id="custom-size-msg" class="custom-msg" [class.error]="customMessage().error" aria-live="polite">
-            @if (customMessage().error) {
+          <!-- Only when something is wrong -->
+          @if (customError(); as err) {
+            <p id="custom-size-msg" class="custom-msg" role="alert">
               <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="10"></circle>
                 <line x1="12" y1="8" x2="12" y2="12.5"></line>
                 <line x1="12" y1="16" x2="12.01" y2="16"></line>
               </svg>
-            }
-            {{ customMessage().key | t: customMessage().params }}
-          </p>
+              {{ err.key | t: err.params }}
+            </p>
+          }
         </form>
       </div>
     </div>
