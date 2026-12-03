@@ -20,8 +20,8 @@ describe('papers', () => {
     expect(names).toContain('Hahnemühle Museum Etching');
   });
 
-  it('opens Your design on fine art with the studio picking the paper', () => {
-    expect(defaultPaperChoice(true)).toEqual({ tier: tier('cotton'), paper: null });
+  it('opens Your design on Premium Poster with the studio picking the paper', () => {
+    expect(defaultPaperChoice(true)).toEqual({ tier: tier('poster'), paper: null });
   });
 
   it('opens a catalog print on FineArt Baryta', () => {
