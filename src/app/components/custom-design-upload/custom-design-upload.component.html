@@ -22,10 +22,10 @@
             <input #fileInput id="file-upload" name="file-upload" type="file" class="sr-only" accept="image/*,.heic,.heif,.dng,.avif,.tif,.tiff"
               (change)="handleFileChange($event)" />
           </label>
-          <p class="text-slate-500">{{ 'upload.drag' | t }}</p>
+          <p class="text-slate-500 !leading-snug !tracking-normal mt-2">{{ 'upload.drag' | t }}</p>
         </div>
-        <p class="text-xs text-slate-400 mt-3">{{ 'upload.formats' | t }}</p>
-        <p class="text-xs text-slate-400 mt-1">{{ 'upload.retention' | t }}</p>
+        <p class="text-xs !leading-[1.45] !tracking-normal text-slate-400 mt-3">{{ 'upload.formats' | t }}</p>
+        <p class="text-xs !leading-[1.45] !tracking-normal text-slate-400 mt-1 mx-auto max-w-[19rem]">{{ 'upload.retention' | t }}</p>
         @if (selectedFile()) {
         <p class="text-sm leading-5 text-gray-900 mt-2">
           {{ 'upload.selected' | t }}: {{ selectedFile()!.name }} ({{ (selectedFile()!.size / (1024 * 1024)).toFixed(2) }} MB)
@@ -65,7 +65,7 @@
   } @else {
 
   <div
-    class="flex items-center justify-center w-full rounded-lg border border-dashed border-gray-900/25 mx-6 py-6 md:py-10 max-w-full xl:max-w-3xl min-h-[25vh] md:min-h-[60vh] cursor-pointer"
+    class="hidden md:flex items-center justify-center w-full rounded-lg border border-dashed border-gray-900/25 mx-6 py-6 md:py-10 max-w-full xl:max-w-3xl min-h-[25vh] md:min-h-[60vh] cursor-pointer"
     [class.border-[#384f8cd9]]="isDragging()" (click)="openFileDialog()" (drop)="handleDrop($event)"
     (dragover)="handleDragOver($event)" (dragleave)="handleDragLeave($event)">
     <app-icon iconName="cloud-upload" class="text-gray-200 max-w-[35%] md:max-w-[60%] w-full h-auto"></app-icon>
