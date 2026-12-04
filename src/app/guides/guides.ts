@@ -130,7 +130,7 @@ export const GUIDES: Guide[] = [
       summary: [
         'Wij rekenen met minstens 200 pixels per inch (ppi) op het formaat dat je kiest.',
         'Een gewone telefoonfoto van 12 megapixel is scherp tot 30 × 40 cm.',
-        'Is je foto te klein? Dan vergroten en verscherpen we hem eerst (€5).',
+        'Is je foto te klein? Dan vergroten en verscherpen we hem eerst (€4).',
       ],
       blocks: [
         { t: 'h2', id: 'ppi', text: 'De regel: 200 pixels per inch' },
@@ -148,7 +148,7 @@ export const GUIDES: Guide[] = [
         { t: 'p', html: 'De meeste telefoons maken foto’s van 12 megapixel (4.000 × 3.000 pixels). Daarmee print je scherp tot ongeveer 38 × 50 cm, dus <strong>30 × 40 cm</strong> gaat ruim. Nieuwere telefoons met een 48-megapixelstand halen ook 60 × 90 cm, mits je die stand gebruikt. Let op: een foto die je via WhatsApp of sociale media hebt ontvangen is vaak flink verkleind. Gebruik altijd het originele bestand.' },
         { t: 'tip', title: 'Zo vind je het aantal pixels', html: 'Op een iPhone veeg je in de Foto’s-app omhoog over de foto; op Android tik je op het i-icoon. Op een computer zie je het bij de eigenschappen of informatie van het bestand.' },
         { t: 'h2', id: 'te-klein', text: 'Is je foto te klein?' },
-        { t: 'p', html: 'Kies dan een kleiner formaat, of laat ons de foto vergroten. Met professionele vergroting (€5) vergroten en verscherpen we je afbeelding vóór het printen. Valt je foto onder de 200 ppi voor het gekozen formaat, dan zetten we dat automatisch voor je aan; je kunt het zelf weer uitzetten.' },
+        { t: 'p', html: 'Kies dan een kleiner formaat, of laat ons de foto vergroten. Met professionele vergroting (€4) vergroten en verscherpen we je afbeelding vóór het printen. Je zet het zelf aan; de meter laat zien hoe scherp je print ermee wordt.' },
         { t: 'h2', id: 'verhouding', text: 'Let ook op de verhouding' },
         { t: 'p', html: 'Een telefoonfoto is meestal 3:4, een formaat als 21 × 30 cm is net iets langwerpiger. Past je foto niet precies, dan snijden we hem met de hand bij. Valt daardoor iets belangrijks weg, dan sturen we je eerst het ontwerp ter goedkeuring.' },
       ],
@@ -162,7 +162,7 @@ export const GUIDES: Guide[] = [
       summary: [
         'We work with at least 200 pixels per inch (ppi) at the size you choose.',
         'An ordinary 12-megapixel phone photo is sharp up to 30 × 40 cm.',
-        'Photo too small? We enlarge and sharpen it first (€5).',
+        'Photo too small? We enlarge and sharpen it first (€4).',
       ],
       blocks: [
         { t: 'h2', id: 'ppi', text: 'The rule: 200 pixels per inch' },
@@ -180,7 +180,7 @@ export const GUIDES: Guide[] = [
         { t: 'p', html: 'Most phones take 12-megapixel photos (4,000 × 3,000 pixels). That prints sharp up to about 38 × 50 cm, so <strong>30 × 40 cm</strong> is easy. Newer phones with a 48-megapixel mode reach 60 × 90 cm, as long as you use that mode. Note: a photo you received through WhatsApp or social media has often been shrunk a lot. Always use the original file.' },
         { t: 'tip', title: 'How to find the pixel count', html: 'On an iPhone, swipe up on the photo in the Photos app; on Android, tap the i icon. On a computer, look at the file’s properties or info.' },
         { t: 'h2', id: 'too-small', text: 'Photo too small?' },
-        { t: 'p', html: 'Choose a smaller size, or let us enlarge it. With professional upscaling (€5) we enlarge and sharpen your image before printing. If your photo falls below 200 ppi for the chosen size, we switch it on for you; you can turn it off yourself.' },
+        { t: 'p', html: 'Choose a smaller size, or let us enlarge it. With professional upscaling (€4) we enlarge and sharpen your image before printing. You switch it on yourself; the meter shows how sharp your print becomes with it.' },
         { t: 'h2', id: 'ratio', text: 'Mind the proportions too' },
         { t: 'p', html: 'A phone photo is usually 3:4, while a size like 21 × 30 cm is slightly longer. If your photo doesn’t fit exactly, we crop it by hand. If that would cut off something important, we send you the design to approve first.' },
       ],

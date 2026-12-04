@@ -34,13 +34,13 @@
             <!-- The button is the tab stop; the tooltip wrapper is not a second one -->
             <app-tooltip [ariaLabel]="'enhancement.include' | t" tabIndex="-1">
               <button type="button" [class.active]="isEnhancementIncluded()" (click)="toggleEnhancement()"
-                [attr.aria-pressed]="isEnhancementIncluded()" [attr.aria-label]="('enhancement.include' | t) + ' +€5'"
+                [attr.aria-pressed]="isEnhancementIncluded()" [attr.aria-label]="('enhancement.include' | t) + ' +€4'"
                 [class]="'enhance-btn inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#384f8c]/45 ' +
                   (isEnhancementIncluded() ? 'border-[#384f8c] bg-[#384f8c] text-white' : 'border-indigo-200 bg-[#faf6ff] text-[#384f8c] hover:border-[#384f8c]')">
                 <app-icon iconName="sparkles" class="h-4 w-4"></app-icon>
               </button>
               <div tooltip class="px-4 py-3 space-y-1 text-left">
-                <div class="font-semibold text-sm text-slate-900">{{ 'enhancement.include' | t }} +€5</div>
+                <div class="font-semibold text-sm text-slate-900">{{ 'enhancement.include' | t }} +€4</div>
                 <div class="text-xs text-slate-500">{{ 'enhancement.hint' | t }}</div>
                 <div class="text-xs font-medium text-[#384f8c]">{{ (isEnhancementIncluded() ? 'enhancement.clickRemove' : 'enhancement.clickAdd') | t }}</div>
               </div>
@@ -50,6 +50,11 @@
       }
     </div>
     <app-size-options [sizes]="availableSizes()" [(sizeSelected)]="selectedSize" [moreSizes]="isFrameSelected() ? [] : moreSizes"></app-size-options>
+    <!-- Your design only: how sharp the print is now and with the enhancement, in words -->
+    @if (showEnhancement() && imageMetadata(); as metadata) {
+      <app-sharpness-meter [metadata]="metadata" [size]="selectedSize()" [sizes]="availableSizes()" [enhanced]="isEnhancementIncluded()"
+        (toggleEnhancement)="toggleEnhancement()" (sizePicked)="selectedSize.set($event)"></app-sharpness-meter>
+    }
   </div>
   <!-- Other Options -->
   @for (group of this.product().optionGroups; track group.name; let groupIndex = $index) {

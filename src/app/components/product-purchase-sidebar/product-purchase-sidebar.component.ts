@@ -25,7 +25,7 @@ import { DimensionParser } from '../../utils/dimension-parser';
 import { NO_WHITE_BORDER, WhiteBorder } from '../../shared/white-border';
 import { ProductPreviewComponent } from '../product-preview/product-preview.component';
 import { Bootstrap } from '../../services/bootstrap/bootstrap';
-import { EffectiveImagePixelsResolver } from '../../utils/effective-image-pixels';
+import { SharpnessMeterComponent } from '../sharpness-meter/sharpness-meter.component';
 import { TooltipComponent } from '../shared/tooltip/tooltip.component';
 import { EnhancementOptionsComponent } from '../enhancement-options/enhancement-options.component';
 import { SavedDesignChangedDialogComponent } from '../saved-design-changed-dialog/saved-design-changed-dialog.component';
@@ -33,7 +33,7 @@ import { customDesignMemory, SavedDesign } from '../../shared/custom-design-memo
 
 @Component({
   selector: 'app-product-purchase-sidebar',
-  imports: [TranslatePipe, CommonModule, RouterLink, LinkPipe, FrameOptionsComponent, IconComponent, MatOptionsComponent, PaperOptionsComponent, SizeOptionsComponent, PpiBarComponent, ProductPreviewComponent, EnhancementOptionsComponent, TooltipComponent, SavedDesignChangedDialogComponent],
+  imports: [TranslatePipe, CommonModule, RouterLink, LinkPipe, FrameOptionsComponent, IconComponent, MatOptionsComponent, PaperOptionsComponent, SizeOptionsComponent, PpiBarComponent, ProductPreviewComponent, EnhancementOptionsComponent, SharpnessMeterComponent, TooltipComponent, SavedDesignChangedDialogComponent],
   templateUrl: './product-purchase-sidebar.component.html',
   styleUrl: './product-purchase-sidebar.component.scss',
 })
@@ -95,9 +95,6 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
   /** What print quality and the preview are judged on: the uploaded image, or the product's own image */
   imageMetadata = computed(() => this.customImageMetadata() ?? this.product().metadata);
 
-  /** Below this print quality the image enhancement is chosen for the customer */
-  private readonly ENHANCEMENT_PPI_THRESHOLD = 200;
-
   /** Image enhancement option; only the custom design product has it */
   private enhancementOption = computed(() =>
     this.product().optionGroups?.find((group) => group.name.toLowerCase() === 'image enhancement')?.options[0],
@@ -106,21 +103,12 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
   /** Always offered where the product has it (the custom design product) */
   showEnhancement = computed(() => !!this.enhancementOption());
 
-  /** The image is too low in resolution for the chosen size */
-  private lowQuality = computed(() => {
-    const metadata = this.imageMetadata();
-    if (!metadata) return false;
-    const ppi = EffectiveImagePixelsResolver.printPpi(EffectiveImagePixelsResolver.resolve(metadata), this.selectedSize());
-    return ppi !== null && ppi < this.ENHANCEMENT_PPI_THRESHOLD;
-  });
-
-  /** The customer's own tick; until they make one, it is on for a low-quality image and off otherwise */
-  private enhancementChoice = signal<boolean | null>(null);
-  enhancementWanted = computed(() => this.enhancementChoice() ?? this.lowQuality());
+  /** Never chosen for the customer: they opt in, on the toggle or from the sharpness note */
+  enhancementWanted = signal(false);
   isEnhancementIncluded = computed(() => this.showEnhancement() && this.enhancementWanted());
 
   toggleEnhancement() {
-    this.enhancementChoice.set(!this.enhancementWanted());
+    this.enhancementWanted.update((wanted) => !wanted);
   }
 
   availableSizes = computed<SizeOption[]>(() => {

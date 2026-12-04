@@ -25,10 +25,8 @@
     </span>
     }
 
-    @if (ppi() !== null) {
-    <span class="opacity-40" aria-hidden="true">·</span>
-    <span class="tabular-nums font-medium">{{ ppiText() }}</span>
-    } @else {
+    <!-- Words only: a raw ppi number makes a phone photo look worse than it prints -->
+    @if (ppi() === null) {
     <span class="opacity-60">{{ 'ppi.selectSize' | t }}</span>
     }
   </div>
@@ -41,16 +39,12 @@
 
     <div class="px-4 py-3 space-y-2">
       <div class="flex items-center justify-between text-xs">
-        <span class="text-slate-500">{{ 'ppi.imageBasis' | t }}</span>
-        <span class="font-medium text-slate-900">{{ imagePxText() }}</span>
-      </div>
-      <div class="flex items-center justify-between text-xs">
         <span class="text-slate-500">{{ 'ppi.printSize' | t }}</span>
         <span class="font-medium text-slate-900">{{ sizeText() }}</span>
       </div>
       <div class="flex items-center justify-between text-xs pt-1 border-t border-slate-100">
         <span class="text-slate-500">{{ 'ppi.printQuality' | t }}</span>
-        <span class="font-bold text-slate-900">{{ ppiText() }}</span>
+        <span class="font-bold" [class]="labelClasses()">{{ qualityText() }}</span>
       </div>
     </div>
 

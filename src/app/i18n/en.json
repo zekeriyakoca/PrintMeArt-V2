@@ -204,6 +204,20 @@
     "clickAdd": "Click to add",
     "clickRemove": "Click to remove"
   },
+  "sharpness": {
+    "label": "Sharpness of your print",
+    "withEnhancement": "With professional upscaling:",
+    "withEnhancementOn": "Professional upscaling is on",
+    "sharper": "sharper",
+    "noteSmall": "Your photo is small for {{size}}.",
+    "noteWith": "With",
+    "noteEnhancement": "professional upscaling (+€4)",
+    "noteSharp": "it comes out sharp.",
+    "noteSharper": "it comes out a lot sharper.",
+    "noteOrPick": "Or choose",
+    "noteWithout": "for a sharp result without upscaling.",
+    "close": "Close"
+  },
   "papers": {
     "viewAll": "Compare papers",
     "comingSoon": "Coming soon",
@@ -257,9 +271,9 @@
     "soft": "May look soft",
     "pixelated": "Will look pixelated",
     "selectASize": "Select a size",
-    "unknownLabel": "Print quality unknown. Select a size to estimate PPI.",
-    "label": "Print quality {{quality}}. {{ppi}} PPI.",
-    "estimatedLabel": "Print quality {{quality}}. Estimated {{ppi}} PPI."
+    "unknownLabel": "Print quality unknown. Select a size.",
+    "label": "Print quality {{quality}}.",
+    "estimatedLabel": "Print quality {{quality}}."
   },
   "related": {
     "curated": "Curated for you",
@@ -981,7 +995,7 @@
       "fileCheck": {
         "short": "File check",
         "title": "File check",
-        "text": "For art from our collection we start from the museum's own high-resolution file. For Your design we start from your upload. We check the resolution against the size you chose and look at the crop, colour and detail. If your upload is too small for the size, we can upscale it professionally (Image Enhancement, €5, only on Your design)."
+        "text": "For art from our collection we start from the museum's own high-resolution file. For Your design we start from your upload. We check the resolution against the size you chose and look at the crop, colour and detail. If your upload is too small for the size, we can upscale it professionally (Image Enhancement, €4, only on Your design)."
       },
       "colorProfile": {
         "short": "Colour profile",
@@ -1063,7 +1077,7 @@
       },
       "smallFile": {
         "q": "What if my own photo is too small?",
-        "a": "We check the resolution of every upload against the size you chose. If the file is too small, we can upscale it professionally (Image Enhancement, €5, only on Your design). If there is a decision to make, we contact you and send preview designs before we print."
+        "a": "We check the resolution of every upload against the size you chose. If the file is too small, we can upscale it professionally (Image Enhancement, €4, only on Your design). If there is a decision to make, we contact you and send preview designs before we print."
       }
     }
   },
@@ -1404,7 +1418,7 @@
     "cotton": "Museum paper",
     "cottonSpec": "Hahnemühle",
     "noteCotton": "Our studio picks the Hahnemühle paper that suits your photo, or you choose yourself: Photo Rag (smooth), Museum Etching (textured) and FineArt Baryta (glossy) cost the same.",
-    "noteEnhancement": "Is your image too small for the size? Professional upscaling costs €5 extra.",
+    "noteEnhancement": "Is your image too small for the size? Professional upscaling costs €4 extra.",
     "allPapers": "See all our papers",
     "shippingCosts": "Shipping costs",
     "productName": "Fine art print of your own photo",
@@ -1423,7 +1437,7 @@
       "pickupQ": "Can I pick up my print in Den Bosch?",
       "pickupA": "Yes. We print in our own studio in Den Bosch and you can collect your order there, with no shipping costs. Email support@printmeart.nl before or after ordering and we will agree on a time.",
       "resolutionQ": "How sharp does my photo need to be?",
-      "resolutionA": "For a sharp print we want at least 200 pixels per inch at the size you choose. When you upload, you see the print quality for every size straight away. If your image falls short, we switch on professional upscaling (€5): we enlarge and sharpen your image before printing. You can turn it off yourself.",
+      "resolutionA": "For a sharp print we want at least 200 pixels per inch at the size you choose. When you upload, you see straight away how sharp your print will be. If your image falls short, you can switch on professional upscaling (€4): we enlarge and sharpen your image before printing.",
       "filesQ": "Which files can I upload?",
       "filesA": "JPG, PNG, HEIC, TIFF and more, up to 150 MB. A photo straight from your phone or camera works fine; the bigger the original, the larger you can print it.",
       "processQ": "What happens after I order?",

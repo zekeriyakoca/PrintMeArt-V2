@@ -1,0 +1,48 @@
+@if (ppiNow() !== null) {
+<div class="mt-2 rounded-lg border border-slate-200 bg-white px-3 py-2.5 tracking-normal">
+  <div class="flex items-baseline justify-between gap-3">
+    <span class="text-xs text-slate-500">{{ 'sharpness.label' | t }}</span>
+    <span class="text-sm font-semibold transition-colors duration-500" [class]="toneShown().text" aria-live="polite">{{ wordShown() }}</span>
+  </div>
+
+  <div class="relative mt-2 h-2 overflow-hidden rounded-full bg-slate-100" role="meter" aria-valuemin="0" aria-valuemax="100"
+    [attr.aria-valuenow]="fillShown()" [attr.aria-valuetext]="wordShown()" [attr.aria-label]="'sharpness.label' | t">
+    <!-- Where the enhancement takes it, while it is not chosen -->
+    @if (gains() && !enhanced()) {
+    <div class="absolute inset-y-0 left-0 rounded-full" style="background: repeating-linear-gradient(135deg, rgba(56,79,140,0.3) 0 4px, rgba(56,79,140,0.12) 4px 8px)" [style.width.%]="fillEnhanced()"></div>
+    }
+    <div class="absolute inset-y-0 left-0 rounded-full transition-[width,background-color] duration-700 ease-out" [class]="toneShown().bar" [style.width.%]="fillShown()"></div>
+  </div>
+
+  @if (gains()) {
+  <button type="button" (click)="toggleEnhancement.emit()" [attr.aria-pressed]="enhanced()"
+    class="mt-2 flex w-full cursor-pointer items-center gap-1.5 text-left text-xs transition-colors"
+    [class]="enhanced() ? 'text-[#384f8c]' : 'text-slate-500 hover:text-[#384f8c]'">
+    <app-icon iconName="sparkles" class="h-3.5 w-3.5 shrink-0"></app-icon>
+    @if (enhanced()) {
+    <span>{{ 'sharpness.withEnhancementOn' | t }}</span>
+    } @else {
+    <span>{{ 'sharpness.withEnhancement' | t }} <b class="font-semibold text-[#384f8c]">{{ wordEnhanced() }}</b></span>
+    }
+  </button>
+  }
+</div>
+
+@if (showNote()) {
+<div class="mt-2 flex items-start gap-2 rounded-lg border border-[rgba(165,100,45,0.3)] bg-[rgb(252,247,240)] py-2 pl-3 pr-1.5 text-xs leading-5 text-[rgb(120,72,32)]" role="note">
+  <div class="min-w-0 flex-1 tracking-normal">
+    {{ 'sharpness.noteSmall' | t: { size: sizeText(size()) } }}
+    {{ 'sharpness.noteWith' | t }}
+    <button type="button" class="cursor-pointer font-semibold underline decoration-[rgba(120,72,32,0.4)] underline-offset-2 hover:decoration-current" (click)="toggleEnhancement.emit()">{{ 'sharpness.noteEnhancement' | t }}</button>
+    {{ (enhancementMakesSharp() ? 'sharpness.noteSharp' : 'sharpness.noteSharper') | t }}
+    @if (sharpSize(); as smaller) {
+    {{ 'sharpness.noteOrPick' | t }}
+    <button type="button" class="cursor-pointer font-semibold underline decoration-[rgba(120,72,32,0.4)] underline-offset-2 hover:decoration-current" (click)="sizePicked.emit(smaller)">{{ sizeText(smaller) }}</button>
+    {{ 'sharpness.noteWithout' | t }}
+    }
+  </div>
+  <button type="button" (click)="dismiss()" [attr.aria-label]="'sharpness.close' | t"
+    class="-mt-0.5 inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full text-base leading-none text-[rgb(165,100,45)] hover:bg-[rgba(165,100,45,0.1)]">×</button>
+</div>
+}
+}
