@@ -5,6 +5,6 @@ WORKDIR /app/scripts/mockups
 COPY scripts/mockups/package.json scripts/mockups/package-lock.json ./
 RUN npm ci
 COPY src /app/src
-COPY scripts/mockups/generate.ts ./
+COPY scripts/mockups/*.ts ./
 USER node
 CMD ["node", "--import", "tsx", "generate.ts", "--missing", "--apply", "--limit", "40"]
