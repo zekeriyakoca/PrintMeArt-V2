@@ -5,7 +5,7 @@
       <div class="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-left hover:border-slate-300 transition-colors">
         <div class="flex items-center gap-3 min-w-0">
           @if (selectedItem(); as item) {
-            <img [src]="item.thumbnail" [alt]="item.name" class="h-11 w-11 rounded-lg object-cover" loading="lazy" />
+            <img [src]="item.thumbnail" [alt]="'name.' + item.name | t" class="h-11 w-11 rounded-lg object-cover" loading="lazy" />
             <div class="min-w-0">
               <div class="text-[0.95rem] font-semibold text-slate-900 truncate">{{ 'name.' + item.name | t }}</div>
               @if (item.description) {
@@ -28,7 +28,7 @@
     <!-- <div popup>
         @if (selectedItem(); as item) {
           <div class="bg-slate-50 p-4 flex items-center justify-center">
-            <img [src]="item.thumbnail" [alt]="item.name" class="h-56 object-contain" />
+            <img [src]="item.thumbnail" [alt]="'name.' + item.name | t" class="h-56 object-contain" />
           </div>
           <div class="p-5">
             <div class="text-base font-bold text-slate-900 mb-2">{{ 'name.' + item.name | t }}</div>
@@ -67,7 +67,7 @@
           @for (item of items(); track item.id) {
             <button type="button" (click)="select(item.id)" [disabled]="item.outOfStock" [attr.aria-disabled]="item.outOfStock" [class]="'w-full text-left ' + (item.outOfStock ? 'cursor-not-allowed' : '')">
               <div [class]="'flex items-center gap-3 px-4 py-3 transition-colors ' + (item.outOfStock ? 'opacity-50 grayscale' : 'hover:bg-slate-50') + (selectedId() === item.id ? ' bg-slate-50' : '')">
-                <img [src]="item.thumbnail" [alt]="item.name" class="h-11 w-11 rounded-lg object-cover" loading="lazy" />
+                <img [src]="item.thumbnail" [alt]="'name.' + item.name | t" class="h-11 w-11 rounded-lg object-cover" loading="lazy" />
                 <div class="min-w-0 flex-1">
                   <div class="text-[0.95rem] font-semibold text-slate-900 truncate">{{ 'name.' + item.name | t }}</div>
                   @if (item.description) {
