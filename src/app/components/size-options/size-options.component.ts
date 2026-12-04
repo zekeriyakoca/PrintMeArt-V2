@@ -5,8 +5,8 @@ import { NgTemplateOutlet } from '@angular/common';
 import { TooltipComponent } from '../shared/tooltip/tooltip.component';
 import { IconComponent } from '../shared/icon/icon.component';
 
-/** How sharp an uploaded image prints at a size: as it is, or only with the paid enhancement */
-export type SizeSharpness = 'sharp' | 'enhance';
+/** An uploaded image prints soft at a size without the paid enhancement */
+export type SizeSharpness = 'enhance';
 
 /** A line under the custom size boxes: a translation key and its numbers */
 interface CustomMessage {

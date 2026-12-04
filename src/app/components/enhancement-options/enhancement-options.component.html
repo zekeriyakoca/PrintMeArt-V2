@@ -1,9 +1,20 @@
 <div class="mt-2 flex items-center gap-3 rounded-lg bg-slate-50 px-3 py-2.5 tracking-normal">
-  <!-- Before: a blocky detail of the customer's photo; after: the same detail sharp -->
+  <!-- Before: a little landscape in coarse blocks; after: the same landscape drawn smooth -->
   <div class="flex shrink-0 items-center gap-1" aria-hidden="true">
-    <canvas #before class="h-[38px] w-[38px] rounded-md bg-slate-200 [image-rendering:pixelated]"></canvas>
+    <svg viewBox="0 0 8 8" width="38" height="38" class="block rounded-md" shape-rendering="crispEdges">
+      <rect width="8" height="8" fill="#f1f5f9"/>
+      <path d="M5 1h2v2H5z" fill="#384f8c"/>
+      <path d="M6 4h1v1h1v3H5V5h1z" fill="#cbd5e1"/>
+      <path d="M3 3h1v1h1v2h1v1h1v1H0V6h1V5h1V4h1z" fill="#94a3b8"/>
+    </svg>
     <svg viewBox="0 0 16 16" width="12" height="12" class="text-slate-400"><path d="M3 8h9M9 4.5 12.5 8 9 11.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <canvas #after class="h-[38px] w-[38px] rounded-md bg-slate-200"></canvas>
+    <svg viewBox="0 0 32 32" width="38" height="38" class="block rounded-md transition-shadow duration-200"
+      [class]="isIncluded() ? 'ring-1 ring-[#384f8c]/50' : ''">
+      <rect width="32" height="32" fill="#f1f5f9"/>
+      <circle cx="24" cy="8" r="4" fill="#384f8c"/>
+      <path d="M15 32 25 18.5Q26 17 27 18.5L37 32z" fill="#cbd5e1"/>
+      <path d="M-1 32 12.6 14.6Q14 12.8 15.4 14.6L30 32z" fill="#94a3b8"/>
+    </svg>
   </div>
 
   <div class="min-w-0 flex-1">
