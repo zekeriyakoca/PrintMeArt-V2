@@ -107,10 +107,10 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
   /** From this print quality an upload is sharp without enhancement ("very good" on the ppi badge) */
   private readonly SHARP_PPI = 200;
 
-  /** Your design with an upload: per size, sharp as it is, or sharp only with the enhancement */
+  /** Your design with an upload: per size, sharp as it is, or sharp only with the enhancement. No marks while the enhancement is on: it is already chosen */
   sizeSharpness = computed<Map<SizeOption['id'], SizeSharpness> | null>(() => {
     const metadata = this.customImageMetadata();
-    if (!this.showEnhancement() || !metadata) return null;
+    if (!this.showEnhancement() || !metadata || this.isEnhancementIncluded()) return null;
     const pixels = EffectiveImagePixelsResolver.resolve(metadata);
     const enhanced = EffectiveImagePixelsResolver.enhance(pixels);
     const marks = new Map<SizeOption['id'], SizeSharpness>();
