@@ -128,7 +128,7 @@
               <!-- Your Design (special styling, no submenu) -->
               <li class="menu-item flex-shrink-0">
                 <a
-                  routerLink="/your-design"
+                  [routerLink]="designLink"
                   class="inline-flex items-center text-sm lg:text-[1.1rem] font-medium py-2.5 px-4 xl:px-5 rounded-full hover:text-slate-900 hover:bg-slate-100"
                   style="color: #db2877; font-family: 'Dancing Script', cursive; font-weight: 600"
                 >
@@ -264,7 +264,7 @@
             </a>
           </li>
           <li>
-            <a routerLink="/your-design" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-pink-50 transition-colors" style="color: #db2877" (click)="closeMobileMenu()">
+            <a [routerLink]="designLink" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-pink-50 transition-colors" style="color: #db2877" (click)="closeMobileMenu()">
               <app-icon iconName="sparkles" class="w-5 h-5"></app-icon>
               <span class="font-semibold" style="font-family: 'Dancing Script', cursive; font-size: 1.15rem">{{ 'header.yourDesign' | t }}</span>
             </a>

@@ -17,6 +17,7 @@ import { UserMenuComponent } from '../user-menu/user-menu.component';
 import { IconComponent } from '../shared/icon/icon.component';
 import { LanguageDropdownComponent } from '../language-dropdown/language-dropdown.component';
 import { artistPath } from '../../shared/artist-path';
+import { designPath } from '../../shared/design-path';
 
 @Component({
   selector: 'app-header',
@@ -42,6 +43,8 @@ export class HeaderComponent extends BaseAppComponent {
   }
 
   private readonly lang = inject(LanguageService).currentLanguageCode();
+  /** The router adds the language itself */
+  readonly designLink = designPath(this.lang);
   readonly artistsIndex = artistPath(this.lang);
 
   readonly collectionGroups = [

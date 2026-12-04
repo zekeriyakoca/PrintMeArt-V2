@@ -7,6 +7,7 @@ import { IconComponent } from '../shared/icon/icon.component';
 import { MUSEUMS } from '../../data/museums';
 import { LanguageService } from '../../services/i18n/language.service';
 import { categoryLink } from '../../shared/category-path';
+import { designPath } from '../../shared/design-path';
 
 export interface CategoryCard {
   title: string;
@@ -36,7 +37,7 @@ export class SectionHeroPlainComponent {
       title: 'home.cardCustom',
       image:
         'https://genstorageaccount3116.blob.core.windows.net/printme-images/home-card-custom.webp',
-      link: '/your-design',
+      link: designPath(inject(LanguageService).currentLanguageCode()),
     },
     {
       title: 'home.cardBestSellers',

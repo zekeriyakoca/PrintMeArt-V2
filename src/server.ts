@@ -12,6 +12,7 @@ import { artistPath } from './app/shared/artist-path';
 import { categoryBySlug, categoryPath } from './app/shared/category-path';
 import { guideBySlug, guidePath, guideText } from './app/guides/guides';
 import { PAPERS_SEGMENT, paperPath } from './app/papers/papers';
+import { DESIGN_SEGMENT, designPath } from './app/shared/design-path';
 import { environment } from './environments/environment';
 
 const browserDistFolder = join(dirname(fileURLToPath(import.meta.url)), '../browser');
@@ -316,6 +317,14 @@ app.get(/^\/(en|nl)\/(papier|paper)(\/.*)?$/, (req, res, next) => {
   const [, language, segment] = req.path.split('/');
   if (PAPERS_SEGMENT[language] === segment) return next();
   return res.redirect(301, `/${language}${paperPath(language)}${req.originalUrl.slice(language.length + segment.length + 2)}`);
+});
+
+// Your design: /nl/eigen-foto-afdrukken and /en/your-design, so the other language's word moves to the right one
+app.get(/^\/(en|nl)\/(eigen-foto-afdrukken|your-design)\/?$/, (req, res, next) => {
+  const [, language, segment] = req.path.split('/');
+  if (DESIGN_SEGMENT[language] === segment) return next();
+  const query = req.originalUrl.indexOf('?');
+  return res.redirect(301, `/${language}${designPath(language)}${query < 0 ? '' : req.originalUrl.slice(query)}`);
 });
 
 // Tracking tags added by ads and search engines; they never change what a page lists

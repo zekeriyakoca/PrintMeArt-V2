@@ -82,7 +82,7 @@
       <div class="cta">
         <p class="cta__k">{{ 'guides.ctaDesignKicker' | t }}</p>
         <h2 class="cta__h">{{ (orderable() ? 'paperPages.ctaTitle' : paper()!.onRequest ? 'guides.ctaDesignTitle' : 'paperPages.ctaSoonTitle') | t: { paper: fullName() } }}</h2>
-        <a class="cta__btn" routerLink="/your-design">{{ 'guides.ctaDesignButton' | t }} →</a>
+        <a class="cta__btn" [routerLink]="designLink">{{ 'guides.ctaDesignButton' | t }} →</a>
       </div>
     </div>
   </div>

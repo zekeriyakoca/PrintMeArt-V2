@@ -8,6 +8,7 @@ import { TranslationService } from '../../services/i18n/translation.service';
 import { SeoService } from '../../services/seo/seo.service';
 import { BasePageComponent } from '../basePageComponent';
 import { NotFoundComponent } from '../not-found/not-found.component';
+import { designPath } from '../../shared/design-path';
 
 /** One guide: /nl/gids/welk-papier-kiezen, /en/guides/which-paper */
 @Component({
@@ -22,6 +23,8 @@ export class GuideComponent extends BasePageComponent implements OnInit {
   private readonly seo = inject(SeoService);
   private readonly i18n = inject(TranslationService);
   readonly language = inject(LanguageService).currentLanguageCode();
+  /** The router adds the language itself */
+  readonly designLink = designPath(this.language);
 
   guide = signal<Guide | null>(null);
   text = computed(() => {
@@ -57,7 +60,7 @@ export class GuideComponent extends BasePageComponent implements OnInit {
     const href = anchor?.getAttribute('href');
     if (!href?.startsWith('/') || event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();
-    // The article links carry the language ('/nl/your-design'); the router adds it itself
+    // The article links carry the language ('/nl/eigen-foto-afdrukken'); the router adds it itself
     this.router.navigateByUrl(href.replace(/^\/(nl|en)(?=\/|$)/, '') || '/');
   }
 

@@ -522,40 +522,40 @@
   },
   "customCta": {
     "eyebrow": "Custom Fine-Art Prints",
-    "title": "Bring Your Vision to Life with High-Quality Custom Prints",
-    "text": "Turn your photos and designs into stunning custom art prints that elevate any space. Personalized wall art, custom fine-art prints, or framed prints — delivered across Europe.",
-    "qualityTitle": "Premium Quality Custom Art Prints",
-    "qualityText": "From personal photos to unique artwork, our prints are crafted with care — vibrant colors and long-lasting quality.",
-    "framedTitle": "Personalized Framed Prints",
-    "framedText": "Choose your size and passe-partout, and add our Natural Oak frame if you like. Framed prints are delivered ready to hang.",
-    "shippingTitle": "Fast & Reliable European Shipping",
-    "shippingText": "Fast delivery across Europe, including the Netherlands. Your artwork arrives quickly and in perfect condition.",
-    "uploadTitle": "Upload and Print Your Own Designs",
-    "uploadText": "Simply upload your design or photo. Our team ensures your art print is produced and framed to perfection.",
-    "footer": "From Amsterdam to Berlin — Dutch quality and reliability."
+    "title": "Your own photo, printed the way we print museum art",
+    "text": "The same printer, inks and checks as for our art prints: a Canon imagePROGRAF PRO-2600 with 12 pigment inks, Hahnemühle paper and a hand check of every print.",
+    "qualityTitle": "Colours that are right",
+    "qualityText": "We use a dedicated colour profile for each paper, and a designer reviews your photo on a calibrated monitor first. Pigment ink on cotton paper lasts more than 100 years.",
+    "framedTitle": "With passe-partout and frame",
+    "framedText": "Choose your size, a white passe-partout and a wooden frame if you like. You see the result straight away in the preview.",
+    "shippingTitle": "Shipped flat, or collect it yourself",
+    "shippingText": "We ship your print flat in sturdy packaging, within the Netherlands and the EU. Pick-up at our studio in Den Bosch by appointment.",
+    "uploadTitle": "Every print checked by hand",
+    "uploadText": "We inspect every print in good light: edges, even tones, no dust or streaks.",
+    "footer": "A family studio in ’s-Hertogenbosch, the Netherlands."
   },
   "upload": {
     "title": "Upload Your Image",
     "choose": "Choose file",
     "drag": "or drag and drop",
-    "formats": "JPG, PNG, HEIC, WebP and more, up to 150MB",
+    "formats": "A photo from your phone or camera: JPG, PNG, HEIC, TIFF and more, up to 150 MB",
     "selected": "Selected",
     "uploading": "Uploading image...",
-    "guarantee": "Perfect Fit Guarantee",
-    "guaranteeText": "Our professional designers ensure every image, even horizontal ones, is perfectly tailored to fit your frame. If something needs to change noticeably, we send you the design for approval first.",
+    "guarantee": "We check every photo for sharpness and colour before printing",
+    "guaranteeText": "A designer reviews your photo on a calibrated monitor: sharpness, colour and crop. Then we email you the design, before we print.",
     "imageAlt": "Your uploaded image",
     "retention": "Your images are deleted within 90 days or once your order is completed, whichever comes first.",
     "tooLarge": "Your file is larger than 150 MB. Please choose a smaller version."
   },
   "howCustom": {
-    "eyebrow": "Print Your Design",
-    "title": "Fine art giclée print of your own photo, on Hahnemühle cotton paper",
+    "eyebrow": "Print your own photo as a museum print",
+    "title": "As a real photographic print on Fujifilm paper or a museum print on Hahnemühle cotton paper.",
     "uploadTitle": "Upload your image",
-    "uploadText": "Drop your photo or artwork. PNG, JPG, GIF up to 150MB.",
+    "uploadText": "Drop your photo or artwork.",
     "customizeTitle": "Customize your print",
-    "customizeText": "Choose frame, size & passe-partout. Preview your design instantly.",
+    "customizeText": "Choose size, passe-partout and frame. Our studio picks the paper, or you do.",
     "approveTitle": "Checked & delivered",
-    "approveText": "We check your file and email you first if we have doubts. Then we print and ship."
+    "approveText": "We check your photo and email you before we print."
   },
   "checkout": {
     "googleFill": "Continue with Google",
@@ -1225,8 +1225,8 @@
       "description": "Our Natural Oak frame for your print, with or without a white passe-partout. Delivered ready to hang."
     },
     "yourDesign": {
-      "title": "Fine art print of your own photo – giclée on Hahnemühle",
-      "description": "Have your own photo or artwork printed as a fine art giclée on Hahnemühle cotton paper or as a Premium Poster. One fixed price per size, checked by hand in Den Bosch."
+      "title": "Print your own photo in high quality – photo print or museum paper",
+      "description": "Have your own photo printed in our studio in Den Bosch, the Netherlands: photographic print on Fujifilm paper or 12-ink pigment giclée on Hahnemühle museum paper. Every photo checked by hand, one fixed price per size."
     },
     "howWeWork": {
       "title": "How we work — fine-art paper and our print process",
@@ -1398,44 +1398,48 @@
   "designPrices": {
     "eyebrow": "Prices",
     "title": "What does a print of your own photo cost?",
-    "intro": "One price per size, everything included: we check your file, crop it by hand and print it on the paper you choose.",
+    "intro": "One price per size, everything included: we check your file, crop it by hand and print it on paper that suits your photo.",
     "size": "Size",
-    "posterSpec": "Fujifilm photo paper, 234 g/m²",
-    "cotton": "Fine art paper",
-    "cottonSpec": "Hahnemühle, 308–350 g/m²",
-    "noteCotton": "Choose the paper that suits your photo, not the cheapest one: Photo Rag (smooth), Museum Etching (textured) and FineArt Baryta (glossy) cost the same.",
+    "posterSpec": "Fujifilm photo paper",
+    "cotton": "Museum paper",
+    "cottonSpec": "Hahnemühle",
+    "noteCotton": "Our studio picks the Hahnemühle paper that suits your photo, or you choose yourself: Photo Rag (smooth), Museum Etching (textured) and FineArt Baryta (glossy) cost the same.",
     "noteEnhancement": "Is your image too small for the size? Professional upscaling costs €5 extra.",
     "allPapers": "See all our papers",
     "shippingCosts": "Shipping costs",
     "productName": "Fine art print of your own photo",
     "perks": {
-      "proof": "When in doubt, we ask you to approve the design before we print",
+      "proof": "You get your design by email before we print",
       "shipping": "Free shipping in the Netherlands from {{amount}}",
       "pickup": "Or pick it up at our studio in Den Bosch",
-      "made": "Printed and cropped by hand in our own studio"
+      "made": "Every print checked and trimmed by hand in our own studio"
     },
     "faqEyebrow": "Questions",
     "faqTitle": "Before you order",
     "faq": {
       "costQ": "What does it cost to print my own photo?",
-      "costA": "From {{from}} for 13 × 18 cm on Premium Poster, or {{cottonFrom}} on fine art paper. The largest size, {{largest}} cm on fine art paper, is {{largestPrice}}. Every price includes VAT, checking your file and cropping it by hand.",
+      "costA": "From {{from}} for 13 × 18 cm on Premium Poster, or {{cottonFrom}} on museum paper. The largest size, {{largest}} cm on museum paper, is {{largestPrice}}. Every price includes VAT, checking your file and cropping it by hand.",
       "costMid": "A {{mid}} cm print costs {{midPoster}} on Premium Poster and {{midCotton}} on Hahnemühle Photo Rag.",
       "pickupQ": "Can I pick up my print in Den Bosch?",
       "pickupA": "Yes. We print in our own studio in Den Bosch and you can collect your order there, with no shipping costs. Email support@printmeart.nl before or after ordering and we will agree on a time.",
       "resolutionQ": "How sharp does my photo need to be?",
       "resolutionA": "For a sharp print we want at least 200 pixels per inch at the size you choose. When you upload, you see the print quality for every size straight away. If your image falls short, we switch on professional upscaling (€5): we enlarge and sharpen your image before printing. You can turn it off yourself.",
       "filesQ": "Which files can I upload?",
-      "filesA": "PNG, JPG or GIF, up to 150 MB. A photo straight from your phone or camera works fine; the bigger the original, the larger you can print it.",
+      "filesA": "JPG, PNG, HEIC, TIFF and more, up to 150 MB. A photo straight from your phone or camera works fine; the bigger the original, the larger you can print it.",
       "processQ": "What happens after I order?",
-      "processA": "We look at every file ourselves: the crop, the alignment and the white border. If your image needs a different crop to fit, we send you the final design to approve first, so you have the last word. Then we print it, check edges and colours, and ship it flat.",
+      "processA": "We look at every file ourselves: resolution, colour, crop and white border. A designer checks on a calibrated monitor how your photo will look on the paper, and we email you the design before we print. Then we print, let the ink dry, check every print by hand and ship it flat.",
       "paperQ": "Which paper should I choose?",
-      "paperA": "For photos where colour really matters, choose Hahnemühle Photo Rag: smooth cotton paper with fine detail, printed as a giclée with pigment inks and fade-resistant for over 100 years. Premium Poster is a real photographic print on Fujifilm paper with vivid colours and deep blacks, at the best price.",
+      "paperA": "Choose Premium Poster or museum paper; which paper within it suits your photo best, our studio picks at the same price. Or you choose yourself. Premium Poster is a real photographic print on Fujifilm paper, with vivid colours and deep blacks, at the best price. Museum paper is a giclée on Hahnemühle paper, printed on a Canon imagePROGRAF PRO-2600 with 12 pigment inks; on cotton paper it is fade-resistant for over 100 years.",
       "deliveryQ": "How fast will it arrive?",
       "deliveryA": "Orders are delivered within {{days}} days, always with track and trace.",
       "deliveryCost": "Shipping within the Netherlands costs {{rate}}.",
       "deliveryCostFree": "Shipping within the Netherlands costs {{rate}}, and is free from {{free}}.",
       "privacyQ": "What happens to my photos?",
-      "privacyA": "We only use your image to make your print. Your images are deleted within 90 days or once your order is completed, whichever comes first."
+      "privacyA": "We only use your image to make your print. Your images are deleted within 90 days or once your order is completed, whichever comes first.",
+      "qualityQ": "How good is the print quality?",
+      "qualityA": "We print museum paper ourselves in our studio in Den Bosch, on a Canon imagePROGRAF PRO-2600 with LUCIA PRO pigment inks in 12 cartridges, in the highest quality mode and with a dedicated colour profile per paper. We inspect every print by hand in good light before it leaves the studio.",
+      "damagedQ": "What if my print arrives damaged?",
+      "damagedA": "A print of your own photo is made just for you, so it cannot be returned. If it arrives damaged or printed wrong, email support@printmeart.nl with your order number and a photo: you get a free reprint or your money back."
     }
   },
   "guides": {
