@@ -55,7 +55,16 @@
       <app-enhancement-options [isIncluded]="isEnhancementIncluded()" (toggle)="toggleEnhancement()" [imageUrl]="customImageUrl()" [sizeName]="selectedSize() ? selectedSize()!.val1 + '×' + selectedSize()!.val2 : ''"></app-enhancement-options>
     }
   </div>
-  <!-- Other Options -->
+  <!-- Other Options: paper first -->
+  @for (group of this.product().optionGroups; track group.name; let groupIndex = $index) {
+    @if (group.name.toLowerCase().startsWith('paper')) {
+      <!-- The chooser brings its own titles: one for each of its two steps -->
+      <div class="option-group">
+        <app-paper-options [group]="group" [(choice)]="paperChoice" (optionSelected)="selectOption(groupIndex, $event)"></app-paper-options>
+      </div>
+    }
+  }
+  <!-- Frame and mat last -->
   @for (group of this.product().optionGroups; track group.name; let groupIndex = $index) {
     @if (group.name.toLowerCase() == 'frame') {
       <div class="option-group">
@@ -67,15 +76,6 @@
         <label class="option-label">{{ group.name }}</label>
         <app-mat-options [(isMatIncluded)]="isMatIncluded"></app-mat-options>
       </div>
-    } @else if (group.name.toLowerCase().startsWith('paper')) {
-      <!-- The chooser brings its own titles: one for each of its two steps -->
-      <div class="option-group">
-        <app-paper-options [group]="group" [(choice)]="paperChoice" (optionSelected)="selectOption(groupIndex, $event)"></app-paper-options>
-      </div>
-    } @else if (group.name.toLowerCase().startsWith('customproductdetails')) {
-      <!-- Nothing to show -->
-    } @else if (group.name.toLowerCase() === 'size') {
-      <!-- Nothing to show -->
     }
   }
 
