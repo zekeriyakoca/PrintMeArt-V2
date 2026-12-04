@@ -14,7 +14,7 @@ import { ScrollLockService } from '../../services/scroll-lock/scroll-lock.servic
 import { UnsavedChangesDialogComponent } from '../unsaved-changes-dialog/unsaved-changes-dialog.component';
 import { CommonApiService } from '../../services/api/common-api.service';
 import { DESIGN_WIDTH_PX, MAT_COLOR, SHEET_IN_FRAME_URL, SHEET_TILE_CM, composeDesign, designToFile, loadCorsImage, loadSheetTexture } from '../../shared/design-composer';
-import { Box, DesignLayout, FREE_MIN_SCALE, FitMode, MAX_SCALE, MIN_SCALE, PrintSpec, clampScale, coverPanLimit, designGeometry, imageAround, within } from '../../shared/design-geometry';
+import { Box, DesignLayout, FREE_MIN_SCALE, FitMode, MAX_SCALE, MIN_SCALE, PrintSpec, clampScale, designGeometry, imageAround, within } from '../../shared/design-geometry';
 import { NO_WHITE_BORDER, WhiteBorder, fitWhiteBorder, sameWhiteBorder } from '../../shared/white-border';
 
 
@@ -590,27 +590,8 @@ export class ProductPreviewComponent {
 
   onPointerMove(event: PointerEvent) {
     if (!this.isDragging() || event.pointerId !== this.pointerId) return;
-    let panX = this.dragStartPanX + (event.clientX - this.dragStartX) / this.dragArea.w;
-    let panY = this.dragStartPanY + (event.clientY - this.dragStartY) / this.dragArea.h;
-
-    if (this.fitMode() === 'cover') {
-      const limit = coverPanLimit(this.clampedScale());
-      if (limit > 0) {
-        // Zoomed in past the edges: the artwork moves inside them
-        panX = Math.max(-limit, Math.min(limit, panX));
-        panY = Math.max(-limit, Math.min(limit, panY));
-      } else {
-        // Nothing to pan inside the edges, so the drag switches to Free and moves the artwork as it is
-        this.fitMode.set('free');
-      }
-    } else if (this.fitMode() === 'contain') {
-      // A drag switches to Free; Free sizes the whole image like Cover, so the zoom shrinks it back to the size Contain showed
-      const { area } = this.geometry();
-      const ratio = this.imageRatio() ?? area.w / area.h;
-      const artRatio = area.w / area.h;
-      this.scale.set(this.clampedScale() * Math.min(ratio / artRatio, artRatio / ratio));
-      this.fitMode.set('free');
-    }
+    const panX = this.dragStartPanX + (event.clientX - this.dragStartX) / this.dragArea.w;
+    const panY = this.dragStartPanY + (event.clientY - this.dragStartY) / this.dragArea.h;
 
     this.panX.set(panX);
     this.panY.set(panY);

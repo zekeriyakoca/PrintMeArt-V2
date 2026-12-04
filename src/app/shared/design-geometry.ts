@@ -72,7 +72,7 @@ export const MAT_SHARE = 0.1;
 /** Zoom limits of Preview & Design */
 export const MIN_SCALE = 0.7;
 export const MAX_SCALE = 2;
-/** Free goes smaller than the others: a drag in Contain switches to Free at the size Contain showed */
+/** Free goes smaller than the others */
 export const FREE_MIN_SCALE = 0.2;
 
 /**
@@ -95,9 +95,8 @@ export function designGeometry(print: PrintSpec, layout: DesignLayout, imageRati
   const art = inset(opening, borderX, borderY);
 
   // The picture is placed in the opening, whatever the white border: the border lies over its edges like a mat.
-  // Contain shows the whole image, fitted inside the opening. Free shows the whole image too, sized like cover,
-  // so dragging it brings the parts beyond the edges into view. Cover shows the middle of it, cut to the opening's
-  // shape; zoom and pan then act on that picture
+  // Contain shows the whole image, fitted inside the opening. Cover and Free show the whole image too, sized to
+  // cover the opening, so dragging it brings the parts beyond the edges into view
   const area = opening;
   const artRatio = area.w / area.h;
   const wider = imageRatio > artRatio;
@@ -106,14 +105,9 @@ export function designGeometry(print: PrintSpec, layout: DesignLayout, imageRati
   if (layout.fitMode === 'contain') {
     base = wider ? { w: area.w, h: area.w / imageRatio } : { w: area.h * imageRatio, h: area.h };
     source = { x: 0, y: 0, w: 1, h: 1 };
-  } else if (layout.fitMode === 'free') {
+  } else {
     base = wider ? { w: area.h * imageRatio, h: area.h } : { w: area.w, h: area.w / imageRatio };
     source = { x: 0, y: 0, w: 1, h: 1 };
-  } else {
-    base = { w: area.w, h: area.h };
-    const shownW = wider ? artRatio / imageRatio : 1;
-    const shownH = wider ? 1 : imageRatio / artRatio;
-    source = { x: (1 - shownW) / 2, y: (1 - shownH) / 2, w: shownW, h: shownH };
   }
 
   const scale = clampScale(layout.scale, layout.fitMode);
@@ -131,14 +125,6 @@ export function designGeometry(print: PrintSpec, layout: DesignLayout, imageRati
 
 export function clampScale(scale: number, fitMode: FitMode = 'cover'): number {
   return Math.max(fitMode === 'free' ? FREE_MIN_SCALE : MIN_SCALE, Math.min(MAX_SCALE, scale));
-}
-
-/**
- * How far a picture that covers the artwork area can be panned before an edge comes into view,
- * as a fraction of the area's width / height (the unit of DesignLayout's offsets)
- */
-export function coverPanLimit(scale: number): number {
-  return Math.max(0, (clampScale(scale) - 1) / 2);
 }
 
 /** A box seen from another box: fractions of that box's width and height, for CSS percentages */
