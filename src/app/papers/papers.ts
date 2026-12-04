@@ -107,7 +107,7 @@ export interface PaperTier {
 
 /** Cheapest first */
 export const PAPER_TIERS: PaperTier[] = [
-  { id: 'poster', grade: 'Home', studioChoiceName: "Studio's choice: Premium Poster (Fujifilm)", image: `${IMAGES}/paper-fine-art-1.webp` },
+  { id: 'poster', grade: 'Home', studioChoiceName: "Studio's choice: Premium Poster (Fujifilm)", image: `${IMAGES}/papers/premium-poster-sheets-960.avif` },
   { id: 'cotton', grade: 'Museum', studioChoiceName: "Studio's choice: Fine Art (Hahnemühle)", image: `${IMAGES}/paper-art-1.webp` },
 ];
 
@@ -445,7 +445,7 @@ export const PAPER_PAGES: PaperPage[] = [
     brand: '',
     name: 'Premium Poster',
     weightGsm: 234,
-    image: `${IMAGES}/paper-fine-art-1.webp`,
+    image: `${IMAGES}/papers/premium-poster-sheets-960.avif`,
     gallery: [
       { file: 'premium-poster-detail', widths: [480, 800], width: 800, height: 1000, nl: 'Het matte oppervlak van dichtbij', en: 'The matte surface up close' },
       { file: 'premium-poster-sheets', widths: [480, 960], width: 960, height: 673, nl: 'Twee prints op mat fotopapier', en: 'Two prints on matte photo paper' },
