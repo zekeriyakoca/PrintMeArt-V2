@@ -47,13 +47,6 @@
     }
   </div>
 
-  @if (sharpness()) {
-    <p class="sharp-legend">
-      <span><span class="sharp-dot" aria-hidden="true"></span>{{ 'sizes.sharpAsIs' | t }}</span>
-      <span><app-icon iconName="sparkles" class="sharp-sparkle" aria-hidden="true"></app-icon>{{ 'sizes.sharpWithEnhancement' | t }}</span>
-    </p>
-  }
-
   @if (moreSizes().length) {
     <button type="button" class="more-toggle" [class.has-selection]="selectedMoreSize()" [attr.aria-expanded]="showMoreSizes()" (click)="toggleMoreSizes()">
       @if (selectedMoreSize(); as ms) {
@@ -144,5 +137,13 @@
         </form>
       </div>
     </div>
+  }
+
+  <!-- Under "more sizes"; only the sidebar passes sharpness, so the preview window never shows it -->
+  @if (sharpness()) {
+    <p class="sharp-legend">
+      <span><span class="sharp-dot" aria-hidden="true"></span>{{ 'sizes.sharpAsIs' | t }}</span>
+      <span><app-icon iconName="sparkles" class="sharp-sparkle" aria-hidden="true"></app-icon>{{ 'sizes.sharpWithEnhancement' | t }}</span>
+    </p>
   }
 </div>
