@@ -58,6 +58,8 @@
   <!-- Other Options: paper first -->
   @for (group of this.product().optionGroups; track group.name; let groupIndex = $index) {
     @if (group.name.toLowerCase().startsWith('paper')) {
+      <!-- A quiet hairline that fades out at both ends, with a small diamond in the middle: size is done, paper begins -->
+      <div class="section-divider" aria-hidden="true"><span></span></div>
       <!-- The chooser brings its own titles: one for each of its two steps -->
       <div class="option-group">
         <app-paper-options [group]="group" [(choice)]="paperChoice" (optionSelected)="selectOption(groupIndex, $event)"></app-paper-options>
