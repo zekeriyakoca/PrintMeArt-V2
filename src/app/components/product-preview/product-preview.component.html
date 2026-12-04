@@ -258,8 +258,8 @@
           </div>
         }
 
-        <!-- Frame showcase -->
-        <div class="showcase-card">
+        <!-- Frame showcase; hidden (not removed) while there is no frame, so the panel stays calm -->
+        <div class="showcase-card" [hidden]="!frameInfo()">
           @if (frameInfo(); as frame) {
             <img [src]="frame.thumbnail" class="showcase-img" alt="" />
             <div class="showcase-body">

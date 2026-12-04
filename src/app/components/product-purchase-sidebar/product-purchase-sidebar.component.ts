@@ -26,6 +26,7 @@ import { NO_WHITE_BORDER, WhiteBorder } from '../../shared/white-border';
 import { ProductPreviewComponent } from '../product-preview/product-preview.component';
 import { Bootstrap } from '../../services/bootstrap/bootstrap';
 import { EffectiveImagePixelsResolver } from '../../utils/effective-image-pixels';
+import { SizeSharpness } from '../size-options/size-options.component';
 import { TooltipComponent } from '../shared/tooltip/tooltip.component';
 import { EnhancementOptionsComponent } from '../enhancement-options/enhancement-options.component';
 import { SavedDesignChangedDialogComponent } from '../saved-design-changed-dialog/saved-design-changed-dialog.component';
@@ -95,9 +96,6 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
   /** What print quality and the preview are judged on: the uploaded image, or the product's own image */
   imageMetadata = computed(() => this.customImageMetadata() ?? this.product().metadata);
 
-  /** Below this print quality the image enhancement is chosen for the customer */
-  private readonly ENHANCEMENT_PPI_THRESHOLD = 200;
-
   /** Image enhancement option; only the custom design product has it */
   private enhancementOption = computed(() =>
     this.product().optionGroups?.find((group) => group.name.toLowerCase() === 'image enhancement')?.options[0],
@@ -106,21 +104,40 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
   /** Always offered where the product has it (the custom design product) */
   showEnhancement = computed(() => !!this.enhancementOption());
 
-  /** The image is too low in resolution for the chosen size */
-  private lowQuality = computed(() => {
-    const metadata = this.imageMetadata();
-    if (!metadata) return false;
-    const ppi = EffectiveImagePixelsResolver.printPpi(EffectiveImagePixelsResolver.resolve(metadata), this.selectedSize());
-    return ppi !== null && ppi < this.ENHANCEMENT_PPI_THRESHOLD;
+  /** From this print quality an upload is sharp without enhancement ("very good" on the ppi badge) */
+  private readonly SHARP_PPI = 200;
+
+  /** Your design with an upload: per size, sharp as it is, or sharp only with the enhancement */
+  sizeSharpness = computed<Map<SizeOption['id'], SizeSharpness> | null>(() => {
+    const metadata = this.customImageMetadata();
+    if (!this.showEnhancement() || !metadata) return null;
+    const pixels = EffectiveImagePixelsResolver.resolve(metadata);
+    const enhanced = EffectiveImagePixelsResolver.enhance(pixels);
+    const marks = new Map<SizeOption['id'], SizeSharpness>();
+    for (const size of this.availableSizes()) {
+      if ((EffectiveImagePixelsResolver.printPpi(pixels, size) ?? 0) >= this.SHARP_PPI) marks.set(size.id, 'sharp');
+      else if ((EffectiveImagePixelsResolver.printPpi(enhanced, size) ?? 0) >= this.SHARP_PPI) marks.set(size.id, 'enhance');
+    }
+    return marks;
   });
 
-  /** The customer's own tick; until they make one, it is on for a low-quality image and off otherwise */
-  private enhancementChoice = signal<boolean | null>(null);
-  enhancementWanted = computed(() => this.enhancementChoice() ?? this.lowQuality());
+  /** The upload is soft at the chosen size */
+  private lowQuality = computed(() => {
+    const metadata = this.customImageMetadata();
+    if (!metadata) return false;
+    const ppi = EffectiveImagePixelsResolver.printPpi(EffectiveImagePixelsResolver.resolve(metadata), this.selectedSize());
+    return ppi !== null && ppi < this.SHARP_PPI;
+  });
+
+  /** Offered while the upload is soft at this size; kept while it is on, so it can be switched off */
+  showEnhancementRow = computed(() => this.showEnhancement() && !!this.customImageMetadata() && (this.lowQuality() || this.isEnhancementIncluded()));
+
+  /** Never chosen for the customer: they opt in */
+  enhancementWanted = signal(false);
   isEnhancementIncluded = computed(() => this.showEnhancement() && this.enhancementWanted());
 
   toggleEnhancement() {
-    this.enhancementChoice.set(!this.enhancementWanted());
+    this.enhancementWanted.update((wanted) => !wanted);
   }
 
   availableSizes = computed<SizeOption[]>(() => {

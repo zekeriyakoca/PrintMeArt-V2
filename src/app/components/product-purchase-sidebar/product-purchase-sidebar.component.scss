@@ -54,6 +54,24 @@
 }
 
 // Option groups
+.section-divider {
+  position: relative;
+  height: 1px;
+  margin: 0.25rem 0;
+  background: linear-gradient(to right, transparent, rgb(203 213 225) 20%, rgb(203 213 225) 80%, transparent);
+
+  span {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    background: #fff;
+    border: 1px solid rgb(148 163 184);
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+}
+
 .option-group {
   display: flex;
   flex-direction: column;

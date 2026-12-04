@@ -1,17 +1,21 @@
-<div class="mt-2">
-  <button type="button" (click)="toggle.emit()" class="w-full cursor-pointer">
-    <div [class]="'flex items-center justify-between gap-3 rounded-lg border px-3 py-2 text-left transition-all duration-200 ' +
-        (isIncluded() ? 'border-indigo-200 bg-[#faf6ff]' : 'border-gray-200 bg-white hover:border-gray-300')">
-      <div class="min-w-0">
-        <div [class]="'text-sm font-medium ' + (isIncluded() ? 'text-[#384f8c]' : 'text-gray-900')">
-          {{ 'enhancement.include' | t }} <span class="text-gray-500 font-normal">+€5</span>
-        </div>
-        <div class="text-xs text-gray-500">{{ 'enhancement.hint' | t }}</div>
-      </div>
-      <div [class]="'w-6 h-6 shrink-0 rounded-full flex items-center justify-center text-sm font-medium transition-colors ' +
-        (isIncluded() ? 'bg-[#384f8c] text-white' : 'bg-gray-100 text-gray-500')">
-        {{ isIncluded() ? '✓' : '+' }}
-      </div>
-    </div>
+<div class="mt-2 flex items-center gap-3 rounded-lg bg-slate-50 px-3 py-2.5 tracking-normal">
+  <!-- Before: a blocky detail of the customer's photo; after: the same detail sharp -->
+  <div class="flex shrink-0 items-center gap-1" aria-hidden="true">
+    <canvas #before class="h-[38px] w-[38px] rounded-md bg-slate-200 [image-rendering:pixelated]"></canvas>
+    <svg viewBox="0 0 16 16" width="12" height="12" class="text-slate-400"><path d="M3 8h9M9 4.5 12.5 8 9 11.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <canvas #after class="h-[38px] w-[38px] rounded-md bg-slate-200"></canvas>
+  </div>
+
+  <div class="min-w-0 flex-1">
+    <div class="text-sm font-medium text-slate-900">{{ 'enhancement.include' | t }}</div>
+    <div class="text-xs text-slate-500">{{ 'enhancement.sharpOn' | t: { size: sizeName() } }}</div>
+  </div>
+
+  <button type="button" role="switch" [attr.aria-checked]="isIncluded()" [attr.aria-label]="('enhancement.include' | t) + ' +€4'" (click)="toggle.emit()"
+    class="relative block h-[24px] w-[44px] shrink-0 cursor-pointer rounded-full p-0 transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#384f8c]/45"
+    [class]="isIncluded() ? 'bg-[#384f8c]' : 'bg-slate-300'">
+    <!-- Fixed px everywhere: a 20px knob with an even 2px gap on all sides, in both states -->
+    <span class="absolute left-[2px] top-[2px] block h-[20px] w-[20px] rounded-full bg-white shadow-[0_1px_2px_rgba(15,23,42,0.25)] transition-transform duration-200"
+      [class]="isIncluded() ? 'translate-x-[20px]' : 'translate-x-0'"></span>
   </button>
 </div>

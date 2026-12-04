@@ -202,7 +202,8 @@
     "include": "Professionele vergroting",
     "hint": "We vergroten en verscherpen je afbeelding vóór het printen. Aanbevolen bij een lage resolutie voor dit formaat",
     "clickAdd": "Klik om toe te voegen",
-    "clickRemove": "Klik om te verwijderen"
+    "clickRemove": "Klik om te verwijderen",
+    "sharpOn": "Scherp op {{size}} · +€4"
   },
   "papers": {
     "viewAll": "Vergelijk papiersoorten",
@@ -1124,7 +1125,7 @@
       "fileCheck": {
         "short": "Bestandscontrole",
         "title": "Bestandscontrole",
-        "text": "Bij kunst uit onze collectie beginnen we bij het hogeresolutiebestand van het museum zelf. Bij Jouw ontwerp beginnen we bij jouw upload. We controleren de resolutie voor het gekozen formaat en bekijken uitsnede, kleur en detail. Is je upload te klein voor het formaat, dan kunnen we hem professioneel vergroten (Professionele vergroting, €5, alleen bij Jouw ontwerp)."
+        "text": "Bij kunst uit onze collectie beginnen we bij het hogeresolutiebestand van het museum zelf. Bij Jouw ontwerp beginnen we bij jouw upload. We controleren de resolutie voor het gekozen formaat en bekijken uitsnede, kleur en detail. Is je upload te klein voor het formaat, dan kunnen we hem professioneel vergroten (Professionele vergroting, €4, alleen bij Jouw ontwerp)."
       },
       "colorProfile": {
         "short": "Kleurprofiel",
@@ -1206,7 +1207,7 @@
       },
       "smallFile": {
         "q": "Wat als mijn eigen foto te klein is?",
-        "a": "We controleren de resolutie van elke upload voor het gekozen formaat. Is het bestand te klein, dan kunnen we het professioneel vergroten (Professionele vergroting, €5, alleen bij Jouw ontwerp). Valt er iets te beslissen, dan nemen we contact met je op en sturen we voorbeeldontwerpen voordat we printen."
+        "a": "We controleren de resolutie van elke upload voor het gekozen formaat. Is het bestand te klein, dan kunnen we het professioneel vergroten (Professionele vergroting, €4, alleen bij Jouw ontwerp). Valt er iets te beslissen, dan nemen we contact met je op en sturen we voorbeeldontwerpen voordat we printen."
       }
     }
   },
@@ -1547,7 +1548,7 @@
     "cotton": "Museumpapier",
     "cottonSpec": "Hahnemühle",
     "noteCotton": "Onze studio kiest het Hahnemühle-papier dat bij je foto past, of je kiest zelf: Photo Rag (glad), Museum Etching (gestructureerd) en FineArt Baryta (glanzend) kosten hetzelfde.",
-    "noteEnhancement": "Is je afbeelding te klein voor het formaat? Professionele vergroting kost €5 extra.",
+    "noteEnhancement": "Is je afbeelding te klein voor het formaat? Professionele vergroting kost €4 extra.",
     "allPapers": "Bekijk al onze papieren",
     "shippingCosts": "Verzendkosten",
     "productName": "Fine-art print van je eigen foto",
@@ -1566,7 +1567,7 @@
       "pickupQ": "Kan ik mijn print ophalen in Den Bosch?",
       "pickupA": "Ja. We printen in onze eigen studio in Den Bosch en je kunt je bestelling daar ophalen, zonder verzendkosten. Mail voor of na je bestelling naar support@printmeart.nl, dan spreken we een moment af.",
       "resolutionQ": "Hoe scherp moet mijn foto zijn?",
-      "resolutionA": "Voor een scherpe print willen we minstens 200 pixels per inch op het formaat dat je kiest. Bij het uploaden zie je meteen de printkwaliteit per formaat. Is je afbeelding te klein, dan zetten we professionele vergroting aan (€5): we vergroten en verscherpen je afbeelding vóór het printen. Je kunt dat zelf uitzetten.",
+      "resolutionA": "Voor een scherpe print willen we minstens 200 pixels per inch op het formaat dat je kiest. Bij het uploaden zie je meteen hoe scherp je print wordt. Is je afbeelding te klein, dan kun je professionele vergroting aanzetten (€4): we vergroten en verscherpen je afbeelding vóór het printen.",
       "filesQ": "Welke bestanden kan ik uploaden?",
       "filesA": "JPG, PNG, HEIC, TIFF en meer, tot 150 MB. Een foto rechtstreeks van je telefoon of camera werkt prima; hoe groter het origineel, hoe groter je kunt printen.",
       "processQ": "Wat gebeurt er nadat ik bestel?",

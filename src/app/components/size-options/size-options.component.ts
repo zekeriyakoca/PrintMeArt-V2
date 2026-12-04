@@ -3,6 +3,10 @@ import { Component, ElementRef, computed, inject, input, model, signal } from '@
 import { SizeOption } from '../../models/size-option';
 import { NgTemplateOutlet } from '@angular/common';
 import { TooltipComponent } from '../shared/tooltip/tooltip.component';
+import { IconComponent } from '../shared/icon/icon.component';
+
+/** How sharp an uploaded image prints at a size: as it is, or only with the paid enhancement */
+export type SizeSharpness = 'sharp' | 'enhance';
 
 /** A line under the custom size boxes: a translation key and its numbers */
 interface CustomMessage {
@@ -12,7 +16,7 @@ interface CustomMessage {
 
 @Component({
   selector: 'app-size-options',
-  imports: [TranslatePipe, TooltipComponent, NgTemplateOutlet],
+  imports: [TranslatePipe, TooltipComponent, NgTemplateOutlet, IconComponent],
   templateUrl: './size-options.component.html',
   styleUrl: './size-options.component.scss',
 })
@@ -20,6 +24,8 @@ export class SizeOptionsComponent {
   sizes = input.required<SizeOption[]>();
   sizeSelected = model<SizeOption | null>(null);
   moreSizes = input<SizeOption[]>([]);
+  /** Your design with an upload: a mark per size id in the tile's corner, and the legend under the grid */
+  sharpness = input<Map<SizeOption['id'], SizeSharpness> | null>(null);
 
   showMoreSizes = signal(false);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;

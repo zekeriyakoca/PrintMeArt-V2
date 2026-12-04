@@ -34,13 +34,13 @@
             <!-- The button is the tab stop; the tooltip wrapper is not a second one -->
             <app-tooltip [ariaLabel]="'enhancement.include' | t" tabIndex="-1">
               <button type="button" [class.active]="isEnhancementIncluded()" (click)="toggleEnhancement()"
-                [attr.aria-pressed]="isEnhancementIncluded()" [attr.aria-label]="('enhancement.include' | t) + ' +€5'"
+                [attr.aria-pressed]="isEnhancementIncluded()" [attr.aria-label]="('enhancement.include' | t) + ' +€4'"
                 [class]="'enhance-btn inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#384f8c]/45 ' +
                   (isEnhancementIncluded() ? 'border-[#384f8c] bg-[#384f8c] text-white' : 'border-indigo-200 bg-[#faf6ff] text-[#384f8c] hover:border-[#384f8c]')">
                 <app-icon iconName="sparkles" class="h-4 w-4"></app-icon>
               </button>
               <div tooltip class="px-4 py-3 space-y-1 text-left">
-                <div class="font-semibold text-sm text-slate-900">{{ 'enhancement.include' | t }} +€5</div>
+                <div class="font-semibold text-sm text-slate-900">{{ 'enhancement.include' | t }} +€4</div>
                 <div class="text-xs text-slate-500">{{ 'enhancement.hint' | t }}</div>
                 <div class="text-xs font-medium text-[#384f8c]">{{ (isEnhancementIncluded() ? 'enhancement.clickRemove' : 'enhancement.clickAdd') | t }}</div>
               </div>
@@ -49,9 +49,24 @@
         </div>
       }
     </div>
-    <app-size-options [sizes]="availableSizes()" [(sizeSelected)]="selectedSize" [moreSizes]="isFrameSelected() ? [] : moreSizes"></app-size-options>
+    <app-size-options [sizes]="availableSizes()" [(sizeSelected)]="selectedSize" [moreSizes]="isFrameSelected() ? [] : moreSizes" [sharpness]="sizeSharpness()"></app-size-options>
+    <!-- Your design with an upload: before / after and a switch, while the upload is soft at this size or the switch is on -->
+    @if (showEnhancementRow()) {
+      <app-enhancement-options [isIncluded]="isEnhancementIncluded()" (toggle)="toggleEnhancement()" [imageUrl]="customImageUrl()" [sizeName]="selectedSize() ? selectedSize()!.val1 + '×' + selectedSize()!.val2 : ''"></app-enhancement-options>
+    }
   </div>
-  <!-- Other Options -->
+  <!-- Other Options: paper first -->
+  @for (group of this.product().optionGroups; track group.name; let groupIndex = $index) {
+    @if (group.name.toLowerCase().startsWith('paper')) {
+      <!-- A quiet hairline that fades out at both ends, with a small diamond in the middle: size is done, paper begins -->
+      <div class="section-divider" aria-hidden="true"><span></span></div>
+      <!-- The chooser brings its own titles: one for each of its two steps -->
+      <div class="option-group">
+        <app-paper-options [group]="group" [(choice)]="paperChoice" (optionSelected)="selectOption(groupIndex, $event)"></app-paper-options>
+      </div>
+    }
+  }
+  <!-- Frame and mat last -->
   @for (group of this.product().optionGroups; track group.name; let groupIndex = $index) {
     @if (group.name.toLowerCase() == 'frame') {
       <div class="option-group">
@@ -63,24 +78,7 @@
         <label class="option-label">{{ group.name }}</label>
         <app-mat-options [(isMatIncluded)]="isMatIncluded"></app-mat-options>
       </div>
-    } @else if (group.name.toLowerCase().startsWith('paper')) {
-      <!-- The chooser brings its own titles: one for each of its two steps -->
-      <div class="option-group">
-        <app-paper-options [group]="group" [(choice)]="paperChoice" (optionSelected)="selectOption(groupIndex, $event)"></app-paper-options>
-      </div>
-    } @else if (group.name.toLowerCase().startsWith('customproductdetails')) {
-      <!-- Nothing to show -->
-    } @else if (group.name.toLowerCase() === 'size') {
-      <!-- Nothing to show -->
     }
-  }
-
-  <!-- Offered only for a low resolution upload -->
-  @if (showEnhancement()) {
-    <div class="option-group">
-      <label class="option-label">{{ 'enhancement.label' | t }}</label>
-      <app-enhancement-options [isIncluded]="isEnhancementIncluded()" (toggle)="toggleEnhancement()"></app-enhancement-options>
-    </div>
   }
 
   <!-- Trust points -->

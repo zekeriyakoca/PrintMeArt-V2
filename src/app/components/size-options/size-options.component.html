@@ -2,6 +2,9 @@
   <!-- The sheet at its relative size; a fixed box, so the tiles never move -->
   <span class="size-glyph" aria-hidden="true"><span class="sheet" [style.width.px]="glyphs().get(size.id)?.w" [style.height.px]="glyphs().get(size.id)?.h"></span></span>
   <span class="size-label">{{ size.val1 }}<span class="times">×</span>{{ size.val2 }}<span class="unit">cm</span></span>
+  @switch (sharpness()?.get(size.id)) {
+    @case ('enhance') { <app-icon iconName="sparkles" class="sharp-mark sharp-sparkle" aria-hidden="true"></app-icon> }
+  }
 </ng-template>
 
 <div class="size-options" role="group" [attr.aria-label]="'product.size' | t">
