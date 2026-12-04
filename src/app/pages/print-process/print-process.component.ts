@@ -5,6 +5,7 @@ import { LanguageService } from '../../services/i18n/language.service';
 import { TranslatePipe } from '../../services/i18n/translate.pipe';
 import { TranslationService } from '../../services/i18n/translation.service';
 import { SeoService } from '../../services/seo/seo.service';
+import { designPath } from '../../shared/design-path';
 
 /** One step of the print process; its `id` is the anchor other pages link to, so it never changes */
 interface ProcessStep {
@@ -62,6 +63,8 @@ export class PrintProcessComponent {
   private readonly i18n = inject(TranslationService);
   private readonly seo = inject(SeoService);
   private readonly language = inject(LanguageService).currentLanguageCode();
+  /** The router adds the language itself */
+  readonly designLink = designPath(this.language);
 
   readonly steps = STEPS;
   readonly inks = INKS;

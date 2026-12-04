@@ -665,40 +665,40 @@
   },
   "customCta": {
     "eyebrow": "Fine-art prints op maat",
-    "title": "Breng je ideeën tot leven met hoogwaardige prints op maat",
-    "text": "Maak van je foto’s en ontwerpen prachtige kunstprints die elke ruimte mooier maken. Persoonlijke wandkunst, fine-art prints op maat of ingelijste prints — geleverd in heel Europa.",
-    "qualityTitle": "Kunstprints op maat in topkwaliteit",
-    "qualityText": "Van persoonlijke foto’s tot uniek kunstwerk: onze prints worden met zorg gemaakt — levendige kleuren en duurzame kwaliteit.",
-    "framedTitle": "Persoonlijke ingelijste prints",
-    "framedText": "Kies je formaat en passe-partout, en voeg desgewenst onze lijst van natuurlijk eiken toe. Ingelijste prints worden klaar om op te hangen geleverd.",
-    "shippingTitle": "Snelle en betrouwbare verzending in Europa",
-    "shippingText": "Snelle levering in heel Europa, ook in Nederland. Je kunstwerk komt snel en in perfecte staat aan.",
-    "uploadTitle": "Upload en print je eigen ontwerpen",
-    "uploadText": "Upload eenvoudig je ontwerp of foto. Ons team zorgt dat je kunstprint perfect wordt gemaakt en ingelijst.",
-    "footer": "Van Amsterdam tot Berlijn — Nederlandse kwaliteit en betrouwbaarheid."
+    "title": "Je eigen foto, geprint zoals wij museumkunst printen",
+    "text": "Dezelfde printer, inkt en controle als voor onze kunstprints: een Canon imagePROGRAF PRO-2600 met 12 pigmentinkten, Hahnemühle-papier en een controle met de hand van elke print.",
+    "qualityTitle": "Kleuren die kloppen",
+    "qualityText": "Voor elk papier gebruiken we een eigen kleurprofiel en een ontwerper beoordeelt je foto vooraf op een gekalibreerd scherm. Pigmentinkt op katoenpapier blijft meer dan 100 jaar mooi.",
+    "framedTitle": "Met passe-partout en lijst",
+    "framedText": "Kies je formaat, een wit passe-partout en desgewenst een houten lijst. Je ziet het resultaat meteen in de preview.",
+    "shippingTitle": "Vlak verzonden of zelf ophalen",
+    "shippingText": "We verzenden je print vlak, in stevige verpakking, binnen Nederland en de EU. Ophalen in onze studio in Den Bosch kan op afspraak.",
+    "uploadTitle": "Elke print met de hand nagekeken",
+    "uploadText": "We bekijken elke print in goed licht: randen, gelijkmatige tinten, geen stof of strepen.",
+    "footer": "Een familiestudio in ’s-Hertogenbosch."
   },
   "upload": {
     "title": "Upload je afbeelding",
     "choose": "Kies een bestand",
     "drag": "of sleep het hierheen",
-    "formats": "JPG, PNG, HEIC, WebP en meer, tot 150 MB",
+    "formats": "Foto van je telefoon of camera: JPG, PNG, HEIC, TIFF en meer, tot 150 MB",
     "selected": "Gekozen",
     "uploading": "Afbeelding wordt geüpload...",
-    "guarantee": "Garantie op een perfecte pasvorm",
-    "guaranteeText": "Onze ontwerpers zorgen dat elke afbeelding, ook liggende, perfect in je lijst past. Moet er iets merkbaar anders, dan sturen we je eerst het ontwerp ter goedkeuring.",
+    "guarantee": "We controleren elke foto op scherpte en kleur vóór het printen",
+    "guaranteeText": "Een ontwerper bekijkt je foto op een gekalibreerd scherm: scherpte, kleur en uitsnede. Daarna mailen we je het ontwerp, voordat we printen.",
     "imageAlt": "Je geüploade afbeelding",
     "retention": "Je afbeeldingen worden binnen 90 dagen verwijderd of zodra je bestelling is afgerond, wat het eerst gebeurt.",
     "tooLarge": "Je bestand is groter dan 150 MB. Kies een kleinere versie."
   },
   "howCustom": {
-    "eyebrow": "Print je ontwerp",
-    "title": "Fine-art giclée-print van je eigen foto, op Hahnemühle-katoenpapier",
+    "eyebrow": "Je eigen foto laten printen als museumprint",
+    "title": "Als echte fotoafdruk op Fujifilm-papier of als museumprint op Hahnemühle-katoenpapier.",
     "uploadTitle": "Upload je afbeelding",
-    "uploadText": "Sleep je foto of kunstwerk hierheen. PNG, JPG, GIF tot 150 MB.",
+    "uploadText": "Sleep je foto of kunstwerk hierheen.",
     "customizeTitle": "Stel je print samen",
-    "customizeText": "Kies lijst, formaat en passe-partout. Bekijk je ontwerp meteen.",
+    "customizeText": "Kies formaat, passe-partout en lijst. Het papier kiest onze studio, of jijzelf.",
     "approveTitle": "Controle & ontvangen",
-    "approveText": "Wij controleren je bestand en mailen je eerst als we twijfelen. Daarna printen en verzenden we."
+    "approveText": "We controleren je foto en mailen je vóór we printen."
   },
   "checkout": {
     "googleFill": "Doorgaan met Google",
@@ -1368,8 +1368,8 @@
       "description": "Onze lijst van natuurlijk eiken voor je print, met of zonder wit passe-partout. Klaar om op te hangen geleverd."
     },
     "yourDesign": {
-      "title": "Fine-art print van je eigen foto – giclée op Hahnemühle",
-      "description": "Laat je eigen foto of kunstwerk printen als fine-art giclée op Hahnemühle-katoenpapier of als Premium Poster. Vaste prijs per formaat, met de hand gecontroleerd in Den Bosch."
+      "title": "Eigen foto laten printen in hoge kwaliteit – fotoprint of museumpapier",
+      "description": "Laat je eigen foto printen in onze studio in Den Bosch: fotoafdruk op Fujifilm-papier of giclée met 12 pigmentinkten op Hahnemühle-museumpapier. Elke foto met de hand gecontroleerd, vaste prijs per formaat."
     },
     "howWeWork": {
       "title": "Hoe wij werken — fine-art papier en ons printproces",
@@ -1541,44 +1541,48 @@
   "designPrices": {
     "eyebrow": "Prijzen",
     "title": "Wat kost een print van je eigen foto?",
-    "intro": "Eén prijs per formaat, alles inbegrepen: we controleren je bestand, snijden het met de hand bij en printen het op het papier dat jij kiest.",
+    "intro": "Eén prijs per formaat, alles inbegrepen: we controleren je bestand, snijden het met de hand bij en printen het op papier dat bij je foto past.",
     "size": "Formaat",
-    "posterSpec": "Fujifilm fotopapier, 234 g/m²",
-    "cotton": "Fine-art papier",
-    "cottonSpec": "Hahnemühle, 308–350 g/m²",
-    "noteCotton": "Kies het papier dat bij je foto past, niet het goedkoopste: Photo Rag (glad), Museum Etching (gestructureerd) en FineArt Baryta (glanzend) kosten hetzelfde.",
+    "posterSpec": "Fujifilm-fotopapier",
+    "cotton": "Museumpapier",
+    "cottonSpec": "Hahnemühle",
+    "noteCotton": "Onze studio kiest het Hahnemühle-papier dat bij je foto past, of je kiest zelf: Photo Rag (glad), Museum Etching (gestructureerd) en FineArt Baryta (glanzend) kosten hetzelfde.",
     "noteEnhancement": "Is je afbeelding te klein voor het formaat? Professionele vergroting kost €5 extra.",
     "allPapers": "Bekijk al onze papieren",
     "shippingCosts": "Verzendkosten",
     "productName": "Fine-art print van je eigen foto",
     "perks": {
-      "proof": "Twijfelen we, dan keur jij het ontwerp goed voordat we printen",
+      "proof": "Je krijgt je ontwerp per mail voordat we printen",
       "shipping": "Gratis verzending in Nederland vanaf {{amount}}",
       "pickup": "Ophalen in onze studio in Den Bosch kan ook",
-      "made": "Geprint en met de hand bijgesneden in eigen studio"
+      "made": "Elke print met de hand gecontroleerd en bijgesneden in eigen studio"
     },
     "faqEyebrow": "Vragen",
     "faqTitle": "Voordat je bestelt",
     "faq": {
       "costQ": "Wat kost het om mijn eigen foto te laten printen?",
-      "costA": "Vanaf {{from}} voor 13 × 18 cm op Premium Poster, of {{cottonFrom}} op fine-art papier. Het grootste formaat, {{largest}} cm op fine-art papier, kost {{largestPrice}}. Elke prijs is inclusief btw, de controle van je bestand en het bijsnijden met de hand.",
+      "costA": "Vanaf {{from}} voor 13 × 18 cm op Premium Poster, of {{cottonFrom}} op museumpapier. Het grootste formaat, {{largest}} cm op museumpapier, kost {{largestPrice}}. Elke prijs is inclusief btw, de controle van je bestand en het bijsnijden met de hand.",
       "costMid": "Een print van {{mid}} cm kost {{midPoster}} op Premium Poster en {{midCotton}} op Hahnemühle Photo Rag.",
       "pickupQ": "Kan ik mijn print ophalen in Den Bosch?",
       "pickupA": "Ja. We printen in onze eigen studio in Den Bosch en je kunt je bestelling daar ophalen, zonder verzendkosten. Mail voor of na je bestelling naar support@printmeart.nl, dan spreken we een moment af.",
       "resolutionQ": "Hoe scherp moet mijn foto zijn?",
       "resolutionA": "Voor een scherpe print willen we minstens 200 pixels per inch op het formaat dat je kiest. Bij het uploaden zie je meteen de printkwaliteit per formaat. Is je afbeelding te klein, dan zetten we professionele vergroting aan (€5): we vergroten en verscherpen je afbeelding vóór het printen. Je kunt dat zelf uitzetten.",
       "filesQ": "Welke bestanden kan ik uploaden?",
-      "filesA": "PNG, JPG of GIF, tot 150 MB. Een foto rechtstreeks van je telefoon of camera werkt prima; hoe groter het origineel, hoe groter je kunt printen.",
+      "filesA": "JPG, PNG, HEIC, TIFF en meer, tot 150 MB. Een foto rechtstreeks van je telefoon of camera werkt prima; hoe groter het origineel, hoe groter je kunt printen.",
       "processQ": "Wat gebeurt er nadat ik bestel?",
-      "processA": "We bekijken elk bestand zelf: de uitsnede, de uitlijning en de witte rand. Moet je afbeelding anders worden bijgesneden om te passen, dan sturen we je eerst het definitieve ontwerp ter goedkeuring, zodat jij het laatste woord hebt. Daarna printen we het, controleren we randen en kleuren en verpakken we het plat.",
+      "processA": "We bekijken elk bestand zelf: resolutie, kleur, uitsnede en witte rand. Een ontwerper beoordeelt op een gekalibreerd scherm hoe je foto er op het papier uit gaat zien, en we mailen je het ontwerp voordat we printen. Daarna printen we, laten we de inkt drogen, controleren we elke print met de hand en verzenden we hem vlak.",
       "paperQ": "Welk papier kies ik?",
-      "paperA": "Voor foto’s waarbij kleur echt telt kies je Hahnemühle Photo Rag: glad katoenpapier met fijn detail, giclée-gedrukt met pigmentinkt en meer dan 100 jaar lichtecht. Premium Poster is een echte fotoafdruk op Fujifilm-papier met levendige kleuren en diep zwart, voor de beste prijs.",
+      "paperA": "Kies Premium Poster of museumpapier; welk papier daarbinnen het best bij je foto past, kiest onze studio voor dezelfde prijs. Of je kiest zelf. Premium Poster is een echte fotoafdruk op Fujifilm-papier, met levendige kleuren en diep zwart, voor de beste prijs. Museumpapier is een giclée op Hahnemühle-papier, geprint op een Canon imagePROGRAF PRO-2600 met 12 pigmentinkten; op katoenpapier meer dan 100 jaar lichtecht.",
       "deliveryQ": "Hoe snel heb ik het in huis?",
       "deliveryA": "Bestellingen worden binnen {{days}} dagen bezorgd, altijd met track-and-trace.",
       "deliveryCost": "Verzending binnen Nederland kost {{rate}}.",
       "deliveryCostFree": "Verzending binnen Nederland kost {{rate}} en is gratis vanaf {{free}}.",
       "privacyQ": "Wat gebeurt er met mijn foto’s?",
-      "privacyA": "We gebruiken je afbeelding alleen om je print te maken. Je afbeeldingen worden binnen 90 dagen verwijderd of zodra je bestelling is afgerond, wat het eerst gebeurt."
+      "privacyA": "We gebruiken je afbeelding alleen om je print te maken. Je afbeeldingen worden binnen 90 dagen verwijderd of zodra je bestelling is afgerond, wat het eerst gebeurt.",
+      "qualityQ": "Hoe goed is de printkwaliteit?",
+      "qualityA": "Museumpapier printen we zelf in onze studio in Den Bosch, op een Canon imagePROGRAF PRO-2600 met LUCIA PRO-pigmentinkt in 12 cartridges, in de hoogste kwaliteitsstand en met een eigen kleurprofiel per papier. Elke print bekijken we met de hand in goed licht voordat hij de deur uitgaat.",
+      "damagedQ": "Wat als mijn print beschadigd aankomt?",
+      "damagedA": "Een print van je eigen foto maken we speciaal voor jou, dus die kun je niet retourneren. Komt hij beschadigd of verkeerd geprint aan, mail dan support@printmeart.nl met je bestelnummer en een foto: je krijgt gratis een nieuwe print of je geld terug."
     }
   },
   "guides": {

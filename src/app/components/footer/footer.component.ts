@@ -8,6 +8,7 @@ import { LanguageService } from '../../services/i18n/language.service';
 
 import { IconComponent } from '../shared/icon/icon.component';
 import { COMPANY } from '../../shared/company';
+import { designPath } from '../../shared/design-path';
 
 @Component({
   selector: 'app-footer',
@@ -58,7 +59,7 @@ export class FooterComponent {
       menus: [
         { href: '/products', label: 'footer.allPrints' },
         { href: '/frames', label: 'footer.frames' },
-        { href: '/your-design', label: 'footer.yourDesign' },
+        { href: designPath(inject(LanguageService).currentLanguageCode()), label: 'footer.yourDesign' },
       ],
     },
   ];

@@ -56,9 +56,14 @@ export class SeoService {
 
   init(): void {
     this.router.events.pipe(filter((event) => event instanceof NavigationEnd)).subscribe(() => {
-      const seo = this.deepestRoute(this.router.routerState.snapshot.root).data['seo'] as string | undefined;
+      const data = this.deepestRoute(this.router.routerState.snapshot.root).data;
+      const seo = data['seo'] as string | undefined;
       if (!seo) return;
+      // A page with a translated address names its path in each language
+      const paths = data['paths'] as Record<string, string> | undefined;
       this.setPage({
+        path: paths?.[this.language],
+        paths,
         title: this.i18n.t(`seo.${seo}.title`),
         description: this.i18n.t(`seo.${seo}.description`),
         noindex: seo === 'private' || seo === 'notFound',

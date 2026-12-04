@@ -6,6 +6,7 @@ import { TranslationService } from '../../services/i18n/translation.service';
 import { SeoService } from '../../services/seo/seo.service';
 import { LanguageService } from '../../services/i18n/language.service';
 import { paperPath } from '../../papers/papers';
+import { designPath } from '../../shared/design-path';
 
 @Component({
   selector: 'app-how-we-work',
@@ -19,6 +20,8 @@ export class HowWeWorkComponent {
   private readonly i18n = inject(TranslationService);
   private readonly seo = inject(SeoService);
   private readonly language = inject(LanguageService).currentLanguageCode();
+  /** The router adds the language itself */
+  readonly designLink = designPath(this.language);
 
   /** A paper's own page; the router adds the language itself */
   paperLink(slug: string): string {

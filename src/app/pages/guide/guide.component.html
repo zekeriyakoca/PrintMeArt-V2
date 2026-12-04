@@ -43,7 +43,7 @@
         @if (guide()!.cta === 'design') {
           <p class="cta__k">{{ 'guides.ctaDesignKicker' | t }}</p>
           <h2 class="cta__h">{{ 'guides.ctaDesignTitle' | t }}</h2>
-          <a class="cta__btn" routerLink="/your-design">{{ 'guides.ctaDesignButton' | t }} →</a>
+          <a class="cta__btn" [routerLink]="designLink">{{ 'guides.ctaDesignButton' | t }} →</a>
         } @else {
           <p class="cta__k">{{ 'guides.ctaPrintsKicker' | t }}</p>
           <h2 class="cta__h">{{ 'guides.ctaPrintsTitle' | t }}</h2>

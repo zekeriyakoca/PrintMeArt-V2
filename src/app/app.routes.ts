@@ -1,5 +1,6 @@
 import { Route, Routes, UrlSegment } from '@angular/router';
 import { categoryBySlug } from './shared/category-path';
+import { DESIGN_SEGMENT, designPath } from './shared/design-path';
 import { HomeComponent } from './pages/home/home.component';
 import { AuthenticationGuard } from './services/authentication/authentication.guard';
 
@@ -63,11 +64,12 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/frames-catalog/frames-catalog.component').then((m) => m.FramesCatalogComponent),
     data: { seo: 'frames' },
   },
-  {
-    path: 'your-design',
+  // Your design: /nl/eigen-foto-afdrukken, /en/your-design; server.ts moves the other language's word to this language's
+  ...Object.values(DESIGN_SEGMENT).map((path) => ({
+    path,
     loadComponent: () => import('./pages/custom-design/custom-design.component').then((m) => m.CustomDesignComponent),
-    data: { seo: 'yourDesign' },
-  },
+    data: { seo: 'yourDesign', paths: { nl: designPath('nl'), en: designPath('en') } },
+  })),
   {
     path: 'profile',
     loadComponent: () => import('./pages/profile/profile.component').then((m) => m.ProfileComponent),

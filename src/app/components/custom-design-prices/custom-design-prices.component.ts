@@ -9,6 +9,7 @@ import { SeoService } from '../../services/seo/seo.service';
 import { SizeOptions } from '../../shared/constants';
 import { RouterLink } from '@angular/router';
 import { paperPath } from '../../papers/papers';
+import { designPath } from '../../shared/design-path';
 import { environment } from '../../../environments/environment';
 
 /** The size whose price the first answer spells out, besides the smallest and the largest */
@@ -53,7 +54,7 @@ export class CustomDesignPricesComponent {
     const last = rows[rows.length - 1];
     const days = this.bootstrap.shippingInfo()?.deliveryDays;
     const params = { from: euro(rows[0].poster), cottonFrom: euro(rows[0].cotton), largest: last.size.replace('x', ' × '), largestPrice: euro(last.cotton), days: days ?? '' };
-    const keys = ['cost', 'resolution', 'files', 'process', 'paper', ...(days ? ['delivery'] : []), 'pickup', 'privacy'];
+    const keys = ['cost', 'quality', 'resolution', 'files', 'process', 'paper', ...(days ? ['delivery'] : []), 'pickup', 'damaged', 'privacy'];
     const mid = rows.find((row) => row.size === MID_SIZE);
     const costMid = mid
       ? ` ${this.i18n.t('designPrices.faq.costMid', { mid: mid.size.replace('x', ' × '), midPoster: euro(mid.poster), midCotton: euro(mid.cotton) })}`
@@ -90,7 +91,8 @@ export class CustomDesignPricesComponent {
 
   /** The page's own title and description stay; every size and paper goes in as an offer, the questions and answers as FAQ data */
   private describeForSearch() {
-    const url = this.seo.absoluteUrl(this.language, '/your-design');
+    const path = designPath(this.language);
+    const url = this.seo.absoluteUrl(this.language, path);
     // Rounded like the prices on the page
     const amount = (value: number) => this.euro(value).replace('€', '').replace(',', '.');
     const offers = this.rows().flatMap((row) =>
@@ -110,11 +112,14 @@ export class CustomDesignPricesComponent {
     this.seo.setPage({
       title: this.i18n.t('seo.yourDesign.title'),
       description: this.i18n.t('seo.yourDesign.description'),
+      path,
+      paths: { nl: designPath('nl'), en: designPath('en') },
       structuredData: [
         {
           '@type': 'Product',
           name: this.i18n.t('designPrices.productName'),
-          description: this.i18n.t('seo.yourDesign.description'),
+          description: `${this.i18n.t('seo.yourDesign.description')} ${this.i18n.t('designPrices.faq.qualityA')}`,
+          material: 'Hahnemühle Photo Rag, Hahnemühle Museum Etching, Hahnemühle FineArt Baryta, Fujifilm photo paper',
           image: `${environment.siteUrl}/share.jpg`,
           url,
           brand: { '@type': 'Brand', name: 'PrintMeArt' },

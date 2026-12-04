@@ -11,6 +11,7 @@ import { SeoService } from '../../services/seo/seo.service';
 import { SizeOptions } from '../../shared/constants';
 import { BasePageComponent } from '../basePageComponent';
 import { NotFoundComponent } from '../not-found/not-found.component';
+import { designPath } from '../../shared/design-path';
 
 /** One paper: /nl/papier/hahnemuhle-photo-rag, /en/paper/hahnemuhle-photo-rag */
 @Component({
@@ -26,6 +27,8 @@ export class PaperComponent extends BasePageComponent implements OnInit {
   private readonly seo = inject(SeoService);
   private readonly i18n = inject(TranslationService);
   readonly language = inject(LanguageService).currentLanguageCode();
+  /** The router adds the language itself */
+  readonly designLink = designPath(this.language);
 
   paper = signal<PaperPage | null>(null);
   text = computed(() => {
@@ -118,7 +121,7 @@ export class PaperComponent extends BasePageComponent implements OnInit {
     const text = paperText(paper, this.language);
     const path = paperPath(this.language, paper.slug);
     const url = this.seo.absoluteUrl(this.language, path);
-    const order = this.seo.absoluteUrl(this.language, '/your-design');
+    const order = this.seo.absoluteUrl(this.language, designPath(this.language));
     const amounts = prices.map((p) => Number(this.amount(p.price)));
     this.seo.setPage({
       title: text.title,

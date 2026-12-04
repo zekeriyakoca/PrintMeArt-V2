@@ -1,7 +1,9 @@
 import { TranslatePipe } from '../../services/i18n/translate.pipe';
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { LanguageService } from '../../services/i18n/language.service';
 import { RouterLink } from '@angular/router';
 import { IconComponent } from '../shared/icon/icon.component';
+import { designPath } from '../../shared/design-path';
 
 @Component({
   selector: 'app-business-highlights',
@@ -24,7 +26,7 @@ export class BusinessHighlightsComponent {
       title: 'highlights.customTitle',
       description: 'highlights.customText',
       cta: 'highlights.customCta',
-      link: '/your-design',
+      link: designPath(inject(LanguageService).currentLanguageCode()),
       color: 'violet',
     },
     {
