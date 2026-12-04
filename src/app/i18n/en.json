@@ -183,9 +183,7 @@
     "customWidth": "width",
     "customHeight": "height",
     "customErrMin": "Each side is at least {{min}} cm",
-    "customErrBoth": "Enter both sides",
-    "sharpAsIs": "sharp as it is",
-    "sharpWithEnhancement": "sharp with upscaling"
+    "customErrBoth": "Enter both sides"
   },
   "frames": {
     "select": "Select your frame",

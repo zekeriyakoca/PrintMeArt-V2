@@ -804,6 +804,10 @@
 }
 
 // Showcase cards
+.showcase-card[hidden] {
+  display: none;
+}
+
 .showcase-card {
   display: flex;
   gap: 0.75rem;

@@ -183,9 +183,7 @@
     "customWidth": "breedte",
     "customHeight": "hoogte",
     "customErrMin": "Elke zijde is minstens {{min}} cm",
-    "customErrBoth": "Vul beide zijden in",
-    "sharpAsIs": "scherp zoals hij is",
-    "sharpWithEnhancement": "scherp met vergroting"
+    "customErrBoth": "Vul beide zijden in"
   },
   "frames": {
     "select": "Kies je lijst",

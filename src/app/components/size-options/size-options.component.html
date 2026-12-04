@@ -3,7 +3,6 @@
   <span class="size-glyph" aria-hidden="true"><span class="sheet" [style.width.px]="glyphs().get(size.id)?.w" [style.height.px]="glyphs().get(size.id)?.h"></span></span>
   <span class="size-label">{{ size.val1 }}<span class="times">×</span>{{ size.val2 }}<span class="unit">cm</span></span>
   @switch (sharpness()?.get(size.id)) {
-    @case ('sharp') { <span class="sharp-mark sharp-dot" aria-hidden="true"></span> }
     @case ('enhance') { <app-icon iconName="sparkles" class="sharp-mark sharp-sparkle" aria-hidden="true"></app-icon> }
   }
 </ng-template>
@@ -137,13 +136,5 @@
         </form>
       </div>
     </div>
-  }
-
-  <!-- Under "more sizes"; only the sidebar passes sharpness, so the preview window never shows it -->
-  @if (sharpness()) {
-    <p class="sharp-legend">
-      <span><span class="sharp-dot" aria-hidden="true"></span>{{ 'sizes.sharpAsIs' | t }}</span>
-      <span><app-icon iconName="sparkles" class="sharp-sparkle" aria-hidden="true"></app-icon>{{ 'sizes.sharpWithEnhancement' | t }}</span>
-    </p>
   }
 </div>
