@@ -25,7 +25,8 @@ import { DimensionParser } from '../../utils/dimension-parser';
 import { NO_WHITE_BORDER, WhiteBorder } from '../../shared/white-border';
 import { ProductPreviewComponent } from '../product-preview/product-preview.component';
 import { Bootstrap } from '../../services/bootstrap/bootstrap';
-import { SharpnessMeterComponent } from '../sharpness-meter/sharpness-meter.component';
+import { EffectiveImagePixelsResolver } from '../../utils/effective-image-pixels';
+import { SizeSharpness } from '../size-options/size-options.component';
 import { TooltipComponent } from '../shared/tooltip/tooltip.component';
 import { EnhancementOptionsComponent } from '../enhancement-options/enhancement-options.component';
 import { SavedDesignChangedDialogComponent } from '../saved-design-changed-dialog/saved-design-changed-dialog.component';
@@ -33,7 +34,7 @@ import { customDesignMemory, SavedDesign } from '../../shared/custom-design-memo
 
 @Component({
   selector: 'app-product-purchase-sidebar',
-  imports: [TranslatePipe, CommonModule, RouterLink, LinkPipe, FrameOptionsComponent, IconComponent, MatOptionsComponent, PaperOptionsComponent, SizeOptionsComponent, PpiBarComponent, ProductPreviewComponent, EnhancementOptionsComponent, SharpnessMeterComponent, TooltipComponent, SavedDesignChangedDialogComponent],
+  imports: [TranslatePipe, CommonModule, RouterLink, LinkPipe, FrameOptionsComponent, IconComponent, MatOptionsComponent, PaperOptionsComponent, SizeOptionsComponent, PpiBarComponent, ProductPreviewComponent, EnhancementOptionsComponent, TooltipComponent, SavedDesignChangedDialogComponent],
   templateUrl: './product-purchase-sidebar.component.html',
   styleUrl: './product-purchase-sidebar.component.scss',
 })
@@ -103,7 +104,35 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
   /** Always offered where the product has it (the custom design product) */
   showEnhancement = computed(() => !!this.enhancementOption());
 
-  /** Never chosen for the customer: they opt in, on the toggle or from the sharpness note */
+  /** From this print quality an upload is sharp without enhancement ("very good" on the ppi badge) */
+  private readonly SHARP_PPI = 200;
+
+  /** Your design with an upload: per size, sharp as it is, or sharp only with the enhancement */
+  sizeSharpness = computed<Map<SizeOption['id'], SizeSharpness> | null>(() => {
+    const metadata = this.customImageMetadata();
+    if (!this.showEnhancement() || !metadata) return null;
+    const pixels = EffectiveImagePixelsResolver.resolve(metadata);
+    const enhanced = EffectiveImagePixelsResolver.enhance(pixels);
+    const marks = new Map<SizeOption['id'], SizeSharpness>();
+    for (const size of this.availableSizes()) {
+      if ((EffectiveImagePixelsResolver.printPpi(pixels, size) ?? 0) >= this.SHARP_PPI) marks.set(size.id, 'sharp');
+      else if ((EffectiveImagePixelsResolver.printPpi(enhanced, size) ?? 0) >= this.SHARP_PPI) marks.set(size.id, 'enhance');
+    }
+    return marks;
+  });
+
+  /** The upload is soft at the chosen size */
+  private lowQuality = computed(() => {
+    const metadata = this.customImageMetadata();
+    if (!metadata) return false;
+    const ppi = EffectiveImagePixelsResolver.printPpi(EffectiveImagePixelsResolver.resolve(metadata), this.selectedSize());
+    return ppi !== null && ppi < this.SHARP_PPI;
+  });
+
+  /** Offered while the upload is soft at this size; kept while it is on, so it can be switched off */
+  showEnhancementRow = computed(() => this.showEnhancement() && !!this.customImageMetadata() && (this.lowQuality() || this.isEnhancementIncluded()));
+
+  /** Never chosen for the customer: they opt in */
   enhancementWanted = signal(false);
   isEnhancementIncluded = computed(() => this.showEnhancement() && this.enhancementWanted());
 

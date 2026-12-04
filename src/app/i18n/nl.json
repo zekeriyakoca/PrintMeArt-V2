@@ -183,7 +183,9 @@
     "customWidth": "breedte",
     "customHeight": "hoogte",
     "customErrMin": "Elke zijde is minstens {{min}} cm",
-    "customErrBoth": "Vul beide zijden in"
+    "customErrBoth": "Vul beide zijden in",
+    "sharpAsIs": "scherp zoals hij is",
+    "sharpWithEnhancement": "scherp met vergroting"
   },
   "frames": {
     "select": "Kies je lijst",
@@ -202,21 +204,8 @@
     "include": "Professionele vergroting",
     "hint": "We vergroten en verscherpen je afbeelding vóór het printen. Aanbevolen bij een lage resolutie voor dit formaat",
     "clickAdd": "Klik om toe te voegen",
-    "clickRemove": "Klik om te verwijderen"
-  },
-  "sharpness": {
-    "label": "Scherpte van je print",
-    "withEnhancement": "Met professionele vergroting:",
-    "withEnhancementOn": "Professionele vergroting staat aan",
-    "sharper": "scherper",
-    "noteSmall": "Je foto is klein voor {{size}}.",
-    "noteWith": "Met",
-    "noteEnhancement": "professionele vergroting (+€4)",
-    "noteSharp": "wordt hij scherp.",
-    "noteSharper": "wordt hij een stuk scherper.",
-    "noteOrPick": "Of kies",
-    "noteWithout": "voor een scherp resultaat zonder vergroting.",
-    "close": "Sluiten"
+    "clickRemove": "Klik om te verwijderen",
+    "sharpOn": "Scherp op {{size}} · +€4"
   },
   "papers": {
     "viewAll": "Vergelijk papiersoorten",
@@ -271,9 +260,9 @@
     "soft": "Kan wat zacht ogen",
     "pixelated": "Wordt korrelig",
     "selectASize": "Kies een formaat",
-    "unknownLabel": "Printkwaliteit onbekend. Kies een formaat.",
-    "label": "Printkwaliteit {{quality}}.",
-    "estimatedLabel": "Printkwaliteit {{quality}}."
+    "unknownLabel": "Printkwaliteit onbekend. Kies een formaat om de PPI te schatten.",
+    "label": "Printkwaliteit {{quality}}. {{ppi}} PPI.",
+    "estimatedLabel": "Printkwaliteit {{quality}}. Geschat {{ppi}} PPI."
   },
   "related": {
     "curated": "Voor jou geselecteerd",

@@ -16,25 +16,7 @@ import {
 import { IconComponent } from '../shared/icon/icon.component';
 import { TooltipComponent } from '../shared/tooltip/tooltip.component';
 
-export type PpiQuality = 'unknown' | 'fineart' | 'good' | 'borderline' | 'low';
-
-/** Quality band of a print ppi: fine art from 300, very good from 200, borderline from 150, low below */
-export function ppiQuality(ppi: number | null): PpiQuality {
-  if (ppi === null) return 'unknown';
-  if (ppi >= 300) return 'fineart';
-  if (ppi >= 200) return 'good';
-  if (ppi >= 150) return 'borderline';
-  return 'low';
-}
-
-/** Translation key of each band's word */
-export const PPI_QUALITY_KEYS: Record<PpiQuality, string | null> = {
-  fineart: 'ppi.excellent',
-  good: 'ppi.veryGood',
-  borderline: 'ppi.borderline',
-  low: 'ppi.low',
-  unknown: null,
-};
+type PpiQuality = 'unknown' | 'fineart' | 'good' | 'borderline' | 'low';
 
 @Component({
   selector: 'app-ppi-bar',
@@ -56,11 +38,23 @@ export class PpiBarComponent {
     return this.enhanced() ? EffectiveImagePixelsResolver.enhance(pixels) : pixels;
   });
 
+  readonly isEstimated = computed(() => {
+    const mode = this.effectivePixels().mode;
+    return mode === 'estimated' || mode === 'fallback';
+  });
+
   readonly ppi = computed<number | null>(() =>
     EffectiveImagePixelsResolver.printPpi(this.effectivePixels(), this.size()),
   );
 
-  readonly quality = computed<PpiQuality>(() => ppiQuality(this.ppi()));
+  readonly quality = computed<PpiQuality>(() => {
+    const value = this.ppi();
+    if (value === null) return 'unknown';
+    if (value >= 300) return 'fineart';
+    if (value >= 200) return 'good';
+    if (value >= 150) return 'borderline';
+    return 'low';
+  });
 
   readonly qualityText = computed(() => {
     switch (this.quality()) {
@@ -170,6 +164,20 @@ export class PpiBarComponent {
     return `${selectedSize.val1}x${selectedSize.val2} cm`;
   });
 
+  readonly imagePxText = computed(() => {
+    const { widthPx: pxW, heightPx: pxH } = this.effectivePixels();
+    if (!Number.isFinite(pxW) || !Number.isFinite(pxH)) return '—';
+    return `${this.isEstimated() ? '~' : ''}${Math.round(pxW)}x${Math.round(
+      pxH,
+    )} px`;
+  });
+
+  readonly ppiText = computed(() => {
+    const value = this.ppi();
+    if (value === null) return '—';
+    return `${value} ppi`;
+  });
+
   readonly tooltipEmoji = computed(() => {
     switch (this.quality()) {
       case 'fineart':
@@ -216,9 +224,10 @@ export class PpiBarComponent {
   });
 
   readonly ariaLabel = computed(() => {
-    if (this.ppi() === null) {
+    const value = this.ppi();
+    if (value === null) {
       return this.i18n.t('ppi.unknownLabel');
     }
-    return this.i18n.t('ppi.label', { quality: this.qualityText() });
+    return this.i18n.t(this.isEstimated() ? 'ppi.estimatedLabel' : 'ppi.label', { quality: this.qualityText(), ppi: value });
   });
 }

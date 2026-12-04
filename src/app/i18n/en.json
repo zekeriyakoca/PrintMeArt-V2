@@ -183,7 +183,9 @@
     "customWidth": "width",
     "customHeight": "height",
     "customErrMin": "Each side is at least {{min}} cm",
-    "customErrBoth": "Enter both sides"
+    "customErrBoth": "Enter both sides",
+    "sharpAsIs": "sharp as it is",
+    "sharpWithEnhancement": "sharp with upscaling"
   },
   "frames": {
     "select": "Select your frame",
@@ -202,21 +204,8 @@
     "include": "Professional upscaling",
     "hint": "We upscale and sharpen your image before printing. Recommended when it is low in resolution for this size",
     "clickAdd": "Click to add",
-    "clickRemove": "Click to remove"
-  },
-  "sharpness": {
-    "label": "Sharpness of your print",
-    "withEnhancement": "With professional upscaling:",
-    "withEnhancementOn": "Professional upscaling is on",
-    "sharper": "sharper",
-    "noteSmall": "Your photo is small for {{size}}.",
-    "noteWith": "With",
-    "noteEnhancement": "professional upscaling (+€4)",
-    "noteSharp": "it comes out sharp.",
-    "noteSharper": "it comes out a lot sharper.",
-    "noteOrPick": "Or choose",
-    "noteWithout": "for a sharp result without upscaling.",
-    "close": "Close"
+    "clickRemove": "Click to remove",
+    "sharpOn": "Sharp at {{size}} · +€4"
   },
   "papers": {
     "viewAll": "Compare papers",
@@ -271,9 +260,9 @@
     "soft": "May look soft",
     "pixelated": "Will look pixelated",
     "selectASize": "Select a size",
-    "unknownLabel": "Print quality unknown. Select a size.",
-    "label": "Print quality {{quality}}.",
-    "estimatedLabel": "Print quality {{quality}}."
+    "unknownLabel": "Print quality unknown. Select a size to estimate PPI.",
+    "label": "Print quality {{quality}}. {{ppi}} PPI.",
+    "estimatedLabel": "Print quality {{quality}}. Estimated {{ppi}} PPI."
   },
   "related": {
     "curated": "Curated for you",
