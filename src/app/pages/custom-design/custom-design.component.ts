@@ -90,6 +90,39 @@ export class CustomDesignComponent
     probe.src = upload;
   });
 
+  private readonly uploadArea = viewChild('uploadArea', { read: ElementRef<HTMLElement> });
+
+  /** Phones: the intro above is not needed to start, so the page glides down to the upload area on its own, slowly */
+  private readonly glideToUpload = afterNextRender(() => {
+    if (window.innerWidth >= 768 || window.scrollY > 10 || location.hash) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let cancelled = false;
+    // The customer's own touch or scroll always wins
+    const stop = () => (cancelled = true);
+    const events = ['touchstart', 'wheel', 'keydown'] as const;
+    events.forEach((e) => window.addEventListener(e, stop, { once: true, passive: true }));
+    const cleanup = () => events.forEach((e) => window.removeEventListener(e, stop));
+    setTimeout(() => {
+      const upload = this.uploadArea()?.nativeElement;
+      if (cancelled || !upload || window.scrollY > 10) return cleanup();
+      const header = document.querySelector('header')?.getBoundingClientRect().height ?? 0;
+      const from = window.scrollY;
+      const to = Math.max(0, upload.getBoundingClientRect().top + from - header - 12);
+      const duration = 1100;
+      const start = performance.now();
+      const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+      const step = (now: number) => {
+        if (cancelled) return cleanup();
+        const t = Math.min(1, (now - start) / duration);
+        // instant: the page-wide smooth scrolling would chase every frame of this glide
+        window.scrollTo({ top: from + (to - from) * ease(t), behavior: 'instant' });
+        if (t < 1) requestAnimationFrame(step);
+        else cleanup();
+      };
+      requestAnimationFrame(step);
+    }, 700);
+  });
+
   onImageUrlSelected(url: string | null): void {
     // A new photo: the one remembered from before goes
     if (url) customDesignMemory.forget();
