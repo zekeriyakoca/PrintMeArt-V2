@@ -53,7 +53,7 @@ export function printProofPrice(item: CartItemDto | undefined): number {
  * Options that should not be displayed in the cart UI
  * (internal options used for backend tracking)
  */
-const HIDDEN_OPTION_NAMES = ['CustomProductUrl', 'PreviewSnapshotUrl', 'Rolled-up'];
+const HIDDEN_OPTION_NAMES = ['CustomProductUrl', 'PreviewSnapshotUrl'];
 
 /** Mat options, shown last */
 const MAT_OPTION_NAMES = ['Include Mat', 'No Mat'];
