@@ -53,16 +53,21 @@ export function printProofPrice(item: CartItemDto | undefined): number {
  * Options that should not be displayed in the cart UI
  * (internal options used for backend tracking)
  */
-const HIDDEN_OPTION_NAMES = ['CustomProductUrl', 'PreviewSnapshotUrl'];
+const HIDDEN_OPTION_NAMES = ['CustomProductUrl', 'PreviewSnapshotUrl', 'Rolled-up'];
+
+/** Mat options, shown last */
+const MAT_OPTION_NAMES = ['Include Mat', 'No Mat'];
 
 /**
- * Filters out internal options that shouldn't be displayed in the cart UI
+ * Filters out internal options that shouldn't be displayed in the cart UI, with the mat moved to the end
  */
 export function getDisplayableOptions(
   options: SelectedOptionDto[] | undefined,
 ): SelectedOptionDto[] {
   if (!options) return [];
-  return options.filter(
+  const shown = options.filter(
     (opt) => !HIDDEN_OPTION_NAMES.includes(opt.optionName || opt.name || ''),
   );
+  const isMat = (opt: SelectedOptionDto) => MAT_OPTION_NAMES.includes(opt.optionName || opt.name || '');
+  return [...shown.filter((o) => !isMat(o)), ...shown.filter(isMat)];
 }
