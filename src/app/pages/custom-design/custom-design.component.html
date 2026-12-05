@@ -7,7 +7,7 @@
       <!-- Left Section - Upload & Preview -->
       <div class="w-full lg:w-8/12">
         <!-- Upload Section -->
-        <app-custom-design-upload
+        <app-custom-design-upload #uploadArea
           [hasImage]="!!imageUrl()"
           (imageUrlSelected)="onImageUrlSelected($event)"
           (imageUploaded)="onImageUploaded($event)"
