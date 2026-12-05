@@ -69,6 +69,8 @@
   <!-- Frame and mat last -->
   @for (group of this.product().optionGroups; track group.name; let groupIndex = $index) {
     @if (group.name.toLowerCase() == 'frame') {
+      <!-- Same hairline: paper is done, frame begins -->
+      <div class="section-divider" aria-hidden="true"><span></span></div>
       <div class="option-group">
         <label class="option-label">{{ group.name }}</label>
         <app-frame-options [group]="group" (optionSelected)="selectFrame(groupIndex, $event)"></app-frame-options>
