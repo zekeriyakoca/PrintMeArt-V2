@@ -3,6 +3,7 @@ import { Component, computed, ElementRef, input, output, signal, viewChild } fro
 import { ProductImageDto } from '../../models/product';
 import { IconComponent } from '../shared/icon/icon.component';
 import { CloseupCycleDirective } from '../shared/closeup/closeup-cycle.directive';
+import { isOwnShapeStudio } from '../../shared/studio-set';
 
 /**
  * The product images on phones: a swipeable full-width carousel with a counter and dots.
@@ -21,6 +22,7 @@ export class ImageGalleryMobileComponent {
   landscape = input(false);
   /** Opens the full-screen gallery at this image */
   open = output<number>();
+  readonly ownShape = isOwnShapeStudio;
 
   current = signal(0);
   private track = viewChild.required<ElementRef<HTMLElement>>('track');
