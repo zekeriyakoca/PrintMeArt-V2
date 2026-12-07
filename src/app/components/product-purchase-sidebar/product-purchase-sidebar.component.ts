@@ -5,7 +5,7 @@ import { ProductDto, ProductMetadata } from '../../models/product';
 import { ApiService } from '../../services/api/api.service';
 import { CartService } from '../../services/cart/cart.service';
 import { BasePageComponent } from '../../pages/basePageComponent';
-import { SelectedOptionDto, enhancementOption } from '../../models/cart-item';
+import { SelectedOptionDto } from '../../models/cart-item';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { LinkPipe } from '../../shared/link.pipe';
@@ -27,13 +27,14 @@ import { ProductPreviewComponent } from '../product-preview/product-preview.comp
 import { Bootstrap } from '../../services/bootstrap/bootstrap';
 import { EffectiveImagePixelsResolver } from '../../utils/effective-image-pixels';
 import { SizeSharpness } from '../size-options/size-options.component';
+import { TooltipComponent } from '../shared/tooltip/tooltip.component';
 import { EnhancementOptionsComponent } from '../enhancement-options/enhancement-options.component';
 import { SavedDesignChangedDialogComponent } from '../saved-design-changed-dialog/saved-design-changed-dialog.component';
 import { customDesignMemory, SavedDesign } from '../../shared/custom-design-memory';
 
 @Component({
   selector: 'app-product-purchase-sidebar',
-  imports: [TranslatePipe, CommonModule, RouterLink, LinkPipe, FrameOptionsComponent, IconComponent, MatOptionsComponent, PaperOptionsComponent, SizeOptionsComponent, PpiBarComponent, ProductPreviewComponent, EnhancementOptionsComponent, SavedDesignChangedDialogComponent],
+  imports: [TranslatePipe, CommonModule, RouterLink, LinkPipe, FrameOptionsComponent, IconComponent, MatOptionsComponent, PaperOptionsComponent, SizeOptionsComponent, PpiBarComponent, ProductPreviewComponent, EnhancementOptionsComponent, TooltipComponent, SavedDesignChangedDialogComponent],
   templateUrl: './product-purchase-sidebar.component.html',
   styleUrl: './product-purchase-sidebar.component.scss',
 })
@@ -119,7 +120,7 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
     return marks;
   });
 
-  /** Shown for every upload, soft or sharp: the customer always sees the paid option by name, with its price */
+  /** Shown for every upload, soft or sharp: the ppi check rates some low-quality uploads fine, so the customer always gets the choice */
   showEnhancementRow = computed(() => this.showEnhancement() && !!this.customImageMetadata());
 
   /** Never chosen for the customer: they opt in */
@@ -618,8 +619,13 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
     } as SelectedOptionDto);
 
     const enhancement = this.enhancementOption();
-    // Always on the line, like the mat ('No Mat'): 'false' when left off, so the order shows it was offered
-    if (enhancement) selectedOptions.push(enhancementOption(enhancement.id, this.isEnhancementIncluded()));
+    if (enhancement && this.isEnhancementIncluded()) {
+      selectedOptions.push({
+        optionId: enhancement.id,
+        optionName: 'Image Enhancement',
+        spec1: 'true',
+      } as SelectedOptionDto);
+    }
 
     // Add CustomProductDetails option with uploaded image URL for custom products
     const customImageUrl = this.customImageUrl();

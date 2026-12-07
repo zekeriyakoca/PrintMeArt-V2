@@ -28,11 +28,29 @@
     <div class="@container flex min-h-8 items-center justify-between gap-2">
       <label class="option-label shrink-0">{{ 'product.size' | t }}</label>
       @if (imageMetadata(); as metadata) {
-        <app-ppi-bar [metadata]="metadata" [size]="selectedSize()" [enhanced]="isEnhancementIncluded()"></app-ppi-bar>
+        <div class="flex min-w-0 items-center gap-1.5">
+          <app-ppi-bar [metadata]="metadata" [size]="selectedSize()" [enhanced]="isEnhancementIncluded()"></app-ppi-bar>
+          @if (showEnhancement()) {
+            <!-- The button is the tab stop; the tooltip wrapper is not a second one -->
+            <app-tooltip [ariaLabel]="'enhancement.include' | t" tabIndex="-1">
+              <button type="button" [class.active]="isEnhancementIncluded()" (click)="toggleEnhancement()"
+                [attr.aria-pressed]="isEnhancementIncluded()" [attr.aria-label]="('enhancement.include' | t) + ' +€4'"
+                [class]="'enhance-btn inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#384f8c]/45 ' +
+                  (isEnhancementIncluded() ? 'border-[#384f8c] bg-[#384f8c] text-white' : 'border-indigo-200 bg-[#faf6ff] text-[#384f8c] hover:border-[#384f8c]')">
+                <app-icon iconName="sparkles" class="h-4 w-4"></app-icon>
+              </button>
+              <div tooltip class="px-4 py-3 space-y-1 text-left">
+                <div class="font-semibold text-sm text-slate-900">{{ 'enhancement.include' | t }} +€4</div>
+                <div class="text-xs text-slate-500">{{ 'enhancement.hint' | t }}</div>
+                <div class="text-xs font-medium text-[#384f8c]">{{ (isEnhancementIncluded() ? 'enhancement.clickRemove' : 'enhancement.clickAdd') | t }}</div>
+              </div>
+            </app-tooltip>
+          }
+        </div>
       }
     </div>
     <app-size-options [sizes]="availableSizes()" [(sizeSelected)]="selectedSize" [moreSizes]="isFrameSelected() ? [] : moreSizes" [sharpness]="sizeSharpness()"></app-size-options>
-    <!-- Your design with an upload: always the named option with its price and a switch, on phones too, so the customer sees it is a paid choice -->
+    <!-- Your design with an upload: before / after and a switch, for every upload, soft or sharp -->
     @if (showEnhancementRow()) {
       <app-enhancement-options [isIncluded]="isEnhancementIncluded()" (toggle)="toggleEnhancement()" [sizeName]="selectedSize() ? selectedSize()!.val1 + '×' + selectedSize()!.val2 : ''"></app-enhancement-options>
     }
