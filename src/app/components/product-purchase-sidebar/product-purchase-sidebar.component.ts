@@ -120,16 +120,8 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
     return marks;
   });
 
-  /** The upload is soft at the chosen size */
-  private lowQuality = computed(() => {
-    const metadata = this.customImageMetadata();
-    if (!metadata) return false;
-    const ppi = EffectiveImagePixelsResolver.printPpi(EffectiveImagePixelsResolver.resolve(metadata), this.selectedSize());
-    return ppi !== null && ppi < this.SHARP_PPI;
-  });
-
-  /** Offered while the upload is soft at this size; kept while it is on, so it can be switched off */
-  showEnhancementRow = computed(() => this.showEnhancement() && !!this.customImageMetadata() && (this.lowQuality() || this.isEnhancementIncluded()));
+  /** Shown for every upload, soft or sharp: the ppi check rates some low-quality uploads fine, so the customer always gets the choice */
+  showEnhancementRow = computed(() => this.showEnhancement() && !!this.customImageMetadata());
 
   /** Never chosen for the customer: they opt in */
   enhancementWanted = signal(false);
