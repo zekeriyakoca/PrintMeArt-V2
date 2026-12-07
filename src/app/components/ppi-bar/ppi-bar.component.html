@@ -12,8 +12,10 @@
       }
     </span>
 
-    <span class="hidden @[26rem]:inline font-medium">FineArt</span>
+    @if (paperName()) {
+    <span class="hidden @[26rem]:inline font-medium">{{ paperName() }}</span>
     <span class="hidden @[26rem]:inline opacity-40" aria-hidden="true">·</span>
+    }
     <span class="font-semibold" [class]="labelClasses() + (ppi() === null ? ' hidden @[26rem]:inline' : '')">{{ qualityText() }}</span>
 
     @if (ppi() !== null) {

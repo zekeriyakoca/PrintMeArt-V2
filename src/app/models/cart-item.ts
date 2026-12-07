@@ -53,7 +53,18 @@ export function printProofPrice(item: CartItemDto | undefined): number {
  * Options that should not be displayed in the cart UI
  * (internal options used for backend tracking)
  */
-const HIDDEN_OPTION_NAMES = ['CustomProductUrl', 'PreviewSnapshotUrl'];
+/** Image Enhancement left off: on the order for the team, never a tag for the customer */
+export const NO_ENHANCEMENT_OPTION_NAME = 'No Image Enhancement';
+
+const HIDDEN_OPTION_NAMES = ['CustomProductUrl', 'PreviewSnapshotUrl', NO_ENHANCEMENT_OPTION_NAME];
+
+/**
+ * The Image Enhancement line of a Your design order, always there like the mat: 'Image Enhancement' / 'true' when chosen,
+ * 'No Image Enhancement' / 'false' when left off. The Fixed price policy charges only 'true'.
+ */
+export function enhancementOption(optionId: number, included: boolean): SelectedOptionDto {
+  return { optionId, optionName: included ? 'Image Enhancement' : NO_ENHANCEMENT_OPTION_NAME, spec1: included ? 'true' : 'false' } as SelectedOptionDto;
+}
 
 /** Mat options, shown last */
 const MAT_OPTION_NAMES = ['Include Mat', 'No Mat'];

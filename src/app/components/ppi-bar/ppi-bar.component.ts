@@ -32,6 +32,8 @@ export class PpiBarComponent {
   readonly size = input<SizeOption | null>(null);
   /** The paid image enhancement is chosen, so the print is judged on the upscaled image */
   readonly enhanced = input(false);
+  /** The chosen paper, shown first on the badge (it used to say 'FineArt' whatever the paper) */
+  readonly paperName = input('');
 
   readonly effectivePixels = computed<EffectiveImagePixels>(() => {
     const pixels = EffectiveImagePixelsResolver.resolve(this.metadata());
