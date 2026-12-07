@@ -28,7 +28,7 @@
     <div class="@container flex min-h-8 items-center justify-between gap-2">
       <label class="option-label shrink-0">{{ 'product.size' | t }}</label>
       @if (imageMetadata(); as metadata) {
-        <app-ppi-bar [metadata]="metadata" [size]="selectedSize()" [enhanced]="isEnhancementIncluded()" [paperName]="paperShortName()"></app-ppi-bar>
+        <app-ppi-bar [metadata]="metadata" [size]="selectedSize()" [enhanced]="isEnhancementIncluded()"></app-ppi-bar>
       }
     </div>
     <app-size-options [sizes]="availableSizes()" [(sizeSelected)]="selectedSize" [moreSizes]="isFrameSelected() ? [] : moreSizes" [sharpness]="sizeSharpness()"></app-size-options>

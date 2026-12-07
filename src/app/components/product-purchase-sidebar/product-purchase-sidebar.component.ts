@@ -84,8 +84,6 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
     const { tier, paper } = this.paperChoice();
     return paper ? paperName(paper) : this.i18n.t(`papers.tier.${tier.id}.studio`);
   });
-  /** The paper type on the quality badge, short enough for the row: 'Premium Poster' or 'Fine Art' */
-  paperShortName = computed(() => this.i18n.t(`papers.tier.${this.paperChoice().tier.id}.name`));
 
   /** The artwork Preview & Design and the room view show and save: the uploaded image, or the product's 2400 px copy */
   designImageUrl = computed(() => {
