@@ -120,16 +120,8 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
     return marks;
   });
 
-  /** The upload is soft at the chosen size */
-  private lowQuality = computed(() => {
-    const metadata = this.customImageMetadata();
-    if (!metadata) return false;
-    const ppi = EffectiveImagePixelsResolver.printPpi(EffectiveImagePixelsResolver.resolve(metadata), this.selectedSize());
-    return ppi !== null && ppi < this.SHARP_PPI;
-  });
-
-  /** Offered while the upload is soft at this size; kept while it is on, so it can be switched off */
-  showEnhancementRow = computed(() => this.showEnhancement() && !!this.customImageMetadata() && (this.lowQuality() || this.isEnhancementIncluded()));
+  /** Shown for every upload, soft or sharp: the ppi check rates some low-quality uploads fine, so the customer always gets the choice */
+  showEnhancementRow = computed(() => this.showEnhancement() && !!this.customImageMetadata());
 
   /** Never chosen for the customer: they opt in */
   enhancementWanted = signal(false);
@@ -436,6 +428,27 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
 
   /** White border chosen in Preview & Design */
   whiteBorder = signal<WhiteBorder>(NO_WHITE_BORDER);
+
+  /**
+   * Your design: a new photo takes the place of the one before (which goes from the page as soon as the new one is chosen).
+   * The choices made for the old photo (mat, white border, enhancement) go with it; size, paper and frame stay.
+   * The editor starts over on its own with the new photo.
+   */
+  private lastUpload: string | null = null;
+  private readonly newPhotoEffect = effect(
+    () => {
+      const upload = this.customImageUrl();
+      untracked(() => {
+        if (this.lastUpload && !upload) {
+          this.isMatIncluded.set(false);
+          this.whiteBorder.set(NO_WHITE_BORDER);
+          this.enhancementWanted.set(false);
+        }
+        this.lastUpload = upload;
+      });
+    },
+    { allowSignalWrites: true },
+  );
   selectedFrameName = signal<string | null>(null);
   readonly moreSizes: SizeOption[] = [
     { id: 'more-1', name: '10x15', val1: 10, val2: 15 },
