@@ -79,9 +79,10 @@ export class ProductDetailComponent extends BasePageComponent implements OnInit 
     return ((this.dutch && metadata?.Story_nl) || metadata?.Story || this.product().description || '').split('\n\n');
   });
 
-  /** Product images with the detail crops as gallery tiles after the first three, when the main image has them */
+  /** Product images with the detail crops as gallery tiles after the first three, when the main image has them.
+   *  An image the image service hasn't processed yet (no sizes) waits until it has, instead of showing empty */
   galleryImages = computed(() => {
-    const images = this.product().images ?? [];
+    const images = (this.product().images ?? []).filter((image, index) => index === 0 || image.large);
     const tiles = detailUrls(images[0]?.detail).map((url) => ({
       ...images[0], thumb: url, small: url, medium: url, large: url, xLarge: url, original: url, isDetail: true,
     }));
@@ -242,7 +243,7 @@ export class ProductDetailComponent extends BasePageComponent implements OnInit 
     const name = productName(product, this.i18n.language);
     const firstParagraph = this.storyParagraphs()[0] ?? '';
     const description = firstParagraph ? summary(firstParagraph) : this.i18n.t('seo.product.description', { name });
-    const images = (product.images ?? []).map((image) => image.large);
+    const images = (product.images ?? []).map((image) => image.large).filter(Boolean);
     // The panel's price arrives later; until then (and for crawlers) offer the cheapest option
     const offerPrice = price || product.cheapestPrice;
 
