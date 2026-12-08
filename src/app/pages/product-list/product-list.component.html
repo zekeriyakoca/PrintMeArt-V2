@@ -263,10 +263,10 @@
             </div>
           }
           @case ('gallery-2') {
-            <!-- Gallery View: masonry 2 columns -->
+            <!-- Gallery View: masonry 2 columns, the artworks themselves at their largest (classic cards) -->
             <div class="columns-1 sm:columns-2 gap-4 md:gap-6 mb-2">
               @for (product of products().data; track product.id) {
-                <app-product-gallery-card [product]="product" [showLargeImage]="true"></app-product-gallery-card>
+                <app-product-gallery-card [product]="product" [showLargeImage]="true" [classic]="true"></app-product-gallery-card>
               }
             </div>
           }
