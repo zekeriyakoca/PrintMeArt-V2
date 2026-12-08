@@ -17,10 +17,14 @@
     <div class="gallery-card-inner relative overflow-hidden rounded-sm" [style.aspect-ratio]="aspectRatio()">
       <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" [src]="firstImage()" [alt]="product().name" loading="lazy" decoding="async" />
 
-      <!-- The hover image is a room mockup in the artwork's own ratio, so the card keeps its shape -->
+      <!-- The hover image is a room mockup in the artwork's own ratio, so the card keeps its shape;
+           with the new image set it is the 4:5 grey studio, shown whole on the studio's own wall grey -->
       @if (product().secondImage?.small) {
         <img
-          class="w-full h-full object-cover absolute inset-0 opacity-0 transition-all duration-500 group-hover:opacity-100 group-hover:scale-105"
+          class="w-full h-full absolute inset-0 opacity-0 transition-all duration-500 group-hover:opacity-100 group-hover:scale-105"
+          [class.object-cover]="!hoverWhole()"
+          [class.object-contain]="hoverWhole()"
+          [class.bg-[#eae9e7]]="hoverWhole()"
           [src]="secondImage()"
           [alt]="product().name"
           loading="lazy"

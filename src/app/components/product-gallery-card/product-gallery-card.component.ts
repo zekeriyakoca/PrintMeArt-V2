@@ -15,9 +15,13 @@ import { StudioSetImageComponent } from '../studio-set-image/studio-set-image.co
 export class ProductGalleryCardComponent {
   product = input.required<ProductSimpleDto>();
   showLargeImage = input(false);
+  /** The largest view (two columns) keeps the artwork itself in its own shape, also for products with the new image set */
+  classic = input(false);
   fromPrice = computed(() => this.product().cheapestPrice);
   /** Products with the new image set get the uniform 4:5 studio card */
-  studioSet = computed(() => hasStudioSet(this.product()));
+  studioSet = computed(() => !this.classic() && hasStudioSet(this.product()));
+  /** In the classic card the set's hover image is the 4:5 grey studio: shown whole on the same grey, never cropped to the artwork's shape */
+  hoverWhole = computed(() => this.classic() && hasStudioSet(this.product()));
   hovered = signal(false);
   // Reserves the card's height before its image loads, so the gallery columns don't reshuffle as images arrive
   aspectRatio = computed(() => {
