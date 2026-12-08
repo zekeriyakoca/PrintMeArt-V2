@@ -113,6 +113,18 @@ export const BRIGHT_ROOMS: BrightRoom[] = [
   },
 ];
 
+/**
+ * Horizontal rooms that look nearly the same: a set takes at most one room of each family, so its three rooms differ
+ * (owner, 2026-12-08). A room not listed here is a family of its own.
+ */
+export const ROOM_FAMILIES: Record<string, string[]> = {
+  sage: ['sage-reading-corner', 'sage-reading-room'],
+  sideboard: ['oak-sideboard', 'walnut-sideboard'],
+  'warm-hallway': ['terracotta-hallway', 'ochre-hallway'],
+};
+
+export const roomFamily = (roomId: string): string => Object.keys(ROOM_FAMILIES).find((family) => ROOM_FAMILIES[family].includes(roomId)) ?? roomId;
+
 export const verticalRoomUrl = (key: string) => `${ROOM_ASSETS_URL}/vertical/${key}.webp`;
 export const brightRoomUrl = (key: string) => `${ROOM_ASSETS_URL}/horizontal/${key}.webp`;
 

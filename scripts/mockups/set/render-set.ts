@@ -5,7 +5,7 @@
  *   2 vertical room 4:5: one of the 9 vertical rooms, any frame, borders weighted as in 1
  *   3 grey studio in the artwork's own shape: another frame than 1, the other border (none in 1: passe-partout or mat),
  *     9 cm of wall, so the frame shows larger
- *   4-6 three of the 12 horizontal rooms (5:3), each in its own fixed frame and border
+ *   4-6 three of the 12 horizontal rooms (5:3), each in its own fixed frame and border, no two of one family (rooms.ts)
  * Borders only as the artwork's shape allows (framed-print.ts); the artwork is never cut.
  */
 import './dom-shim';
@@ -14,7 +14,7 @@ import type { RoomScene } from '../../../src/app/components/room-view/rooms';
 import { ROOM_LOOKS } from '../strategy';
 import type { Assets } from './assets';
 import { allowedKinds, drawFramedPrint, type BorderKind, type FramedPrint } from './framed-print';
-import { BRIGHT_ROOMS, brightRoomUrl, sceneOf, VERTICAL_ROOMS, verticalRoomUrl } from './rooms';
+import { BRIGHT_ROOMS, brightRoomUrl, roomFamily, sceneOf, VERTICAL_ROOMS, verticalRoomUrl } from './rooms';
 import { renderStudio, softenRelief, STUDIO_WALL, WALL_RELIEF_URL } from './studio';
 
 // The app's own code (src/ is not an ES module package, so its named exports are read from a dynamic import)
@@ -211,9 +211,12 @@ export async function renderSet(productId: number, art: Image, assets: Assets): 
 
   // 4-6. Three horizontal rooms in their own looks; a room without mat gets the passe-partout where the shape allows it
   const maxCm: [number, number] = r < 1 ? H_MAX_CM : [H_MAX_CM[1], H_MAX_CM[0]];
+  const families = new Set<string>();
   for (const look of shuffle(seeded(productId, 4), horizontalRooms(assets))) {
     if (images.length >= SET_SIZE) break;
     const room = look.scene;
+    // One room per family (rooms.ts): two look-alike rooms in one set are skipped
+    if (families.has(roomFamily(room.id))) continue;
     const kind: BorderKind = look.mat || !kinds.includes('passepartout') ? 'mat' : 'passepartout';
     const photo = await look.load();
     const print = await framedPrint(look.frame, kind);
@@ -225,6 +228,7 @@ export async function renderSet(productId: number, art: Image, assets: Assets): 
       const viewPx = Math.min(photo.width, (wCm * photo.width) / room.widthCm / (wCm / H_VIEW_CM));
       if (!printFits(room, photo.width, photo.height, wCm, hCm) || LONG_SIDE_PX / viewPx > MAX_UPSCALE) continue;
       const hr = await inRoom(room, photo, print, box, { aspect: 5 / 3, widthPx: LONG_SIDE_PX, viewCm: H_VIEW_CM, printY: 0.4 });
+      families.add(roomFamily(room.id));
       await add(`${images.length + 1}-room-${room.id}`, hr.out, `${room.id}, ${look.frame}, ${kind}, frame ${hr.widthCm.toFixed(0)}x${hr.heightCm.toFixed(0)} cm`);
       break;
     }
