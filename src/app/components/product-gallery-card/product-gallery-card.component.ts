@@ -1,12 +1,14 @@
 import { TranslatePipe } from '../../services/i18n/translate.pipe';
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, input, signal } from '@angular/core';
 import { ProductSimpleDto } from '../../models/product';
 import { RouterLink } from '@angular/router';
 import { productPath } from '../../shared/product-path';
+import { hasStudioSet } from '../../shared/studio-set';
+import { StudioSetImageComponent } from '../studio-set-image/studio-set-image.component';
 
 @Component({
   selector: 'app-product-gallery-card',
-  imports: [TranslatePipe, RouterLink],
+  imports: [TranslatePipe, RouterLink, StudioSetImageComponent],
   templateUrl: './product-gallery-card.component.html',
   styleUrl: './product-gallery-card.component.scss',
 })
@@ -14,6 +16,9 @@ export class ProductGalleryCardComponent {
   product = input.required<ProductSimpleDto>();
   showLargeImage = input(false);
   fromPrice = computed(() => this.product().cheapestPrice);
+  /** Products with the new image set get the uniform 4:5 studio card */
+  studioSet = computed(() => hasStudioSet(this.product()));
+  hovered = signal(false);
   // Reserves the card's height before its image loads, so the gallery columns don't reshuffle as images arrive
   aspectRatio = computed(() => {
     const ratio = this.product().imageRatio;

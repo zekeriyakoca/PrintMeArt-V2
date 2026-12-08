@@ -1,0 +1,9 @@
+<div class="studio-box">
+  <img class="room" [src]="room()" [alt]="product().name" loading="lazy" decoding="async" />
+  <img class="studio" [src]="studio()" [alt]="product().name" loading="lazy" decoding="async" />
+  @if (loadCloseUps()) {
+    @for (url of closeUps(); track url; let i = $index) {
+      <img class="close-up" [class]="'close-up-' + i" [src]="url" alt="" decoding="async" (load)="closeUpLoaded()" (error)="closeUpFailed()" />
+    }
+  }
+</div>
