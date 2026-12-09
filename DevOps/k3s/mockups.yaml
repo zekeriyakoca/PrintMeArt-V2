@@ -1,5 +1,5 @@
-# Room mockups for new products: every 5 minutes, products whose images aren't mockups yet get them
-# (scripts/mockups). The upload SAS lives in the mockup-blob secret, created by hand:
+# The image set for new products: every 5 minutes, products without their six-image set get it
+# (scripts/mockups/set/missing.ts). The upload SAS lives in the mockup-blob secret, created by hand:
 #   kubectl -n printmeart create secret generic mockup-blob --from-literal=sas='https://...?sv=...'
 apiVersion: batch/v1
 kind: CronJob
@@ -7,7 +7,7 @@ metadata:
   name: room-mockups
   namespace: printmeart
 spec:
-  # The check is a few light catalog reads; only products without mockups are drawn
+  # The check is one read of the shop's list; only products without their set are drawn
   schedule: '*/5 * * * *'
   # A first run over the whole catalog takes hours; later runs wait for it
   concurrencyPolicy: Forbid
