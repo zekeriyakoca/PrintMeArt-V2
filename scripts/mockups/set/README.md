@@ -18,6 +18,8 @@ Files:
 - `render-set.ts`: the six images of one product. `framed-print.ts` the framed print, `studio.ts` the grey wall,
   `rooms.ts` the room tables, `assets.ts` the shared images (disk cache).
 - `batch.ts`: the catalog run (below); `render-worker.ts` is its worker process; `services.ts` the APIs and blob storage.
+- `missing.ts`: new products. The `room-mockups` CronJob (`DevOps/k3s/mockups.yaml`, image from `scripts/mockups/Dockerfile`)
+  runs it every 5 minutes: products without their set get it, at most 20 a run.
 
 The room photos are in blob storage under `printme-images/mockup-assets/rooms/{vertical,horizontal}/` (uploaded with
 `batch.ts upload-rooms`; the 8 older horizontal rooms are the app's own `printme-images/rooms/`). `ROOMS_DIR` /
