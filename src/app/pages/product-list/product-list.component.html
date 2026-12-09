@@ -271,8 +271,8 @@
             </div>
           }
           @case ('gallery-3') {
-            <!-- Gallery View: masonry 3 columns -->
-            <div class="columns-1 sm:columns-2 md:columns-3 gap-4 md:gap-6 mb-2">
+            <!-- Gallery View: 3 columns filled row by row (the studio cards all share one 4:5 shape) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-4 md:gap-x-6 items-start mb-2">
               @for (product of products().data; track product.id) {
                 <app-product-gallery-card [product]="product"></app-product-gallery-card>
               }
