@@ -18,7 +18,7 @@ const FIXED_PAGES = {
   'category (famous painters)': '/nl/categorie/hollandse-meesters',
   artists: '/nl/kunstenaars',
   collections: '/nl/collections',
-  'your-design': '/nl/your-design',
+  'your-design': '/nl/eigen-foto-afdrukken',
   guides: '/nl/gids',
   about: '/nl/about',
 };
@@ -38,6 +38,7 @@ const REDIRECTS = [
   ['/en/products?categoryName=Cityscapes%20%26%20Architecture', '/en/category/cityscapes-architecture'],
   ['/nl/products?categoryName=Landscape&utm_source=newsletter', '/nl/categorie/landschap?utm_source=newsletter'],
   ['/nl/category/landscape', '/nl/categorie/landschap'],
+  ['/nl/your-design', '/nl/eigen-foto-afdrukken'],
   ['/en/categorie/landschap', '/en/category/landscape'],
 ];
 
