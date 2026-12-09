@@ -3,6 +3,7 @@
  * (DevOps/k3s/mockups.yaml). Per product: render the six images, upload them, set main image + six.
  *
  *   npx tsx set/missing.ts [--limit 20] [--dry-run]
+ *   npx tsx set/missing.ts --ids 1658      these products only (Crop & Replace runs this after a new main image)
  *
  * A product has its set when its images after the main one are exactly the six set images of that product. Products
  * whose main image the image service hasn't processed yet wait for the next run. The renderer's native memory builds
@@ -13,9 +14,10 @@ import { parseArgs } from 'node:util';
 import { loadImage } from '@napi-rs/canvas';
 import { Assets, fetchBuffer } from './assets';
 import { renderSet, SET_SIZE } from './render-set';
-import { blobExists, blobUrl, catalogImages, putBlob, replaceCatalogImages, storefrontProducts, type StorefrontProduct } from './services';
+import { blobExists, blobUrl, catalogImages, processedImageId, putBlob, replaceCatalogImages, storefrontProduct, storefrontProducts, type StorefrontProduct } from './services';
 
-const { values } = parseArgs({ options: { limit: { type: 'string' }, 'dry-run': { type: 'boolean' } } });
+const { values } = parseArgs({ options: { ids: { type: 'string' }, limit: { type: 'string' }, 'dry-run': { type: 'boolean' } } });
+const ids = values.ids ? values.ids.split(',').map(Number).filter(Boolean) : null;
 const limit = Number(values.limit) || 20;
 const dryRun = !!values['dry-run'];
 
@@ -44,8 +46,11 @@ async function setProduct(p: StorefrontProduct): Promise<string> {
   const current = (await catalogImages(p.id)).map((i) => i.original);
   if (!current.length) return 'skipped: no main image';
   if (hasSet(p.id, current)) return 'already has its set';
-  const art = p.image?.xLarge || p.image?.large;
-  if (!art) return 'skipped: main image not processed yet';
+  // The shop's own page of the product (not the list, which may be cached longer), and only once it shows this main image
+  const shown = (await storefrontProduct(p.id)).images?.[0];
+  const art = shown?.xLarge || shown?.large;
+  const mainId = processedImageId((await catalogImages(p.id))[0]?.large);
+  if (!art || !mainId || processedImageId(art) !== mainId) return 'skipped: main image not processed or not shown yet';
 
   const started = Date.now();
   const images = await renderSet(p.id, await loadImage(await fetchBuffer(art)), assets);
@@ -67,8 +72,12 @@ async function setProduct(p: StorefrontProduct): Promise<string> {
 
 async function main() {
   const products = await storefrontProducts();
-  const candidates = products.filter((p) => !looksDone(p));
-  console.log(`${products.length} products in the shop, ${candidates.length} without the set in the list; doing at most ${limit}${dryRun ? ' (dry run)' : ''}`);
+  const candidates = ids ? products.filter((p) => ids.includes(p.id)) : products.filter((p) => !looksDone(p));
+  if (ids && candidates.length < ids.length) {
+    console.error(`Not in the shop: ${ids.filter((id) => !candidates.some((p) => p.id === id)).join(', ')}`);
+    process.exitCode = 1;
+  }
+  console.log(`${products.length} products in the shop, ${candidates.length} ${ids ? 'chosen' : 'without the set in the list'}; doing at most ${limit}${dryRun ? ' (dry run)' : ''}`);
   let done = 0;
   let failed = 0;
   for (const p of candidates) {
@@ -76,6 +85,7 @@ async function main() {
     try {
       const result = await setProduct(p);
       if (!result.startsWith('already') && !result.startsWith('skipped')) done++;
+      if (ids && result.startsWith('skipped')) process.exitCode = 1;
       console.log(p.id, result);
     } catch (error) {
       failed++;
