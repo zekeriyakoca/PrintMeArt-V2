@@ -19,6 +19,7 @@ export type StudioImageSize = 'small' | 'medium' | 'large';
   host: {
     '[class.play]': 'playCloseUps()',
     '[class.fade]': 'hovered() && !closeUps().length',
+    '[class.landscape]': 'landscape()',
   },
 })
 export class StudioSetImageComponent {
@@ -29,6 +30,8 @@ export class StudioSetImageComponent {
 
   private readonly reducedMotion = isPlatformBrowser(inject(PLATFORM_ID)) && typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /** A landscape artwork's frame fills only ~72% of the 4:5 studio's width, so the card zooms in on it */
+  landscape = computed(() => this.product().imageRatio > 1.05);
   studio = computed(() => this.pick(this.product().secondImage));
   room = computed(() => this.pick(this.product().thirdImage));
   closeUps = computed(() => (this.reducedMotion || this.failed() ? [] : studioCloseUps(this.product())));
