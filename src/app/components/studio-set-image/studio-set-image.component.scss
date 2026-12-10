@@ -29,6 +29,11 @@
   transition: opacity 300ms ease;
 }
 
+// Landscape artworks look small in the 4:5 studio: zoom in so much less grey wall shows around the frame
+:host(.landscape) .studio {
+  transform: scale(1.25);
+}
+
 // Three large close-ups, each in a thin white passe-partout that grows with it, stepped down the card
 .close-up {
   position: absolute;
