@@ -27,6 +27,8 @@
 
 .studio {
   transition: opacity 300ms ease;
+  // Zoom in so less grey wall shows around the frame
+  transform: scale(1.08);
 }
 
 // Landscape artworks look small in the 4:5 studio: zoom in so much less grey wall shows around the frame
