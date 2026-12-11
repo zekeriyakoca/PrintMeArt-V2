@@ -86,9 +86,21 @@ html {
   font-display: swap;
   src: url('/fonts/dancing-script-600.woff2') format('woff2');
 }
+@font-face {
+  font-family: 'Fraunces';
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/fraunces-var.woff2') format('woff2');
+}
 
 body {
   font-family: 'Poppins', sans-serif;
+}
+
+// Headings use Fraunces; body text stays Poppins.
+h1, h2, h3, h4 {
+  font-family: 'Fraunces', Georgia, serif !important;
+  letter-spacing: normal !important;
 }
 
 html,
