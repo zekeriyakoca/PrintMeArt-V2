@@ -65,10 +65,22 @@
   } @else {
 
   <div
-    class="hidden md:flex items-center justify-center w-full rounded-lg border border-dashed border-gray-900/25 mx-6 py-6 md:py-10 max-w-full xl:max-w-3xl min-h-[25vh] md:min-h-[60vh] cursor-pointer"
+    class="sample-room group relative hidden md:block w-full max-w-full xl:max-w-3xl overflow-hidden rounded-lg border border-dashed border-gray-900/25 cursor-pointer"
     [class.border-[#384f8cd9]]="isDragging()" (click)="openFileDialog()" (drop)="handleDrop($event)"
     (dragover)="handleDragOver($event)" (dragleave)="handleDragLeave($event)">
-    <app-icon iconName="cloud-upload" class="text-gray-200 max-w-[35%] md:max-w-[60%] w-full h-auto"></app-icon>
+    <img src="/assets/images/upload/sample-room-1600.webp"
+      srcset="/assets/images/upload/sample-room-800.webp 800w, /assets/images/upload/sample-room-1600.webp 1600w"
+      sizes="(min-width: 1280px) 768px, 60vw" width="1600" height="960" loading="lazy" decoding="async"
+      [alt]="'upload.sampleAlt' | t" class="block w-full h-auto transition-transform duration-500 group-hover:scale-[1.02]" />
+    <span
+      class="absolute top-3 left-3 rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-700 shadow-sm">
+      {{ 'upload.sampleBadge' | t }}
+    </span>
+    <div
+      class="absolute bottom-3 left-1/2 -translate-x-1/2 w-max max-w-[90%] rounded-xl bg-white/90 px-4 py-2.5 text-center shadow-md backdrop-blur-sm">
+      <p class="text-sm font-semibold text-slate-900">{{ 'upload.sampleTitle' | t }}</p>
+      <p class="text-xs text-slate-500">{{ 'upload.sampleNote' | t }}</p>
+    </div>
   </div>
   }
 </div>
