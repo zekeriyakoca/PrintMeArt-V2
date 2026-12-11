@@ -12,6 +12,7 @@ import { provideClientHydration, withEventReplay, withHttpTransferCacheOptions, 
 import { provideLanguageBase } from './services/i18n/language.service';
 import { TranslationService } from './services/i18n/translation.service';
 import { SeoService } from './services/seo/seo.service';
+import { initScrollRestoration } from './services/scroll-restoration/scroll-restoration';
 
 import { routes } from './app.routes';
 import { AuthenticationInterceptor } from './interceptors/authentication.interceptor';
@@ -41,11 +42,13 @@ export const appConfig: ApplicationConfig = {
     provideLanguageBase(),
     provideAppInitializer(() => inject(TranslationService).load()),
     provideAppInitializer(() => inject(SeoService).init()),
+    // Back/forward returns to where the page was left (product pages open at the top); see initScrollRestoration
+    provideAppInitializer(initScrollRestoration),
     provideRouter(
       routes,
       withInMemoryScrolling({
         anchorScrolling: 'enabled',
-        scrollPositionRestoration: 'top',
+        scrollPositionRestoration: 'disabled',
       }),
       // A tab from before the last deploy asks for script files that are gone: reload once to the page it was opening
       withNavigationErrorHandler(handleStaleChunkNavigation),
