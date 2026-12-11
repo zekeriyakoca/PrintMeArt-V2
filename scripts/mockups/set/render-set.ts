@@ -37,6 +37,13 @@ const BORDER_WEIGHTS: [BorderKind, number][] = [
   ['passepartout', 4],
   ['mat', 4],
 ];
+/** Image 1's border by frame (2026-12-11): dark frames the white passe-partout, Natural Oak the ivory mat; no border stays */
+const LIGHT_FRAMES = new Set(['Natural Oak']);
+function studioBorder(frame: string, picked: BorderKind, kinds: BorderKind[]): BorderKind {
+  if (picked === 'full') return 'full';
+  const want: BorderKind = LIGHT_FRAMES.has(frame) ? 'mat' : 'passepartout';
+  return kinds.includes(want) ? want : 'mat';
+}
 /** The framed print fills this much of the 4:5 studio image's width or height */
 const FRAME_FILL = 0.72;
 /** Wall round the frame in the studio image in the artwork's own shape */
@@ -180,7 +187,7 @@ export async function renderSet(productId: number, art: Image, assets: Assets): 
   // 1. Grey studio 4:5
   const r1 = seeded(productId, 1);
   const f1 = pickWeighted(r1, STUDIO_FRAME_WEIGHTS);
-  const k1 = pickWeighted(r1, kindWeights);
+  const k1 = studioBorder(f1, pickWeighted(r1, kindWeights), kinds);
   await add('1-studio-4x5', await studio(f1, k1, { aspect: 0.8 }), `grey 4:5, ${f1}, ${k1}`);
 
   // 2. Vertical room 4:5
