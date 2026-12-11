@@ -15,7 +15,7 @@ import { MatOptionsComponent } from '../mat-options/mat-options.component';
 import { PaperOptionsComponent } from '../paper-options/paper-options.component';
 import { SizeOptionsComponent } from '../size-options/size-options.component';
 import { FramedSizeNames, isFrameOutOfStock, SizeOptions } from '../../shared/constants';
-import { CUSTOM_PRINT_PRODUCT_ID, PaperChoice, defaultPaperChoice, paperChoiceFromName, paperChoiceName, paperName } from '../../papers/papers';
+import { CUSTOM_PRINT_PRODUCT_ID, PAPER_TIERS, PaperChoice, PaperTier, defaultPaperChoice, paperChoiceFromName, paperChoiceName, paperName } from '../../papers/papers';
 import { TranslationService } from '../../services/i18n/translation.service';
 import { productName } from '../../shared/product-name';
 import { PpiBarComponent } from '../ppi-bar/ppi-bar.component';
@@ -505,6 +505,10 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
   ];
 
   calculatedPrice = signal<number>(0);
+  /** What the chosen size, frame and mat cost on each paper tier, for the tier cards */
+  tierPrices = signal<Partial<Record<PaperTier['id'], number>>>({});
+  /** Counts the price requests, so an answer that came back late is dropped */
+  private priceRequest = 0;
   quantity = signal<number>(1);
   isFrameSelected = signal(false);
 
@@ -567,17 +571,42 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
 
   calculatePrice() {
     const selectedOptions = this.getSelectedOptions();
+    const request = ++this.priceRequest;
+    const tier = this.paperChoice().tier;
+    this.tierPrices.set({});
 
     this.apiService.calculatePrice(this.product().id.toString(), selectedOptions).subscribe({
       next: (response) => {
+        if (request !== this.priceRequest) return;
         this.calculatedPrice.set(response.price);
         this.variantId = response.variantId;
         this.priceChange.emit(response.price);
+        this.tierPrices.update((prices) => ({ ...prices, [tier.id]: response.price }));
       },
       error: (error) => {
         console.error('Error fetching calculated price:', error);
       },
     });
+    this.priceOtherTiers(selectedOptions, tier, request);
+  }
+
+  /** The same choice on the other tiers: the paper option swapped for that tier's, our studio picking the paper */
+  private priceOtherTiers(selectedOptions: SelectedOptionDto[], chosen: PaperTier, request: number) {
+    const paperGroup = this.product().optionGroups.find((group) => group.name.toLowerCase().startsWith('paper'));
+    if (!paperGroup) return;
+    for (const tier of PAPER_TIERS) {
+      const option = paperGroup.options.find((o) => o.value === tier.grade);
+      if (tier === chosen || !option) continue;
+      const options = selectedOptions.map((o) =>
+        o.optionId === paperGroup.selectedOptionId ? { ...o, optionId: option.id, optionName: tier.studioChoiceName, spec3: tier.studioChoiceName } : o,
+      );
+      this.apiService.calculatePrice(this.product().id.toString(), options).subscribe({
+        next: (response) => {
+          if (request === this.priceRequest) this.tierPrices.update((prices) => ({ ...prices, [tier.id]: response.price }));
+        },
+        error: (error) => console.error('Error fetching a tier price:', error),
+      });
+    }
   }
 
   addToCart() {

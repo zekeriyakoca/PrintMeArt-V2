@@ -1,4 +1,4 @@
-import { NgTemplateOutlet } from '@angular/common';
+import { CurrencyPipe, NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, ElementRef, computed, effect, inject, input, model, output, signal, untracked } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { OptionGroupDto } from '../../models/product';
@@ -21,7 +21,7 @@ let instances = 0;
 /** The paper chooser: first the tier, which sets the price, then who picks the paper in it: our studio or the customer */
 @Component({
   selector: 'app-paper-options',
-  imports: [TranslatePipe, RouterLink, NgTemplateOutlet],
+  imports: [TranslatePipe, RouterLink, NgTemplateOutlet, CurrencyPipe],
   templateUrl: './paper-options.component.html',
   styleUrl: './paper-options.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -30,6 +30,8 @@ let instances = 0;
 export class PaperOptionsComponent {
   group = input.required<OptionGroupDto>();
   choice = model.required<PaperChoice>();
+  /** What the current size, frame and mat cost on each tier; a tier without one shows no price */
+  prices = input<Partial<Record<PaperTier['id'], number>>>({});
   /** The backend option of the chosen tier */
   optionSelected = output<number>();
 
