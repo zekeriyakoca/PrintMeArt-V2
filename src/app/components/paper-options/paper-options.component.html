@@ -4,9 +4,13 @@
   <fieldset class="grid grid-cols-2 gap-2" [attr.aria-labelledby]="id + '-step-1'">
     @for (tier of tiers(); track tier.id) {
       <label
-        class="group flex min-w-0 cursor-pointer flex-col gap-2.5 rounded-xl border border-slate-200 bg-white p-2.5 transition-colors [-webkit-tap-highlight-color:transparent] hover:border-slate-300 has-checked:border-[#384f8c] has-checked:shadow-[inset_0_0_0_1px_#384f8c] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-[#384f8c]/45"
+        class="group relative flex min-w-0 cursor-pointer flex-col gap-2.5 rounded-xl border border-slate-200 bg-white p-2.5 transition-colors [-webkit-tap-highlight-color:transparent] hover:border-slate-300 has-checked:border-[#384f8c] has-checked:shadow-[inset_0_0_0_1px_#384f8c] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-[#384f8c]/45"
       >
         <input type="radio" class="sr-only" [name]="id + '-tier'" [checked]="tier === choice().tier" (change)="switchTier(tier)" />
+        <!-- What the chosen size and frame cost on this tier -->
+        @if (prices()[tier.id]; as price) {
+          <span class="absolute top-1.5 right-1.5 rounded-full bg-slate-100 px-1.5 py-0.5 text-[0.64rem] leading-none font-semibold text-slate-600 tabular-nums group-has-checked:bg-[#384f8c] group-has-checked:text-white">{{ price | currency: 'EUR' : 'symbol' : '1.2-2' }}</span>
+        }
         <span class="flex items-center gap-2">
           <img [src]="tier.image" alt="" width="40" height="40" loading="lazy" class="h-8 w-8 shrink-0 rounded-lg object-cover @[360px]:h-10 @[360px]:w-10" />
           <span class="flex min-w-0 flex-col">

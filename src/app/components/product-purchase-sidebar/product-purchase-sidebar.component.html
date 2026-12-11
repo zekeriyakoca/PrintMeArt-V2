@@ -62,7 +62,7 @@
       <div class="section-divider" aria-hidden="true"><span></span></div>
       <!-- The chooser brings its own titles: one for each of its two steps -->
       <div class="option-group">
-        <app-paper-options [group]="group" [(choice)]="paperChoice" (optionSelected)="selectOption(groupIndex, $event)"></app-paper-options>
+        <app-paper-options [group]="group" [(choice)]="paperChoice" [prices]="tierPrices()" (optionSelected)="selectOption(groupIndex, $event)"></app-paper-options>
       </div>
     }
   }
