@@ -1,0 +1,48 @@
+// A plain scroll-snap slider: the last card peeks in at the edge, so it reads as "there is more"
+.slider-track {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.slide {
+  width: 64%;
+
+  @media (min-width: 640px) {
+    width: 42%;
+  }
+  // Desktop: whole cards only, the arrows bring in the rest
+  @media (min-width: 1024px) {
+    width: calc((100% - 2rem) / 3);
+  }
+  @media (min-width: 1280px) {
+    width: calc((100% - 3rem) / 4);
+  }
+}
+
+// Arrows only where a mouse needs them; touch screens swipe
+.slider-arrow {
+  display: none;
+  position: absolute;
+  top: 40%;
+  transform: translateY(-50%);
+  width: 2.5rem;
+  height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #0f172a;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  transition: background 150ms ease;
+
+  &:hover {
+    background: #fff;
+  }
+
+  @media (hover: hover) and (min-width: 1024px) {
+    display: flex;
+  }
+}

@@ -1,8 +1,20 @@
 <div class="nc-SectionGridFeatureItems relative">
   <app-section-title [label]="'home.popularNow' | t" [title]="'home.trending' | t" />
-  <div class="grid grid-cols-2 gap-x-3 gap-y-4 sm:gap-8 lg:grid-cols-3 xl:grid-cols-4 ">
-    @for (product of products().data; track product.id) {
-    <app-product-card [product]="product"></app-product-card>
+  <div class="relative">
+    <div #track class="slider-track flex gap-3 sm:gap-4 overflow-x-auto snap-x snap-mandatory" (scroll)="updateArrows()">
+      @for (product of products().data; track product.id) {
+      <app-product-card class="slide shrink-0 snap-start" [product]="product"></app-product-card>
+      }
+    </div>
+    @if (canPrev()) {
+    <button type="button" class="slider-arrow left-2" aria-label="Previous" (click)="scroll(-1)">
+      <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6" /></svg>
+    </button>
+    }
+    @if (canNext()) {
+    <button type="button" class="slider-arrow right-2" aria-label="Next" (click)="scroll(1)">
+      <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6" /></svg>
+    </button>
     }
   </div>
   <div class="mt-8 sm:mt-6 flex justify-center sm:justify-start">
