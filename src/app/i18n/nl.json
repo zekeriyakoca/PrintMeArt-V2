@@ -689,7 +689,11 @@
     "guaranteeText": "Een ontwerper bekijkt je foto op een gekalibreerd scherm: scherpte, kleur en uitsnede. Daarna mailen we je het ontwerp, voordat we printen.",
     "imageAlt": "Je geüploade afbeelding",
     "retention": "Je afbeeldingen worden binnen 90 dagen verwijderd of zodra je bestelling is afgerond, wat het eerst gebeurt.",
-    "tooLarge": "Je bestand is groter dan 150 MB. Kies een kleinere versie."
+    "tooLarge": "Je bestand is groter dan 150 MB. Kies een kleinere versie.",
+    "sampleBadge": "Voorbeeld",
+    "sampleTitle": "Hier komt jouw foto",
+    "sampleNote": "Flèche poseert alleen even, tot jij er bent 🐾",
+    "sampleAlt": "Voorbeeld: een ingelijste print van een hond aan de muur"
   },
   "howCustom": {
     "eyebrow": "Jouw foto, gedrukt als kunstwerk",
