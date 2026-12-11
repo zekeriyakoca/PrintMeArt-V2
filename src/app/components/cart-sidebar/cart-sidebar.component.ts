@@ -7,7 +7,9 @@ import {
 } from '@angular/core';
 import { Router } from '@angular/router';
 import { CartService } from '../../services/cart/cart.service';
-import { CartItemDto, getDisplayableOptions } from '../../models/cart-item';
+import { CartItemDto, getDisplayableOptions, isOwnImage } from '../../models/cart-item';
+import { LanguageService } from '../../services/i18n/language.service';
+import { openCartDesign } from '../../shared/open-cart-design';
 import { IconComponent } from '../shared/icon/icon.component';
 
 @Component({
@@ -21,6 +23,7 @@ import { IconComponent } from '../shared/icon/icon.component';
 export class CartSidebarComponent {
   private readonly router = inject(Router);
   private readonly cartService = inject(CartService);
+  private readonly language = inject(LanguageService);
 
   isOpen = this.cartService.isCartSidebarOpen;
   cartItems = this.cartService.cart;
@@ -50,6 +53,13 @@ export class CartSidebarComponent {
     this.close();
     this.router.navigate(['/checkout']);
   }
+
+  /** A print of the customer's own image: Your design opens on it, as it went to the cart */
+  openDesign(item: CartItemDto): void {
+    if (openCartDesign(item, this.router, this.language.currentLanguageCode())) this.close();
+  }
+
+  isOwnImage = isOwnImage;
 
   removeItem(itemId: string): void {
     this.cartService.removeItemFromCart(itemId);

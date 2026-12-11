@@ -139,6 +139,15 @@ export function paperChoiceName(choice: PaperChoice): string {
   return choice.paper ? paperName(choice.paper) : choice.tier.studioChoiceName;
 }
 
+/** The choice back from what the order says; null for a name no paper or tier has (any more) */
+export function paperChoiceFromName(name: string): PaperChoice | null {
+  const tier = PAPER_TIERS.find((t) => t.studioChoiceName === name);
+  if (tier) return { tier, paper: null };
+  const paper = PAPER_PAGES.find((p) => paperName(p) === name);
+  const paperTier = paper && PAPER_TIERS.find((t) => t.id === paper.price);
+  return paper && paperTier ? { tier: paperTier, paper } : null;
+}
+
 const GICLEE_NL = 'Giclée, pigmentinkt in twaalf kleuren';
 const GICLEE_EN = 'Giclée, twelve pigment inks';
 

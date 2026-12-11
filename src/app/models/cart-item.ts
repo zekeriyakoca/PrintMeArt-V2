@@ -13,6 +13,8 @@ export interface CartItemDto {
   noDiscountUnitPrice: number;
   productName: string;
   pictureUrl: string;
+  /** The storefront's own JSON for how the line was made (Your design: DesignCustomization); the backend only carries it */
+  customization?: string | null;
 }
 
 export interface SelectedOptionDto {

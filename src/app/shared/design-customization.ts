@@ -1,0 +1,54 @@
+import { FitMode } from './design-geometry';
+import { WhiteBorder, readWhiteBorder } from './white-border';
+
+/** How the artwork sits on the print in Preview & Design: enough to open the editor again exactly as it was */
+export interface DesignEdit {
+  landscape: boolean;
+  fitMode: FitMode;
+  scale: number;
+  /** Pan, as a fraction of the artwork area's width / height */
+  panX: number;
+  panY: number;
+  /** Shown (and saved) in its frame, not as the bare sheet */
+  framed: boolean;
+}
+
+/**
+ * Everything a Your design line was made with, in one place: the basket line's (and later the order item's)
+ * Customization. The backend never reads it; the page opens the line again from it, and the studio can print from it
+ * (the upload and the snapshot stay in the line's CustomProductUrl and PreviewSnapshotUrl options).
+ */
+export interface DesignCustomization {
+  v: 1;
+  kind: 'design';
+  /** The print as sold, in cm, before any turn */
+  size: { name: string; width: number; height: number };
+  /** The frame option's value, rolled-up included */
+  frame: string;
+  mat: boolean;
+  /** The paper as the order names it */
+  paper: string;
+  enhancement: boolean;
+  /** The upload's size in pixels */
+  image: { width: number; height: number } | null;
+  whiteBorder: WhiteBorder;
+  edit: DesignEdit;
+  /** Saved by the customer in Preview & Design; false when the page's own render of it went to the cart */
+  saved: boolean;
+}
+
+export function readDesignCustomization(json: string | null | undefined): DesignCustomization | null {
+  if (!json) return null;
+  try {
+    const value = JSON.parse(json) as DesignCustomization;
+    if (value?.v !== 1 || value.kind !== 'design' || !value.edit) return null;
+    return { ...value, whiteBorder: readWhiteBorder(value.whiteBorder) };
+  } catch {
+    return null;
+  }
+}
+
+/** Everything a saved design's snapshot depends on: the artwork and the print it sits on (no frame: null) */
+export function designKeyOf(image: string, sizeName: string | undefined, frameName: string | null, mat: boolean, whiteBorder: WhiteBorder): string {
+  return JSON.stringify([image, sizeName, frameName, mat, whiteBorder]);
+}
