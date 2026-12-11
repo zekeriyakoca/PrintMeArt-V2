@@ -1,5 +1,5 @@
 import { Inject, Injectable, PLATFORM_ID, signal } from '@angular/core';
-import { Observable, tap } from 'rxjs';
+import { Observable, switchMap, tap } from 'rxjs';
 import { CartItemDto, PRINT_PROOF, SelectedOptionDto, hasPrintProof, isOwnImage, printProofPrice } from '../../models/cart-item';
 import { environment } from '../../../environments/environment';
 import { HttpClient } from '@angular/common/http';
@@ -55,7 +55,21 @@ export class CartService {
   // The browser never sends its own copy of the basket, so a tab that is behind cannot bring back
   // what another tab removed.
 
-  addItemToCart(productId: number, variantId: number, productName: string, calculatedPrice: number, quantity: number, pictureUrl: string, selectedOptions: SelectedOptionDto[]): void {
+  /**
+   * Puts the item in the cart; with replacesItemId it takes that line's place (Your design opened from the cart and
+   * changed). Resolves to the id of the line that has it now, or null when that could not be told
+   */
+  addItemToCart(
+    productId: number,
+    variantId: number,
+    productName: string,
+    calculatedPrice: number,
+    quantity: number,
+    pictureUrl: string,
+    selectedOptions: SelectedOptionDto[],
+    customization?: string,
+    replacesItemId?: string,
+  ): Promise<string | null> {
     const newItem: CartItemDto = {
       id: crypto.randomUUID(),
       productId,
@@ -66,6 +80,7 @@ export class CartService {
       noDiscountUnitPrice: calculatedPrice,
       productName,
       pictureUrl,
+      customization,
     };
 
     // The basket API decides whether this joins a line that is already there; this is only what analytics reports
@@ -87,7 +102,13 @@ export class CartService {
     this.lastAddedItem.set(newItem);
     this.showCartNotification.set(true);
 
-    this.save(this._httpClient.post<CartItemDto[]>(`${this.BASKET_URL}/items`, newItem));
+    const linesBefore = new Set(this.cart().map((item) => item.id));
+    const add = this._httpClient.post<CartItemDto[]>(`${this.BASKET_URL}/items`, newItem);
+    // The old line goes first: unchanged, the new one would otherwise join it and go with it
+    const change = replacesItemId
+      ? this._httpClient.delete<CartItemDto[]>(`${this.BASKET_URL}/items/${encodeURIComponent(replacesItemId)}`).pipe(switchMap(() => add))
+      : add;
+    return new Promise((resolve) => this.save(change, (items) => resolve(items?.find((item) => !linesBefore.has(item.id))?.id ?? null)));
   }
 
   private summaryOptions(selectedOptionDto: SelectedOptionDto[]): string {
@@ -176,12 +197,16 @@ export class CartService {
   }
 
   /** Shows the basket the API answered with; when the change failed, shows the basket as it really is */
-  private save(change: Observable<CartItemDto[]>): void {
+  private save(change: Observable<CartItemDto[]>, done?: (cartItems: CartItemDto[] | null) => void): void {
     change.subscribe({
-      next: (cartItems) => this.cart.set(cartItems),
+      next: (cartItems) => {
+        this.cart.set(cartItems);
+        done?.(cartItems);
+      },
       error: (error) => {
         console.error('The basket could not be changed:', error);
         this.fetchCartItems();
+        done?.(null);
       },
     });
   }

@@ -15,7 +15,7 @@ import { MatOptionsComponent } from '../mat-options/mat-options.component';
 import { PaperOptionsComponent } from '../paper-options/paper-options.component';
 import { SizeOptionsComponent } from '../size-options/size-options.component';
 import { FramedSizeNames, isFrameOutOfStock, SizeOptions } from '../../shared/constants';
-import { CUSTOM_PRINT_PRODUCT_ID, PaperChoice, defaultPaperChoice, paperChoiceName, paperName } from '../../papers/papers';
+import { CUSTOM_PRINT_PRODUCT_ID, PaperChoice, defaultPaperChoice, paperChoiceFromName, paperChoiceName, paperName } from '../../papers/papers';
 import { TranslationService } from '../../services/i18n/translation.service';
 import { productName } from '../../shared/product-name';
 import { PpiBarComponent } from '../ppi-bar/ppi-bar.component';
@@ -31,6 +31,7 @@ import { TooltipComponent } from '../shared/tooltip/tooltip.component';
 import { EnhancementOptionsComponent } from '../enhancement-options/enhancement-options.component';
 import { SavedDesignChangedDialogComponent } from '../saved-design-changed-dialog/saved-design-changed-dialog.component';
 import { customDesignMemory, SavedDesign } from '../../shared/custom-design-memory';
+import { DesignCustomization, DesignEdit, designKeyOf } from '../../shared/design-customization';
 
 @Component({
   selector: 'app-product-purchase-sidebar',
@@ -235,6 +236,7 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
       frameOptionId: frameGroupIndex >= 0 ? (this.product().optionGroups[frameGroupIndex].selectedOptionId ?? null) : null,
       mat: this.isMatIncluded(),
       whiteBorder: this.whiteBorder(),
+      edit: this.preview()?.savedEdit() ?? undefined,
     };
     this.savedDesign.set(design);
     if (this.ownImage()) customDesignMemory.rememberDesign(design);
@@ -258,9 +260,7 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
   /** A size, frame or mat change after saving waits on the customer: keep the design or drop it */
   showSavedDesignChanged = signal(false);
   /** Everything the snapshot depends on: the artwork and the print it sits on */
-  private designKey = computed(() =>
-    JSON.stringify([this.designImageUrl(), this.selectedSize()?.name, this.selectedFrameName(), this.isMatIncluded(), this.whiteBorder()]),
-  );
+  private designKey = computed(() => designKeyOf(this.designImageUrl(), this.selectedSize()?.name, this.selectedFrameName(), this.isMatIncluded(), this.whiteBorder()));
   /**
    * The saved design, while it still shows the artwork and print chosen now. Changing the size (or frame, mat,
    * border, artwork) after saving drops it: a 50x70 snapshot must never go to the cart as the 40x60 the customer pays for
@@ -313,6 +313,7 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
 
   private dropSavedDesign() {
     this.savedDesign.set(null);
+    this.restoredEdit.set(null);
     if (this.ownImage()) customDesignMemory.rememberDesign(null);
     // The editor forgets it too, so Save is offered again for the same design
     this.preview()?.forgetSaved();
@@ -330,17 +331,46 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
   });
 
   private restoreSavedDesign() {
-    const design = customDesignMemory.read()?.design;
-    if (!design || design.image !== this.designImageUrl() || this.savedDesign()) return;
+    const memory = customDesignMemory.read();
+    if (!memory || memory.upload !== this.designImageUrl()) return;
     // Custom Design renders two sidebars (phone / desktop); the visible one holds the design
     if (this.host.nativeElement.getClientRects().length === 0) return;
+
+    // Opened from a cart line: its paper, enhancement and quantity come back, and add to cart updates that line
+    const line = memory.line;
+    if (line) {
+      const paper = line.paper ? paperChoiceFromName(line.paper) : null;
+      if (paper) this.paperChoice.set(paper);
+      this.enhancementWanted.set(line.enhancement);
+      this.quantity.set(line.quantity);
+      this.cartLineId.set(line.id);
+    }
+
+    let design = memory.design;
+    if (!design || design.image !== this.designImageUrl() || this.savedDesign()) return;
+    // From a cart line the frame is known by its option: find the group holding it
+    if (design.frameGroupIndex < 0 && design.frameOptionId != null) {
+      design = { ...design, frameGroupIndex: this.product().optionGroups.findIndex((g) => g.options.some((o) => o.id === design!.frameOptionId)) };
+    }
     // A frame out of stock since cannot be chosen again: the upload comes back, the design does not
-    const frame = this.product().optionGroups[design.frameGroupIndex]?.options.find((o) => o.id === design.frameOptionId)?.value;
+    const frame = this.product().optionGroups[design.frameGroupIndex]?.options.find((o) => o.id === design!.frameOptionId)?.value;
     if (isFrameOutOfStock(frame ?? null)) return;
     this.savedDesign.set(design);
     this.keepSavedDesign();
+    // The editor opens on the design as it was saved, not on its opening view
+    if (design.edit) this.restoredEdit.set({ image: design.image, edit: design.edit });
     this.designSaved.emit(design.url);
   }
+
+  /** The saved design's edit, for the editor to open on */
+  restoredEdit = signal<{ image: string; edit: DesignEdit } | null>(null);
+
+  /** The cart line the page was opened from, while it is still in the cart: add to cart updates it */
+  private cartLineId = signal<string | null>(null);
+  editingCartLine = computed(() => {
+    const id = this.cartLineId();
+    return id && this.cartService.cart().some((item) => item.id === id) ? id : null;
+  });
 
   /** The render the page shows now, with the design it was made for */
   private autoRender: { key: string; url: string } | null = null;
@@ -439,6 +469,7 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
     () => {
       const upload = this.customImageUrl();
       untracked(() => {
+        if (this.lastUpload && upload !== this.lastUpload) this.cartLineId.set(null);
         if (this.lastUpload && !upload) {
           this.isMatIncluded.set(false);
           this.whiteBorder.set(NO_WHITE_BORDER);
@@ -596,8 +627,40 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
   private putInCart(designUrl: string | null) {
     // Picture: the design saved in Preview & Design, else the upload, else the product image
     const pictureUrl = designUrl || this.customImageUrl() || this.product().images?.[0]?.thumb || '';
+    const replaces = this.editingCartLine() ?? undefined;
 
-    this.cartService.addItemToCart(this.product().id, this.variantId, this.product().name, this.calculatedPrice(), this.quantity(), pictureUrl, this.getSelectedOptions(designUrl));
+    this.cartService
+      .addItemToCart(this.product().id, this.variantId, this.product().name, this.calculatedPrice(), this.quantity(), pictureUrl, this.getSelectedOptions(designUrl), this.customization(designUrl), replaces)
+      .then((lineId) => {
+        if (!replaces) return;
+        // The updated line has a new id: changing the design again updates it again
+        this.cartLineId.set(lineId);
+        customDesignMemory.rememberLineId(lineId);
+      });
+  }
+
+  /** Your design: everything the line is made with, so it can be opened again as it is and printed from */
+  private customization(designUrl: string | null): string | undefined {
+    const preview = this.preview();
+    if (!this.ownImage() || !preview) return undefined;
+    const size = this.selectedSize() ?? SizeOptions[0];
+    const metadata = this.customImageMetadata();
+    const saved = !!designUrl && designUrl === this.savedDesignUrl();
+    const customization: DesignCustomization = {
+      v: 1,
+      kind: 'design',
+      size: { name: size.name, width: size.val1, height: size.val2 },
+      // The frame option as chosen, rolled-up included
+      frame: this.getSelectedOptionName(this.product().optionGroups.find((g) => g.name.toLowerCase() === 'frame')?.selectedOptionId),
+      mat: this.isMatIncluded(),
+      paper: paperChoiceName(this.paperChoice()),
+      enhancement: this.isEnhancementIncluded(),
+      image: metadata ? { width: Number(metadata.OriginalImageWidth), height: Number(metadata.OriginalImageHeight) } : null,
+      whiteBorder: this.whiteBorder(),
+      edit: (saved ? preview.savedEdit() : null) ?? preview.currentEdit(),
+      saved,
+    };
+    return JSON.stringify(customization);
   }
 
   getSelectedOptionName(optionId?: number): string {

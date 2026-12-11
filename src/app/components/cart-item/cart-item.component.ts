@@ -1,3 +1,5 @@
+import { openCartDesign } from '../../shared/open-cart-design';
+import { LanguageService } from '../../services/i18n/language.service';
 import { TranslatePipe } from '../../services/i18n/translate.pipe';
 import { Component, inject, input, model, output } from '@angular/core';
 import { Router } from '@angular/router';
@@ -28,6 +30,7 @@ export class CartItemComponent {
   showProofSwitch = input(false);
 
   private readonly router = inject(Router);
+  private readonly language = inject(LanguageService);
 
   constructor(private cartService: CartService) {}
 
@@ -80,9 +83,14 @@ export class CartItemComponent {
     this.cartItemChanged.emit();
   }
 
+  /** A print of the customer's own image opens Your design on it, as it went to the cart */
   goToProduct() {
-    // A custom design has no product page to go to
-    if (this.isCustom) return;
-    this.router.navigate(['/products', this.cartItem()?.productId]);
+    const item = this.cartItem();
+    if (!item) return;
+    if (this.isCustom) {
+      openCartDesign(item, this.router, this.language.currentLanguageCode());
+      return;
+    }
+    this.router.navigate(['/products', item.productId]);
   }
 }

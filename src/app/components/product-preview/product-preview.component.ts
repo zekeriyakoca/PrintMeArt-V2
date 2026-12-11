@@ -1,5 +1,5 @@
 import { TranslatePipe } from '../../services/i18n/translate.pipe';
-import { afterNextRender, Component, computed, DestroyRef, effect, ElementRef, HostListener, inject, input, model, output, signal, untracked, viewChild } from '@angular/core';
+import { afterNextRender, Component, computed, DestroyRef, effect, ElementRef, HostListener, inject, input, linkedSignal, model, output, signal, untracked, viewChild } from '@angular/core';
 import { CommonModule, DOCUMENT } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { firstValueFrom } from 'rxjs';
@@ -16,6 +16,7 @@ import { CommonApiService } from '../../services/api/common-api.service';
 import { DESIGN_WIDTH_PX, MAT_COLOR, SHEET_IN_FRAME_URL, SHEET_TILE_CM, composeDesign, designToFile, loadCorsImage, loadSheetTexture } from '../../shared/design-composer';
 import { Box, DesignLayout, FREE_MIN_SCALE, FitMode, MAX_SCALE, MIN_SCALE, PrintSpec, clampScale, designGeometry, imageAround, within } from '../../shared/design-geometry';
 import { NO_WHITE_BORDER, WhiteBorder, fitWhiteBorder, sameWhiteBorder } from '../../shared/white-border';
+import { DesignEdit } from '../../shared/design-customization';
 
 
 @Component({
@@ -36,6 +37,11 @@ export class ProductPreviewComponent {
   metadata = input<ProductMetadata | null>(null);
   /** How the artwork first sits on the print: a customer's own photo opens whole (contain), never cut to the print's shape */
   openFit = input<FitMode>('cover');
+  /**
+   * A design saved before (on another visit, or the cart line it was opened from), for this artwork: the editor holds it
+   * as the saved design and opens on it, on the print the page puts back for it
+   */
+  restoreEdit = input<{ image: string; edit: DesignEdit } | null>(null);
 
   // Outputs
   onClose = output<void>();
@@ -310,11 +316,27 @@ export class ProductPreviewComponent {
   /** The design as it was when the editor opened, to tell whether it was edited and to put it back on Discard */
   private baseline: DesignSnapshot | null = null;
 
+  /** restoreEdit, until the editor opens on it: while the page puts the print back, every step of that gets the design */
+  private readonly pendingRestore = linkedSignal(() => this.restoreEdit());
+
   private readonly stateEffect = effect(
     () => {
       const context = this.context();
       const open = this.isOpen();
+      const restore = this.pendingRestore();
       untracked(() => {
+        if (restore && restore.image === this.imageUrl()) {
+          if (!open) {
+            this.appliedContext = context;
+            this.applyEdit(restore.edit);
+            this.view.set(restore.edit.framed ? 'framed' : 'paper');
+            this.savedSnapshot.set(this.snapshot());
+            this.wasOpen = false;
+            return;
+          }
+          // Open on it: from here it is the saved design like any other
+          this.pendingRestore.set(null);
+        }
         if (context !== this.appliedContext) {
           this.appliedContext = context;
           const known = [this.restoring, this.savedSnapshot()].find((snapshot) => snapshot?.context === context);
@@ -349,7 +371,7 @@ export class ProductPreviewComponent {
     };
   }
 
-  private applyEdit(snapshot: DesignSnapshot) {
+  private applyEdit(snapshot: DesignEdit) {
     this.fitMode.set(snapshot.fitMode);
     this.isLandscape.set(snapshot.landscape);
     this.scale.set(snapshot.scale);
@@ -362,8 +384,11 @@ export class ProductPreviewComponent {
 
   private readonly artworkChangeEffect = effect(
     () => {
-      this.imageUrl();
-      untracked(() => this.savedSnapshot.set(null));
+      const image = this.imageUrl();
+      untracked(() => {
+        // A design being restored for this artwork stays
+        if (this.pendingRestore()?.image !== image) this.savedSnapshot.set(null);
+      });
     },
     { allowSignalWrites: true },
   );
@@ -371,6 +396,22 @@ export class ProductPreviewComponent {
   /** The page dropped the saved design: what shows now is not saved any more */
   forgetSaved() {
     this.savedSnapshot.set(null);
+    // A restored design no longer fits the print chosen now: the editor opens as on a new one
+    if (this.pendingRestore()) {
+      this.pendingRestore.set(null);
+      this.startOver();
+    }
+  }
+
+  /** How the artwork sits on the print now: what add to cart renders */
+  currentEdit(): DesignEdit {
+    return { landscape: this.isLandscape(), fitMode: this.fitMode(), scale: this.clampedScale(), panX: this.panX(), panY: this.panY(), framed: this.showsFrame() };
+  }
+
+  /** How it sat when last saved, or null without a saved design */
+  savedEdit(): DesignEdit | null {
+    const saved = this.savedSnapshot();
+    return saved ? { landscape: saved.landscape, fitMode: saved.fitMode, scale: saved.scale, panX: saved.panX, panY: saved.panY, framed: saved.framed } : null;
   }
 
   /** Save stays off while the design is the one saved; the view it is looked at in does not count */
