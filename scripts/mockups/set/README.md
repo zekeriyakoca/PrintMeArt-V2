@@ -10,7 +10,7 @@ Per product: the main image (the artwork, unchanged) and six mockups after it.
 | 4–6 | `4-room-<room>` …    | Three of the 12 horizontal rooms (5:3, 2400×1440), each in its own fixed frame and border; never two of one room family (`ROOM_FAMILIES` in `rooms.ts`). |
 
 Borders follow the artwork's shape (`framed-print.ts`): near square (short/long ≥ 0.9) 4% (1.6 cm) all round; rectangle
-passe-partout 8% (3.2 cm) or mat 10% (4.0 cm) all round; very long (< 0.6) mat only. The artwork is never cut. Every choice
+passe-partout or mat 8% (3.2 cm) all round; very long (< 0.6) mat only. The artwork is never cut. Every choice
 is seeded by the product id, so a product gets the same set on every run.
 
 Files:

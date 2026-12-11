@@ -30,8 +30,8 @@ const SQUARE_SHARE = 0.04;
 /** Rectangle passe-partout: 8% (3.2 cm) on all four sides */
 const PP_SHARE = 0.08;
 const PP_SHORT_EDGE = 1;
-/** Rectangle mat: 4.0 cm on all four sides */
-const MAT_SHARE = 0.1;
+/** Rectangle mat: 8% (3.2 cm) on all four sides, like the passe-partout */
+const MAT_SHARE = 0.08;
 const MAT_SHORT_EDGE = 1;
 
 /** Which borders an artwork may get by its shape (short side / long side); no border is always allowed */
