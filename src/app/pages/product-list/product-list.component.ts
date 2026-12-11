@@ -18,7 +18,6 @@ import { AnalyticsService } from '../../services/telemetry/analytics.service';
 import { SeoService, summary } from '../../services/seo/seo.service';
 import { TranslationService } from '../../services/i18n/translation.service';
 import { CATEGORY_SLUGS, categoryBySlug, categoryPath, listingLink } from '../../shared/category-path';
-import { cardRatio } from '../../shared/studio-set';
 
 @Component({
   selector: 'app-product-list',
@@ -36,8 +35,6 @@ export class ProductListComponent extends BasePageComponent implements OnInit, A
     pageSize: this.defaultPageSize,
     pageIndex: 0,
   });
-  // Only the grid lines prints up by image ratio (the card's: the new image set's cards are all 4:5); the gallery views keep the catalog order
-  gridProducts = computed(() => [...(this.products().data ?? [])].sort((a, b) => cardRatio(b) - cardRatio(a)));
   filterOptions = signal<FilterGroupDto[]>([]);
   filterSearchTerms = signal<Record<string, string>>({});
   expandedGroups = signal<Set<string>>(new Set());
