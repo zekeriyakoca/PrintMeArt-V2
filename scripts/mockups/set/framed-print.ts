@@ -2,7 +2,7 @@
  * The framed print of the product image set, built to exact measurements (rules agreed with the owner, 2026-12-06):
  *  - The artwork is never cut. 'full' = the frame's opening is the artwork; 'passepartout' / 'mat' = the artwork made
  *    smaller inside the border, whole.
- *  - Opposite borders are equal to the pixel; on a rectangle the passe-partout is thicker on the short edges.
+ *  - Every border is the same on all four sides, to the pixel (2026-12-11: equal passe-partout, like a 50x70 with 5 cm).
  *  - The frame is cut to size from its mask (corners kept, sides stretched along their length only), so all four sides
  *    are the same width, and the moulding's shadow on the print is the same on all four sides.
  * Every product is drawn with the artwork's short side at ART_SHORT_CM, so borders compare between products.
@@ -21,15 +21,15 @@ export const BAND_CM = 1.95;
 /** The masks' moulding band in source pixels */
 const SRC_BAND = 108;
 
-/** Short / long at or above this is "near square": passe-partout and mat 1.2 cm all round */
+/** Short / long at or above this is "near square": passe-partout and mat 1.6 cm all round */
 export const NEAR_SQUARE = 0.9;
 /** Short / long below this is "very long": only the mat (equal on all sides), never the passe-partout */
 export const VERY_LONG = 0.6;
-/** Border widths as shares of the artwork's short side (40 cm): square 3% (1.2 cm) */
-const SQUARE_SHARE = 0.03;
-/** Rectangle passe-partout: 4.0 cm on the long edges, 5.625 cm on the short edges */
-const PP_SHARE = 0.1;
-const PP_SHORT_EDGE = 0.140625 / PP_SHARE;
+/** Border widths as shares of the artwork's short side (40 cm): square 4% (1.6 cm) */
+const SQUARE_SHARE = 0.04;
+/** Rectangle passe-partout: 8% (3.2 cm) on all four sides */
+const PP_SHARE = 0.08;
+const PP_SHORT_EDGE = 1;
 /** Rectangle mat: 4.0 cm on all four sides */
 const MAT_SHARE = 0.1;
 const MAT_SHORT_EDGE = 1;

@@ -4,13 +4,13 @@ Per product: the main image (the artwork, unchanged) and six mockups after it.
 
 | #   | File stem            | What                                                                                                                                                     |
 | --- | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | `1-studio-4x5`       | Grey studio, 4:5 (1920×2400). Frame Dark Walnut 60% / Natural Oak 20% / Smoked Oak 20%; border none 2 / passe-partout 4 / mat 4. The shop's card image.  |
+| 1   | `1-studio-4x5`       | Grey studio, 4:5 (1920×2400). Frame Dark Walnut 60% / Natural Oak 20% / Smoked Oak 20%; no border 2 in 10, else dark frames the white passe-partout, Natural Oak the ivory mat. The shop's card image.  |
 | 2   | `2-room-vertical`    | One of 9 vertical rooms, 4:5 (1920×2400). Any frame, borders weighted as in 1. The card's hover image.                                                   |
 | 3   | `3-studio-own-shape` | Grey studio in the artwork's own shape, 9 cm of wall. Another frame than 1, the other border (after none: passe-partout or mat).                         |
 | 4–6 | `4-room-<room>` …    | Three of the 12 horizontal rooms (5:3, 2400×1440), each in its own fixed frame and border; never two of one room family (`ROOM_FAMILIES` in `rooms.ts`). |
 
-Borders follow the artwork's shape (`framed-print.ts`): near square (short/long ≥ 0.9) 1.2 cm all round; rectangle
-passe-partout 4.0 / 5.63 cm or mat 4.0 cm all round; very long (< 0.6) mat only. The artwork is never cut. Every choice
+Borders follow the artwork's shape (`framed-print.ts`): near square (short/long ≥ 0.9) 4% (1.6 cm) all round; rectangle
+passe-partout 8% (3.2 cm) or mat 10% (4.0 cm) all round; very long (< 0.6) mat only. The artwork is never cut. Every choice
 is seeded by the product id, so a product gets the same set on every run.
 
 Files:

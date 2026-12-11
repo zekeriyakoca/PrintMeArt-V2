@@ -2,7 +2,7 @@
  * The product image set for the whole catalog (see README.md): render, apply, verify, roll back.
  *
  *   npx tsx set/batch.ts render   --out <dir> [--ids 1658,933] [--limit 10] [--workers 4] [--force]
- *   npx tsx set/batch.ts apply    --out <dir> [--ids ...] [--limit 10] [--write]
+ *   npx tsx set/batch.ts apply    --out <dir> [--ids ...] [--limit 10] [--only 1,3] [--write]
  *   npx tsx set/batch.ts verify   --out <dir> [--ids ...] [--limit 10]
  *   npx tsx set/batch.ts rollback --backup <backup.json> [--ids ...] [--write]
  *   npx tsx set/batch.ts upload-rooms --rooms-dir <odalar-dikey> --hrooms-dir <odalar-yatay> [--write]
@@ -36,6 +36,7 @@ const { positionals, values } = parseArgs({
     limit: { type: 'string' },
     workers: { type: 'string' },
     force: { type: 'boolean' },
+    only: { type: 'string' },
     write: { type: 'boolean' },
     backup: { type: 'string' },
     'rooms-dir': { type: 'string' },
@@ -51,6 +52,14 @@ const ids = values.ids
   : null;
 const limit = values.limit ? Number(values.limit) : undefined;
 const write = !!values.write;
+/** apply --only 1,3: replace only these mockups (1-6) of a product that already has a full set; the others stay */
+const only = values.only
+  ? values.only.split(',').map((x) => {
+      const n = Number(x.trim());
+      if (!Number.isInteger(n) || n < 1 || n > SET_SIZE) throw new Error(`--only takes mockup numbers 1-${SET_SIZE}, not "${x}"`);
+      return n;
+    })
+  : null;
 
 /** --ids keeps that order; --limit takes the first n */
 function select<T>(items: T[], idOf: (item: T) => number): T[] {
@@ -173,9 +182,11 @@ async function planApply(set: SetFile): Promise<Plan> {
   const current = await catalogImages(set.id);
   const urls = await Promise.all(set.images.map((image) => blobUrl(image.blobPath)));
   const main = current[0];
-  const target = main ? [main.original, ...urls] : [];
-  const plan: Plan = { set, current: current.map((i) => i.original), target, action: 'apply' };
+  const originals = current.map((i) => i.original);
+  const target = !main ? [] : only ? originals.map((url, i) => (only.includes(i) ? urls[i - 1] : url)) : [main.original, ...urls];
+  const plan: Plan = { set, current: originals, target, action: 'apply' };
   if (!main) return { ...plan, action: 'skip', reason: 'no main image' };
+  if (only && current.length !== SET_SIZE + 1) return { ...plan, action: 'skip', reason: `--only needs main + ${SET_SIZE} images, has ${current.length}` };
   if (sameList(plan.current, target)) return { ...plan, action: 'already' };
   // The set was drawn from the main image; if the product's main image changed since, render it again
   const mainId = processedImageId(main.large);
@@ -206,7 +217,8 @@ async function apply() {
   for (const p of plans.filter((x) => x.action === 'skip')) console.log(`  ${p.set.id} skipped: ${p.reason}`);
 
   if (!write) {
-    for (const p of toApply.slice(0, 20)) console.log(`  ${p.set.id} ${p.set.name}: ${p.current.length} images → main + ${SET_SIZE} (${p.set.images.map((i) => i.name).join(', ')})`);
+    for (const p of toApply.slice(0, 20))
+      console.log(`  ${p.set.id} ${p.set.name}: ${only ? `mockup ${only.join(', ')} replaced, the others kept` : `${p.current.length} images → main + ${SET_SIZE}`} (${p.set.images.filter((i) => !only || only.includes(i.n)).map((i) => i.name).join(', ')})`);
     if (toApply.length > 20) console.log(`  … and ${toApply.length - 20} more`);
     console.log('Dry run: nothing uploaded or changed. Add --write to apply.');
     return;
@@ -219,7 +231,7 @@ async function apply() {
   for (const p of toApply) {
     n++;
     try {
-      for (const image of p.set.images) {
+      for (const image of p.set.images.filter((i) => !only || only.includes(i.n))) {
         const data = await readFile(join(out, String(p.set.id), image.file));
         const url = await blobUrl(image.blobPath);
         if (!(await blobExists(url, data.length))) await putBlob(image.blobPath, data, 'image/webp');
