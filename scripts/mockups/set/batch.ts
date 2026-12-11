@@ -183,10 +183,13 @@ async function planApply(set: SetFile): Promise<Plan> {
   const urls = await Promise.all(set.images.map((image) => blobUrl(image.blobPath)));
   const main = current[0];
   const originals = current.map((i) => i.original);
-  const target = !main ? [] : only ? originals.map((url, i) => (only.includes(i) ? urls[i - 1] : url)) : [main.original, ...urls];
+  // --only: each mockup the product has now is found by its file name (mockups/<id>/<n>-…), not by its position
+  const mockupNow = (n: number) => originals.find((url) => url.includes(`/mockups/${set.id}/${n}-`));
+  const keep = only ? Array.from({ length: SET_SIZE }, (_, i) => (only.includes(i + 1) ? urls[i] : mockupNow(i + 1))) : [];
+  const target = !main ? [] : only ? [main.original, ...keep.filter((u): u is string => !!u)] : [main.original, ...urls];
   const plan: Plan = { set, current: originals, target, action: 'apply' };
   if (!main) return { ...plan, action: 'skip', reason: 'no main image' };
-  if (only && current.length !== SET_SIZE + 1) return { ...plan, action: 'skip', reason: `--only needs main + ${SET_SIZE} images, has ${current.length}` };
+  if (only && keep.some((u) => !u)) return { ...plan, action: 'skip', reason: `--only needs all ${SET_SIZE} mockups, misses ${keep.map((u, i) => (u ? 0 : i + 1)).filter(Boolean).join(', ')}` };
   if (sameList(plan.current, target)) return { ...plan, action: 'already' };
   // The set was drawn from the main image; if the product's main image changed since, render it again
   const mainId = processedImageId(main.large);

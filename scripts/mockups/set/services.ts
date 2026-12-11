@@ -64,9 +64,18 @@ export async function catalogImages(id: number): Promise<CatalogImage[]> {
   return (await json<{ images: CatalogImage[] }>(`${INTERNAL_API}/products/${id}`)).images;
 }
 
-/** Sets the product's images to these original URLs, in this order; kept images stay, new ones get processed */
+/**
+ * Sets the product's images to these original URLs, in this order; kept images stay, new ones get processed.
+ * The catalog orders images by row id and keeps the rows of URLs it already has, so a new URL always lands after every
+ * kept one. When a kept URL comes after a new one, the images from the first new one on are dropped first and then
+ * added back in order (the kept ones among them are processed again).
+ */
 export async function replaceCatalogImages(id: number, originals: string[]): Promise<void> {
-  await json(`${INTERNAL_API}/products/${id}/images`, { method: 'PUT', body: JSON.stringify(originals) });
+  const put = (urls: string[]) => json(`${INTERNAL_API}/products/${id}/images`, { method: 'PUT', body: JSON.stringify(urls) });
+  const current = new Set((await catalogImages(id)).map((i) => i.original));
+  const firstNew = originals.findIndex((url) => !current.has(url));
+  if (firstNew > 0 && originals.slice(firstNew).some((url) => current.has(url))) await put(originals.slice(0, firstNew));
+  await put(originals);
 }
 
 /** Fails early with the port-forward command when the internal API can't be reached */
