@@ -236,7 +236,7 @@
           <h3 class="font-semibold text-slate-800 mb-3">{{ 'legal.warranty' | t }}</h3>
           <p class="text-slate-600 text-sm leading-relaxed">{{ 'legal.warrantyText' | t }}</p>
         </div>
-        <p class="text-sm text-slate-500">{{ 'legal.law' | t }}</p>
+        <p class="text-sm text-slate-500">{{ 'legal.law' | t: { address: address, email: company.email, phone: company.phone } }}</p>
       </div>
     </div>
   </section>

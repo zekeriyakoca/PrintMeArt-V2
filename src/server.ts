@@ -32,6 +32,9 @@ app.use((_req, res, next) => {
     'X-Content-Type-Options': 'nosniff',
     'X-Frame-Options': 'DENY',
     'Referrer-Policy': 'strict-origin-when-cross-origin',
+    // HTTPS only, for a year
+    'Strict-Transport-Security': 'max-age=31536000',
+    'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
   });
   next();
 });
@@ -47,6 +50,15 @@ app.use(
     },
   }),
 );
+
+// Where to report a security problem (RFC 9116); express.static skips dot folders
+app.get('/.well-known/security.txt', (_req, res) => {
+  const expires = new Date(Date.now() + 180 * 24 * 3600 * 1000).toISOString();
+  res
+    .type('text/plain')
+    .set('Cache-Control', 'public, max-age=86400')
+    .send(`Contact: mailto:support@printmeart.nl\nExpires: ${expires}\nPreferred-Languages: nl, en\nCanonical: https://printmeart.nl/.well-known/security.txt\n`);
+});
 
 app.get('/sitemap.xml', (_req, res, next) => {
   sitemapXml()
@@ -309,8 +321,6 @@ app.get(/^\/(en|nl)\/(gids|guides)(\/[^/]*)?\/?$/, (req, res, next) => {
   return res.redirect(301, `/${language}${target}`);
 });
 
-// /nl/contact and /en/contact are where people and Merchant Center look for us; the contact details live on the about page
-app.get(/^\/(en|nl)\/contact\/?$/, (req, res) => res.redirect(301, `/${req.path.split('/')[1]}/about#contact-us`));
 
 // The papers: /nl/papier and /en/paper, so the other language's word moves to the right one
 app.get(/^\/(en|nl)\/(papier|paper)(\/.*)?$/, (req, res, next) => {

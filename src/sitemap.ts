@@ -8,7 +8,7 @@ import { categoryPath } from './app/shared/category-path';
 import { PAPER_PAGES, paperPath } from './app/papers/papers';
 import { designPath } from './app/shared/design-path';
 
-const STATIC_PAGES = ['/', '/collections', '/products', '/about', '/frames', '/how-we-work', '/print-process', '/legal', '/licensing'];
+const STATIC_PAGES = ['/', '/collections', '/products', '/about', '/contact', '/frames', '/how-we-work', '/print-process', '/legal', '/licensing'];
 const CACHE_MS = 60 * 60 * 1000;
 /** Categories, artists, museums and collections with fewer prints are too thin to list */
 const MIN_PRODUCTS = 3;
