@@ -145,6 +145,7 @@
       tabindex="-1"
       class="filter-sidebar lg:sticky lg:top-6 lg:mt-5 lg:w-[272px] lg:shrink-0 lg:self-start lg:pr-3"
       [class.hidden]="hideFilters()"
+      [class.sheet-open]="filterSheetOpen()"
       [attr.role]="filterSheetOpen() ? 'dialog' : null"
       [attr.aria-modal]="filterSheetOpen() ? 'true' : null"
       [attr.aria-label]="'list.filters' | t"
@@ -285,8 +286,9 @@
             </div>
           }
           @default {
-            <!-- Default Grid View: 3 columns when filters open, 4 when closed -->
-            <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 gap-0 md:gap-6 mb-2" [class.xl:grid-cols-4]="hideFilters()" [class.xl:grid-cols-3]="!hideFilters()">
+            <!-- Default Grid View: 3 columns when filters open, 4 when closed. The cards carry px-1 py-3 of their own,
+                 so these gaps leave the same 24px between prints as the three-column gallery -->
+            <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 gap-x-2 md:gap-x-4 gap-y-0 mb-2" [class.xl:grid-cols-4]="hideFilters()" [class.xl:grid-cols-3]="!hideFilters()">
               @for (product of products().data; track product.id) {
                 <app-product-card [product]="product" class=""></app-product-card>
               }

@@ -79,7 +79,8 @@ export class ProductListComponent extends BasePageComponent implements OnInit, A
   expandedGroups = signal<Set<string>>(new Set());
   /** The long groups opened up with "show all" */
   unfoldedGroups = signal<Set<string>>(new Set());
-  hideFilters = signal<boolean>(true);
+  // Filters open by default on desktop (the server renders that too); phones close them as the page is taken over
+  hideFilters = signal<boolean>(false);
   // Three-column gallery by default: it keeps the catalog order, so the server-rendered page and the browser agree
   viewMode = signal<'grid' | 'gallery-1' | 'gallery-2' | 'gallery-3'>('gallery-3');
   // The saved view lives in the browser; it is applied once the server-rendered page is taken over
@@ -285,7 +286,8 @@ export class ProductListComponent extends BasePageComponent implements OnInit, A
         searchTerm: params.get('searchTerm') || undefined,
         tags,
       });
-      if (!isDesktopViewport()) {
+      // On the server there is no screen yet: keep the desktop default (the sheet stays shut by CSS there)
+      if (typeof window !== 'undefined' && !isDesktopViewport()) {
         this.hideFilters.set(true);
       } else if (categoryName || attributeName || optionName) {
         this.hideFilters.set(false);
