@@ -4,6 +4,7 @@ import { IconComponent } from '../shared/icon/icon.component';
 import { AnalyticsService } from '../../services/telemetry/analytics.service';
 import { CommonApiService } from '../../services/api/common-api.service';
 import { isImageFile } from '../../shared/web-image-file';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-custom-design-upload',
@@ -31,6 +32,7 @@ export class CustomDesignUploadComponent {
   selectedFile = signal<File | null>(null);
   isDragging = signal(false);
   isUploading = signal(false);
+  private upload: Subscription | null = null;
 
   openFileDialog(): void {
     this.fileInput?.nativeElement?.click();
@@ -71,7 +73,12 @@ export class CustomDesignUploadComponent {
     this.isDragging.set(false);
   }
 
+  /** The photo is taken off the page: an upload still on its way is dropped too */
   reset(): void {
+    this.upload?.unsubscribe();
+    this.upload = null;
+    this.isUploading.set(false);
+    this.isDragging.set(false);
     this.selectedFile.set(null);
     if (this.fileInput?.nativeElement) {
       this.fileInput.nativeElement.value = '';
@@ -104,7 +111,8 @@ export class CustomDesignUploadComponent {
   private uploadToBackend(file: File, sizeMb: number): void {
     this.isUploading.set(true);
 
-    this.commonApiService.uploadImage(file).subscribe({
+    this.upload?.unsubscribe();
+    this.upload = this.commonApiService.uploadImage(file).subscribe({
       next: (uploadedUrl) => {
         this.isUploading.set(false);
         this.analytics.trackCustomUpload('custom_upload_success', {

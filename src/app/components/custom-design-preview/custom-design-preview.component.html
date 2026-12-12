@@ -3,6 +3,18 @@
     <div class="design-shot" [class.design-shot--rendering]="rendering()" [attr.aria-busy]="rendering()">
       <img [src]="imageUrl()!" class="design-shot__image w-full h-auto object-contain rounded-lg" [alt]="'upload.imageAlt' | t" />
       <span class="design-shot__progress" aria-hidden="true"></span>
+      <div class="design-shot__remove" [class.design-shot__remove--confirm]="confirmingRemove()" (keydown.escape)="cancelRemove()">
+        @if (!confirmingRemove()) {
+          <button type="button" class="design-shot__remove-btn" (click)="askRemove()" [attr.aria-label]="'upload.removeLabel' | t">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+            <span class="design-shot__remove-text">{{ 'upload.remove' | t }}</span>
+          </button>
+        } @else {
+          <span class="design-shot__remove-ask" role="status">{{ 'upload.removeConfirm' | t }}</span>
+          <button type="button" class="design-shot__remove-yes" (click)="confirmRemove()">{{ 'upload.removeYes' | t }}</button>
+          <button type="button" class="design-shot__remove-no" (click)="cancelRemove()">{{ 'upload.removeNo' | t }}</button>
+        }
+      </div>
       @if (automatic()) {
         <div class="design-shot__badge">
           <span class="design-shot__dot" aria-hidden="true"></span>

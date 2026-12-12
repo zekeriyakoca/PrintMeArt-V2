@@ -551,7 +551,12 @@
     "sampleBadge": "Example",
     "sampleTitle": "Your photo goes here",
     "sampleNote": "Flèche is only keeping the spot warm for you 🐾",
-    "sampleAlt": "Example: a framed print of a dog on the wall"
+    "sampleAlt": "Example: a framed print of a dog on the wall",
+    "remove": "Remove",
+    "removeLabel": "Remove photo",
+    "removeConfirm": "Remove photo?",
+    "removeYes": "Yes",
+    "removeNo": "No"
   },
   "howCustom": {
     "eyebrow": "Your photo, printed as a work of art",

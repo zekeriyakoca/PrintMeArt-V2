@@ -177,6 +177,125 @@
   }
 }
 
+// Top right, the same frosted glass as the badge: the photo can go again. A first click asks, a second removes
+.design-shot__remove {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  max-width: calc(100% - 1.5rem);
+  padding: 0.3rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow:
+    0 10px 28px -14px rgba(15, 23, 42, 0.45),
+    0 0 0 1px rgba(15, 23, 42, 0.04);
+  color: #334155;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  white-space: nowrap;
+  animation: designShotBadgeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.design-shot__remove--confirm {
+  padding-left: 0.75rem;
+  animation: designShotBadgeIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.design-shot__remove-btn,
+.design-shot__remove-yes,
+.design-shot__remove-no {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+
+  // A finger gets the usual 44 px, the pill stays small
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -0.4rem -0.2rem;
+  }
+
+  &:active {
+    transform: scale(0.96);
+  }
+
+  &:focus-visible {
+    outline: 2px solid rgba(56, 79, 140, 0.45);
+    outline-offset: 2px;
+  }
+}
+
+// Phones: the bin alone, round like the pencil
+.design-shot__remove-btn {
+  gap: 0.4rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  color: #0f172a;
+
+  &:hover,
+  &:active {
+    color: #be123c;
+  }
+}
+
+.design-shot__remove-text {
+  display: none;
+}
+
+.design-shot__remove-yes {
+  height: 1.75rem;
+  padding: 0 0.75rem;
+  background: #be123c;
+  color: #fff;
+
+  &:hover,
+  &:active {
+    background: #9f1239;
+  }
+}
+
+.design-shot__remove-no {
+  height: 1.75rem;
+  padding: 0 0.6rem;
+  color: #475569;
+
+  &:hover,
+  &:active {
+    color: #0f172a;
+    background: rgba(15, 23, 42, 0.06);
+  }
+}
+
+@media (min-width: 640px) {
+  .design-shot__remove {
+    top: 1rem;
+    right: 1rem;
+    font-size: 0.75rem;
+  }
+
+  .design-shot__remove-btn {
+    width: auto;
+    padding: 0 0.7rem 0 0.6rem;
+  }
+
+  .design-shot__remove-text {
+    display: inline;
+  }
+}
+
 @keyframes designShotSweep {
   to {
     transform: translateX(100%);
@@ -191,7 +310,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .design-shot__badge {
+  .design-shot__badge,
+  .design-shot__remove {
     animation: none;
   }
 
