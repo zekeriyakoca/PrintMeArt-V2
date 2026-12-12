@@ -694,7 +694,12 @@
     "sampleBadge": "Voorbeeld",
     "sampleTitle": "Hier komt jouw foto",
     "sampleNote": "Flèche poseert alleen even, tot jij er bent 🐾",
-    "sampleAlt": "Voorbeeld: een ingelijste print van een hond aan de muur"
+    "sampleAlt": "Voorbeeld: een ingelijste print van een hond aan de muur",
+    "remove": "Verwijderen",
+    "removeLabel": "Foto verwijderen",
+    "removeConfirm": "Foto verwijderen?",
+    "removeYes": "Ja",
+    "removeNo": "Nee"
   },
   "howCustom": {
     "eyebrow": "Jouw foto, gedrukt als kunstwerk",

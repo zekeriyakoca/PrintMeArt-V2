@@ -91,6 +91,7 @@ export class CustomDesignComponent
   });
 
   private readonly uploadArea = viewChild('uploadArea', { read: ElementRef<HTMLElement> });
+  private readonly uploader = viewChild(CustomDesignUploadComponent);
 
   /** Phones: the intro above is not needed to start, so the page glides down to the upload area on its own, slowly */
   private readonly glideToUpload = afterNextRender(() => {
@@ -139,6 +140,14 @@ export class CustomDesignComponent
     customDesignMemory.rememberUpload(url);
     this.uploadedImageUrl.set(url);
     this.openPreview();
+  }
+
+  /** The customer takes the photo off: the page goes back to the start, and the photo is not remembered for a next visit */
+  removePhoto(): void {
+    customDesignMemory.forget();
+    this.uploader()?.reset();
+    this.onImageUrlSelected(null);
+    this.uploadArea()?.nativeElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   /** Opens Preview & Design in the visible sidebar */

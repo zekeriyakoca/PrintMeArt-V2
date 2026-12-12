@@ -17,7 +17,8 @@
         <!-- Preview Section -->
         <div #designPreview class="scroll-mt-24">
           <app-custom-design-preview [imageUrl]="savedDesignImageUrl() ?? autoDesignImageUrl() ?? imageUrl()"
-            [automatic]="showsAutoDesign()" [rendering]="designRendering()" (edit)="openPreview()"></app-custom-design-preview>
+            [automatic]="showsAutoDesign()" [rendering]="designRendering()" (edit)="openPreview()"
+            (remove)="removePhoto()"></app-custom-design-preview>
         </div>
 
         <!-- Purchase Sidebar (below lg, after preview) -->
