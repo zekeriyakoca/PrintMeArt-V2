@@ -7,7 +7,7 @@ import { environment } from '../../../environments/environment';
 import { LanguageService } from '../i18n/language.service';
 import { AVAILABLE_LANGUAGES, DEFAULT_LANGUAGE } from '../i18n/languages';
 import { TranslationService } from '../i18n/translation.service';
-import { COMPANY } from '../../shared/company';
+import { COMPANY, PHONE_DIGITS } from '../../shared/company';
 
 const SITE_NAME = 'PrintMeArt';
 /** Shared look of the home page and collections: logo, tagline and three framed artworks (1200×630) */
@@ -67,7 +67,7 @@ export class SeoService {
         title: this.i18n.t(`seo.${seo}.title`),
         description: this.i18n.t(`seo.${seo}.description`),
         noindex: seo === 'private' || seo === 'notFound',
-        structuredData: seo === 'home' ? [this.website()] : [],
+        structuredData: seo === 'home' ? [this.website()] : seo === 'contact' ? [this.contactPage()] : [],
       });
     });
   }
@@ -152,16 +152,34 @@ export class SeoService {
       url: environment.siteUrl,
       logo: 'https://genstorageaccount3116.blob.core.windows.net/printme-images/logo.svg',
       image: DEFAULT_IMAGE,
-      email: 'support@printmeart.nl',
-      address: { '@type': 'PostalAddress', addressLocality: "'s-Hertogenbosch", addressCountry: 'NL' },
-      areaServed: 'NL',
+      email: COMPANY.email,
+      ...(PHONE_DIGITS && { telephone: PHONE_DIGITS }),
+      address: {
+        '@type': 'PostalAddress',
+        ...(COMPANY.street && { streetAddress: COMPANY.street }),
+        postalCode: COMPANY.postalCode,
+        addressLocality: COMPANY.city,
+        addressCountry: COMPANY.country,
+      },
+      areaServed: ['NL', 'EU'],
+      ...(COMPANY.profiles.length && { sameAs: COMPANY.profiles }),
       contactPoint: {
         '@type': 'ContactPoint',
         contactType: 'customer service',
-        email: 'support@printmeart.nl',
+        email: COMPANY.email,
+        ...(PHONE_DIGITS && { telephone: PHONE_DIGITS }),
         availableLanguage: ['nl', 'en'],
       },
       description: this.i18n.t('seo.home.description'),
+    };
+  }
+
+  private contactPage(): object {
+    return {
+      '@type': 'ContactPage',
+      url: this.absoluteUrl(this.language, '/contact'),
+      inLanguage: this.language,
+      about: { '@id': `${environment.siteUrl}/#organization` },
     };
   }
 

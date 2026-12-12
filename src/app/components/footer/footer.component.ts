@@ -7,7 +7,7 @@ import { paperPath } from '../../papers/papers';
 import { LanguageService } from '../../services/i18n/language.service';
 
 import { IconComponent } from '../shared/icon/icon.component';
-import { COMPANY } from '../../shared/company';
+import { ADDRESS_LINE, COMPANY, PHONE_DIGITS } from '../../shared/company';
 import { designPath } from '../../shared/design-path';
 
 @Component({
@@ -20,6 +20,8 @@ import { designPath } from '../../shared/design-path';
 export class FooterComponent {
   currentYear = new Date().getFullYear();
   readonly company = COMPANY;
+  readonly phoneDigits = PHONE_DIGITS;
+  readonly address = ADDRESS_LINE;
 
   widgetMenus = [
     {
@@ -27,7 +29,7 @@ export class FooterComponent {
       title: 'footer.company',
       menus: [
         { href: '/about', label: 'footer.aboutUs' },
-        { href: '/about#contact-us', label: 'footer.contact' },
+        { href: '/contact', label: 'footer.contact' },
         { href: '/how-we-work', label: 'footer.howWeWork' },
         { href: '/print-process', label: 'footer.printProcess' },
         { href: guidePath(inject(LanguageService).currentLanguageCode()), label: 'footer.guides' },

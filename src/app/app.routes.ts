@@ -60,6 +60,11 @@ export const routes: Routes = [
     data: { seo: 'about' },
   },
   {
+    path: 'contact',
+    loadComponent: () => import('./pages/contact/contact.component').then((m) => m.ContactComponent),
+    data: { seo: 'contact' },
+  },
+  {
     path: 'frames',
     loadComponent: () => import('./pages/frames-catalog/frames-catalog.component').then((m) => m.FramesCatalogComponent),
     data: { seo: 'frames' },

@@ -8,6 +8,16 @@
         <p class="text-xs uppercase tracking-wider text-slate-400">{{ 'footer.familyStudio' | t }}</p>
         <p class="text-sm font-medium text-slate-700">{{ 'footer.location' | t }}</p>
       </div>
+      <address class="mt-4 not-italic text-sm text-neutral-600 space-y-1">
+        <a class="block hover:text-black" [href]="'mailto:' + company.email">{{ company.email }}</a>
+        @if (company.phone) {
+        <a class="block hover:text-black" [href]="'tel:' + phoneDigits">{{ company.phone }}</a>
+        }
+        <span class="block">{{ address }}</span>
+        @for (profile of company.profiles; track profile) {
+        <a class="block hover:text-black" [href]="profile" target="_blank" rel="noopener me">Instagram</a>
+        }
+      </address>
     </div>
     @for (menu of widgetMenus; track menu.id) {
     <div class="text-sm">

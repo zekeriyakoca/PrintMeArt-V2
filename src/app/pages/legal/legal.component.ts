@@ -5,6 +5,7 @@ import { Component, inject } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 import { ComplianceFormComponent } from '../../components/compliance-form/compliance-form.component';
 import { Bootstrap } from '../../services/bootstrap/bootstrap';
+import { ADDRESS_LINE, COMPANY } from '../../shared/company';
 
 @Component({
   selector: 'app-legal',
@@ -15,4 +16,6 @@ import { Bootstrap } from '../../services/bootstrap/bootstrap';
 })
 export class LegalComponent {
   readonly shippingInfo = inject(Bootstrap).shippingInfo;
+  readonly company = COMPANY;
+  readonly address = ADDRESS_LINE;
 }

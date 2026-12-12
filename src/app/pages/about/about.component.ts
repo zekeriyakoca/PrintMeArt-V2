@@ -1,12 +1,13 @@
 import { TranslatePipe } from '../../services/i18n/translate.pipe';
 import { Component } from '@angular/core';
 import { ContactFormComponent } from '../../components/contact-form/contact-form.component';
+import { ContactDetailsComponent } from '../../components/contact-details/contact-details.component';
 import { SectionTitleComponent } from '../../components/section-title/section-title.component';
 import { IconComponent } from '../../components/shared/icon/icon.component';
 
 @Component({
   selector: 'app-about',
-  imports: [TranslatePipe, ContactFormComponent, SectionTitleComponent, IconComponent],
+  imports: [TranslatePipe, ContactFormComponent, ContactDetailsComponent, SectionTitleComponent, IconComponent],
   templateUrl: './about.component.html',
   styleUrl: './about.component.scss',
 })

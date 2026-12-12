@@ -1154,7 +1154,7 @@
     "ipText": "Our curated collection features public domain artworks. Original content, website design, and branding are © PrintMe Art. You may not reproduce our website content without permission.",
     "warranty": "Warranty",
     "warrantyText": "You have legal warranty rights (wettelijke garantie). If your product doesn't match what you ordered or is defective, contact us and we'll resolve it — repair, replacement, or refund.",
-    "law": "These terms are governed by Dutch law. Any disputes will be handled by the courts of 's-Hertogenbosch. PrintMe Art is a trade name of MeetTheMoose, 5237 DD 's-Hertogenbosch, the Netherlands (KvK 99383306).",
+    "law": "These terms are governed by Dutch law. Any disputes will be handled by the courts of 's-Hertogenbosch. PrintMe Art is a trade name of MeetTheMoose, {{address}}, the Netherlands (KvK 99383306, VAT NL005382319B32). Email {{email}}, phone {{phone}}.",
     "complaintsTagline": "We want to make it right.",
     "howComplain": "How to Submit a Complaint",
     "complainText": "If you're not satisfied with our products or service, please let us know. We take all complaints seriously and aim to resolve them fairly and quickly.",
@@ -1269,6 +1269,10 @@
     "notFound": {
       "title": "Page not found",
       "description": "This page does not exist (anymore)."
+    },
+    "contact": {
+      "title": "Contact — email, phone and studio in Den Bosch",
+      "description": "Contact PrintMeArt: email support@printmeart.nl or call us. Family print studio in 's-Hertogenbosch, the Netherlands. Pick-up by appointment."
     }
   },
   "artist": {
@@ -1482,5 +1486,19 @@
     "product": "how we print",
     "yourDesign": "How we check your design →",
     "paper": "How we print on this paper"
+  },
+  "contactDetails": {
+    "email": "Email",
+    "emailNote": "We'll get back to you within 24 hours.",
+    "phone": "Phone",
+    "studio": "Studio",
+    "country": "the Netherlands",
+    "studioNote": "Pick-up and visits by appointment only. Email or call us first.",
+    "company": "Company",
+    "tradeName": "PrintMe Art is a trade name of {{legalName}}"
+  },
+  "contactPage": {
+    "title": "Contact us",
+    "intro": "Questions about an order, a paper or your own photo? Email, call or use the form. Real people answer, from our studio in Den Bosch."
   }
 }
