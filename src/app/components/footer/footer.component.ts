@@ -7,7 +7,7 @@ import { paperPath } from '../../papers/papers';
 import { LanguageService } from '../../services/i18n/language.service';
 
 import { IconComponent } from '../shared/icon/icon.component';
-import { ADDRESS_LINE, COMPANY, PHONE_DIGITS } from '../../shared/company';
+import { COMPANY, PHONE_DIGITS } from '../../shared/company';
 import { designPath } from '../../shared/design-path';
 
 @Component({
@@ -21,7 +21,6 @@ export class FooterComponent {
   currentYear = new Date().getFullYear();
   readonly company = COMPANY;
   readonly phoneDigits = PHONE_DIGITS;
-  readonly address = ADDRESS_LINE;
 
   widgetMenus = [
     {
