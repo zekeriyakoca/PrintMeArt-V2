@@ -175,7 +175,11 @@ $hairline: #e7e5e4;
     box-shadow: 0 -18px 48px -18px rgba(15, 23, 42, 0.35);
     animation: filter-rise 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
 
-    &:not(.hidden) {
+    // Only the opened sheet shows: the server renders the desktop column open, and a phone must not
+    // paint that as an open sheet before the page is taken over
+    display: none;
+
+    &.sheet-open {
       display: flex;
     }
   }
