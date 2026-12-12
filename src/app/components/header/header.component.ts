@@ -19,6 +19,7 @@ import { LanguageDropdownComponent } from '../language-dropdown/language-dropdow
 import { artistPath } from '../../shared/artist-path';
 import { designPath } from '../../shared/design-path';
 import { INTRO_IMAGES } from '../../shared/intro-images';
+import { localCategoryImage } from '../../shared/listing-images';
 
 type MegaMenu = 'prints' | 'collections';
 
@@ -47,18 +48,6 @@ interface CollectionGroup {
   href: string;
   items: CollectionItem[];
 }
-
-/** Categories with a card-cropped local picture (src/assets/images/categories), as on the home page grid */
-const LOCAL_CATEGORY_IMAGES: ReadonlySet<string> = new Set([
-  'landscape',
-  'botanical-art',
-  'animal-art',
-  'still-life',
-  'cityscapes-architecture',
-  'seascapes',
-  'portraits',
-  'abstract-art',
-]);
 
 @Component({
   selector: 'app-header',
@@ -102,7 +91,7 @@ export class HeaderComponent extends BaseAppComponent {
   readonly openedMenus = signal<Partial<Record<MegaMenu, boolean>>>({});
 
   private tileImage(category: CategoryDto): string | undefined {
-    return LOCAL_CATEGORY_IMAGES.has(category.slug) ? `/assets/images/categories/${category.slug}-600.webp` : category.imageUrl || INTRO_IMAGES[category.name] || undefined;
+    return localCategoryImage(category.slug) ?? (category.imageUrl || INTRO_IMAGES[category.name] || undefined);
   }
 
   private readonly lang = inject(LanguageService).currentLanguageCode();

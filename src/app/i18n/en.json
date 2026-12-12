@@ -407,7 +407,14 @@
     "readLess": "Read less",
     "tryAdjusting": "Try adjusting your filters or search term",
     "keywords": "Type your keywords",
-    "searchIn": "Search {{group}}..."
+    "searchIn": "Search {{group}}...",
+    "filters": "Filters",
+    "clear": "Clear",
+    "clearAll": "Clear all",
+    "showAll": "Show all {{count}}",
+    "showLess": "Show less",
+    "removeFilter": "Remove filter {{name}}",
+    "showResults": "Show results"
   },
   "pagination": {
     "previous": "Previous",
