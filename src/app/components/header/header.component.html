@@ -19,52 +19,76 @@
                 <a routerLink="/products" class="inline-flex items-center text-sm lg:text-[.9rem] font-medium text-slate-700 py-2.5 px-4 xl:px-5 rounded-full hover:text-slate-900 hover:bg-slate-100">
                   {{ 'header.catalog' | t }}
                 </a>
-                <!-- Prints Mega Menu -->
+                <!-- Prints Mega Menu: picture tiles per subject, painters with a thumbnail, the studio card on the right -->
                 <div class="invisible sub-menu absolute top-full inset-x-0 transform z-50" [class.visible]="activeDropdown === 'prints'">
-                  <div class="bg-white shadow-lg">
+                  <div class="mega-panel bg-white border-t border-slate-100">
                     <div class="container">
-                      <div class="flex gap-10 xl:gap-14 text-sm border-t border-slate-200 py-12">
-                        <!-- Columns sit side by side at their natural width; the card on the right takes the rest -->
-                        <div class="flex gap-10 xl:gap-14 shrink-0">
-                          @for (category of printCategories(); track category.id; let first = $first) {
-                            <div [class]="first ? '' : 'border-l border-slate-100 pl-10 xl:pl-14'">
-                              <a class="font-medium text-[#384f8c] uppercase tracking-wide" [routerLink]="category.name | listing">{{ 'name.' + category.name | t }}</a>
-                              <ul class="grid gap-y-3.5 gap-x-10 mt-5" [class.grid-cols-2]="isWideCategory(category)">
-                                @for (child of category.childCategories; track child.id) {
-                                  <li>
-                                    <a class="font-normal text-slate-600 hover:text-black whitespace-nowrap" [routerLink]="child.name | listing">{{ 'name.' + child.name | t }}</a>
+                      <div class="flex items-stretch gap-10 2xl:gap-14 py-10">
+                        @for (group of printMenu(); track group.category.id) {
+                          <section [class]="group.tiles ? 'flex-1 min-w-0' : 'w-[230px] 2xl:w-[270px] shrink-0'">
+                            <a class="mega-heading group/heading" [routerLink]="group.category.name | listing">
+                              <span>{{ 'name.' + group.category.name | t }}</span>
+                              <app-icon iconName="arrow-right-small" class="w-4 h-4 transition-transform duration-300 group-hover/heading:translate-x-1"></app-icon>
+                            </a>
+                            @if (group.tiles) {
+                              <ul class="grid grid-cols-4 gap-x-4 gap-y-5 2xl:gap-x-5">
+                                @for (child of group.children; track child.category.id; let i = $index) {
+                                  <li class="mega-reveal" [style.--i]="i">
+                                    <a class="group/tile block" [routerLink]="child.category.name | listing">
+                                      <span class="block aspect-[4/3] overflow-hidden rounded-xl bg-stone-100 ring-1 ring-black/5">
+                                        @if (child.image && openedMenus().prints) {
+                                          <img
+                                            [src]="child.image"
+                                            alt=""
+                                            decoding="async"
+                                            class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover/tile:scale-[1.06]"
+                                          />
+                                        }
+                                      </span>
+                                      <span class="mega-link mt-2.5 inline-block text-[.86rem] font-medium text-slate-700 group-hover/tile:text-slate-950">{{ 'name.' + child.category.name | t }}</span>
+                                    </a>
                                   </li>
                                 }
                               </ul>
-                            </div>
-                          }
-                        </div>
+                            } @else {
+                              <ul class="-mx-2 grid gap-1">
+                                @for (child of group.children; track child.category.id; let i = $index) {
+                                  <li class="mega-reveal" [style.--i]="i">
+                                    <a class="group/row flex items-center gap-3.5 rounded-xl p-2 transition-colors duration-200 hover:bg-stone-50" [routerLink]="child.category.name | listing">
+                                      <span class="block h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-stone-100 ring-1 ring-black/5">
+                                        @if (child.image && openedMenus().prints) {
+                                          <img [src]="child.image" alt="" width="48" height="48" decoding="async" class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover/row:scale-110" />
+                                        }
+                                      </span>
+                                      <span class="min-w-0 flex-1 text-[.86rem] font-medium leading-snug text-slate-700 group-hover/row:text-slate-950">{{ 'name.' + child.category.name | t }}</span>
+                                      <app-icon iconName="chevron-right" class="mega-chevron w-3.5 h-3.5 text-slate-400"></app-icon>
+                                    </a>
+                                  </li>
+                                }
+                              </ul>
+                            }
+                          </section>
+                        }
                         <!-- Right side card -->
-                        <div class="flex-1 min-w-0 max-w-[520px] ml-auto">
-                          <div class="relative w-full h-48 sm:h-52 md:h-56 rounded-2xl overflow-hidden group">
-                            <div class="absolute flex flex-col h-full w-full p-8 z-40">
-                              <img
-                                src="https://genstorageaccount3116.blob.core.windows.net/printme-images/coffee-invitation.webp"
-                                class="absolute end-0 w-1/2 max-w-[260px] h-full object-contain drop-shadow-xl"
-                                [alt]="'header.visitUs' | t"
-                              />
-                              <div class="max-w-xs">
-                                <span class="block mb-2 text-sm text-slate-700"> {{ 'header.visitUs' | t }} </span>
-                                <h2 class="text-md md:text-lg lg:text-2xl text-slate-900 font-semibold">{{ 'header.pickUp' | t }}<br />{{ 'header.coffee' | t }}</h2>
-                              </div>
-                              <div class="mt-auto">
-                                <button
-                                  class="py-3 px-4 sm:py-3.5 sm:px-6 text-sm font-medium bg-white border border-neutral-200 text-neutral-700 rounded-full hover:bg-neutral-50 cursor-pointer drop-shadow-xl"
-                                  (click)="navigateToProductListPage()"
-                                >
-                                  {{ 'header.showAll' | t }}
-                                </button>
-                              </div>
-                            </div>
-                            <span class="opacity-0 group-hover:opacity-40 absolute inset-0 bg-black/10"></span>
-                            <div></div>
-                          </div>
-                        </div>
+                        <a routerLink="/products" class="mega-reveal group/card relative w-[300px] 2xl:w-[340px] shrink-0 min-h-[300px] overflow-hidden rounded-2xl bg-[#f3eee6]" [style.--i]="4">
+                          <img
+                            src="https://genstorageaccount3116.blob.core.windows.net/printme-images/coffee-invitation.webp"
+                            class="absolute -right-5 bottom-0 h-[62%] w-auto object-contain drop-shadow-xl transition-transform duration-700 ease-out group-hover/card:scale-[1.03] origin-bottom"
+                            [alt]="'header.visitUs' | t"
+                            width="400"
+                            height="518"
+                            loading="lazy"
+                            decoding="async"
+                          />
+                          <span class="relative flex h-full flex-col p-7">
+                            <span class="mega-eyebrow">{{ 'header.visitUs' | t }}</span>
+                            <span class="mega-serif mt-2 max-w-[13rem] text-[1.45rem] leading-[1.2] text-slate-900">{{ 'header.pickUp' | t }} {{ 'header.coffee' | t }}</span>
+                            <span class="mt-auto inline-flex items-center gap-2 self-start rounded-full bg-white py-2.5 pl-5 pr-4 text-sm font-medium text-slate-800 shadow-sm ring-1 ring-black/5 transition-colors duration-300 group-hover/card:bg-slate-900 group-hover/card:text-white">
+                              {{ 'header.showAll' | t }}
+                              <app-icon iconName="arrow-right-small" class="w-4 h-4 transition-transform duration-300 group-hover/card:translate-x-0.5"></app-icon>
+                            </span>
+                          </span>
+                        </a>
                       </div>
                     </div>
                   </div>
@@ -76,49 +100,59 @@
                 <a routerLink="/collections" class="inline-flex items-center text-sm lg:text-[.9rem] font-medium text-slate-700 py-2.5 px-4 xl:px-5 rounded-full hover:text-slate-900 hover:bg-slate-100">
                   {{ 'header.collections' | t }}
                 </a>
+                <!-- Collections Mega Menu: every collection with its own thumbnail, the collections card on the right -->
                 <div class="invisible sub-menu absolute top-full inset-x-0 transform z-50" [class.visible]="activeDropdown === 'collections'">
-                  <div class="bg-white shadow-lg">
+                  <div class="mega-panel bg-white border-t border-slate-100">
                     <div class="container">
-                      <div class="flex text-sm border-t border-slate-200 py-14">
-                        <div class="flex-1 grid grid-cols-4 gap-6 xl:gap-8 pr-6 xl:pr-8">
+                      <div class="flex items-stretch gap-8 2xl:gap-12 py-10">
+                        <div class="flex-1 min-w-0 grid grid-cols-4 gap-6 2xl:gap-10">
                           @for (group of collectionGroups; track group.name) {
-                            <div>
-                              <a class="font-medium text-[#384f8c] uppercase" [routerLink]="group.href | link">{{ group.name | t }}</a>
-                              <ul class="grid space-y-4 mt-4">
-                                @for (item of group.items; track item.name) {
-                                  <li>
-                                    <a class="font-normal text-slate-600 hover:text-black" [routerLink]="item.href | link">{{ item.name | t }}</a>
+                            <section class="min-w-0">
+                              <a class="mega-heading group/heading" [routerLink]="group.href | link">
+                                <span>{{ group.name | t }}</span>
+                                <app-icon iconName="arrow-right-small" class="w-4 h-4 transition-transform duration-300 group-hover/heading:translate-x-1"></app-icon>
+                              </a>
+                              <ul class="-mx-2 grid gap-0.5">
+                                @for (item of group.items; track item.name; let i = $index) {
+                                  <li class="mega-reveal" [style.--i]="i">
+                                    <a class="group/row flex items-center gap-3 rounded-xl px-2 py-1.5 transition-colors duration-200 hover:bg-stone-50" [routerLink]="item.href | link">
+                                      <span class="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-stone-100 text-[#384f8c] ring-1 ring-black/5">
+                                        @if (item.image) {
+                                          @if (openedMenus().collections) {
+                                            <img [src]="item.image" alt="" width="40" height="40" decoding="async" class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover/row:scale-110" />
+                                          }
+                                        } @else if (item.icon) {
+                                          <app-icon [iconName]="item.icon" class="w-[18px] h-[18px]"></app-icon>
+                                        }
+                                      </span>
+                                      <span class="min-w-0 flex-1 text-[.86rem] leading-snug text-slate-700 group-hover/row:text-slate-950">{{ item.name | t }}</span>
+                                    </a>
                                   </li>
                                 }
                               </ul>
-                            </div>
+                            </section>
                           }
                         </div>
                         <!-- Right side card -->
-                        <div class="w-[40%] xl:w-[35%] max-w-[450px]">
-                          <a routerLink="/collections" class="relative w-full h-48 sm:h-52 md:h-56 rounded-2xl overflow-hidden group block">
+                        <a routerLink="/collections" class="mega-reveal group/card relative w-[290px] 2xl:w-[340px] shrink-0 min-h-[320px] overflow-hidden rounded-2xl bg-stone-200" [style.--i]="4">
+                          @if (openedMenus().collections) {
                             <img
                               src="https://genstorageaccount3116.blob.core.windows.net/printme-images/menu-collections-1.webp"
-                              class="absolute inset-0 w-full h-full object-cover"
+                              class="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover/card:scale-105"
                               [alt]="'header.collections' | t"
+                              decoding="async"
                             />
-                            <div class="absolute inset-0 bg-black/40"></div>
-                            <div class="absolute flex flex-col h-full w-full p-8 z-10">
-                              <div class="max-w-xs">
-                                <span class="block mb-2 text-sm text-white/70">{{ 'header.browseCollections' | t }}</span>
-                                <h2 class="text-md md:text-lg lg:text-2xl text-white font-semibold">{{ 'header.curated' | t }}<br />{{ 'header.collectionsDot' | t }}</h2>
-                              </div>
-                              <div class="mt-auto">
-                                <span
-                                  class="py-3 px-4 sm:py-3.5 sm:px-6 text-sm font-medium bg-white border border-neutral-200 text-neutral-700 rounded-full hover:bg-neutral-50 transition-colors drop-shadow-xl inline-block"
-                                >
-                                  {{ 'header.shopByCollection' | t }}
-                                </span>
-                              </div>
-                            </div>
-                            <span class="opacity-0 group-hover:opacity-30 absolute inset-0 bg-black/20"></span>
-                          </a>
-                        </div>
+                          }
+                          <span class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/25 to-slate-950/10"></span>
+                          <span class="relative flex h-full flex-col justify-end p-7">
+                            <span class="mega-eyebrow !text-white/75">{{ 'header.browseCollections' | t }}</span>
+                            <span class="mega-serif mt-2 text-[1.45rem] leading-[1.2] text-white">{{ 'header.curated' | t }} {{ 'header.collectionsDot' | t }}</span>
+                            <span class="mt-5 inline-flex items-center gap-2 self-start rounded-full bg-white py-2.5 pl-5 pr-4 text-sm font-medium text-slate-800 shadow-sm transition-colors duration-300 group-hover/card:bg-[#384f8c] group-hover/card:text-white">
+                              {{ 'header.shopByCollection' | t }}
+                              <app-icon iconName="arrow-right-small" class="w-4 h-4 transition-transform duration-300 group-hover/card:translate-x-0.5"></app-icon>
+                            </span>
+                          </span>
+                        </a>
                       </div>
                     </div>
                   </div>
