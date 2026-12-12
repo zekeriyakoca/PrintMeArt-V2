@@ -550,7 +550,14 @@
     "readLess": "Lees minder",
     "tryAdjusting": "Pas je filters of zoekterm aan",
     "keywords": "Typ je zoekwoorden",
-    "searchIn": "Zoek in {{group}}..."
+    "searchIn": "Zoek in {{group}}...",
+    "filters": "Filters",
+    "clear": "Wis",
+    "clearAll": "Alles wissen",
+    "showAll": "Toon alle {{count}}",
+    "showLess": "Toon minder",
+    "removeFilter": "Filter {{name}} verwijderen",
+    "showResults": "Toon resultaten"
   },
   "pagination": {
     "previous": "Vorige",

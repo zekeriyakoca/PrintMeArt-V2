@@ -1,6 +1,7 @@
 import { TranslatePipe } from '../../services/i18n/translate.pipe';
-import { afterNextRender, afterRenderEffect, AfterViewInit, Component, computed, ElementRef, inject, OnInit, signal, ViewChild } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { afterNextRender, afterRenderEffect, AfterViewInit, Component, computed, DestroyRef, effect, ElementRef, inject, Injector, OnInit, signal, ViewChild } from '@angular/core';
+import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ProductCardComponent } from '../../components/product-card/product-card.component';
 import { ProductGalleryCardComponent } from '../../components/product-gallery-card/product-gallery-card.component';
 import { ApiService } from '../../services/api/api.service';
@@ -8,7 +9,7 @@ import { FilterGroupDto, PaginatedListDto, ProductFilterRequestDto, ProductSimpl
 import { combineLatest, takeUntil } from 'rxjs';
 import { BasePageComponent } from '../basePageComponent';
 import { mapColorToHex } from '../../shared/utils';
-import { isDesktopViewport } from '../../shared/device';
+import { DEFAULT_DESKTOP_MIN_WIDTH_PX, isDesktopViewport } from '../../shared/device';
 import { INTRO_IMAGES } from '../../shared/intro-images';
 
 import { FormsModule } from '@angular/forms';
@@ -18,12 +19,50 @@ import { AnalyticsService } from '../../services/telemetry/analytics.service';
 import { SeoService, summary } from '../../services/seo/seo.service';
 import { TranslationService } from '../../services/i18n/translation.service';
 import { CATEGORY_SLUGS, categoryBySlug, categoryPath, listingLink } from '../../shared/category-path';
+import { LinkPipe } from '../../shared/link.pipe';
+import { listingImage } from '../../shared/listing-images';
+
+/** One row of the filter sidebar: a category, artist, museum or collection */
+interface SidebarOption {
+  name: string;
+  label: string;
+  selected: boolean;
+  /** Where the row leads: the list narrowed to it, or without it when it is the one selected */
+  link: string;
+  image: string | undefined;
+}
+
+interface SidebarGroup {
+  name: string;
+  label: string;
+  /** Ties the heading button to the body it opens */
+  bodyId: string;
+  isCategory: boolean;
+  expanded: boolean;
+  /** The rows on show: all of a category group, else the first few, the matches of a search, or all */
+  options: SidebarOption[];
+  total: number;
+  selected: SidebarOption | undefined;
+  /** A category group's own row ("view all"); an attribute group has none */
+  all: SidebarOption | undefined;
+  searchable: boolean;
+  term: string;
+  /** Whether the list can be opened up or folded back, and which of the two it is now */
+  foldable: boolean;
+  showingAll: boolean;
+  /** Long enough to scroll inside the sidebar */
+  scrolls: boolean;
+}
+
+/** Rows a long group shows before "show all" */
+const FOLDED_OPTIONS = 8;
 
 @Component({
   selector: 'app-product-list',
-  imports: [TranslatePipe, ProductCardComponent, ProductGalleryCardComponent, FormsModule, IconComponent, PaginationComponent],
+  imports: [TranslatePipe, LinkPipe, RouterLink, NgTemplateOutlet, ProductCardComponent, ProductGalleryCardComponent, FormsModule, IconComponent, PaginationComponent],
   templateUrl: './product-list.component.html',
   styleUrl: './product-list.component.scss',
+  host: { '(document:keydown.escape)': 'closeFilterSheet()' },
 })
 export class ProductListComponent extends BasePageComponent implements OnInit, AfterViewInit {
   @ViewChild('searchInput') searchInput!: ElementRef<HTMLInputElement>;
@@ -38,6 +77,8 @@ export class ProductListComponent extends BasePageComponent implements OnInit, A
   filterOptions = signal<FilterGroupDto[]>([]);
   filterSearchTerms = signal<Record<string, string>>({});
   expandedGroups = signal<Set<string>>(new Set());
+  /** The long groups opened up with "show all" */
+  unfoldedGroups = signal<Set<string>>(new Set());
   hideFilters = signal<boolean>(true);
   // Three-column gallery by default: it keeps the catalog order, so the server-rendered page and the browser agree
   viewMode = signal<'grid' | 'gallery-1' | 'gallery-2' | 'gallery-3'>('gallery-3');
@@ -59,14 +100,14 @@ export class ProductListComponent extends BasePageComponent implements OnInit, A
       chips.push({
         type: 'categories',
         name: filters.categoryName,
-        colorClass: 'bg-indigo-50 text-[#384f8cd9] hover:bg-indigo-100',
+        colorClass: 'bg-[#eef1f8] text-[#384f8c] hover:bg-[#e3e8f4]',
       });
     }
     if (filters.attributeName) {
       chips.push({
         type: 'attributes',
         name: filters.attributeName,
-        colorClass: 'bg-sky-50 text-sky-600 hover:bg-sky-100',
+        colorClass: 'bg-stone-100 text-stone-700 hover:bg-stone-200',
       });
     }
     return chips;
@@ -99,6 +140,113 @@ export class ProductListComponent extends BasePageComponent implements OnInit, A
 
   private readonly seo = inject(SeoService);
   private readonly i18n = inject(TranslationService);
+
+  private readonly document = inject(DOCUMENT);
+  private readonly injector = inject(Injector);
+  private readonly destroyRef = inject(DestroyRef);
+  @ViewChild('filterPanel') filterPanel?: ElementRef<HTMLElement>;
+  @ViewChild('filterToggle') filterToggle?: ElementRef<HTMLButtonElement>;
+  /** Below the desktop width the filters are a sheet that slides up over the page; the server renders the desktop column */
+  private readonly desktop = signal(true);
+  private readonly watchViewport = afterNextRender(() => {
+    const query = window.matchMedia(`(min-width: ${DEFAULT_DESKTOP_MIN_WIDTH_PX}px)`);
+    const update = () => this.desktop.set(query.matches);
+    update();
+    query.addEventListener('change', update);
+    this.destroyRef.onDestroy(() => {
+      query.removeEventListener('change', update);
+      this.document.documentElement.style.overflow = '';
+    });
+  });
+  filterSheetOpen = computed(() => !this.desktop() && !this.hideFilters());
+  /** The page behind the open sheet stays where it is */
+  private readonly lockPage = effect(() => {
+    this.document.documentElement.style.overflow = this.filterSheetOpen() ? 'hidden' : '';
+  });
+
+  toggleFilters() {
+    this.hideFilters.set(!this.hideFilters());
+    if (this.desktop()) return;
+    // Into the sheet as it opens, back to the button as it closes
+    const open = !this.hideFilters();
+    afterNextRender(() => (open ? this.filterPanel : this.filterToggle)?.nativeElement.focus(), { injector: this.injector });
+  }
+
+  closeFilterSheet() {
+    if (this.filterSheetOpen()) this.toggleFilters();
+  }
+
+  /** Tab stays inside the open sheet */
+  keepFocusInSheet(event: Event) {
+    const panel = this.filterPanel?.nativeElement;
+    if (!panel || !this.filterSheetOpen() || !(event instanceof KeyboardEvent)) return;
+    const stops = Array.from(panel.querySelectorAll<HTMLElement>('a[href], button, input')).filter((el) => !el.closest('[inert]') && el.offsetParent !== null);
+    const first = stops[0];
+    const last = stops[stops.length - 1];
+    const active = this.document.activeElement;
+    if (event.shiftKey && (active === first || active === panel)) {
+      event.preventDefault();
+      last?.focus();
+    } else if (!event.shiftKey && active === last) {
+      event.preventDefault();
+      first?.focus();
+    }
+  }
+
+  /** The filter groups as the sidebar shows them: translated, with a link and a picture per row */
+  sidebarGroups = computed<SidebarGroup[]>(() => {
+    const expanded = this.expandedGroups();
+    const unfolded = this.unfoldedGroups();
+    const terms = this.filterSearchTerms();
+    return this.filterOptions().map((group, index) => {
+      const isCategory = group.groupType !== 'Attributes';
+      const row = (name: string, label = this.i18n.t('name.' + name)): SidebarOption => {
+        const selected = this.isOptionSelected(name);
+        return {
+          name,
+          label,
+          selected,
+          link: this.optionLink(group.groupType, selected ? undefined : name),
+          image: listingImage(name),
+        };
+      };
+      const rows = group.options.map((option) => row(option.name));
+      const all = isCategory ? row(group.name, this.i18n.t('list.viewAll')) : undefined;
+      const selected = rows.find((option) => option.selected) ?? (all?.selected ? all : undefined);
+      const term = (terms[group.name] ?? '').trim().toLowerCase();
+      const foldable = !isCategory && rows.length > FOLDED_OPTIONS;
+      const showingAll = unfolded.has(group.name);
+      let options = rows;
+      if (term) {
+        options = rows.filter((option) => option.label.toLowerCase().includes(term) || option.name.toLowerCase().includes(term));
+      } else if (foldable && !showingAll) {
+        // The selected row stays in sight even when it sits further down the list
+        const first = rows.slice(0, FOLDED_OPTIONS);
+        options = !selected || first.includes(selected) ? first : [selected, ...first.slice(0, FOLDED_OPTIONS - 1)];
+      }
+      return {
+        name: group.name,
+        label: this.i18n.t('name.' + this.getFilterGroupName(group.name)),
+        bodyId: 'filter-group-' + index,
+        isCategory,
+        expanded: expanded.has(group.name),
+        options,
+        total: rows.length,
+        selected,
+        all,
+        searchable: foldable,
+        term: terms[group.name] ?? '',
+        foldable: foldable && !term,
+        showingAll,
+        scrolls: foldable && (showingAll || !!term),
+      };
+    });
+  });
+
+  /** The address selectOption() would go to, so a row can be a real link */
+  private optionLink(groupType: string, optionName: string | undefined): string {
+    return listingLink(this.i18n.language, { [this.getFilterKey(groupType)]: optionName });
+  }
 
   constructor(
     private route: ActivatedRoute,
@@ -163,9 +311,11 @@ export class ProductListComponent extends BasePageComponent implements OnInit, A
 
       this.filterOptions.set([...(onlyCategoryOptions ?? []), ...(onlyAttributeOptions ?? [])]);
 
-      if (onlyCategoryOptions.length > 0) {
-        this.toggleGroup(onlyCategoryOptions[0].name);
-      }
+      // Open from the start: the first category group, and the group of whatever the list is narrowed to
+      const open = this.filterOptions()
+        .filter((group, index) => index === 0 || this.isOptionSelected(group.name) || group.options.some((o) => this.isOptionSelected(o.name)))
+        .map((group) => group.name);
+      this.expandedGroups.update((prev) => new Set([...prev, ...open]));
     });
   }
 
@@ -263,6 +413,14 @@ export class ProductListComponent extends BasePageComponent implements OnInit, A
     });
   }
 
+  toggleUnfolded(groupName: string): void {
+    this.unfoldedGroups.update((prev) => {
+      const next = new Set(prev);
+      if (!next.delete(groupName)) next.add(groupName);
+      return next;
+    });
+  }
+
   getFilterGroupName(name: string) {
     if (name.toLowerCase() == 'origin') {
       return 'Museum';
@@ -276,12 +434,6 @@ export class ProductListComponent extends BasePageComponent implements OnInit, A
 
   updateFilterSearch(groupName: string, term: string): void {
     this.filterSearchTerms.update((prev) => ({ ...prev, [groupName]: term }));
-  }
-
-  getFilteredOptions(group: FilterGroupDto): FilterGroupDto['options'] {
-    const term = this.filterSearchTerms()[group.name]?.toLowerCase();
-    if (!term) return group.options;
-    return group.options.filter((o) => o.name.toLowerCase().includes(term));
   }
 
   mapColorToHex(color: string): string {
