@@ -11,22 +11,107 @@
 }
 
 
-// Mega Menu Styles (only for Prints)
-.menu-item.menu-megamenu:hover {
-  >.sub-menu {
-    visibility: visible;
-  }
-}
-
+// Mega menus: the panel fades and settles in, its items follow one after another
 .sub-menu {
-  // transition: all 0.3s;
   left: 0;
   right: 0;
   top: 50px;
   padding-top: 20px;
+  pointer-events: none;
+  // Stays in place just long enough for the panel to fade out
+  transition: visibility 0s linear 0.14s;
+}
 
-  &.visible {
-    visibility: visible;
+.mega-panel {
+  opacity: 0;
+  transform: translateY(-6px);
+  box-shadow: 0 28px 48px -28px rgba(15, 23, 42, 0.22);
+  transition: opacity 0.14s ease, transform 0.14s ease;
+}
+
+.mega-reveal {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.menu-item.menu-megamenu:hover > .sub-menu,
+.sub-menu.visible {
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
+
+  .mega-panel {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.22s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .mega-reveal {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(50ms + var(--i, 0) * 30ms);
+  }
+}
+
+.mega-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.1rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid #e7e5e4;
+  color: #384f8c;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.mega-eyebrow {
+  color: #57534e;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.mega-serif {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 500;
+}
+
+// A hairline that draws itself under a tile's name
+.mega-link {
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 0.35s ease, color 0.2s ease;
+}
+
+a:hover > .mega-link {
+  background-size: 100% 1px;
+}
+
+.mega-chevron {
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 0.2s ease, transform 0.25s ease;
+}
+
+a:hover > .mega-chevron {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sub-menu,
+  .mega-panel,
+  .mega-reveal,
+  .mega-link,
+  .mega-chevron,
+  .sub-menu img {
+    transition: none !important;
+    transform: none !important;
   }
 }
 
