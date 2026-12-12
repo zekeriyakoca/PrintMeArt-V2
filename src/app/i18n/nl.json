@@ -74,7 +74,8 @@
     "frames": "Lijsten",
     "yourDesign": "Jouw ontwerp",
     "guides": "Gidsen",
-    "papers": "Papieren"
+    "papers": "Papieren",
+    "whyUs": "Wat ons anders maakt"
   },
   "user": {
     "profile": "Profiel",
@@ -1228,6 +1229,114 @@
       }
     }
   },
+  "whyUs": {
+    "eyebrow": "Waarom PrintMe Art",
+    "title": "Wat ons anders maakt",
+    "lead": "Jij uploadt, kiest en bestelt. Wij regelen de rest, en je kunt ons intussen gewoon bereiken.",
+    "intro": "Veel online printdiensten printen je bestand zoals je het aanlevert: kleur, resolutie en uitsnede zijn aan jou. Wij doen het andersom. We zijn een kleine familiestudio in Den Bosch, we bekijken elke bestelling zelf en we printen pas als het klopt.",
+    "pointsTitle": "Waar je op kunt rekenen",
+    "points": {
+      "fileCheck": {
+        "title": "Wij controleren je bestand, dat hoef jij niet te doen",
+        "text": "We bekijken elk bestand zelf: de resolutie voor het formaat dat je kiest, de uitsnede, de kleur en het detail. Je hoeft niets te weten van DPI of kleurprofielen.",
+        "link": "Zo controleren we je bestand"
+      },
+      "weAsk": {
+        "title": "We overleggen als er iets te kiezen valt",
+        "text": "Moet er iets beslist worden, over de uitsnede, de kleur of een klein of beschadigd bestand? Dan nemen we contact met je op en sturen we voorbeeldontwerpen voordat we printen. Jij kiest, wij printen pas daarna.",
+        "link": "Wanneer we overleggen"
+      },
+      "seeFirst": {
+        "title": "Zien voordat het geprint wordt",
+        "text": "Tijdens het bestellen zie je een voorbeeld. Wil je eerst zien hoe de print er op het gekozen papier uit gaat zien? Kies dan in de winkelmand een digitale proef: gratis voor je eigen foto’s, €4 per print voor kunst uit onze collectie.",
+        "link": "Over de digitale proef"
+      },
+      "colour": {
+        "title": "Kleur is ons werk",
+        "text": "Elk papier neemt inkt anders op. We gebruiken een eigen ICC-profiel per papier en beoordelen het beeld op een gekalibreerd beeldscherm. Een ontwerper maakt een softproof voordat we printen.",
+        "link": "Zo regelen we de kleur"
+      },
+      "studio": {
+        "title": "Geprint in eigen studio",
+        "text": "We printen in Den Bosch op een Canon imagePROGRAF PRO-2600 met twaalf pigmentinkten. Je weet precies waar je print gemaakt wordt, en je kunt hem daar op afspraak ophalen.",
+        "link": "Onze printer en inkten"
+      },
+      "handCheck": {
+        "title": "Elke print met de hand gecontroleerd",
+        "text": "We bekijken elke print in goed licht: scherpe randen, gelijkmatige tinten, geen stof, vlekjes of strepen. Is een print niet goed, dan printen we hem opnieuw. Daarna snijden we hem met de hand op maat.",
+        "link": "Onze handcontrole"
+      },
+      "paper": {
+        "title": "Papier dat blijft",
+        "text": "Matte en glanzende fine-art papieren van Hahnemühle, geprint met pigmentinkt: op katoenpapier meer dan 100 jaar lichtecht. Voor kunst voor elke dag is er Premium Poster op Fujifilm-fotopapier.",
+        "link": "Bekijk alle papieren"
+      },
+      "price": {
+        "title": "Eén prijs, alles inbegrepen",
+        "text": "Eén prijs per formaat, inclusief btw, de controle van je bestand en het bijsnijden met de hand.",
+        "link": "Bekijk de prijzen"
+      },
+      "people": {
+        "title": "Echte mensen",
+        "text": "Een familiebedrijf, gerund door een man en vrouw. Je praat met de mensen die je werk printen, en we reageren binnen 24 uur.",
+        "link": "Neem contact op"
+      }
+    },
+    "compareTitle": "Elders, en bij ons",
+    "compareIntro": "Waar je bij online printdiensten vaak tegenaan loopt, en hoe wij het doen.",
+    "elsewhere": "Vaak elders",
+    "withUs": "Bij PrintMe Art",
+    "compare": {
+      "file": {
+        "topic": "Je bestand",
+        "elsewhere": "Je moet zelf een drukklaar bestand aanleveren.",
+        "us": "Je uploadt je foto; wij controleren hem en maken hem klaar voor de print."
+      },
+      "problem": {
+        "topic": "Valt er iets te kiezen",
+        "elsewhere": "Je bestand wordt meestal geprint zoals je het hebt aangeleverd.",
+        "us": "We nemen vóór het printen contact op en sturen voorbeeldontwerpen."
+      },
+      "preview": {
+        "topic": "Voorbeeld",
+        "elsewhere": "Het resultaat zie je vaak pas als het pakket binnen is.",
+        "us": "Een voorbeeld tijdens het bestellen, en een optionele digitale proef."
+      },
+      "colour": {
+        "topic": "Kleur",
+        "elsewhere": "Meestal aan jou.",
+        "us": "Een ICC-profiel per papier, een gekalibreerd beeldscherm en een softproof."
+      },
+      "check": {
+        "topic": "Kwaliteit",
+        "elsewhere": "Productie in grote aantallen, grotendeels geautomatiseerd.",
+        "us": "Met de hand gecontroleerd en bijgesneden; opnieuw geprint als het niet goed is."
+      },
+      "contact": {
+        "topic": "Contact",
+        "elsewhere": "Een ticketsysteem of een chatbot.",
+        "us": "De mensen die je werk printen, in Den Bosch."
+      }
+    },
+    "faq": {
+      "printReady": {
+        "q": "Moet ik mijn bestand drukklaar maken?",
+        "a": "Nee. Upload je foto of kunstwerk als JPG, PNG, HEIC, TIFF en meer, tot 150 MB. We controleren de resolutie voor het formaat dat je kiest en bekijken uitsnede, kleur en detail. Valt er iets te beslissen, dan overleggen we met je voordat we printen."
+      },
+      "notRight": {
+        "q": "Wat als mijn print niet goed is?",
+        "a": "We controleren elke print met de hand en printen hem opnieuw als hij niet goed is. Komt je print toch beschadigd of verkeerd geprint aan, mail dan support@printmeart.nl met je bestelnummer en een foto: je krijgt gratis een nieuwe print of je geld terug."
+      },
+      "seeFirst": {
+        "q": "Kan ik mijn print zien voordat hij geprint wordt?",
+        "a": "Ja. Tijdens het bestellen zie je een voorbeeld. Je kunt in de winkelmand ook een digitale proef kiezen: we mailen je hoe de print er op het gekozen papier uit gaat zien, en je kunt binnen 24 uur antwoorden met wijzigingen of je akkoord. Voor je eigen foto’s is dat gratis; voor kunst uit onze collectie kost het €4 per print."
+      }
+    },
+    "ctaTitle": "Probeer het met één print",
+    "ctaText": "Upload je eigen foto of kies uit onze collectie. Wij doen de rest.",
+    "ctaDesign": "Print je eigen foto",
+    "ctaShop": "Bekijk de collectie"
+  },
   "licensing": {
     "intro": "Wij vinden dat mooie kunst voor iedereen toegankelijk moet zijn. Hier lees je waar onze collectie vandaan komt en hoe we met bronvermelding omgaan.",
     "title": "Licenties & bronnen",
@@ -1416,6 +1525,10 @@
     "contact": {
       "title": "Contact — e-mail, telefoon en studio in Den Bosch",
       "description": "Neem contact op met PrintMeArt: mail support@printmeart.nl of bel ons. Familiestudio voor kunstprints in 's-Hertogenbosch. Ophalen op afspraak."
+    },
+    "whyUs": {
+      "title": "Wat ons anders maakt: wij controleren je bestand en printen zelf",
+      "description": "We controleren elk bestand zelf, overleggen als er iets te kiezen valt, printen in eigen studio in Den Bosch en controleren elke print met de hand."
     }
   },
   "artist": {

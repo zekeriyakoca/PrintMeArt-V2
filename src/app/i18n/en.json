@@ -74,7 +74,8 @@
     "frames": "Frames",
     "yourDesign": "Your design",
     "guides": "Guides",
-    "papers": "Papers"
+    "papers": "Papers",
+    "whyUs": "What makes us different"
   },
   "user": {
     "profile": "Profile",
@@ -1085,6 +1086,114 @@
       }
     }
   },
+  "whyUs": {
+    "eyebrow": "Why PrintMe Art",
+    "title": "What makes us different",
+    "lead": "You upload, choose and order. We take care of the rest, and you can reach us while we do.",
+    "intro": "Many online print services print your file the way you send it: colour, resolution and crop are up to you. We work the other way round. We are a small family studio in Den Bosch, we look at every order ourselves, and we only print once it is right.",
+    "pointsTitle": "What you can count on",
+    "points": {
+      "fileCheck": {
+        "title": "We check your file, so you don’t have to",
+        "text": "We look at every file ourselves: the resolution against the size you chose, the crop, the colour and the detail. You don’t need to know anything about DPI or colour profiles.",
+        "link": "How we check your file"
+      },
+      "weAsk": {
+        "title": "We ask when there is a choice to make",
+        "text": "Does something need a decision, about the crop, the colour or a small or damaged file? Then we contact you and send preview designs before we print. You choose, and we print only after that.",
+        "link": "When we ask you"
+      },
+      "seeFirst": {
+        "title": "See it before it is printed",
+        "text": "You see a preview while you order. Want to see first how the print will look on the paper you chose? Pick a digital proof in the cart: free for your own photos, €4 per print for art from our collection.",
+        "link": "About the digital proof"
+      },
+      "colour": {
+        "title": "Colour is our job",
+        "text": "Every paper takes ink differently. We use a dedicated ICC profile for each paper, judge the image on a calibrated monitor, and a designer soft-proofs it before printing.",
+        "link": "How we handle colour"
+      },
+      "studio": {
+        "title": "Printed in our own studio",
+        "text": "We print in Den Bosch on a Canon imagePROGRAF PRO-2600 with twelve pigment inks. You know exactly where your print is made, and you can pick it up there by appointment.",
+        "link": "Our printer and inks"
+      },
+      "handCheck": {
+        "title": "Every print checked by hand",
+        "text": "We look at every print in good light: sharp edges, even tones, no dust, marks or banding. If a print is not right, we print it again. Then we trim it to size by hand.",
+        "link": "Our hand check"
+      },
+      "paper": {
+        "title": "Paper that lasts",
+        "text": "Matte and glossy fine art papers from Hahnemühle, printed with pigment inks: on cotton paper lightfast for more than 100 years. For everyday art there is Premium Poster on Fujifilm photo paper.",
+        "link": "See all papers"
+      },
+      "price": {
+        "title": "One price, everything included",
+        "text": "One price per size, including VAT, checking your file and cropping it by hand.",
+        "link": "See the prices"
+      },
+      "people": {
+        "title": "Real people",
+        "text": "A family business, run by a husband and wife. You talk to the people who print your work, and we reply within 24 hours.",
+        "link": "Get in touch"
+      }
+    },
+    "compareTitle": "Elsewhere, and with us",
+    "compareIntro": "What you often run into with online print services, and how we do it.",
+    "elsewhere": "Often elsewhere",
+    "withUs": "At PrintMe Art",
+    "compare": {
+      "file": {
+        "topic": "Your file",
+        "elsewhere": "You are expected to supply a print-ready file.",
+        "us": "You upload your photo; we check and prepare it."
+      },
+      "problem": {
+        "topic": "A choice to make",
+        "elsewhere": "Your file is usually printed the way you sent it.",
+        "us": "We contact you before printing and send preview designs."
+      },
+      "preview": {
+        "topic": "Preview",
+        "elsewhere": "You often see the result only when the parcel arrives.",
+        "us": "A preview while you order, and an optional digital proof."
+      },
+      "colour": {
+        "topic": "Colour",
+        "elsewhere": "Usually up to you.",
+        "us": "An ICC profile per paper, a calibrated monitor and a soft-proof."
+      },
+      "check": {
+        "topic": "Quality",
+        "elsewhere": "Large-volume production, largely automated.",
+        "us": "Checked and trimmed by hand; reprinted if it is not right."
+      },
+      "contact": {
+        "topic": "Contact",
+        "elsewhere": "A ticket system or a chatbot.",
+        "us": "The people who print your work, in Den Bosch."
+      }
+    },
+    "faq": {
+      "printReady": {
+        "q": "Do I have to make my file print-ready?",
+        "a": "No. Upload your photo or artwork as JPG, PNG, HEIC, TIFF and more, up to 150 MB. We check the resolution against the size you chose and look at the crop, colour and detail. If there is something to decide, we ask you before we print."
+      },
+      "notRight": {
+        "q": "What if my print is not right?",
+        "a": "We check every print by hand and print it again if it is not right. If your print still arrives damaged or printed wrong, email support@printmeart.nl with your order number and a photo: you get a free reprint or your money back."
+      },
+      "seeFirst": {
+        "q": "Can I see my print before it is printed?",
+        "a": "Yes. You see a preview while you order. You can also choose a digital proof in the cart: we email you how the print will look on the chosen paper, and you can reply within 24 hours with changes or your approval. It is free for your own photos and costs €4 per print for art from our collection."
+      }
+    },
+    "ctaTitle": "Try it with one print",
+    "ctaText": "Upload your own photo or choose from our collection. We do the rest.",
+    "ctaDesign": "Print your own photo",
+    "ctaShop": "Browse the collection"
+  },
   "licensing": {
     "intro": "We believe great art should be accessible. Here's where our collection comes from and how we handle credits.",
     "title": "Licensing & Credits",
@@ -1273,6 +1382,10 @@
     "contact": {
       "title": "Contact — email, phone and studio in Den Bosch",
       "description": "Contact PrintMeArt: email support@printmeart.nl or call us. Family print studio in 's-Hertogenbosch, the Netherlands. Pick-up by appointment."
+    },
+    "whyUs": {
+      "title": "What makes us different: we check your file and print it ourselves",
+      "description": "We check every file ourselves, ask you when there is a choice to make, print in our own studio in Den Bosch and check every print by hand."
     }
   },
   "artist": {

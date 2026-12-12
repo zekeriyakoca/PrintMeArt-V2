@@ -91,6 +91,10 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/how-we-work/how-we-work.component').then((m) => m.HowWeWorkComponent),
   },
   {
+    path: 'why-us',
+    loadComponent: () => import('./pages/why-us/why-us.component').then((m) => m.WhyUsComponent),
+  },
+  {
     path: 'print-process',
     loadComponent: () => import('./pages/print-process/print-process.component').then((m) => m.PrintProcessComponent),
   },
