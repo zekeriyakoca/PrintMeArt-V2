@@ -114,7 +114,25 @@
               <input type="radio" class="sr-only" [name]="id + '-paper'" [checked]="row.paper === choice().paper" (click)="pick(row.paper)" />
               <ng-container [ngTemplateOutlet]="thumb" [ngTemplateOutletContext]="{ $implicit: row.paper }" />
               <span class="flex min-w-0 flex-1 flex-col">
-                <span class="text-[0.86rem] leading-snug font-medium text-slate-800 group-has-checked:text-[#384f8c]">{{ row.name }}</span>
+                <span class="flex items-center gap-1.5">
+                  <span class="text-[0.86rem] leading-snug font-medium text-slate-800 group-has-checked:text-[#384f8c]">{{ row.name }}</span>
+                  <!-- Desktop: the paper's own page, in a new tab so the choices made here stay; phones have the i at the end of the row -->
+                  <a
+                    [routerLink]="paperLink(row.paper)"
+                    target="_blank"
+                    rel="noopener"
+                    class="paper-info hidden md:inline-flex"
+                    [attr.aria-label]="'papers.moreAbout' | t: { paper: row.name }"
+                    (click)="$event.stopPropagation()"
+                    (keydown.enter)="$event.stopPropagation()"
+                  >
+                    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+                      <circle class="paper-info__ring" cx="10" cy="10" r="8.6" />
+                      <circle class="paper-info__glyph" cx="10" cy="6.4" r="1.05" />
+                      <path class="paper-info__glyph" d="M10 9.1v5.2" />
+                    </svg>
+                  </a>
+                </span>
                 <span class="text-xs leading-snug text-slate-500">{{ row.paper.weightGsm }} g/m² · {{ row.text.surface }}</span>
                 <ng-container [ngTemplateOutlet]="labels" [ngTemplateOutletContext]="{ $implicit: row.text.labels }" />
                 <span class="mt-1.5 text-[0.7rem] leading-snug text-slate-600"><span class="font-semibold">{{ 'papers.idealFor' | t }}:</span> {{ row.text.idealFor[0] }}</span>
