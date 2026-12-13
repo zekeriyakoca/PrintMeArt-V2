@@ -1089,7 +1089,7 @@
     }
   },
   "whyUs": {
-    "eyebrow": "Why PrintMe Art",
+    "eyebrow": "Why PrintMeArt",
     "title": "What makes us different",
     "lead": "You upload, choose and order. We take care of the rest, and you can reach us while we do.",
     "intro": "Many online print services print your file the way you send it: colour, resolution and crop are up to you. We work the other way round. We are a small family studio in Den Bosch, we look at every order ourselves, and we only print once it is right.",
@@ -1144,7 +1144,7 @@
     "compareTitle": "Elsewhere, and with us",
     "compareIntro": "What you often run into with online print services, and how we do it.",
     "elsewhere": "Often elsewhere",
-    "withUs": "At PrintMe Art",
+    "withUs": "At PrintMeArt",
     "compare": {
       "file": {
         "topic": "Your file",
@@ -1262,7 +1262,7 @@
     "orders": "Orders & Payment",
     "ordersText": "Payment is processed securely through iDEAL, credit card, and Klarna. By placing an order, you're making an offer to purchase which we'll confirm via email. The purchase agreement is formed when we send this confirmation.",
     "ip": "Intellectual Property",
-    "ipText": "Our curated collection features public domain artworks. Original content, website design, and branding are © PrintMe Art. You may not reproduce our website content without permission.",
+    "ipText": "Our curated collection features public domain artworks. Original content, website design, and branding are © PrintMeArt. You may not reproduce our website content without permission.",
     "warranty": "Warranty",
     "warrantyText": "You have legal warranty rights (wettelijke garantie). If your product doesn't match what you ordered or is defective, contact us and we'll resolve it — repair, replacement, or refund.",
     "law": "These terms are governed by Dutch law. Any disputes will be handled by the courts of 's-Hertogenbosch. PrintMe Art is a trade name of MeetTheMoose, {{address}}, the Netherlands (KvK 99383306, VAT NL005382319B32). Email {{email}}, phone {{phone}}.",

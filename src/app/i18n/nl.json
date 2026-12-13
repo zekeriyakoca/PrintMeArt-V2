@@ -1232,7 +1232,7 @@
     }
   },
   "whyUs": {
-    "eyebrow": "Waarom PrintMe Art",
+    "eyebrow": "Waarom PrintMeArt",
     "title": "Wat ons anders maakt",
     "lead": "Jij uploadt, kiest en bestelt. Wij regelen de rest, en je kunt ons intussen gewoon bereiken.",
     "intro": "Veel online printdiensten printen je bestand zoals je het aanlevert: kleur, resolutie en uitsnede zijn aan jou. Wij doen het andersom. We zijn een kleine familiestudio in Den Bosch, we bekijken elke bestelling zelf en we printen pas als het klopt.",
@@ -1287,7 +1287,7 @@
     "compareTitle": "Elders, en bij ons",
     "compareIntro": "Waar je bij online printdiensten vaak tegenaan loopt, en hoe wij het doen.",
     "elsewhere": "Vaak elders",
-    "withUs": "Bij PrintMe Art",
+    "withUs": "Bij PrintMeArt",
     "compare": {
       "file": {
         "topic": "Je bestand",
@@ -1405,7 +1405,7 @@
     "orders": "Bestellen & betalen",
     "ordersText": "Je betaalt veilig via iDEAL, creditcard of Klarna. Met je bestelling doe je een aanbod tot koop, dat we per e-mail bevestigen. De koopovereenkomst komt tot stand zodra we deze bevestiging versturen.",
     "ip": "Intellectueel eigendom",
-    "ipText": "Onze collectie bestaat uit kunstwerken uit het publieke domein. Eigen inhoud, het websiteontwerp en de huisstijl zijn © PrintMe Art. Je mag de inhoud van onze website niet zonder toestemming overnemen.",
+    "ipText": "Onze collectie bestaat uit kunstwerken uit het publieke domein. Eigen inhoud, het websiteontwerp en de huisstijl zijn © PrintMeArt. Je mag de inhoud van onze website niet zonder toestemming overnemen.",
     "warranty": "Garantie",
     "warrantyText": "Je hebt recht op de wettelijke garantie. Komt je product niet overeen met je bestelling of is het defect, neem dan contact met ons op en we lossen het op — met reparatie, vervanging of terugbetaling.",
     "law": "Op deze voorwaarden is Nederlands recht van toepassing. Geschillen worden voorgelegd aan de rechtbank in 's-Hertogenbosch. PrintMe Art is een handelsnaam van MeetTheMoose, {{address}}, Nederland (KvK 99383306, btw NL005382319B32). E-mail {{email}}, telefoon {{phone}}.",
