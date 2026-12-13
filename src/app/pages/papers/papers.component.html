@@ -11,8 +11,18 @@
   <section class="glist">
     <div class="wrap">
       @for (p of papers; track p.link) {
-      <a class="gcard" [routerLink]="p.link">
-        <span class="gcard__n">{{ p.number }}</span>
+      <a class="gcard gcard--thumb" [routerLink]="p.link">
+        <span class="gthumb" [class.gthumb--sheen]="p.sheen">
+          @if (p.thumb; as thumb) {
+          <picture>
+            @if (thumb.avif) {<source type="image/avif" [attr.srcset]="thumb.avif" sizes="96px" />}
+            <img [src]="thumb.src" [attr.srcset]="thumb.srcset" [attr.sizes]="thumb.srcset ? '96px' : null" alt="" width="96" height="96" loading="lazy" decoding="async" />
+          </picture>
+          } @else {
+          <span class="gthumb__blank" aria-hidden="true"><b>{{ p.weight }} g/m²</b><i>{{ p.status | t }}</i></span>
+          }
+          <span class="gcard__n">{{ p.number }}</span>
+        </span>
         <span class="gcard__body">
           <small>{{ p.text.kind }} · {{ p.weight }} g/m² · {{ p.status | t }}</small>
           <h2>{{ p.name }}</h2>

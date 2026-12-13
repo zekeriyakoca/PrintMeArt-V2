@@ -4,11 +4,11 @@ import { categoryLink } from '../../shared/category-path';
 import { ListingPipe } from '../../shared/listing.pipe';
 import { TranslatePipe } from '../../services/i18n/translate.pipe';
 import { ApiService } from './../../services/api/api.service';
-import { Component, computed, DestroyRef, effect, inject, signal } from '@angular/core';
+import { Component, computed, DestroyRef, effect, ElementRef, HostListener, inject, signal, viewChild } from '@angular/core';
 import { ScrollLockService } from '../../services/scroll-lock/scroll-lock.service';
 import { LanguageService } from '../../services/i18n/language.service';
 import { BaseAppComponent } from '../baseAppComponent';
-import { Router } from '@angular/router';
+import { NavigationStart, Router } from '@angular/router';
 import { CartService } from '../../services/cart/cart.service';
 import { toObservable } from '@angular/core/rxjs-interop';
 import { takeUntil } from 'rxjs';
@@ -20,6 +20,8 @@ import { artistPath } from '../../shared/artist-path';
 import { designPath } from '../../shared/design-path';
 import { INTRO_IMAGES } from '../../shared/intro-images';
 import { localCategoryImage } from '../../shared/listing-images';
+import { paperPath } from '../../papers/papers';
+import { guidePath } from '../../guides/guides';
 
 type MegaMenu = 'prints' | 'collections';
 
@@ -42,6 +44,17 @@ interface CollectionItem {
   /** Shown in place of a picture when the collection has none */
   icon?: string;
 }
+
+interface WorkMenuItem {
+  href: string;
+  /** Translation keys */
+  title: string;
+  text: string;
+  icon: string;
+}
+
+/** Long enough to move the mouse from the link down into the panel */
+const WORK_MENU_CLOSE_DELAY = 180;
 
 interface CollectionGroup {
   name: string;
@@ -151,6 +164,21 @@ export class HeaderComponent extends BaseAppComponent {
     },
   ];
 
+  /** The pages behind "How we work", in the desktop panel and the mobile group */
+  readonly workMenu: WorkMenuItem[] = [
+    { href: '/how-we-work', title: 'footer.howWeWork', text: 'headerMenu.howWeWork', icon: 'frame' },
+    { href: '/print-process', title: 'footer.printProcess', text: 'headerMenu.printProcess', icon: 'palette' },
+    { href: '/why-us', title: 'footer.whyUs', text: 'headerMenu.whyUs', icon: 'badge' },
+    { href: paperPath(this.lang), title: 'footer.papers', text: 'headerMenu.papers', icon: 'paper' },
+    { href: guidePath(this.lang), title: 'footer.guides', text: 'headerMenu.guides', icon: 'document' },
+  ];
+  readonly workMenuOpen = signal(false);
+  readonly mobileWorkMenuOpen = signal(false);
+  private readonly workMenuItem = viewChild<ElementRef<HTMLElement>>('workMenuItem');
+  private readonly workMenuButton = viewChild<ElementRef<HTMLElement>>('workMenuButton');
+  private workMenuHovered = false;
+  private workMenuCloseTimer: ReturnType<typeof setTimeout> | null = null;
+
   readonly languageService = inject(LanguageService);
 
   // The page behind stays still while the mobile menu is open
@@ -159,7 +187,10 @@ export class HeaderComponent extends BaseAppComponent {
     if (this.isMobileMenuOpen()) this.scrollLock.lock(this);
     else this.scrollLock.unlock(this);
   });
-  private readonly releaseOnDestroy = inject(DestroyRef).onDestroy(() => this.scrollLock.unlock(this));
+  private readonly releaseOnDestroy = inject(DestroyRef).onDestroy(() => {
+    this.scrollLock.unlock(this);
+    this.cancelWorkMenuClose();
+  });
 
   constructor(
     private router: Router,
@@ -175,6 +206,68 @@ export class HeaderComponent extends BaseAppComponent {
     this.apiService.getCategories().subscribe((cats) => {
       this.categories.set(cats || []);
     });
+    this.router.events.pipe(takeUntil(this.ngUnsubscribe)).subscribe((event) => {
+      if (event instanceof NavigationStart) this.closeWorkMenu();
+    });
+  }
+
+  openWorkMenu() {
+    this.cancelWorkMenuClose();
+    this.workMenuOpen.set(true);
+  }
+
+  closeWorkMenu() {
+    this.cancelWorkMenuClose();
+    this.workMenuOpen.set(false);
+  }
+
+  /** The chevron: opens and closes for keyboard and touch; under a resting mouse the panel is open already and stays so */
+  toggleWorkMenu() {
+    if (this.workMenuHovered) this.openWorkMenu();
+    else if (this.workMenuOpen()) this.closeWorkMenu();
+    else this.openWorkMenu();
+  }
+
+  /** Only a real mouse hovers: a touch opens the panel with the chevron */
+  onWorkMenuEnter(event: PointerEvent) {
+    if (event.pointerType !== 'mouse') return;
+    this.workMenuHovered = true;
+    this.openWorkMenu();
+  }
+
+  onWorkMenuLeave(event: PointerEvent) {
+    if (event.pointerType !== 'mouse') return;
+    this.workMenuHovered = false;
+    this.cancelWorkMenuClose();
+    this.workMenuCloseTimer = setTimeout(() => this.workMenuOpen.set(false), WORK_MENU_CLOSE_DELAY);
+  }
+
+  /** Tabbing out of the item closes the panel */
+  onWorkMenuFocusOut(event: FocusEvent) {
+    if (this.workMenuHovered) return;
+    const next = event.relatedTarget as Node | null;
+    if (next && this.workMenuItem()?.nativeElement.contains(next)) return;
+    this.closeWorkMenu();
+  }
+
+  onWorkMenuEscape(event: Event) {
+    if (!this.workMenuOpen()) return;
+    event.stopPropagation();
+    this.closeWorkMenu();
+    this.workMenuButton()?.nativeElement.focus();
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: Event) {
+    if (!this.workMenuOpen()) return;
+    const item = this.workMenuItem()?.nativeElement;
+    if (item && !item.contains(event.target as Node)) this.closeWorkMenu();
+  }
+
+  private cancelWorkMenuClose() {
+    if (this.workMenuCloseTimer === null) return;
+    clearTimeout(this.workMenuCloseTimer);
+    this.workMenuCloseTimer = null;
   }
 
   navigateToSearch() {
@@ -190,6 +283,7 @@ export class HeaderComponent extends BaseAppComponent {
 
   closeMobileMenu() {
     this.isMobileMenuOpen.set(false);
+    this.mobileWorkMenuOpen.set(false);
   }
   showDropdown(dropdown: MegaMenu) {
     if (!this.openedMenus()[dropdown]) this.openedMenus.update((opened) => ({ ...opened, [dropdown]: true }));

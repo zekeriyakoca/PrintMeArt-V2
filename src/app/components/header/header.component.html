@@ -177,11 +177,51 @@
                 </a>
               </li>
 
-              <!-- Frames -->
-              <li class="menu-item flex-shrink-0">
-                <a routerLink="/how-we-work" class="inline-flex items-center text-sm lg:text-[.9rem] font-medium text-slate-700 py-2.5 px-4 xl:px-5 rounded-full hover:text-slate-900 hover:bg-slate-100">
+              <!-- How we work: the link goes to the page, the panel under it lists the pages around it -->
+              <li
+                #workMenuItem
+                class="menu-item flex-shrink-0 relative flex items-center"
+                (pointerenter)="onWorkMenuEnter($event)"
+                (pointerleave)="onWorkMenuLeave($event)"
+                (focusout)="onWorkMenuFocusOut($event)"
+                (keydown.escape)="onWorkMenuEscape($event)"
+              >
+                <a
+                  routerLink="/how-we-work"
+                  class="inline-flex items-center text-sm lg:text-[.9rem] font-medium text-slate-700 py-2.5 pl-4 xl:pl-5 pr-1.5 rounded-full hover:text-slate-900 hover:bg-slate-100"
+                  (focus)="openWorkMenu()"
+                  (click)="closeWorkMenu()"
+                >
                   {{ 'header.howWeWork' | t }}
                 </a>
+                <button
+                  #workMenuButton
+                  type="button"
+                  class="work-menu-toggle -ml-0.5 mr-1.5 flex h-6 w-6 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#384f8c]/40 cursor-pointer"
+                  [attr.aria-label]="'headerMenu.toggle' | t"
+                  [attr.aria-expanded]="workMenuOpen()"
+                  aria-controls="header-work-menu"
+                  (click)="toggleWorkMenu()"
+                >
+                  <app-icon iconName="chevron-down" class="work-menu-chevron w-3.5 h-3.5" [class.is-open]="workMenuOpen()"></app-icon>
+                </button>
+                <div id="header-work-menu" class="work-menu absolute left-0 top-full z-50 w-[21rem] pt-3" [class.is-open]="workMenuOpen()">
+                  <ul class="work-menu-panel grid gap-0.5 rounded-2xl bg-white p-2 ring-1 ring-black/5">
+                    @for (item of workMenu; track item.title) {
+                      <li>
+                        <a class="group/row flex items-center gap-3.5 rounded-xl p-2.5 transition-colors duration-200 hover:bg-stone-50 focus:outline-none focus-visible:bg-stone-50" [routerLink]="item.href" (click)="closeWorkMenu()">
+                          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-stone-100 text-[#384f8c] ring-1 ring-black/5">
+                            <app-icon [iconName]="item.icon" class="w-[18px] h-[18px]"></app-icon>
+                          </span>
+                          <span class="min-w-0 flex-1">
+                            <span class="block text-[.86rem] font-medium leading-snug text-slate-800 group-hover/row:text-slate-950">{{ item.title | t }}</span>
+                            <span class="mt-0.5 block text-xs leading-snug text-slate-500">{{ item.text | t }}</span>
+                          </span>
+                        </a>
+                      </li>
+                    }
+                  </ul>
+                </div>
               </li>
 
               <!-- About -->
@@ -310,10 +350,31 @@
             </a>
           </li>
           <li>
-            <a routerLink="/how-we-work" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-900 transition-colors" (click)="closeMobileMenu()">
-              <app-icon iconName="rectangle-group" class="w-5 h-5 text-slate-400"></app-icon>
-              <span class="font-medium">{{ 'header.howWeWork' | t }}</span>
-            </a>
+            <div class="flex items-center">
+              <a routerLink="/how-we-work" class="flex min-w-0 flex-1 items-center gap-3 px-4 py-3 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-900 transition-colors" (click)="closeMobileMenu()">
+                <app-icon iconName="rectangle-group" class="w-5 h-5 text-slate-400"></app-icon>
+                <span class="font-medium">{{ 'header.howWeWork' | t }}</span>
+              </a>
+              <button
+                type="button"
+                class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-slate-500 hover:bg-slate-50 hover:text-slate-900 transition-colors"
+                [attr.aria-label]="'headerMenu.toggle' | t"
+                [attr.aria-expanded]="mobileWorkMenuOpen()"
+                aria-controls="mobile-work-menu"
+                (click)="mobileWorkMenuOpen.set(!mobileWorkMenuOpen())"
+              >
+                <app-icon iconName="chevron-down" class="work-menu-chevron w-4 h-4" [class.is-open]="mobileWorkMenuOpen()"></app-icon>
+              </button>
+            </div>
+            <ul id="mobile-work-menu" class="ml-[1.6rem] mt-1 mb-2 border-l border-slate-100 pl-3" [class.hidden]="!mobileWorkMenuOpen()">
+              @for (item of workMenu; track item.title) {
+                <li>
+                  <a [routerLink]="item.href" class="block rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors" (click)="closeMobileMenu()">
+                    {{ item.title | t }}
+                  </a>
+                </li>
+              }
+            </ul>
           </li>
           <li>
             <a routerLink="/about" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-900 transition-colors" (click)="closeMobileMenu()">

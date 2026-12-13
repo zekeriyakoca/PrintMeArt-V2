@@ -45,7 +45,8 @@
           <span>{{ 'summary.protection' | t }}</span>
         </div>
       </div>
-      <p class="legal-text">{{ 'summary.agree' | t }} <a routerLink="/legal">{{ 'summary.terms' | t }}</a> {{ 'summary.and' | t }} <a
+      <p class="legal-text">{{ 'trust.everyPrintChecked' | t }} · <a routerLink="/why-us" [attr.target]="linksInNewTab() ? '_blank' : null">{{ 'printLinks.whyUs' | t }}</a></p>
+      <p class="legal-text legal-text--next">{{ 'summary.agree' | t }} <a routerLink="/legal">{{ 'summary.terms' | t }}</a> {{ 'summary.and' | t }} <a
           routerLink="/legal">{{ 'summary.privacy' | t }}</a>.</p>
     </div>
   </div>

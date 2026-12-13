@@ -33,6 +33,14 @@
     "language": "Taal",
     "mobileNav": "Mobiele navigatie"
   },
+  "headerMenu": {
+    "toggle": "Meer over hoe wij werken",
+    "howWeWork": "Van klik tot muur",
+    "printProcess": "Canon PRO-2600, kleurprofielen, handcontrole",
+    "whyUs": "Voorbeeldproef en certificaat",
+    "papers": "Alle papiersoorten vergelijken",
+    "guides": "Welk papier, welk formaat"
+  },
   "nav": {
     "picks": "Selecties & uitgelicht",
     "editorsPicks": "Onze favorieten",
@@ -74,7 +82,8 @@
     "frames": "Lijsten",
     "yourDesign": "Jouw ontwerp",
     "guides": "Gidsen",
-    "papers": "Papieren"
+    "papers": "Papieren",
+    "whyUs": "Wat ons anders maakt"
   },
   "user": {
     "profile": "Profiel",
@@ -694,7 +703,7 @@
     "selected": "Gekozen",
     "uploading": "Afbeelding wordt geüpload...",
     "guarantee": "We controleren elke foto op scherpte en kleur vóór het printen",
-    "guaranteeText": "Een ontwerper bekijkt je foto op een gekalibreerd scherm: scherpte, kleur en uitsnede. Daarna mailen we je het ontwerp, voordat we printen.",
+    "guaranteeText": "Een ontwerper bekijkt je foto op een gekalibreerd scherm: scherpte, kleur en uitsnede. Valt er iets te kiezen, dan nemen we contact op voordat we printen.",
     "imageAlt": "Je geüploade afbeelding",
     "retention": "Je afbeeldingen worden binnen 90 dagen verwijderd of zodra je bestelling is afgerond, wat het eerst gebeurt.",
     "tooLarge": "Je bestand is groter dan 150 MB. Kies een kleinere versie.",
@@ -712,11 +721,13 @@
     "eyebrow": "Jouw foto, gedrukt als kunstwerk",
     "title": "Echte fotoafdruk op Fujifilm-papier of fine art op Hahnemühle-katoen. Elk bestand bekijken we zelf voordat het wordt geprint.",
     "uploadTitle": "Upload je afbeelding",
-    "uploadText": "Sleep je foto of kunstwerk hierheen.",
-    "customizeTitle": "Stel je print samen",
-    "customizeText": "Kies formaat, passe-partout en lijst. Het papier kiest onze studio, of jijzelf.",
-    "approveTitle": "Controle & ontvangen",
-    "approveText": "We controleren je foto en mailen je vóór we printen."
+    "lead": "Upload je foto. Wij doen de rest.",
+    "prepareTitle": "Wij maken je bestand printklaar",
+    "prepareText": "Een ontwerper controleert je bestand, herstelt beschadigde plekken waar nodig, snijdt het met de hand bij en stemt de kleur af op je papier. Te klein? Vergroten kan voor €4.",
+    "decideTitle": "Jij beslist eerst",
+    "decideText": "Valt er iets te kiezen, dan vragen we het je eerst; een proef per mail kies je gratis in de winkelmand.",
+    "checkTitle": "Met de hand gecontroleerd",
+    "checkText": "In onze studio in Den Bosch controleren we elke print met de hand, en is hij niet goed, dan printen we opnieuw."
   },
   "checkout": {
     "googleFill": "Doorgaan met Google",
@@ -1228,6 +1239,126 @@
       }
     }
   },
+  "whyUs": {
+    "eyebrow": "Wat ons anders maakt",
+    "title": "Je eigen foto laten afdrukken op fine-art papier",
+    "lead": "Jij uploadt, kiest en bestelt. Wij regelen de rest, en je kunt ons intussen gewoon bereiken.",
+    "intro": "Veel online printdiensten printen je bestand zoals je het aanlevert. Wij zijn een kleine familiestudio in Den Bosch: we bekijken elke bestelling zelf en printen pas als het klopt.",
+    "pointsTitle": "Waar je op kunt rekenen",
+    "points": {
+      "prepare": {
+        "title": "Wij maken je bestand printklaar",
+        "text": "We controleren de resolutie, snijden met de hand bij en stemmen de kleur af op je papier, met een eigen ICC-profiel per papier. Te klein? Vergroten kan voor €4. Jij hoeft niets van DPI of kleurprofielen te weten.",
+        "link": "Zo controleren we je bestand"
+      },
+      "decide": {
+        "title": "Jij beslist voordat we printen",
+        "text": "Valt er iets te kiezen, over de uitsnede, de kleur of een klein of beschadigd bestand? Dan sturen we je eerst voorbeelden. Wil je elke print vooraf zien, kies dan in de winkelmand een digitale proef: gratis voor je eigen foto’s, €4 per print voor kunst uit onze collectie.",
+        "link": "Overleg en digitale proef"
+      },
+      "studio": {
+        "title": "Geprint in eigen studio",
+        "text": "Fine art printen we zelf in Den Bosch, op een Canon imagePROGRAF PRO-2600 met twaalf pigmentinkten. Je kunt je print daar op afspraak ophalen.",
+        "link": "Onze printer en inkten"
+      },
+      "handCheck": {
+        "title": "Elke print met de hand gecontroleerd",
+        "text": "We bekijken elke print in goed licht en snijden hem met de hand op maat. Is hij niet goed, dan printen we hem opnieuw.",
+        "link": "Onze handcontrole"
+      },
+      "paper": {
+        "title": "Papier dat blijft",
+        "text": "Fine-art papier van Hahnemühle met pigmentinkt: op katoenpapier meer dan 100 jaar lichtecht. Of Premium Poster, een echte fotoafdruk op Fujifilm-papier.",
+        "link": "Bekijk alle papieren"
+      },
+      "people": {
+        "title": "Echte mensen",
+        "text": "Een familiebedrijf, gerund door een man en vrouw. Je praat met de mensen die je print maken, en we reageren meestal binnen 24 uur.",
+        "link": "Neem contact op"
+      }
+    },
+    "samplesTitle": "Zo ziet het eruit",
+    "samplesIntro": "Een echt voorbeeld: een eigen foto, zoals jij hem uploadt, en wat je van ons terugkrijgt.",
+    "samples": {
+      "proof": {
+        "title": "Digitale proef: de kleurproef",
+        "text": "Je foto zoals hij er op het gekozen papier uit gaat zien, met het formaat erbij.",
+        "alt": "Voorbeeld van de kleurproef: een foto van een baai met een meeuw, een jacht en huizen op een landtong, zoals hij eruitziet op Hahnemühle Photo Rag, 50 × 37,5 cm",
+        "open": "Bekijk voorbeeld (PDF)"
+      },
+      "enhancement": {
+        "title": "Digitale proef: voor en na",
+        "text": "Jouw bestand naast het verbeterde bestand, 1,8× vergroot. Upscaling haalt details terug die de telefoonfoto kwijt was.",
+        "alt": "Voorbeeld van de voor-en-na-pagina: twee details van de foto, een kasteel en een glazen huis, links als ‘Jouw bestand’ en rechts scherper als ‘Verbeterd’",
+        "open": "Bekijk voorbeeld (PDF)"
+      },
+      "certificate": {
+        "title": "Certificaat van echtheid",
+        "text": "Vanaf 1 januari 2027 krijgt elke fine-art print (giclée) een genummerd certificaat van echtheid, met serienummer, papier en inkten. Niet bij Premium Poster: dat is een fotoafdruk.",
+        "alt": "Voorbeeld van een certificaat van echtheid voor ‘Evening by the Sea’, met formaat, papier, inkten, techniek, oplage, datum en serienummer",
+        "open": "Bekijk voorbeeld (PDF, Engels)"
+      }
+    },
+    "compareTitle": "Elders, en bij ons",
+    "compareIntro": "Waar je bij online printdiensten vaak tegenaan loopt, en hoe wij het doen.",
+    "topic": "Onderwerp",
+    "elsewhere": "Vaak elders",
+    "withUs": "Bij PrintMeArt",
+    "compare": {
+      "file": {
+        "topic": "Je bestand",
+        "elsewhere": "Je moet vaak zelf een drukklaar bestand aanleveren.",
+        "us": "We controleren het, snijden het met de hand bij en stemmen de kleur af op je papier. Te klein? Vergroten kan voor €4."
+      },
+      "problem": {
+        "topic": "Valt er iets te kiezen",
+        "elsewhere": "Je bestand wordt meestal geprint zoals je het hebt aangeleverd.",
+        "us": "We nemen vóór het printen contact op en sturen voorbeeldontwerpen."
+      },
+      "preview": {
+        "topic": "Voorbeeld",
+        "elsewhere": "Het resultaat zie je vaak pas als het pakket binnen is.",
+        "us": "Een voorbeeld tijdens het bestellen, en een optionele digitale proef."
+      },
+      "colour": {
+        "topic": "Kleur",
+        "elsewhere": "Meestal aan jou.",
+        "us": "Een ICC-profiel per papier, een gekalibreerd beeldscherm en een softproof."
+      },
+      "check": {
+        "topic": "Kwaliteit",
+        "elsewhere": "Vaak productie in grote aantallen.",
+        "us": "Met de hand gecontroleerd en bijgesneden; opnieuw geprint als het niet goed is."
+      },
+      "contact": {
+        "topic": "Contact",
+        "elsewhere": "Vaak een algemene klantenservice.",
+        "us": "De mensen die je werk printen, in Den Bosch."
+      }
+    },
+    "faq": {
+      "printReady": {
+        "q": "Moet ik mijn bestand drukklaar maken?",
+        "a": "Nee. Upload je foto of kunstwerk als JPG, PNG, HEIC, TIFF en meer, tot 150 MB. We controleren de resolutie voor het formaat dat je kiest en bekijken uitsnede, kleur en detail. Valt er iets te beslissen, dan overleggen we met je voordat we printen."
+      },
+      "notRight": {
+        "q": "Wat als mijn print niet goed is?",
+        "a": "We controleren elke print met de hand en printen hem opnieuw als hij niet goed is. Komt je print toch beschadigd of verkeerd geprint aan, mail dan support@printmeart.nl met je bestelnummer en een foto: je krijgt gratis een nieuwe print of je geld terug."
+      },
+      "seeFirst": {
+        "q": "Kan ik mijn print zien voordat hij geprint wordt?",
+        "a": "Ja. Tijdens het bestellen zie je een voorbeeld. Je kunt in de winkelmand ook een digitale proef kiezen: we mailen je hoe de print er op het gekozen papier uit gaat zien, en je kunt binnen 24 uur antwoorden met wijzigingen of je akkoord. Voor je eigen foto’s is dat gratis; voor kunst uit onze collectie kost het €4 per print."
+      },
+      "certificate": {
+        "q": "Krijg ik een certificaat bij mijn print?",
+        "a": "Vanaf 1 januari 2027 krijgt elke fine-art print (giclée) een genummerd certificaat van echtheid, met serienummer, papier en inkten. Premium Poster is een fotoafdruk en krijgt geen certificaat."
+      }
+    },
+    "ctaTitle": "Probeer het met één print",
+    "ctaText": "Upload je eigen foto of kies uit onze collectie. Wij doen de rest.",
+    "ctaDesign": "Print je eigen foto",
+    "ctaShop": "Bekijk de collectie"
+  },
   "licensing": {
     "intro": "Wij vinden dat mooie kunst voor iedereen toegankelijk moet zijn. Hier lees je waar onze collectie vandaan komt en hoe we met bronvermelding omgaan.",
     "title": "Licenties & bronnen",
@@ -1294,7 +1425,7 @@
     "orders": "Bestellen & betalen",
     "ordersText": "Je betaalt veilig via iDEAL, creditcard of Klarna. Met je bestelling doe je een aanbod tot koop, dat we per e-mail bevestigen. De koopovereenkomst komt tot stand zodra we deze bevestiging versturen.",
     "ip": "Intellectueel eigendom",
-    "ipText": "Onze collectie bestaat uit kunstwerken uit het publieke domein. Eigen inhoud, het websiteontwerp en de huisstijl zijn © PrintMe Art. Je mag de inhoud van onze website niet zonder toestemming overnemen.",
+    "ipText": "Onze collectie bestaat uit kunstwerken uit het publieke domein. Eigen inhoud, het websiteontwerp en de huisstijl zijn © PrintMeArt. Je mag de inhoud van onze website niet zonder toestemming overnemen.",
     "warranty": "Garantie",
     "warrantyText": "Je hebt recht op de wettelijke garantie. Komt je product niet overeen met je bestelling of is het defect, neem dan contact met ons op en we lossen het op — met reparatie, vervanging of terugbetaling.",
     "law": "Op deze voorwaarden is Nederlands recht van toepassing. Geschillen worden voorgelegd aan de rechtbank in 's-Hertogenbosch. PrintMe Art is een handelsnaam van MeetTheMoose, {{address}}, Nederland (KvK 99383306, btw NL005382319B32). E-mail {{email}}, telefoon {{phone}}.",
@@ -1416,6 +1547,10 @@
     "contact": {
       "title": "Contact — e-mail, telefoon en studio in Den Bosch",
       "description": "Neem contact op met PrintMeArt: mail support@printmeart.nl of bel ons. Familiestudio voor kunstprints in 's-Hertogenbosch. Ophalen op afspraak."
+    },
+    "whyUs": {
+      "title": "Foto laten afdrukken op fine art papier: wat ons anders maakt",
+      "description": "Je eigen foto printen op fine-art papier. We controleren je bestand, overleggen als er iets te kiezen valt, printen in eigen studio in Den Bosch en controleren elke print met de hand."
     }
   },
   "artist": {
@@ -1574,7 +1709,7 @@
     "shippingCosts": "Verzendkosten",
     "productName": "Fine-art print van je eigen foto",
     "perks": {
-      "proof": "Je krijgt je ontwerp per mail voordat we printen",
+      "proof": "Optioneel: gratis digitale proef per mail",
       "shipping": "Gratis verzending in Nederland vanaf {{amount}}",
       "pickup": "Ophalen in onze studio in Den Bosch kan ook",
       "made": "Elke print met de hand gecontroleerd en bijgesneden in eigen studio"
@@ -1585,6 +1720,8 @@
       "costQ": "Wat kost het om mijn eigen foto te laten printen?",
       "costA": "Vanaf {{from}} voor 13 × 18 cm op Premium Poster, of {{cottonFrom}} op museumpapier. Het grootste formaat, {{largest}} cm op museumpapier, kost {{largestPrice}}. Elke prijs is inclusief btw, de controle van je bestand en het bijsnijden met de hand.",
       "costMid": "Een print van {{mid}} cm kost {{midPoster}} op Premium Poster en {{midCotton}} op Hahnemühle Photo Rag.",
+      "printReadyQ": "Moet ik mijn bestand drukklaar maken?",
+      "printReadyA": "Nee. Upload je foto zoals hij is: wij controleren de resolutie, snijden met de hand bij en stemmen de kleur af op je papier. Valt er iets te kiezen, dan overleggen we eerst.",
       "pickupQ": "Kan ik mijn print ophalen in Den Bosch?",
       "pickupA": "Ja. We printen in onze eigen studio in Den Bosch en je kunt je bestelling daar ophalen, zonder verzendkosten. Mail voor of na je bestelling naar support@printmeart.nl, dan spreken we een moment af.",
       "resolutionQ": "Hoe scherp moet mijn foto zijn?",
@@ -1592,7 +1729,7 @@
       "filesQ": "Welke bestanden kan ik uploaden?",
       "filesA": "JPG, PNG, HEIC, TIFF en meer, tot 150 MB. Een foto rechtstreeks van je telefoon of camera werkt prima; hoe groter het origineel, hoe groter je kunt printen.",
       "processQ": "Wat gebeurt er nadat ik bestel?",
-      "processA": "We bekijken elk bestand zelf: resolutie, kleur, uitsnede en witte rand. Een ontwerper beoordeelt op een gekalibreerd scherm hoe je foto er op het papier uit gaat zien, en we mailen je het ontwerp voordat we printen. Daarna printen we, laten we de inkt drogen, controleren we elke print met de hand en verzenden we hem vlak.",
+      "processA": "We bekijken elk bestand zelf: resolutie, kleur, uitsnede en witte rand. Een ontwerper beoordeelt op een gekalibreerd scherm hoe je foto er op het papier uit gaat zien. Valt er iets te kiezen, dan overleggen we eerst; een digitale proef per mail is optioneel en gratis (kies hem in de winkelmand). Daarna printen we, laten we de inkt drogen, controleren we elke print met de hand en verzenden we hem vlak.",
       "paperQ": "Welk papier kies ik?",
       "paperA": "Kies Premium Poster of museumpapier; welk papier daarbinnen het best bij je foto past, kiest onze studio voor dezelfde prijs. Of je kiest zelf. Premium Poster is een echte fotoafdruk op Fujifilm-papier, met levendige kleuren en diep zwart, voor de beste prijs. Museumpapier is een giclée op Hahnemühle-papier, geprint op een Canon imagePROGRAF PRO-2600 met 12 pigmentinkten; op katoenpapier meer dan 100 jaar lichtecht.",
       "deliveryQ": "Hoe snel heb ik het in huis?",
@@ -1628,7 +1765,15 @@
     "howWeWork": "Bekijk ons printproces stap voor stap",
     "product": "zo printen we",
     "yourDesign": "Zo controleren we je ontwerp →",
-    "paper": "Zo printen we op dit papier"
+    "paper": "Zo printen we op dit papier",
+    "whyUs": "Wat ons anders maakt →",
+    "sampleProof": "Bekijk een voorbeeldproef (PDF) →"
+  },
+  "trust": {
+    "handChecked": "Met de hand gecontroleerd",
+    "everyPrintChecked": "Elke print met de hand gecontroleerd",
+    "certificateFineArt": "Certificaat van echtheid bij fine art (vanaf 1 jan.)",
+    "certificatePaper": "Vanaf 1 januari 2027 krijgt elke fine-art print een genummerd certificaat van echtheid."
   },
   "contactDetails": {
     "email": "E-mail",

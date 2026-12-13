@@ -1,0 +1,133 @@
+<article class="max-w-4xl margin-header mx-auto px-4 sm:py-14 md:py-24">
+
+  <!-- Hero -->
+  <header class="mb-10 sm:mb-14 md:mb-16">
+    <p class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-3">{{ 'whyUs.eyebrow' | t }}</p>
+    <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 mb-3 sm:mb-4">{{ 'whyUs.title' | t }}</h1>
+    <p class="text-lg sm:text-xl text-slate-500 mb-5">{{ 'whyUs.lead' | t }}</p>
+    <p class="text-base sm:text-lg text-slate-600 leading-relaxed">{{ 'whyUs.intro' | t }}</p>
+    <a [routerLink]="designLink"
+      class="mt-6 inline-flex items-center px-5 py-2.5 bg-slate-900 text-white text-sm font-medium rounded-full hover:bg-slate-800 transition-colors">
+      {{ 'whyUs.ctaDesign' | t }}
+    </a>
+  </header>
+
+  <!-- The differences -->
+  <section class="mb-14 sm:mb-16 md:mb-20" aria-labelledby="points-title">
+    <h2 id="points-title" class="text-2xl md:text-3xl font-bold text-slate-900 mb-8 sm:mb-10">{{ 'whyUs.pointsTitle' | t }}</h2>
+    <ol class="grid gap-4 sm:grid-cols-2">
+      @for (point of points; track point.key; let i = $index) {
+      <li class="flex flex-col bg-white rounded-xl border border-slate-200 p-5 sm:p-6">
+        <div class="flex items-start gap-3 sm:gap-4 mb-3">
+          <span class="flex-shrink-0 w-8 h-8 rounded-full bg-cyan-100 text-cyan-700 flex items-center justify-center text-sm font-semibold" aria-hidden="true">{{ i + 1 }}</span>
+          <h3 class="text-lg font-semibold text-slate-900 pt-0.5">{{ 'whyUs.points.' + point.key + '.title' | t }}</h3>
+        </div>
+        <p class="text-slate-600 leading-relaxed mb-4">{{ 'whyUs.points.' + point.key + '.text' | t }}</p>
+        <a [routerLink]="point.link" [fragment]="point.fragment" class="mt-auto self-start text-sm font-semibold text-[#384f8c] hover:underline">{{ 'whyUs.points.' + point.key + '.link' | t }} →</a>
+      </li>
+      }
+    </ol>
+  </section>
+
+  <!-- What you get: the digital proof and the certificate, as examples -->
+  <section class="mb-14 sm:mb-16 md:mb-20" aria-labelledby="samples-title">
+    <h2 id="samples-title" class="text-2xl md:text-3xl font-bold text-slate-900 mb-3">{{ 'whyUs.samplesTitle' | t }}</h2>
+    <p class="text-slate-600 leading-relaxed mb-8">{{ 'whyUs.samplesIntro' | t }}</p>
+    <!-- Phones scroll sideways through the cards; from sm they sit next to each other -->
+    <ul class="flex gap-4 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 pb-2 sm:grid sm:grid-cols-3 sm:overflow-visible sm:mx-0 sm:px-0 sm:pb-0">
+      @for (sample of samples; track sample.key) {
+      <li class="flex flex-col w-[72%] shrink-0 snap-center sm:w-auto bg-white rounded-xl border border-slate-200 overflow-hidden">
+        <img class="block w-full h-auto bg-slate-50 border-b border-slate-200"
+          [src]="'/samples/' + sample.image + '-960.webp'"
+          [srcset]="'/samples/' + sample.image + '-480.webp 480w, /samples/' + sample.image + '-960.webp 960w'"
+          sizes="(min-width: 896px) 280px, (min-width: 640px) 30vw, 72vw"
+          width="960" [attr.height]="sample.height" loading="lazy" decoding="async"
+          [alt]="'whyUs.samples.' + sample.key + '.alt' | t" />
+        <div class="flex flex-col flex-1 p-4 sm:p-5">
+          <h3 class="font-semibold text-slate-900 mb-1">{{ 'whyUs.samples.' + sample.key + '.title' | t }}</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">{{ 'whyUs.samples.' + sample.key + '.text' | t }}</p>
+          <a [href]="'/samples/' + sample.pdf" target="_blank" rel="noopener" class="mt-auto self-start text-sm font-semibold text-[#384f8c] hover:underline">{{ 'whyUs.samples.' + sample.key + '.open' | t }} →</a>
+        </div>
+      </li>
+      }
+    </ul>
+  </section>
+
+  <!-- Elsewhere / with us -->
+  <section class="mb-14 sm:mb-16 md:mb-20" aria-labelledby="compare-title">
+    <h2 id="compare-title" class="text-2xl md:text-3xl font-bold text-slate-900 mb-3">{{ 'whyUs.compareTitle' | t }}</h2>
+    <p class="text-slate-600 leading-relaxed mb-8">{{ 'whyUs.compareIntro' | t }}</p>
+
+    <!-- A real table. On phones each row stacks and every answer shows its column title; the roles keep it a table for screen readers there too -->
+    <div class="bg-slate-50 rounded-2xl border border-slate-100 overflow-hidden">
+    <table role="table" class="block sm:table w-full text-left">
+      <thead role="rowgroup" class="sr-only sm:not-sr-only sm:table-header-group">
+        <tr role="row" class="text-sm uppercase tracking-wider">
+          <th role="columnheader" scope="col" class="sm:w-40 sm:pl-6 md:pl-8 sm:py-4"><span class="sr-only">{{ 'whyUs.topic' | t }}</span></th>
+          <th role="columnheader" scope="col" class="sm:px-6 sm:py-4 font-semibold text-slate-400">{{ 'whyUs.elsewhere' | t }}</th>
+          <th role="columnheader" scope="col" class="sm:pr-6 md:pr-8 sm:py-4 font-semibold text-cyan-700">{{ 'whyUs.withUs' | t }}</th>
+        </tr>
+      </thead>
+      <tbody role="rowgroup" class="block sm:table-row-group divide-y divide-slate-200 sm:border-t sm:border-slate-200">
+        @for (row of compare; track row) {
+        <tr role="row" class="block sm:table-row px-5 py-5 sm:p-0 align-top">
+          <th role="rowheader" scope="row" class="block sm:table-cell sm:pl-6 md:pl-8 sm:py-5 mb-2 sm:mb-0 font-semibold text-slate-900">{{ 'whyUs.compare.' + row + '.topic' | t }}</th>
+          <td role="cell" class="block sm:table-cell sm:px-6 sm:py-5 mb-3 sm:mb-0 text-slate-500 leading-relaxed">
+            <span class="block sm:hidden text-xs font-semibold uppercase tracking-wider text-slate-400" aria-hidden="true">{{ 'whyUs.elsewhere' | t }}</span>
+            {{ 'whyUs.compare.' + row + '.elsewhere' | t }}
+          </td>
+          <td role="cell" class="block sm:table-cell sm:pr-6 md:pr-8 sm:py-5 text-slate-800 leading-relaxed">
+            <span class="block sm:hidden text-xs font-semibold uppercase tracking-wider text-cyan-700" aria-hidden="true">{{ 'whyUs.withUs' | t }}</span>
+            {{ 'whyUs.compare.' + row + '.us' | t }}
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <hr class="border-slate-200 mb-14 sm:mb-16 md:mb-20" />
+
+  <!-- FAQ -->
+  <section class="mb-14 sm:mb-16 md:mb-20" aria-labelledby="faq-title">
+    <h2 id="faq-title" class="text-2xl md:text-3xl font-bold text-slate-900 mb-6 sm:mb-8">{{ 'info.faq.title' | t }}</h2>
+    <div class="divide-y divide-slate-200 border-y border-slate-200">
+      @for (key of faq; track key) {
+      <details class="group py-5">
+        <summary class="flex items-center justify-between cursor-pointer list-none select-none">
+          <span class="font-medium text-slate-900 pr-6">{{ 'whyUs.faq.' + key + '.q' | t }}</span>
+          <svg class="w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200 group-open:rotate-45"
+            fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+        </summary>
+        <p class="mt-3 text-slate-600 leading-relaxed pr-6 sm:pr-12">{{ 'whyUs.faq.' + key + '.a' | t }}</p>
+      </details>
+      }
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="mb-6 sm:mb-8">
+    <div class="border border-slate-200 rounded-2xl p-6 sm:p-8 md:p-10">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div>
+          <h2 class="text-xl md:text-2xl font-bold text-slate-900 mb-1">{{ 'whyUs.ctaTitle' | t }}</h2>
+          <p class="text-slate-500">{{ 'whyUs.ctaText' | t }}</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a [routerLink]="designLink"
+            class="inline-flex items-center px-5 py-2.5 bg-slate-900 text-white text-sm font-medium rounded-full hover:bg-slate-800 transition-colors">
+            {{ 'whyUs.ctaDesign' | t }}
+          </a>
+          <a routerLink="/products"
+            class="inline-flex items-center px-5 py-2.5 border border-slate-300 text-slate-700 text-sm font-medium rounded-full hover:border-slate-400 hover:bg-slate-50 transition-colors">
+            {{ 'whyUs.ctaShop' | t }}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</article>

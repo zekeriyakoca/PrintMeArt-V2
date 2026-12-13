@@ -58,7 +58,7 @@ export class GuideComponent extends BasePageComponent implements OnInit {
   follow(event: MouseEvent) {
     const anchor = (event.target as HTMLElement).closest('a');
     const href = anchor?.getAttribute('href');
-    if (!href?.startsWith('/') || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (!href?.startsWith('/') || anchor?.target || event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();
     // The article links carry the language ('/nl/eigen-foto-afdrukken'); the router adds it itself
     this.router.navigateByUrl(href.replace(/^\/(nl|en)(?=\/|$)/, '') || '/');

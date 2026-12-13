@@ -33,6 +33,14 @@
     "language": "Language",
     "mobileNav": "Mobile navigation"
   },
+  "headerMenu": {
+    "toggle": "More about how we work",
+    "howWeWork": "From click to wall",
+    "printProcess": "Canon PRO-2600, colour profiles, hand check",
+    "whyUs": "Sample proof and certificate",
+    "papers": "Compare all our papers",
+    "guides": "Which paper, which size"
+  },
   "nav": {
     "picks": "Picks & Featured",
     "editorsPicks": "Editor's Picks",
@@ -74,7 +82,8 @@
     "frames": "Frames",
     "yourDesign": "Your design",
     "guides": "Guides",
-    "papers": "Papers"
+    "papers": "Papers",
+    "whyUs": "What makes us different"
   },
   "user": {
     "profile": "Profile",
@@ -551,7 +560,7 @@
     "selected": "Selected",
     "uploading": "Uploading image...",
     "guarantee": "We check every photo for sharpness and colour before printing",
-    "guaranteeText": "A designer reviews your photo on a calibrated monitor: sharpness, colour and crop. Then we email you the design, before we print.",
+    "guaranteeText": "A designer reviews your photo on a calibrated monitor: sharpness, colour and crop. If there is a choice to make, we contact you before we print.",
     "imageAlt": "Your uploaded image",
     "retention": "Your images are deleted within 90 days or once your order is completed, whichever comes first.",
     "tooLarge": "Your file is larger than 150 MB. Please choose a smaller version.",
@@ -569,11 +578,13 @@
     "eyebrow": "Your photo, printed as a work of art",
     "title": "A true photo print on Fujifilm paper, or fine art on Hahnemühle cotton. We check every file ourselves before it's printed.",
     "uploadTitle": "Upload your image",
-    "uploadText": "Drop your photo or artwork.",
-    "customizeTitle": "Customize your print",
-    "customizeText": "Choose size, passe-partout and frame. Our studio picks the paper, or you do.",
-    "approveTitle": "Checked & delivered",
-    "approveText": "We check your photo and email you before we print."
+    "lead": "Upload your photo. We do the rest.",
+    "prepareTitle": "We prepare your file",
+    "prepareText": "A designer checks your file, restores damaged spots where needed, crops it by hand and tunes the colour to your paper. Too small? Upscaling is an option at €4.",
+    "decideTitle": "You decide first",
+    "decideText": "We ask first when there is a choice to make; a proof by email is a free option in the cart.",
+    "checkTitle": "Checked by hand",
+    "checkText": "In our Den Bosch studio we check every print by hand, and reprint it if it isn’t right."
   },
   "checkout": {
     "googleFill": "Continue with Google",
@@ -1085,6 +1096,126 @@
       }
     }
   },
+  "whyUs": {
+    "eyebrow": "What makes us different",
+    "title": "Print your own photo on fine art paper",
+    "lead": "You upload, choose and order. We take care of the rest, and you can reach us while we do.",
+    "intro": "Many online print services print your file the way you send it. We are a small family studio in Den Bosch: we look at every order ourselves and only print once it is right.",
+    "pointsTitle": "What you can count on",
+    "points": {
+      "prepare": {
+        "title": "We prepare your file",
+        "text": "We check the resolution, crop by hand and tune the colour to your paper, with an ICC profile for each paper. Too small? We can upscale it for €4. You don’t need to know anything about DPI or colour profiles.",
+        "link": "How we check your file"
+      },
+      "decide": {
+        "title": "You decide before we print",
+        "text": "Is there a choice to make, about the crop, the colour or a small or damaged file? Then we send you previews first. Want to see every print beforehand? Pick a digital proof in the cart: free for your own photos, €4 per print for art from our collection.",
+        "link": "Questions and the digital proof"
+      },
+      "studio": {
+        "title": "Printed in our own studio",
+        "text": "We print fine art ourselves in Den Bosch, on a Canon imagePROGRAF PRO-2600 with twelve pigment inks. You can pick up your print there by appointment.",
+        "link": "Our printer and inks"
+      },
+      "handCheck": {
+        "title": "Every print checked by hand",
+        "text": "We look at every print in good light and trim it to size by hand. If it is not right, we print it again.",
+        "link": "Our hand check"
+      },
+      "paper": {
+        "title": "Paper that lasts",
+        "text": "Fine art paper from Hahnemühle with pigment inks: on cotton paper lightfast for more than 100 years. Or Premium Poster, a true photo print on Fujifilm paper.",
+        "link": "See all papers"
+      },
+      "people": {
+        "title": "Real people",
+        "text": "A family business, run by a husband and wife. You talk to the people who make your print, and we usually reply within 24 hours.",
+        "link": "Get in touch"
+      }
+    },
+    "samplesTitle": "See what you get",
+    "samplesIntro": "A real example: a photo of your own, the way you upload it, and what you get back from us.",
+    "samples": {
+      "proof": {
+        "title": "Digital proof: the colour proof",
+        "text": "Your photo the way it will look on the chosen paper, with its size.",
+        "alt": "Sample of the colour proof: a photo of a bay with a seagull, a yacht and houses on a headland, as it will look on Hahnemühle Photo Rag, 50 × 37.5 cm",
+        "open": "View sample (PDF)"
+      },
+      "enhancement": {
+        "title": "Digital proof: before and after",
+        "text": "Your file next to the enhanced file, enlarged 1.8×. Upscaling restores detail the phone photo had lost.",
+        "alt": "Sample of the before-and-after page: two details of the photo, a castle and a glass house, on the left as ‘Your file’ and sharper on the right as ‘Enhanced’",
+        "open": "View sample (PDF)"
+      },
+      "certificate": {
+        "title": "Certificate of authenticity",
+        "text": "From 1 January 2027 every fine art (giclée) print comes with a numbered certificate of authenticity, with its serial number, paper and inks. Not with Premium Poster: that is a photographic print.",
+        "alt": "Sample of a certificate of authenticity for ‘Evening by the Sea’, with print size, paper, inks, method, edition, date and serial number",
+        "open": "View sample (PDF)"
+      }
+    },
+    "compareTitle": "Elsewhere, and with us",
+    "compareIntro": "What you often run into with online print services, and how we do it.",
+    "topic": "Topic",
+    "elsewhere": "Often elsewhere",
+    "withUs": "At PrintMeArt",
+    "compare": {
+      "file": {
+        "topic": "Your file",
+        "elsewhere": "You are often expected to supply a print-ready file.",
+        "us": "We check it, crop it by hand and tune the colour to your paper. Too small? We can upscale it for €4."
+      },
+      "problem": {
+        "topic": "A choice to make",
+        "elsewhere": "Your file is usually printed the way you sent it.",
+        "us": "We contact you before printing and send preview designs."
+      },
+      "preview": {
+        "topic": "Preview",
+        "elsewhere": "You often see the result only when the parcel arrives.",
+        "us": "A preview while you order, and an optional digital proof."
+      },
+      "colour": {
+        "topic": "Colour",
+        "elsewhere": "Usually up to you.",
+        "us": "An ICC profile per paper, a calibrated monitor and a soft-proof."
+      },
+      "check": {
+        "topic": "Quality",
+        "elsewhere": "Often large-volume production.",
+        "us": "Checked and trimmed by hand; reprinted if it is not right."
+      },
+      "contact": {
+        "topic": "Contact",
+        "elsewhere": "Often a general help desk.",
+        "us": "The people who print your work, in Den Bosch."
+      }
+    },
+    "faq": {
+      "printReady": {
+        "q": "Do I have to make my file print-ready?",
+        "a": "No. Upload your photo or artwork as JPG, PNG, HEIC, TIFF and more, up to 150 MB. We check the resolution against the size you chose and look at the crop, colour and detail. If there is something to decide, we ask you before we print."
+      },
+      "notRight": {
+        "q": "What if my print is not right?",
+        "a": "We check every print by hand and print it again if it is not right. If your print still arrives damaged or printed wrong, email support@printmeart.nl with your order number and a photo: you get a free reprint or your money back."
+      },
+      "seeFirst": {
+        "q": "Can I see my print before it is printed?",
+        "a": "Yes. You see a preview while you order. You can also choose a digital proof in the cart: we email you how the print will look on the chosen paper, and you can reply within 24 hours with changes or your approval. It is free for your own photos and costs €4 per print for art from our collection."
+      },
+      "certificate": {
+        "q": "Do I get a certificate with my print?",
+        "a": "From 1 January 2027 every fine art (giclée) print comes with a numbered certificate of authenticity, with its serial number, paper and inks. Premium Poster is a photographic print and does not get a certificate."
+      }
+    },
+    "ctaTitle": "Try it with one print",
+    "ctaText": "Upload your own photo or choose from our collection. We do the rest.",
+    "ctaDesign": "Print your own photo",
+    "ctaShop": "Browse the collection"
+  },
   "licensing": {
     "intro": "We believe great art should be accessible. Here's where our collection comes from and how we handle credits.",
     "title": "Licensing & Credits",
@@ -1151,7 +1282,7 @@
     "orders": "Orders & Payment",
     "ordersText": "Payment is processed securely through iDEAL, credit card, and Klarna. By placing an order, you're making an offer to purchase which we'll confirm via email. The purchase agreement is formed when we send this confirmation.",
     "ip": "Intellectual Property",
-    "ipText": "Our curated collection features public domain artworks. Original content, website design, and branding are © PrintMe Art. You may not reproduce our website content without permission.",
+    "ipText": "Our curated collection features public domain artworks. Original content, website design, and branding are © PrintMeArt. You may not reproduce our website content without permission.",
     "warranty": "Warranty",
     "warrantyText": "You have legal warranty rights (wettelijke garantie). If your product doesn't match what you ordered or is defective, contact us and we'll resolve it — repair, replacement, or refund.",
     "law": "These terms are governed by Dutch law. Any disputes will be handled by the courts of 's-Hertogenbosch. PrintMe Art is a trade name of MeetTheMoose, {{address}}, the Netherlands (KvK 99383306, VAT NL005382319B32). Email {{email}}, phone {{phone}}.",
@@ -1273,6 +1404,10 @@
     "contact": {
       "title": "Contact — email, phone and studio in Den Bosch",
       "description": "Contact PrintMeArt: email support@printmeart.nl or call us. Family print studio in 's-Hertogenbosch, the Netherlands. Pick-up by appointment."
+    },
+    "whyUs": {
+      "title": "Print your own photo on fine art paper: what makes us different",
+      "description": "Print your own photo on fine art paper. We check your file, ask you when there is a choice to make, print in our own studio in Den Bosch and check every print by hand."
     }
   },
   "artist": {
@@ -1431,7 +1566,7 @@
     "shippingCosts": "Shipping costs",
     "productName": "Fine art print of your own photo",
     "perks": {
-      "proof": "You get your design by email before we print",
+      "proof": "Optional: a free digital proof by email",
       "shipping": "Free shipping in the Netherlands from {{amount}}",
       "pickup": "Or pick it up at our studio in Den Bosch",
       "made": "Every print checked and trimmed by hand in our own studio"
@@ -1442,6 +1577,8 @@
       "costQ": "What does it cost to print my own photo?",
       "costA": "From {{from}} for 13 × 18 cm on Premium Poster, or {{cottonFrom}} on museum paper. The largest size, {{largest}} cm on museum paper, is {{largestPrice}}. Every price includes VAT, checking your file and cropping it by hand.",
       "costMid": "A {{mid}} cm print costs {{midPoster}} on Premium Poster and {{midCotton}} on Hahnemühle Photo Rag.",
+      "printReadyQ": "Do I need a print-ready file?",
+      "printReadyA": "No. Upload your photo as it is: we check the resolution, crop it by hand and tune the colour to your paper. If there is a choice to make, we ask you first.",
       "pickupQ": "Can I pick up my print in Den Bosch?",
       "pickupA": "Yes. We print in our own studio in Den Bosch and you can collect your order there, with no shipping costs. Email support@printmeart.nl before or after ordering and we will agree on a time.",
       "resolutionQ": "How sharp does my photo need to be?",
@@ -1449,7 +1586,7 @@
       "filesQ": "Which files can I upload?",
       "filesA": "JPG, PNG, HEIC, TIFF and more, up to 150 MB. A photo straight from your phone or camera works fine; the bigger the original, the larger you can print it.",
       "processQ": "What happens after I order?",
-      "processA": "We look at every file ourselves: resolution, colour, crop and white border. A designer checks on a calibrated monitor how your photo will look on the paper, and we email you the design before we print. Then we print, let the ink dry, check every print by hand and ship it flat.",
+      "processA": "We look at every file ourselves: resolution, colour, crop and white border. A designer checks on a calibrated monitor how your photo will look on the paper. If there is a choice to make, we ask you first; a digital proof by email is optional and free (pick it in the cart). Then we print, let the ink dry, check every print by hand and ship it flat.",
       "paperQ": "Which paper should I choose?",
       "paperA": "Choose Premium Poster or museum paper; which paper within it suits your photo best, our studio picks at the same price. Or you choose yourself. Premium Poster is a real photographic print on Fujifilm paper, with vivid colours and deep blacks, at the best price. Museum paper is a giclée on Hahnemühle paper, printed on a Canon imagePROGRAF PRO-2600 with 12 pigment inks; on cotton paper it is fade-resistant for over 100 years.",
       "deliveryQ": "How fast will it arrive?",
@@ -1485,7 +1622,15 @@
     "howWeWork": "See our print process step by step",
     "product": "how we print",
     "yourDesign": "How we check your design →",
-    "paper": "How we print on this paper"
+    "paper": "How we print on this paper",
+    "whyUs": "What makes us different →",
+    "sampleProof": "See a sample proof (PDF) →"
+  },
+  "trust": {
+    "handChecked": "Checked by hand",
+    "everyPrintChecked": "Every print checked by hand",
+    "certificateFineArt": "Certificate of authenticity with fine art (from 1 Jan.)",
+    "certificatePaper": "From 1 January 2027 every fine-art print comes with a numbered certificate of authenticity."
   },
   "contactDetails": {
     "email": "Email",
