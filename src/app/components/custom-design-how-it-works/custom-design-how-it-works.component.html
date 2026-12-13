@@ -7,40 +7,41 @@
       </div>
       <h1 class="text-2xl font-bold text-slate-900">{{ 'howCustom.eyebrow' | t }}</h1>
       <p class="text-slate-500">{{ 'howCustom.title' | t }}</p>
+      <p class="text-lg font-semibold text-slate-900">{{ 'howCustom.lead' | t }}</p>
     </div>
 
     <div class="grid sm:grid-cols-3 gap-6">
-      <!-- Step 1 -->
       <div class="group">
         <div class="flex items-center gap-3 mb-3">
           <div class="w-3 h-3 rounded-full bg-cyan-500"></div>
           <div class="flex-1 h-px bg-gradient-to-r from-cyan-200 to-transparent"></div>
         </div>
-        <h3 class="font-medium text-slate-900 mb-1 group-hover:text-cyan-600 transition-colors">{{ 'howCustom.uploadTitle' | t }}</h3>
-        <p class="text-sm text-slate-500 leading-relaxed">{{ 'howCustom.uploadText' | t }}</p>
+        <h3 class="font-medium text-slate-900 mb-1 group-hover:text-cyan-600 transition-colors">{{ 'howCustom.prepareTitle' | t }}</h3>
+        <p class="text-sm text-slate-500 leading-relaxed">{{ 'howCustom.prepareText' | t }}</p>
       </div>
 
-      <!-- Step 2 -->
       <div class="group">
         <div class="flex items-center gap-3 mb-3">
           <div class="w-3 h-3 rounded-full bg-[#384f8c]"></div>
           <div class="flex-1 h-px bg-gradient-to-r from-[#384f8c]/20 to-transparent"></div>
         </div>
-        <h3 class="font-medium text-slate-900 mb-1 group-hover:text-[#384f8c] transition-colors">{{ 'howCustom.customizeTitle' | t }}
-        </h3>
-        <p class="text-sm text-slate-500 leading-relaxed">{{ 'howCustom.customizeText' | t }}</p>
+        <h3 class="font-medium text-slate-900 mb-1 group-hover:text-[#384f8c] transition-colors">{{ 'howCustom.decideTitle' | t }}</h3>
+        <p class="text-sm text-slate-500 leading-relaxed">{{ 'howCustom.decideText' | t }}</p>
       </div>
 
-      <!-- Step 3 -->
       <div class="group">
         <div class="flex items-center gap-3 mb-3">
           <div class="w-3 h-3 rounded-full bg-amber-500"></div>
           <div class="flex-1 h-px bg-gradient-to-r from-amber-200 to-transparent"></div>
         </div>
-        <h3 class="font-medium text-slate-900 mb-1 group-hover:text-amber-600 transition-colors">{{ 'howCustom.approveTitle' | t }}</h3>
-        <p class="text-sm text-slate-500 leading-relaxed">{{ 'howCustom.approveText' | t }} <a routerLink="/print-process" fragment="soft-proof" class="text-sm font-medium text-slate-900 underline underline-offset-4 decoration-slate-300 hover:decoration-slate-900">{{ 'printLinks.yourDesign' | t }}</a></p>
+        <h3 class="font-medium text-slate-900 mb-1 group-hover:text-amber-600 transition-colors">{{ 'howCustom.checkTitle' | t }}</h3>
+        <p class="text-sm text-slate-500 leading-relaxed">{{ 'howCustom.checkText' | t }}</p>
       </div>
     </div>
+
+    <p class="mt-8 text-center">
+      <a routerLink="/print-process" fragment="file-check" class="text-sm font-medium text-slate-900 underline underline-offset-4 decoration-slate-300 hover:decoration-slate-900">{{ 'printLinks.yourDesign' | t }}</a>
+    </p>
 
     <div class="mt-12 mx-auto w-150 max-w-full h-px bg-slate-200"></div>
   </div>

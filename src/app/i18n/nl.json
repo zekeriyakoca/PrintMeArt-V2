@@ -713,11 +713,13 @@
     "eyebrow": "Jouw foto, gedrukt als kunstwerk",
     "title": "Echte fotoafdruk op Fujifilm-papier of fine art op Hahnemühle-katoen. Elk bestand bekijken we zelf voordat het wordt geprint.",
     "uploadTitle": "Upload je afbeelding",
-    "uploadText": "Sleep je foto of kunstwerk hierheen.",
-    "customizeTitle": "Stel je print samen",
-    "customizeText": "Kies formaat, passe-partout en lijst. Het papier kiest onze studio, of jijzelf.",
-    "approveTitle": "Controle & ontvangen",
-    "approveText": "We controleren je foto en mailen je vóór we printen."
+    "lead": "Upload je foto. Wij doen de rest.",
+    "prepareTitle": "Wij maken je bestand printklaar",
+    "prepareText": "Een ontwerper controleert het, snijdt het met de hand bij en stemt de kleur af op je papier.",
+    "decideTitle": "Jij beslist eerst",
+    "decideText": "Valt er iets te kiezen, dan vragen we het je vóór het printen, en een proef per mail is gratis.",
+    "checkTitle": "Met de hand gecontroleerd",
+    "checkText": "In onze studio in Den Bosch controleren we elke print met de hand, en is hij niet goed, dan printen we opnieuw."
   },
   "checkout": {
     "googleFill": "Doorgaan met Google",

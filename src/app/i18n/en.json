@@ -570,11 +570,13 @@
     "eyebrow": "Your photo, printed as a work of art",
     "title": "A true photo print on Fujifilm paper, or fine art on Hahnemühle cotton. We check every file ourselves before it's printed.",
     "uploadTitle": "Upload your image",
-    "uploadText": "Drop your photo or artwork.",
-    "customizeTitle": "Customize your print",
-    "customizeText": "Choose size, passe-partout and frame. Our studio picks the paper, or you do.",
-    "approveTitle": "Checked & delivered",
-    "approveText": "We check your photo and email you before we print."
+    "lead": "Upload your photo. We do the rest.",
+    "prepareTitle": "We prepare your file",
+    "prepareText": "A designer checks it, crops it by hand and tunes the colour to your paper.",
+    "decideTitle": "You decide first",
+    "decideText": "We ask before we print when there is a choice to make, and a proof by email is free.",
+    "checkTitle": "Checked by hand",
+    "checkText": "In our Den Bosch studio we check every print by hand, and reprint it if it isn’t right."
   },
   "checkout": {
     "googleFill": "Continue with Google",
