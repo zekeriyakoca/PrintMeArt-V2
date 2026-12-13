@@ -14,7 +14,15 @@ interface Point {
   fragment?: string;
 }
 
-const FAQ = ['printReady', 'notRight', 'seeFirst'];
+/** One example document; its texts are whyUs.samples.<key>.title, .text, .alt and .open. The image is /samples/<image>-480.webp and -960.webp */
+interface Sample {
+  key: string;
+  image: string;
+  pdf: string;
+  height: number;
+}
+
+const FAQ = ['printReady', 'notRight', 'seeFirst', 'certificate'];
 
 /** What makes us different, /nl/why-us and /en/why-us */
 @Component({
@@ -38,6 +46,14 @@ export class WhyUsComponent {
     { key: 'handCheck', link: '/print-process', fragment: 'hand-check' },
     { key: 'paper', link: paperPath(this.language) },
     { key: 'people', link: '/contact' },
+  ];
+
+  /** The proof exists in both languages, the certificate in English only. Heights are for the 960 px wide previews */
+  private readonly proof = `sample-proof-${this.language === 'en' ? 'en' : 'nl'}`;
+  readonly samples: Sample[] = [
+    { key: 'cover', image: `${this.proof}-1`, pdf: `${this.proof}.pdf`, height: 1359 },
+    { key: 'proof', image: `${this.proof}-2`, pdf: `${this.proof}.pdf`, height: 1359 },
+    { key: 'certificate', image: 'sample-certificate', pdf: 'sample-certificate.pdf', height: 1362 },
   ];
 
   /** Rows of the elsewhere / with us comparison: whyUs.compare.<key>.topic, .elsewhere and .us */

@@ -1126,6 +1126,28 @@
         "link": "Get in touch"
       }
     },
+    "samplesTitle": "See what you get",
+    "samplesIntro": "A sample of the digital proof we email you, and of the certificate that comes with your print.",
+    "samples": {
+      "cover": {
+        "title": "Digital proof: the letter",
+        "text": "A personal note, with the paper you chose.",
+        "alt": "Sample of the first page of a digital proof: a letter to the customer with a thank-you and the chosen paper",
+        "open": "View sample (PDF)"
+      },
+      "proof": {
+        "title": "Digital proof: the colour proof",
+        "text": "Your image the way it will look on the chosen paper, with its size.",
+        "alt": "Sample of the colour proof: a river view by Aelbert Cuyp as it will look on Hahnemühle Photo Rag, 90 × 41.7 cm",
+        "open": "View sample (PDF)"
+      },
+      "certificate": {
+        "title": "Certificate of authenticity",
+        "text": "From 1 January 2027 every fine art (giclée) print comes with a numbered certificate of authenticity, with its serial number, paper and inks. Not with Premium Poster: that is a photographic print.",
+        "alt": "Sample of a certificate of authenticity with title, artist, print size, paper, inks, edition, date and serial number",
+        "open": "View sample (PDF)"
+      }
+    },
     "compareTitle": "Elsewhere, and with us",
     "compareIntro": "What you often run into with online print services, and how we do it.",
     "topic": "Topic",
@@ -1175,6 +1197,10 @@
       "seeFirst": {
         "q": "Can I see my print before it is printed?",
         "a": "Yes. You see a preview while you order. You can also choose a digital proof in the cart: we email you how the print will look on the chosen paper, and you can reply within 24 hours with changes or your approval. It is free for your own photos and costs €4 per print for art from our collection."
+      },
+      "certificate": {
+        "q": "Do I get a certificate with my print?",
+        "a": "From 1 January 2027 every fine art (giclée) print comes with a numbered certificate of authenticity, with its serial number, paper and inks. Premium Poster is a photographic print and does not get a certificate."
       }
     },
     "ctaTitle": "Try it with one print",

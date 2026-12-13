@@ -1269,6 +1269,28 @@
         "link": "Neem contact op"
       }
     },
+    "samplesTitle": "Zo ziet het eruit",
+    "samplesIntro": "Een voorbeeld van de digitale proef die je per mail krijgt, en van het certificaat bij je print.",
+    "samples": {
+      "cover": {
+        "title": "Digitale proef: de brief",
+        "text": "Een persoonlijk bericht, met het papier dat je hebt gekozen.",
+        "alt": "Voorbeeld van de eerste pagina van een digitale proef: een brief aan de klant met een bedankje en het gekozen papier",
+        "open": "Bekijk voorbeeld (PDF)"
+      },
+      "proof": {
+        "title": "Digitale proef: de kleurproef",
+        "text": "Je beeld zoals het er op het gekozen papier uit gaat zien, met het formaat erbij.",
+        "alt": "Voorbeeld van de kleurproef: een riviergezicht van Aelbert Cuyp zoals het eruitziet op Hahnemühle Photo Rag, 90 × 41,7 cm",
+        "open": "Bekijk voorbeeld (PDF)"
+      },
+      "certificate": {
+        "title": "Certificaat van echtheid",
+        "text": "Vanaf 1 januari 2027 krijgt elke fine-art print (giclée) een genummerd certificaat van echtheid, met serienummer, papier en inkten. Niet bij Premium Poster: dat is een fotoafdruk.",
+        "alt": "Voorbeeld van een certificaat van echtheid met titel, kunstenaar, formaat, papier, inkten, oplage, datum en serienummer",
+        "open": "Bekijk voorbeeld (PDF, Engels)"
+      }
+    },
     "compareTitle": "Elders, en bij ons",
     "compareIntro": "Waar je bij online printdiensten vaak tegenaan loopt, en hoe wij het doen.",
     "topic": "Onderwerp",
@@ -1318,6 +1340,10 @@
       "seeFirst": {
         "q": "Kan ik mijn print zien voordat hij geprint wordt?",
         "a": "Ja. Tijdens het bestellen zie je een voorbeeld. Je kunt in de winkelmand ook een digitale proef kiezen: we mailen je hoe de print er op het gekozen papier uit gaat zien, en je kunt binnen 24 uur antwoorden met wijzigingen of je akkoord. Voor je eigen foto’s is dat gratis; voor kunst uit onze collectie kost het €4 per print."
+      },
+      "certificate": {
+        "q": "Krijg ik een certificaat bij mijn print?",
+        "a": "Vanaf 1 januari 2027 krijgt elke fine-art print (giclée) een genummerd certificaat van echtheid, met serienummer, papier en inkten. Premium Poster is een fotoafdruk en krijgt geen certificaat."
       }
     },
     "ctaTitle": "Probeer het met één print",
