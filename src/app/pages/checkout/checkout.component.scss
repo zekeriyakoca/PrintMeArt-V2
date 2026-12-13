@@ -306,3 +306,17 @@
   font-size: 0.8125rem;
   color: #64748b;
 }
+
+.custom-return-note {
+  margin-top: 0.75rem;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: #64748b;
+  text-align: center;
+
+  a {
+    color: #475569;
+    text-decoration: underline;
+    white-space: nowrap;
+  }
+}

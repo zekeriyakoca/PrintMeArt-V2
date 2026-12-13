@@ -597,6 +597,8 @@
     "contact": "Contact Information",
     "contactHint": "We'll use this to send your order confirmation",
     "proceed": "Proceed to Payment",
+    "customReturnNote": "Your print is made just for you, so it can't be returned. Damaged, misprinted or just not what you hoped for? Let us know and we'll sort it out together.",
+    "returnPolicy": "Return policy",
     "firstName": "First name",
     "lastName": "Last name",
     "email": "Email address",
