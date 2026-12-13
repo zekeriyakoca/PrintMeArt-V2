@@ -103,7 +103,44 @@ a:hover > .mega-chevron {
   transform: none;
 }
 
+// The small panel under "How we work": fades and settles in like the mega menus
+.work-menu {
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 0s linear 0.14s;
+}
+
+.work-menu-panel {
+  opacity: 0;
+  transform: translateY(-6px);
+  box-shadow: 0 24px 48px -24px rgba(15, 23, 42, 0.22), 0 2px 6px -2px rgba(15, 23, 42, 0.06);
+  transition: opacity 0.14s ease, transform 0.14s ease;
+}
+
+.work-menu.is-open {
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
+
+  .work-menu-panel {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.2s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+.work-menu-chevron {
+  transition: transform 0.25s ease;
+
+  &.is-open {
+    transform: rotate(180deg);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .work-menu,
+  .work-menu-panel,
+  .work-menu-chevron,
   .sub-menu,
   .mega-panel,
   .mega-reveal,

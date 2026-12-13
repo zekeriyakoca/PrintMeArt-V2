@@ -33,6 +33,14 @@
     "language": "Taal",
     "mobileNav": "Mobiele navigatie"
   },
+  "headerMenu": {
+    "toggle": "Meer over hoe wij werken",
+    "howWeWork": "Van klik tot muur",
+    "printProcess": "Canon PRO-2600, kleurprofielen, handcontrole",
+    "whyUs": "Voorbeeldproef en certificaat",
+    "papers": "Alle papiersoorten vergelijken",
+    "guides": "Welk papier, welk formaat"
+  },
   "nav": {
     "picks": "Selecties & uitgelicht",
     "editorsPicks": "Onze favorieten",

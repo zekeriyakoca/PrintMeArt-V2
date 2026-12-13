@@ -33,6 +33,14 @@
     "language": "Language",
     "mobileNav": "Mobile navigation"
   },
+  "headerMenu": {
+    "toggle": "More about how we work",
+    "howWeWork": "From click to wall",
+    "printProcess": "Canon PRO-2600, colour profiles, hand check",
+    "whyUs": "Sample proof and certificate",
+    "papers": "Compare all our papers",
+    "guides": "Which paper, which size"
+  },
   "nav": {
     "picks": "Picks & Featured",
     "editorsPicks": "Editor's Picks",
