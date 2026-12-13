@@ -1,6 +1,6 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { PAPER_PAGES, paperName, paperPath, paperText } from '../../papers/papers';
+import { PAPER_PAGES, paperName, paperPath, paperText, paperThumb } from '../../papers/papers';
 import { LanguageService } from '../../services/i18n/language.service';
 import { TranslatePipe } from '../../services/i18n/translate.pipe';
 import { TranslationService } from '../../services/i18n/translation.service';
@@ -24,6 +24,8 @@ export class PapersComponent implements OnInit {
     name: paperName(paper),
     weight: paper.weightGsm,
     status: statusKey(paper),
+    thumb: paperThumb(paper),
+    sheen: !!paper.sheen,
     text: paperText(paper, this.language),
     // The router adds the language itself
     link: paperPath(this.language, paper.slug),

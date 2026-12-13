@@ -80,3 +80,14 @@
 .pgal__thumbs img{display:block;width:100%;height:100%;object-fit:cover}
 .pgal__cap{font-size:.8rem;line-height:1.5;color:var(--muted);margin:.7rem 0 0}
 @media(max-width:640px){.pgal__thumbs button{flex:1 1 0;width:auto;max-width:5.5rem}}
+
+/* papers index: a square photo of the paper at the left of each row, the number as a badge on it */
+.gcard--thumb{grid-template-columns:6rem 1fr auto}
+.gthumb{position:relative;display:block;width:6rem;aspect-ratio:1;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(145deg,#faf7f1,#efe9df)}
+.gthumb--sheen{background:linear-gradient(135deg,#eef1f4 0%,#fbfcfd 45%,#e4e8ed 100%)}
+.gthumb img{display:block;width:100%;height:100%;object-fit:cover}
+.gthumb__blank{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:.15rem;padding:.5rem;color:#64748b}
+.gthumb__blank b{font-size:.74rem;font-weight:600;line-height:1.2;color:var(--ink)}
+.gthumb__blank i{font-size:.6rem;font-style:normal;line-height:1.25}
+.gthumb .gcard__n{position:absolute;top:.35rem;left:.35rem;padding:.2rem .45rem;border-radius:999px;background:rgba(255,255,255,.92);box-shadow:0 1px 2px rgba(15,23,42,.12);font-size:.66rem;font-weight:600;letter-spacing:.04em;color:var(--ink)}
+@media(max-width:640px){.gcard--thumb{grid-template-columns:4.5rem 1fr;align-items:start;gap:1rem;padding:1.15rem}.gthumb{width:4.5rem;border-radius:12px}.gthumb__blank{padding:.35rem}.gthumb__blank b{font-size:.66rem}.gthumb__blank i{font-size:.52rem}.gthumb .gcard__n{font-size:.6rem;top:.25rem;left:.25rem;padding:.15rem .38rem}}

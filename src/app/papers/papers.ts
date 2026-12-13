@@ -64,8 +64,21 @@ export interface PaperPage {
   soon?: boolean;
   /** Has a page, but no tile in the paper chooser */
   offMenu?: boolean;
+  /** Pearl, satin or gloss instead of matte: tints the square that stands in for a photo on the index */
+  sheen?: boolean;
   nl: PaperText;
   en: PaperText;
+}
+
+/** The small square of a paper on the index: its first gallery photo (the surface up close), else its one image */
+export function paperThumb(paper: PaperPage): { src: string; srcset?: string; avif?: string } | null {
+  const shot = paper.gallery?.[0];
+  if (shot) {
+    // The two smallest widths: the square is at most 96px wide, twice that on a sharp screen
+    const small = { ...shot, widths: shot.widths.slice(0, 2) };
+    return { src: shotUrl(shot, shot.widths[0], 'webp'), srcset: shotSrcset(small, 'webp'), avif: shotSrcset(small, 'avif') };
+  }
+  return paper.image ? { src: paper.image } : null;
 }
 
 /** The paper pages have a translated address: /nl/papier, /en/paper */
@@ -456,6 +469,7 @@ export const PAPER_PAGES: PaperPage[] = [
     weightGsm: 310,
     price: 'cotton',
     soon: true,
+    sheen: true,
     nl: {
       kind: 'Fotopapier met parelglans',
       surface: 'Parelglans, fijne structuur',
@@ -526,6 +540,7 @@ export const PAPER_PAGES: PaperPage[] = [
     weightGsm: 310,
     price: 'cotton',
     soon: true,
+    sheen: true,
     nl: {
       kind: 'Barietpapier met zijdeglans',
       surface: 'Zeer glad, zijdeglans',
