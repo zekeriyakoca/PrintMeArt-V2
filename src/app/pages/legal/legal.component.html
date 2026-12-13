@@ -173,7 +173,11 @@
         <p class="text-sm text-slate-500 mb-6">{{ 'legal.condition' | t }}</p>
         @if (shippingInfo(); as info) {
         <div id="custom-returns" class="p-6 rounded-xl bg-slate-50 scroll-mt-32">
-          <h3 class="font-semibold text-slate-800 mb-4">{{ 'legal.customReturnsTitle' | t }}</h3>
+          <h3 class="font-semibold text-slate-800 mb-3">{{ 'legal.customReturnsTitle' | t }}</h3>
+          <ul class="text-sm text-slate-600 space-y-1 mb-5 list-disc pl-5">
+            <li>{{ 'legal.customCounts' | t }}</li>
+            <li>{{ 'legal.customNotCounts' | t: { days: info.returnDays } }}</li>
+          </ul>
           <div class="space-y-4">
             <div class="flex gap-4">
               <div

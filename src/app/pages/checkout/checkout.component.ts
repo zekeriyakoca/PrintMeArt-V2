@@ -6,7 +6,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { CheckoutUserInfoComponent } from '../../components/checkout-user-info/checkout-user-info.component';
 import { OrderSummaryComponent } from '../../components/shared/order-summary/order-summary.component';
 import { RouterLink } from '@angular/router';
-import { CartItemDto, isOwnImage } from '../../models/cart-item';
+import { CartItemDto, isMadeToOrder } from '../../models/cart-item';
 import { CartService } from '../../services/cart/cart.service';
 import { BasePageComponent } from '../basePageComponent';
 import { IconComponent } from '../../components/shared/icon/icon.component';
@@ -52,8 +52,8 @@ export class CheckoutComponent extends BasePageComponent {
   /** Offered to signed-out customers only; not on the server, which does not know who is signed in */
   readonly showGoogleFill = computed(() => isPlatformBrowser(this.platformId) && !this.authService.currentUser());
   cartItems = signal<CartItemDto[]>([]);
-  /** Prints of the customer's own image are made to order and fall outside the right of withdrawal, so the customer is told before paying */
-  readonly hasOwnDesign = computed(() => this.cartItems().some(isOwnImage));
+  /** Made-to-order prints fall outside the right of withdrawal, so the customer is told before paying */
+  readonly hasMadeToOrder = computed(() => this.cartItems().some(isMadeToOrder));
   isFormValid = signal<boolean>(false);
   isProcessing = signal<boolean>(false);
   currentOrderId = signal<number | null>(null);

@@ -5,7 +5,7 @@ import { ProductDto, ProductMetadata } from '../../models/product';
 import { ApiService } from '../../services/api/api.service';
 import { CartService } from '../../services/cart/cart.service';
 import { BasePageComponent } from '../../pages/basePageComponent';
-import { SelectedOptionDto } from '../../models/cart-item';
+import { CUSTOMISED_DESIGN, SelectedOptionDto } from '../../models/cart-item';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { LinkPipe } from '../../shared/link.pipe';
@@ -237,6 +237,7 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
       mat: this.isMatIncluded(),
       whiteBorder: this.whiteBorder(),
       edit: this.preview()?.savedEdit() ?? undefined,
+      customised: this.preview()?.savedIsCustomised() ?? false,
     };
     this.savedDesign.set(design);
     if (this.ownImage()) customDesignMemory.rememberDesign(design);
@@ -269,6 +270,11 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
     const design = this.savedDesign();
     return design && design.key === this.designKey() ? design.url : null;
   });
+  /**
+   * Made to order, so outside the right of withdrawal: the customer's own image, or a catalog print with a saved design
+   * of their own. A design saved just as the print first opens is still the print as we sell it
+   */
+  madeToOrder = computed(() => this.ownImage() || (!!this.savedDesignUrl() && !!this.savedDesign()?.customised));
   /**
    * When the saved design stops matching. A new artwork drops it right away. While Preview & Design is open nothing
    * happens: a change there is either saved (a new design) or taken back on closing, and the design that was saved
@@ -771,6 +777,8 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
             spec1: designUrl,
             // White border in cm (left and right, top and bottom), for print prep
             ...(border.xCm > 0 || border.yCm > 0 ? { spec2: `${border.xCm}`, spec3: `${border.yCm}` } : {}),
+            // The customer's own crop, zoom or white border, not the print as it first opens: see isMadeToOrder
+            ...(designUrl === this.savedDesignUrl() && this.savedDesign()?.customised ? { spec4: CUSTOMISED_DESIGN } : {}),
           } as SelectedOptionDto);
         }
       }
