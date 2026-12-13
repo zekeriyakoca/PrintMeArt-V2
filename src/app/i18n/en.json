@@ -1094,8 +1094,8 @@
     "pointsTitle": "What you can count on",
     "points": {
       "fileCheck": {
-        "title": "We check your file, so you don’t have to",
-        "text": "We look at every file ourselves: the resolution against the size you chose, the crop, the colour and the detail. You don’t need to know anything about DPI or colour profiles.",
+        "title": "We prepare your file, so you don’t have to",
+        "text": "We check the resolution for your size, crop your file by hand and tune the colour to your paper, with its own ICC profile. Too small? Then we can upscale and sharpen it for €4. A designer prepares the final print file. You don’t need to know anything about DPI or colour profiles.",
         "link": "How we check your file"
       },
       "weAsk": {
@@ -1147,7 +1147,7 @@
       "file": {
         "topic": "Your file",
         "elsewhere": "You are expected to supply a print-ready file.",
-        "us": "You upload your photo; we check and prepare it."
+        "us": "We check it, crop it by hand, tune the colour to your paper and prepare the print file. Too small? We can upscale it for €4."
       },
       "problem": {
         "topic": "A choice to make",

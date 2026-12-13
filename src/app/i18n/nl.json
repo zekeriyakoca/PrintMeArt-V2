@@ -1237,8 +1237,8 @@
     "pointsTitle": "Waar je op kunt rekenen",
     "points": {
       "fileCheck": {
-        "title": "Wij controleren je bestand, dat hoef jij niet te doen",
-        "text": "We bekijken elk bestand zelf: de resolutie voor het formaat dat je kiest, de uitsnede, de kleur en het detail. Je hoeft niets te weten van DPI of kleurprofielen.",
+        "title": "Wij maken je bestand printklaar, dat hoef jij niet te doen",
+        "text": "We controleren de resolutie voor je formaat, snijden je bestand met de hand bij en stemmen de kleur af op je papier, met een eigen ICC-profiel. Te klein? Dan kunnen we het voor €4 vergroten en verscherpen. Een ontwerper maakt het definitieve printbestand. Je hoeft niets te weten van DPI of kleurprofielen.",
         "link": "Zo controleren we je bestand"
       },
       "weAsk": {
@@ -1290,7 +1290,7 @@
       "file": {
         "topic": "Je bestand",
         "elsewhere": "Je moet zelf een drukklaar bestand aanleveren.",
-        "us": "Je uploadt je foto; wij controleren hem en maken hem klaar voor de print."
+        "us": "We controleren het, snijden het met de hand bij, stemmen de kleur af op je papier en maken het printbestand. Te klein? Dan kunnen we het voor €4 vergroten."
       },
       "problem": {
         "topic": "Valt er iets te kiezen",
