@@ -14,17 +14,18 @@
   animation: glow 0.9s ease-out;
 }
 
-// The i next to a paper's name: a hairline ring that fills with the brand blue on hover and opens the paper's page
-.paper-info {
-  position: relative;
+// The i of a paper row: a soft brand-blue dot that fills on hover; opens the paper's page (desktop) or its sheet (phone)
+.info-dot {
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: 18px;
-  height: 18px;
+  width: 1.75rem;
+  height: 1.75rem;
   border-radius: 999px;
-  color: #94a3b8;
-  transition: color 0.18s ease, transform 0.18s ease;
+  background: rgba(56, 79, 140, 0.09);
+  color: #384f8c;
+  font: italic 600 0.95rem / 1 Georgia, 'Times New Roman', serif;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
 
   // A bigger target than it looks
   &::after {
@@ -33,39 +34,11 @@
     inset: -6px;
   }
 
-  svg {
-    display: block;
-  }
-
-  .paper-info__ring {
-    fill: transparent;
-    stroke: currentColor;
-    stroke-width: 1.2;
-    transition: fill 0.18s ease, stroke 0.18s ease;
-  }
-
-  .paper-info__glyph {
-    fill: currentColor;
-    stroke: currentColor;
-    stroke-width: 1.6;
-    stroke-linecap: round;
-    transition: fill 0.18s ease, stroke 0.18s ease;
-  }
-
   &:hover,
   &:focus-visible {
-    color: #384f8c;
-    transform: scale(1.08);
-
-    .paper-info__ring {
-      fill: #384f8c;
-      stroke: #384f8c;
-    }
-
-    .paper-info__glyph {
-      fill: #fff;
-      stroke: #fff;
-    }
+    background: #384f8c;
+    color: #fff;
+    transform: scale(1.06);
   }
 
   &:focus-visible {
@@ -106,8 +79,7 @@
     animation: none;
   }
 
-  .paper-info,
-  .paper-info * {
+  .info-dot {
     transition: none;
   }
 }

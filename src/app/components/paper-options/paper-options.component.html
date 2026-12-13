@@ -95,12 +95,14 @@
             class="group flex cursor-pointer items-center gap-2.5 rounded-t-[11px] p-2.5 pr-11 transition-colors [-webkit-tap-highlight-color:transparent] hover:bg-slate-50 has-checked:bg-[#384f8c]/[0.06] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-[#384f8c]/45 md:pr-2.5"
           >
             <input type="radio" class="sr-only" [name]="id + '-paper'" [checked]="!choice().paper" (click)="pick(null)" />
-            <span class="dark-band flex h-12 w-12 shrink-0 items-center justify-center rounded-lg text-lg text-white" aria-hidden="true">✦</span>
+            <span class="relative flex shrink-0">
+              <span class="dark-band flex h-12 w-12 items-center justify-center rounded-lg text-lg text-white" aria-hidden="true">✦</span>
+              <ng-container [ngTemplateOutlet]="check" />
+            </span>
             <span class="flex min-w-0 flex-1 flex-col">
               <span class="text-[0.86rem] leading-snug font-medium text-slate-800 group-has-checked:text-[#384f8c]">{{ 'papers.studioTitle' | t }}</span>
               <span class="text-xs leading-snug text-slate-500">{{ 'papers.studioHint' | t }}</span>
             </span>
-            <ng-container [ngTemplateOutlet]="check" />
           </label>
           <ng-container [ngTemplateOutlet]="more" [ngTemplateOutletContext]="{ $implicit: 'studio', label: 'papers.studioTitle' | t }" />
         </div>
@@ -112,32 +114,28 @@
               [class.rounded-b-[11px]]="last"
             >
               <input type="radio" class="sr-only" [name]="id + '-paper'" [checked]="row.paper === choice().paper" (click)="pick(row.paper)" />
-              <ng-container [ngTemplateOutlet]="thumb" [ngTemplateOutletContext]="{ $implicit: row.paper }" />
+              <span class="relative flex shrink-0">
+                <ng-container [ngTemplateOutlet]="thumb" [ngTemplateOutletContext]="{ $implicit: row.paper }" />
+                <ng-container [ngTemplateOutlet]="check" />
+              </span>
               <span class="flex min-w-0 flex-1 flex-col">
-                <span class="flex items-center gap-1.5">
-                  <span class="text-[0.86rem] leading-snug font-medium text-slate-800 group-has-checked:text-[#384f8c]">{{ row.name }}</span>
-                  <!-- Desktop: the paper's own page, in a new tab so the choices made here stay; phones have the i at the end of the row -->
-                  <a
-                    [routerLink]="paperLink(row.paper)"
-                    target="_blank"
-                    rel="noopener"
-                    class="paper-info hidden md:inline-flex"
-                    [attr.aria-label]="'papers.moreAbout' | t: { paper: row.name }"
-                    (click)="$event.stopPropagation()"
-                    (keydown.enter)="$event.stopPropagation()"
-                  >
-                    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
-                      <circle class="paper-info__ring" cx="10" cy="10" r="8.6" />
-                      <circle class="paper-info__glyph" cx="10" cy="6.4" r="1.05" />
-                      <path class="paper-info__glyph" d="M10 9.1v5.2" />
-                    </svg>
-                  </a>
-                </span>
+                <span class="text-[0.86rem] leading-snug font-medium text-slate-800 group-has-checked:text-[#384f8c]">{{ row.name }}</span>
                 <span class="text-xs leading-snug text-slate-500">{{ row.paper.weightGsm }} g/m² · {{ row.text.surface }}</span>
                 <ng-container [ngTemplateOutlet]="labels" [ngTemplateOutletContext]="{ $implicit: row.text.labels }" />
                 <span class="mt-1.5 text-[0.7rem] leading-snug text-slate-600"><span class="font-semibold">{{ 'papers.idealFor' | t }}:</span> {{ row.text.idealFor[0] }}</span>
               </span>
-              <span class="self-center"><ng-container [ngTemplateOutlet]="check" /></span>
+              <!-- Desktop: the paper's own page, in a new tab so the choices made here stay; phones have the i at the end of the row -->
+              <a
+                [routerLink]="paperLink(row.paper)"
+                target="_blank"
+                rel="noopener"
+                class="info-dot relative hidden self-center md:flex"
+                [attr.aria-label]="'papers.moreAbout' | t: { paper: row.name }"
+                (click)="$event.stopPropagation()"
+                (keydown.enter)="$event.stopPropagation()"
+              >
+                i
+              </a>
             </label>
             <ng-container [ngTemplateOutlet]="more" [ngTemplateOutletContext]="{ $implicit: row, label: row.name }" />
           </div>
@@ -174,18 +172,20 @@
   </span>
 </ng-template>
 
-<!-- The mark of the chosen row -->
+<!-- The mark of the chosen row: a badge on the corner of its picture -->
 <ng-template #check>
-  <svg class="hidden h-4 w-4 shrink-0 text-[#384f8c] group-has-checked:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
-  </svg>
+  <span class="absolute -top-1.5 -right-1.5 hidden h-[1.2rem] w-[1.2rem] items-center justify-center rounded-full border-2 border-white bg-[#384f8c] text-white group-has-checked:flex" aria-hidden="true">
+    <svg class="h-2.5 w-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+    </svg>
+  </span>
 </ng-template>
 
 <!-- More about a row: a card next to it on hover (desktop), a button that opens the sheet (phone) -->
 <ng-template #more let-detail let-label="label">
   <button
     type="button"
-    class="absolute top-1/2 right-2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-slate-300 bg-white text-[0.7rem] font-semibold text-slate-500 md:hidden"
+    class="info-dot absolute top-1/2 right-2 flex -translate-y-1/2 md:hidden"
     [attr.aria-label]="'papers.moreAbout' | t: { paper: label }"
     (click)="sheet.set(detail)"
   >
