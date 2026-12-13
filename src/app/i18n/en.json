@@ -1127,24 +1127,24 @@
       }
     },
     "samplesTitle": "See what you get",
-    "samplesIntro": "A sample of the digital proof we email you, and of the certificate that comes with your print.",
+    "samplesIntro": "A real example: a photo of your own, the way you upload it, and what you get back from us.",
     "samples": {
-      "cover": {
-        "title": "Digital proof: the letter",
-        "text": "A personal note, with the paper you chose.",
-        "alt": "Sample of the first page of a digital proof: a letter to the customer with a thank-you and the chosen paper",
-        "open": "View sample (PDF)"
-      },
       "proof": {
         "title": "Digital proof: the colour proof",
-        "text": "Your image the way it will look on the chosen paper, with its size.",
-        "alt": "Sample of the colour proof: a river view by Aelbert Cuyp as it will look on Hahnemühle Photo Rag, 90 × 41.7 cm",
+        "text": "Your photo the way it will look on the chosen paper, with its size.",
+        "alt": "Sample of the colour proof: a photo of a bay with a seagull, a yacht and houses on a headland, as it will look on Hahnemühle Photo Rag, 50 × 37.5 cm",
+        "open": "View sample (PDF)"
+      },
+      "enhancement": {
+        "title": "Digital proof: before and after",
+        "text": "Your file next to the enhanced file, enlarged 1.8×. Upscaling restores detail the phone photo had lost.",
+        "alt": "Sample of the before-and-after page: two details of the photo, a castle and a glass house, on the left as ‘Your file’ and sharper on the right as ‘Enhanced’",
         "open": "View sample (PDF)"
       },
       "certificate": {
         "title": "Certificate of authenticity",
         "text": "From 1 January 2027 every fine art (giclée) print comes with a numbered certificate of authenticity, with its serial number, paper and inks. Not with Premium Poster: that is a photographic print.",
-        "alt": "Sample of a certificate of authenticity with title, artist, print size, paper, inks, edition, date and serial number",
+        "alt": "Sample of a certificate of authenticity for ‘Evening by the Sea’, with print size, paper, inks, method, edition, date and serial number",
         "open": "View sample (PDF)"
       }
     },
@@ -1615,7 +1615,8 @@
     "product": "how we print",
     "yourDesign": "How we check your design →",
     "paper": "How we print on this paper",
-    "whyUs": "What makes us different →"
+    "whyUs": "What makes us different →",
+    "sampleProof": "See a sample proof (PDF) →"
   },
   "trust": {
     "handChecked": "Checked by hand",

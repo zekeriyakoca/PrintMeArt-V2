@@ -43,10 +43,12 @@
       </div>
     </div>
 
-    <p class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-x-3 gap-y-2">
+    <p class="mt-8 flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-x-3 gap-y-2">
       <a routerLink="/print-process" fragment="file-check" class="text-sm font-medium text-slate-900 underline underline-offset-4 decoration-slate-300 hover:decoration-slate-900">{{ 'printLinks.yourDesign' | t }}</a>
       <span class="hidden sm:inline text-slate-300" aria-hidden="true">·</span>
       <a routerLink="/why-us" class="text-sm font-medium text-slate-900 underline underline-offset-4 decoration-slate-300 hover:decoration-slate-900">{{ 'printLinks.whyUs' | t }}</a>
+      <span class="hidden sm:inline text-slate-300" aria-hidden="true">·</span>
+      <a [href]="sampleProof" target="_blank" rel="noopener" class="text-sm font-medium text-slate-900 underline underline-offset-4 decoration-slate-300 hover:decoration-slate-900">{{ 'printLinks.sampleProof' | t }}</a>
     </p>
 
     <div class="mt-12 mx-auto w-150 max-w-full h-px bg-slate-200"></div>

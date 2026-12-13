@@ -1270,24 +1270,24 @@
       }
     },
     "samplesTitle": "Zo ziet het eruit",
-    "samplesIntro": "Een voorbeeld van de digitale proef die je per mail krijgt, en van het certificaat bij je print.",
+    "samplesIntro": "Een echt voorbeeld: een eigen foto, zoals jij hem uploadt, en wat je van ons terugkrijgt.",
     "samples": {
-      "cover": {
-        "title": "Digitale proef: de brief",
-        "text": "Een persoonlijk bericht, met het papier dat je hebt gekozen.",
-        "alt": "Voorbeeld van de eerste pagina van een digitale proef: een brief aan de klant met een bedankje en het gekozen papier",
-        "open": "Bekijk voorbeeld (PDF)"
-      },
       "proof": {
         "title": "Digitale proef: de kleurproef",
-        "text": "Je beeld zoals het er op het gekozen papier uit gaat zien, met het formaat erbij.",
-        "alt": "Voorbeeld van de kleurproef: een riviergezicht van Aelbert Cuyp zoals het eruitziet op Hahnemühle Photo Rag, 90 × 41,7 cm",
+        "text": "Je foto zoals hij er op het gekozen papier uit gaat zien, met het formaat erbij.",
+        "alt": "Voorbeeld van de kleurproef: een foto van een baai met een meeuw, een jacht en huizen op een landtong, zoals hij eruitziet op Hahnemühle Photo Rag, 50 × 37,5 cm",
+        "open": "Bekijk voorbeeld (PDF)"
+      },
+      "enhancement": {
+        "title": "Digitale proef: voor en na",
+        "text": "Jouw bestand naast het verbeterde bestand, 1,8× vergroot. Upscaling haalt details terug die de telefoonfoto kwijt was.",
+        "alt": "Voorbeeld van de voor-en-na-pagina: twee details van de foto, een kasteel en een glazen huis, links als ‘Jouw bestand’ en rechts scherper als ‘Verbeterd’",
         "open": "Bekijk voorbeeld (PDF)"
       },
       "certificate": {
         "title": "Certificaat van echtheid",
         "text": "Vanaf 1 januari 2027 krijgt elke fine-art print (giclée) een genummerd certificaat van echtheid, met serienummer, papier en inkten. Niet bij Premium Poster: dat is een fotoafdruk.",
-        "alt": "Voorbeeld van een certificaat van echtheid met titel, kunstenaar, formaat, papier, inkten, oplage, datum en serienummer",
+        "alt": "Voorbeeld van een certificaat van echtheid voor ‘Evening by the Sea’, met formaat, papier, inkten, techniek, oplage, datum en serienummer",
         "open": "Bekijk voorbeeld (PDF, Engels)"
       }
     },
@@ -1758,7 +1758,8 @@
     "product": "zo printen we",
     "yourDesign": "Zo controleren we je ontwerp →",
     "paper": "Zo printen we op dit papier",
-    "whyUs": "Wat ons anders maakt →"
+    "whyUs": "Wat ons anders maakt →",
+    "sampleProof": "Bekijk een voorbeeldproef (PDF) →"
   },
   "trust": {
     "handChecked": "Met de hand gecontroleerd",
