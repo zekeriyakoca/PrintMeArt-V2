@@ -552,7 +552,7 @@
     "selected": "Selected",
     "uploading": "Uploading image...",
     "guarantee": "We check every photo for sharpness and colour before printing",
-    "guaranteeText": "A designer reviews your photo on a calibrated monitor: sharpness, colour and crop. Then we email you the design, before we print.",
+    "guaranteeText": "A designer reviews your photo on a calibrated monitor: sharpness, colour and crop. If there is a choice to make, we contact you before we print.",
     "imageAlt": "Your uploaded image",
     "retention": "Your images are deleted within 90 days or once your order is completed, whichever comes first.",
     "tooLarge": "Your file is larger than 150 MB. Please choose a smaller version.",
@@ -572,9 +572,9 @@
     "uploadTitle": "Upload your image",
     "lead": "Upload your photo. We do the rest.",
     "prepareTitle": "We prepare your file",
-    "prepareText": "A designer checks it, upscales it and restores damaged spots where needed, crops it by hand and tunes the colour to your paper.",
+    "prepareText": "A designer checks your file, restores damaged spots where needed, crops it by hand and tunes the colour to your paper. Too small? Upscaling is an option at €4.",
     "decideTitle": "You decide first",
-    "decideText": "We ask before we print when there is a choice to make, and a proof by email is free.",
+    "decideText": "We ask first when there is a choice to make; a proof by email is a free option in the cart.",
     "checkTitle": "Checked by hand",
     "checkText": "In our Den Bosch studio we check every print by hand, and reprint it if it isn’t right."
   },
@@ -1089,67 +1089,53 @@
     }
   },
   "whyUs": {
-    "eyebrow": "Why PrintMeArt",
-    "title": "What makes us different",
+    "eyebrow": "What makes us different",
+    "title": "Print your own photo on fine art paper",
     "lead": "You upload, choose and order. We take care of the rest, and you can reach us while we do.",
-    "intro": "Many online print services print your file the way you send it: colour, resolution and crop are up to you. We work the other way round. We are a small family studio in Den Bosch, we look at every order ourselves, and we only print once it is right.",
+    "intro": "Many online print services print your file the way you send it. We are a small family studio in Den Bosch: we look at every order ourselves and only print once it is right.",
     "pointsTitle": "What you can count on",
     "points": {
-      "fileCheck": {
-        "title": "We prepare your file, so you don’t have to",
-        "text": "We check the resolution for your size, crop your file by hand and tune the colour to your paper, with its own ICC profile. Too small? Then we can upscale and sharpen it for €4. A designer prepares the final print file. You don’t need to know anything about DPI or colour profiles.",
+      "prepare": {
+        "title": "We prepare your file",
+        "text": "We check the resolution, crop by hand and tune the colour to your paper, with an ICC profile for each paper. Too small? We can upscale it for €4. You don’t need to know anything about DPI or colour profiles.",
         "link": "How we check your file"
       },
-      "weAsk": {
-        "title": "We ask when there is a choice to make",
-        "text": "Does something need a decision, about the crop, the colour or a small or damaged file? Then we contact you and send preview designs before we print. You choose, and we print only after that.",
-        "link": "When we ask you"
-      },
-      "seeFirst": {
-        "title": "See it before it is printed",
-        "text": "You see a preview while you order. Want to see first how the print will look on the paper you chose? Pick a digital proof in the cart: free for your own photos, €4 per print for art from our collection.",
-        "link": "About the digital proof"
-      },
-      "colour": {
-        "title": "Colour is our job",
-        "text": "Every paper takes ink differently. We use a dedicated ICC profile for each paper, judge the image on a calibrated monitor, and a designer soft-proofs it before printing.",
-        "link": "How we handle colour"
+      "decide": {
+        "title": "You decide before we print",
+        "text": "Is there a choice to make, about the crop, the colour or a small or damaged file? Then we send you previews first. Want to see every print beforehand? Pick a digital proof in the cart: free for your own photos, €4 per print for art from our collection.",
+        "link": "Questions and the digital proof"
       },
       "studio": {
         "title": "Printed in our own studio",
-        "text": "We print in Den Bosch on a Canon imagePROGRAF PRO-2600 with twelve pigment inks. You know exactly where your print is made, and you can pick it up there by appointment.",
+        "text": "We print fine art ourselves in Den Bosch, on a Canon imagePROGRAF PRO-2600 with twelve pigment inks. You can pick up your print there by appointment.",
         "link": "Our printer and inks"
       },
       "handCheck": {
         "title": "Every print checked by hand",
-        "text": "We look at every print in good light: sharp edges, even tones, no dust, marks or banding. If a print is not right, we print it again. Then we trim it to size by hand.",
+        "text": "We look at every print in good light and trim it to size by hand. If it is not right, we print it again.",
         "link": "Our hand check"
       },
       "paper": {
         "title": "Paper that lasts",
-        "text": "Matte and glossy fine art papers from Hahnemühle, printed with pigment inks: on cotton paper lightfast for more than 100 years. For everyday art there is Premium Poster on Fujifilm photo paper.",
+        "text": "Fine art paper from Hahnemühle with pigment inks: on cotton paper lightfast for more than 100 years. Or Premium Poster, a true photo print on Fujifilm paper.",
         "link": "See all papers"
-      },
-      "price": {
-        "title": "One price, everything included",
-        "text": "One price per size, including VAT, checking your file and cropping it by hand.",
-        "link": "See the prices"
       },
       "people": {
         "title": "Real people",
-        "text": "A family business, run by a husband and wife. You talk to the people who print your work, and we reply within 24 hours.",
+        "text": "A family business, run by a husband and wife. You talk to the people who make your print, and we usually reply within 24 hours.",
         "link": "Get in touch"
       }
     },
     "compareTitle": "Elsewhere, and with us",
     "compareIntro": "What you often run into with online print services, and how we do it.",
+    "topic": "Topic",
     "elsewhere": "Often elsewhere",
     "withUs": "At PrintMeArt",
     "compare": {
       "file": {
         "topic": "Your file",
-        "elsewhere": "You are expected to supply a print-ready file.",
-        "us": "We check it, crop it by hand, tune the colour to your paper and prepare the print file. Too small? We can upscale it for €4."
+        "elsewhere": "You are often expected to supply a print-ready file.",
+        "us": "We check it, crop it by hand and tune the colour to your paper. Too small? We can upscale it for €4."
       },
       "problem": {
         "topic": "A choice to make",
@@ -1168,12 +1154,12 @@
       },
       "check": {
         "topic": "Quality",
-        "elsewhere": "Large-volume production, largely automated.",
+        "elsewhere": "Often large-volume production.",
         "us": "Checked and trimmed by hand; reprinted if it is not right."
       },
       "contact": {
         "topic": "Contact",
-        "elsewhere": "A ticket system or a chatbot.",
+        "elsewhere": "Often a general help desk.",
         "us": "The people who print your work, in Den Bosch."
       }
     },
@@ -1386,8 +1372,8 @@
       "description": "Contact PrintMeArt: email support@printmeart.nl or call us. Family print studio in 's-Hertogenbosch, the Netherlands. Pick-up by appointment."
     },
     "whyUs": {
-      "title": "What makes us different: we check your file and print it ourselves",
-      "description": "We check every file ourselves, ask you when there is a choice to make, print in our own studio in Den Bosch and check every print by hand."
+      "title": "Print your own photo on fine art paper: what makes us different",
+      "description": "Print your own photo on fine art paper. We check your file, ask you when there is a choice to make, print in our own studio in Den Bosch and check every print by hand."
     }
   },
   "artist": {
@@ -1546,7 +1532,7 @@
     "shippingCosts": "Shipping costs",
     "productName": "Fine art print of your own photo",
     "perks": {
-      "proof": "You get your design by email before we print",
+      "proof": "Optional: a free digital proof by email",
       "shipping": "Free shipping in the Netherlands from {{amount}}",
       "pickup": "Or pick it up at our studio in Den Bosch",
       "made": "Every print checked and trimmed by hand in our own studio"
@@ -1557,6 +1543,8 @@
       "costQ": "What does it cost to print my own photo?",
       "costA": "From {{from}} for 13 × 18 cm on Premium Poster, or {{cottonFrom}} on museum paper. The largest size, {{largest}} cm on museum paper, is {{largestPrice}}. Every price includes VAT, checking your file and cropping it by hand.",
       "costMid": "A {{mid}} cm print costs {{midPoster}} on Premium Poster and {{midCotton}} on Hahnemühle Photo Rag.",
+      "printReadyQ": "Do I need a print-ready file?",
+      "printReadyA": "No. Upload your photo as it is: we check the resolution, crop it by hand and tune the colour to your paper. If there is a choice to make, we ask you first.",
       "pickupQ": "Can I pick up my print in Den Bosch?",
       "pickupA": "Yes. We print in our own studio in Den Bosch and you can collect your order there, with no shipping costs. Email support@printmeart.nl before or after ordering and we will agree on a time.",
       "resolutionQ": "How sharp does my photo need to be?",
@@ -1564,7 +1552,7 @@
       "filesQ": "Which files can I upload?",
       "filesA": "JPG, PNG, HEIC, TIFF and more, up to 150 MB. A photo straight from your phone or camera works fine; the bigger the original, the larger you can print it.",
       "processQ": "What happens after I order?",
-      "processA": "We look at every file ourselves: resolution, colour, crop and white border. A designer checks on a calibrated monitor how your photo will look on the paper, and we email you the design before we print. Then we print, let the ink dry, check every print by hand and ship it flat.",
+      "processA": "We look at every file ourselves: resolution, colour, crop and white border. A designer checks on a calibrated monitor how your photo will look on the paper. If there is a choice to make, we ask you first; a digital proof by email is optional and free (pick it in the cart). Then we print, let the ink dry, check every print by hand and ship it flat.",
       "paperQ": "Which paper should I choose?",
       "paperA": "Choose Premium Poster or museum paper; which paper within it suits your photo best, our studio picks at the same price. Or you choose yourself. Premium Poster is a real photographic print on Fujifilm paper, with vivid colours and deep blacks, at the best price. Museum paper is a giclée on Hahnemühle paper, printed on a Canon imagePROGRAF PRO-2600 with 12 pigment inks; on cotton paper it is fade-resistant for over 100 years.",
       "deliveryQ": "How fast will it arrive?",

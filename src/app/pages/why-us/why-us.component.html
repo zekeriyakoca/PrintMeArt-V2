@@ -6,6 +6,10 @@
     <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 mb-3 sm:mb-4">{{ 'whyUs.title' | t }}</h1>
     <p class="text-lg sm:text-xl text-slate-500 mb-5">{{ 'whyUs.lead' | t }}</p>
     <p class="text-base sm:text-lg text-slate-600 leading-relaxed">{{ 'whyUs.intro' | t }}</p>
+    <a [routerLink]="designLink"
+      class="mt-6 inline-flex items-center px-5 py-2.5 bg-slate-900 text-white text-sm font-medium rounded-full hover:bg-slate-800 transition-colors">
+      {{ 'whyUs.ctaDesign' | t }}
+    </a>
   </header>
 
   <!-- The differences -->
@@ -13,7 +17,7 @@
     <h2 id="points-title" class="text-2xl md:text-3xl font-bold text-slate-900 mb-8 sm:mb-10">{{ 'whyUs.pointsTitle' | t }}</h2>
     <ol class="grid gap-4 sm:grid-cols-2">
       @for (point of points; track point.key; let i = $index) {
-      <li class="flex flex-col bg-white rounded-xl border border-slate-200 p-5 sm:p-6 sm:last:odd:col-span-2">
+      <li class="flex flex-col bg-white rounded-xl border border-slate-200 p-5 sm:p-6">
         <div class="flex items-start gap-3 sm:gap-4 mb-3">
           <span class="flex-shrink-0 w-8 h-8 rounded-full bg-cyan-100 text-cyan-700 flex items-center justify-center text-sm font-semibold" aria-hidden="true">{{ i + 1 }}</span>
           <h3 class="text-lg font-semibold text-slate-900 pt-0.5">{{ 'whyUs.points.' + point.key + '.title' | t }}</h3>
@@ -30,27 +34,32 @@
     <h2 id="compare-title" class="text-2xl md:text-3xl font-bold text-slate-900 mb-3">{{ 'whyUs.compareTitle' | t }}</h2>
     <p class="text-slate-600 leading-relaxed mb-8">{{ 'whyUs.compareIntro' | t }}</p>
 
+    <!-- A real table. On phones each row stacks and every answer shows its column title; the roles keep it a table for screen readers there too -->
     <div class="bg-slate-50 rounded-2xl border border-slate-100 overflow-hidden">
-      <!-- Column titles for the eye on wide screens; every answer carries its own label for phones and screen readers -->
-      <div class="hidden sm:grid sm:grid-cols-[10rem_1fr_1fr] gap-6 px-6 md:px-8 py-4 border-b border-slate-200 text-sm font-semibold uppercase tracking-wider" aria-hidden="true">
-        <span class="col-start-2 text-slate-400">{{ 'whyUs.elsewhere' | t }}</span>
-        <span class="text-cyan-700">{{ 'whyUs.withUs' | t }}</span>
-      </div>
-      <dl class="divide-y divide-slate-200">
+    <table role="table" class="block sm:table w-full text-left">
+      <thead role="rowgroup" class="sr-only sm:not-sr-only sm:table-header-group">
+        <tr role="row" class="text-sm uppercase tracking-wider">
+          <th role="columnheader" scope="col" class="sm:w-40 sm:pl-6 md:pl-8 sm:py-4"><span class="sr-only">{{ 'whyUs.topic' | t }}</span></th>
+          <th role="columnheader" scope="col" class="sm:px-6 sm:py-4 font-semibold text-slate-400">{{ 'whyUs.elsewhere' | t }}</th>
+          <th role="columnheader" scope="col" class="sm:pr-6 md:pr-8 sm:py-4 font-semibold text-cyan-700">{{ 'whyUs.withUs' | t }}</th>
+        </tr>
+      </thead>
+      <tbody role="rowgroup" class="block sm:table-row-group divide-y divide-slate-200 sm:border-t sm:border-slate-200">
         @for (row of compare; track row) {
-        <div class="px-5 sm:px-6 md:px-8 py-5 sm:grid sm:grid-cols-[10rem_1fr_1fr] sm:gap-6">
-          <dt class="font-semibold text-slate-900 mb-2 sm:mb-0">{{ 'whyUs.compare.' + row + '.topic' | t }}</dt>
-          <dd class="text-slate-500 leading-relaxed mb-3 sm:mb-0">
-            <span class="block sm:sr-only text-xs font-semibold uppercase tracking-wider text-slate-400">{{ 'whyUs.elsewhere' | t }}</span>
+        <tr role="row" class="block sm:table-row px-5 py-5 sm:p-0 align-top">
+          <th role="rowheader" scope="row" class="block sm:table-cell sm:pl-6 md:pl-8 sm:py-5 mb-2 sm:mb-0 font-semibold text-slate-900">{{ 'whyUs.compare.' + row + '.topic' | t }}</th>
+          <td role="cell" class="block sm:table-cell sm:px-6 sm:py-5 mb-3 sm:mb-0 text-slate-500 leading-relaxed">
+            <span class="block sm:hidden text-xs font-semibold uppercase tracking-wider text-slate-400" aria-hidden="true">{{ 'whyUs.elsewhere' | t }}</span>
             {{ 'whyUs.compare.' + row + '.elsewhere' | t }}
-          </dd>
-          <dd class="text-slate-800 leading-relaxed">
-            <span class="block sm:sr-only text-xs font-semibold uppercase tracking-wider text-cyan-700">{{ 'whyUs.withUs' | t }}</span>
+          </td>
+          <td role="cell" class="block sm:table-cell sm:pr-6 md:pr-8 sm:py-5 text-slate-800 leading-relaxed">
+            <span class="block sm:hidden text-xs font-semibold uppercase tracking-wider text-cyan-700" aria-hidden="true">{{ 'whyUs.withUs' | t }}</span>
             {{ 'whyUs.compare.' + row + '.us' | t }}
-          </dd>
-        </div>
+          </td>
+        </tr>
         }
-      </dl>
+      </tbody>
+    </table>
     </div>
   </section>
 

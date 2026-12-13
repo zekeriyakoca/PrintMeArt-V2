@@ -8,5 +8,7 @@ import { RouterLink } from '@angular/router';
   standalone: true,
   imports: [TranslatePipe, IconComponent, RouterLink],
   templateUrl: './custom-design-how-it-works.component.html',
+  // On phones its two blocks become items of the page's column, so the uploader can sit between them
+  host: { class: 'max-sm:contents' },
 })
 export class CustomDesignHowItWorksComponent {}

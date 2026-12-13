@@ -1,3 +1,4 @@
+import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '../../services/i18n/translate.pipe';
 import { Component } from '@angular/core';
 import { ContactFormComponent } from '../../components/contact-form/contact-form.component';
@@ -7,7 +8,7 @@ import { IconComponent } from '../../components/shared/icon/icon.component';
 
 @Component({
   selector: 'app-about',
-  imports: [TranslatePipe, ContactFormComponent, ContactDetailsComponent, SectionTitleComponent, IconComponent],
+  imports: [TranslatePipe, ContactFormComponent, ContactDetailsComponent, SectionTitleComponent, IconComponent, RouterLink],
   templateUrl: './about.component.html',
   styleUrl: './about.component.scss',
 })

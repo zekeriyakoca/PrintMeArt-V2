@@ -1,7 +1,7 @@
-<!-- How It Works -->
-<div class="pt-16 pb-16 lg:pb-6">
+<!-- How It Works: two blocks, so that on phones the page can show the uploader between them (see custom-design.component.html) -->
+<div class="max-sm:order-1 pt-16">
   <div class="mx-auto max-w-5xl px-6">
-    <div class="flex flex-col items-center gap-3 mb-10">
+    <div class="flex flex-col items-center gap-3 sm:mb-10">
       <div class="w-10 h-10 rounded-lg bg-cyan-50 flex items-center justify-center">
         <app-icon iconName="lightning" class="w-5 h-5 text-cyan-600" />
       </div>
@@ -9,7 +9,11 @@
       <p class="text-slate-500">{{ 'howCustom.title' | t }}</p>
       <p class="text-lg font-semibold text-slate-900">{{ 'howCustom.lead' | t }}</p>
     </div>
+  </div>
+</div>
 
+<div class="max-sm:order-3 max-sm:pt-10 pb-16 lg:pb-6">
+  <div class="mx-auto max-w-5xl px-6">
     <div class="grid sm:grid-cols-3 gap-6">
       <div class="group">
         <div class="flex items-center gap-3 mb-3">

@@ -32,14 +32,11 @@ export class WhyUsComponent {
 
   /** The fragments are the print process page's step anchors */
   readonly points: Point[] = [
-    { key: 'fileCheck', link: '/print-process', fragment: 'file-check' },
-    { key: 'weAsk', link: '/print-process', fragment: 'questions' },
-    { key: 'seeFirst', link: '/print-process', fragment: 'proof' },
-    { key: 'colour', link: '/print-process', fragment: 'color-profile' },
+    { key: 'prepare', link: '/print-process', fragment: 'file-check' },
+    { key: 'decide', link: '/print-process', fragment: 'questions' },
     { key: 'studio', link: '/print-process', fragment: 'printing' },
     { key: 'handCheck', link: '/print-process', fragment: 'hand-check' },
     { key: 'paper', link: paperPath(this.language) },
-    { key: 'price', link: this.designLink },
     { key: 'people', link: '/contact' },
   ];
 
@@ -65,7 +62,7 @@ export class WhyUsComponent {
           '@type': 'BreadcrumbList',
           itemListElement: [
             { '@type': 'ListItem', position: 1, name: 'PrintMeArt', item: this.seo.absoluteUrl(this.language, '/') },
-            { '@type': 'ListItem', position: 2, name: this.i18n.t('whyUs.title'), item: this.seo.absoluteUrl(this.language, '/why-us') },
+            { '@type': 'ListItem', position: 2, name: this.i18n.t('whyUs.eyebrow'), item: this.seo.absoluteUrl(this.language, '/why-us') },
           ],
         },
       ],
