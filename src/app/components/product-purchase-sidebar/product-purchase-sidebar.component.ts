@@ -346,7 +346,13 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
     const line = memory.line;
     if (line) {
       const paper = line.paper ? paperChoiceFromName(line.paper) : null;
-      if (paper) this.paperChoice.set(paper);
+      if (paper) {
+        this.paperChoice.set(paper);
+        // The price goes by the paper option, not the name: it follows the tier the line had, or a Fine Art line is priced as a poster
+        const paperGroupIndex = this.product().optionGroups.findIndex((g) => g.name.toLowerCase().startsWith('paper'));
+        const option = this.product().optionGroups[paperGroupIndex]?.options.find((o) => o.value === paper.tier.grade);
+        if (option) this.selectOption(paperGroupIndex, option.id);
+      }
       this.enhancementWanted.set(line.enhancement);
       this.quantity.set(line.quantity);
       this.cartLineId.set(line.id);
