@@ -103,6 +103,11 @@
       }
     </li>
     }
+    <!-- The certificate comes with fine art only, so it shows on that tier alone -->
+    <li class="trust-item">
+      <span class="trust-check">✓</span>
+      <span>{{ 'trust.handChecked' | t }}@if (paperChoice().tier.id === 'cotton') { · {{ 'trust.certificateFineArt' | t }}} · <a class="trust-link whitespace-nowrap" routerLink="/why-us">{{ 'printLinks.whyUs' | t }}</a></span>
+    </li>
   </ul>
 
   <!-- Action buttons (side by side) -->

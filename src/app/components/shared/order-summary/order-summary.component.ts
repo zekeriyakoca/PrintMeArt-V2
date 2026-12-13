@@ -15,6 +15,8 @@ import { IconComponent } from '../icon/icon.component';
 export class OrderSummaryComponent {
   cartItems = input<CartItemDto[]>([]);
   country = input<string>('');
+  /** Checkout: the address typed so far lives on the page only, so a link away opens in a new tab */
+  linksInNewTab = input(false);
   shippingFee = computed(() =>
     this.bootstrap.shippingCost(this.country(), this.itemsTotal()),
   );

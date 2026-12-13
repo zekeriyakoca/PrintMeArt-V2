@@ -1760,6 +1760,12 @@
     "paper": "Zo printen we op dit papier",
     "whyUs": "Wat ons anders maakt →"
   },
+  "trust": {
+    "handChecked": "Met de hand gecontroleerd",
+    "everyPrintChecked": "Elke print met de hand gecontroleerd",
+    "certificateFineArt": "Certificaat van echtheid bij fine art (vanaf 1 jan.)",
+    "certificatePaper": "Vanaf 1 januari 2027 krijgt elke fine-art print een genummerd certificaat van echtheid."
+  },
   "contactDetails": {
     "email": "E-mail",
     "emailNote": "We reageren binnen 24 uur.",

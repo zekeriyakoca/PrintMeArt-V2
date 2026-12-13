@@ -1617,6 +1617,12 @@
     "paper": "How we print on this paper",
     "whyUs": "What makes us different →"
   },
+  "trust": {
+    "handChecked": "Checked by hand",
+    "everyPrintChecked": "Every print checked by hand",
+    "certificateFineArt": "Certificate of authenticity with fine art (from 1 Jan.)",
+    "certificatePaper": "From 1 January 2027 every fine-art print comes with a numbered certificate of authenticity."
+  },
   "contactDetails": {
     "email": "Email",
     "emailNote": "We'll get back to you within 24 hours.",
