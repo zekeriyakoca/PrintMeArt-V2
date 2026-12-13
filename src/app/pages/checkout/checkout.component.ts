@@ -6,7 +6,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { CheckoutUserInfoComponent } from '../../components/checkout-user-info/checkout-user-info.component';
 import { OrderSummaryComponent } from '../../components/shared/order-summary/order-summary.component';
 import { RouterLink } from '@angular/router';
-import { CartItemDto } from '../../models/cart-item';
+import { CartItemDto, isOwnImage } from '../../models/cart-item';
 import { CartService } from '../../services/cart/cart.service';
 import { BasePageComponent } from '../basePageComponent';
 import { IconComponent } from '../../components/shared/icon/icon.component';
@@ -18,6 +18,7 @@ import { AnalyticsService } from '../../services/telemetry/analytics.service';
 import { UserService } from '../../services/user/user.service';
 import { validationErrors } from '../../utils/validation-errors';
 import { isFrameOutOfStock } from '../../shared/constants';
+import { LinkPipe } from '../../shared/link.pipe';
 
 /** Order request fields the backend validates, and the form field each one is shown under */
 const ORDER_FIELDS: Record<string, keyof CheckoutUserInfo> = {
@@ -32,7 +33,7 @@ const ORDER_FIELDS: Record<string, keyof CheckoutUserInfo> = {
 @Component({
   selector: 'app-checkout',
   standalone: true,
-  imports: [TranslatePipe, CheckoutUserInfoComponent, OrderSummaryComponent, RouterLink, IconComponent],
+  imports: [TranslatePipe, CheckoutUserInfoComponent, OrderSummaryComponent, RouterLink, LinkPipe, IconComponent],
   templateUrl: './checkout.component.html',
   styleUrl: './checkout.component.scss',
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
@@ -51,6 +52,8 @@ export class CheckoutComponent extends BasePageComponent {
   /** Offered to signed-out customers only; not on the server, which does not know who is signed in */
   readonly showGoogleFill = computed(() => isPlatformBrowser(this.platformId) && !this.authService.currentUser());
   cartItems = signal<CartItemDto[]>([]);
+  /** Prints of the customer's own image are made to order and fall outside the right of withdrawal, so the customer is told before paying */
+  readonly hasOwnDesign = computed(() => this.cartItems().some(isOwnImage));
   isFormValid = signal<boolean>(false);
   isProcessing = signal<boolean>(false);
   currentOrderId = signal<number | null>(null);

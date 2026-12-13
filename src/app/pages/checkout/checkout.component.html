@@ -74,6 +74,12 @@
                 <app-icon iconName="arrow-right" class="w-4 h-4"></app-icon>
                 }
               </button>
+              @if (hasOwnDesign()) {
+              <p class="custom-return-note">
+                {{ 'checkout.customReturnNote' | t }}
+                <a [routerLink]="'/legal#custom-returns' | link" target="_blank">{{ 'checkout.returnPolicy' | t }}</a>
+              </p>
+              }
             </order-button>
           </app-order-summary>
         </div>

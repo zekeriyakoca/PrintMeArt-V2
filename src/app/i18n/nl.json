@@ -740,6 +740,8 @@
     "contact": "Contactgegevens",
     "contactHint": "Hiernaar sturen we je orderbevestiging",
     "proceed": "Verder naar betalen",
+    "customReturnNote": "Je print wordt speciaal voor jou gemaakt en kan daarom niet geretourneerd worden. Beschadigd, verkeerd geprint of toch niet wat je hoopte? Laat het ons weten, dan lossen we het samen op.",
+    "returnPolicy": "Retourbeleid",
     "firstName": "Voornaam",
     "lastName": "Achternaam",
     "email": "E-mailadres",
