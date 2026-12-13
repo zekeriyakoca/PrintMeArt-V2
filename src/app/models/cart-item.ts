@@ -41,6 +41,18 @@ export function isOwnImage(item: CartItemDto | undefined): boolean {
   return !!item?.selectedOptions?.some((o) => o.optionName === 'CustomProductUrl');
 }
 
+/** On the PreviewSnapshotUrl option (spec4): the saved design is the customer's own, not the print as it first opens */
+export const CUSTOMISED_DESIGN = 'customised';
+
+/**
+ * Made to order for this customer, so outside the right of withdrawal: a print of their own image, or a catalog print
+ * they set up themselves in Preview & Design (their own crop, zoom or white border). A design saved without changing
+ * anything has the snapshot too, so the snapshot alone does not count
+ */
+export function isMadeToOrder(item: CartItemDto | undefined): boolean {
+  return isOwnImage(item) || !!item?.selectedOptions?.some((o) => o.optionName === 'PreviewSnapshotUrl' && o.spec4 === CUSTOMISED_DESIGN);
+}
+
 /** A digital proof is asked for this item */
 export function hasPrintProof(item: CartItemDto | undefined): boolean {
   return !!item?.selectedOptions?.some((o) => o.optionName === PRINT_PROOF.optionName);

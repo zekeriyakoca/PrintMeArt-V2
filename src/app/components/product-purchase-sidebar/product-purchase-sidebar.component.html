@@ -96,7 +96,7 @@
     @if (shippingInfo(); as info) {
     <li class="trust-item">
       <span class="trust-check">✓</span>
-      @if (ownImage()) {
+      @if (madeToOrder()) {
       <a class="trust-link" [routerLink]="'/legal#custom-returns' | link">{{ 'product.customReturns' | t }}</a>
       } @else {
       <span>{{ 'product.returns' | t: { days: info.returnDays } }}</span>

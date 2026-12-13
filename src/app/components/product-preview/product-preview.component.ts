@@ -414,6 +414,23 @@ export class ProductPreviewComponent {
     return saved ? { landscape: saved.landscape, fitMode: saved.fitMode, scale: saved.scale, panX: saved.panX, panY: saved.panY, framed: saved.framed } : null;
   }
 
+  /**
+   * Whether the saved design is the customer's own work: its crop, zoom, position, turn or white border is not the
+   * way the print first opens. Saving the opening view as it is changes nothing about the print
+   */
+  savedIsCustomised(): boolean {
+    const saved = this.savedSnapshot();
+    if (!saved) return false;
+    return (
+      saved.fitMode !== this.openFit() ||
+      saved.landscape !== this.opensLandscape() ||
+      Math.abs(saved.scale - clampScale(this.openScale(), this.openFit())) > 0.001 ||
+      Math.abs(saved.panX) > 0.001 ||
+      Math.abs(saved.panY) > 0.001 ||
+      !sameWhiteBorder(saved.whiteBorder, NO_WHITE_BORDER)
+    );
+  }
+
   /** Save stays off while the design is the one saved; the view it is looked at in does not count */
   isAlreadySaved = computed(() => {
     const saved = this.savedSnapshot();
@@ -432,8 +449,12 @@ export class ProductPreviewComponent {
     this.panX.set(0);
     this.panY.set(0);
     this.isLandscape.set(this.opensLandscape());
-    // With a mat, zoom out slightly to show the paper around the artwork; otherwise fit
-    this.scale.set(this.showsMat() ? 0.92 : 1);
+    this.scale.set(this.openScale());
+  }
+
+  /** With a mat, zoomed out slightly to show the paper around the artwork; otherwise fit */
+  private openScale(): number {
+    return this.showsMat() ? 0.92 : 1;
   }
 
   /** The print is turned when the artwork and the size are not the same way up */

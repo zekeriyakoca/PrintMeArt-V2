@@ -18,6 +18,8 @@ export interface SavedDesign {
   whiteBorder: WhiteBorder;
   /** How the artwork sat on the print when saved; lines from before it was kept have none */
   edit?: DesignEdit;
+  /** The customer changed the crop, zoom, position, turn or white border: saving the opening view as it is does not count */
+  customised?: boolean;
 }
 
 /** The cart line the page was opened from: adding to the cart then updates that line instead of adding one */
