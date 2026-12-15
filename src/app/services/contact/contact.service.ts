@@ -44,9 +44,10 @@ export class ContactService {
       return of({ success: false, message: 'SSR not supported' });
     }
 
+    // The page's /nl, /en, /de or /fr picks the language of the confirmation mail
     return this.http.post<FormSubmitResponse>(
       `${this.CATALOG_API_URL}/catalog/${this.API_VERSION}/storefront/contact`,
-      data,
+      { ...data, pageUrl: location.href },
     );
   }
 
@@ -59,7 +60,8 @@ export class ContactService {
 
     return this.http.post<FormSubmitResponse>(
       `${this.CATALOG_API_URL}/catalog/${this.API_VERSION}/storefront/compliance`,
-      data,
+      // the language of the confirmation mail comes from this page, not from the reported link
+      { ...data, pageUrl: location.href },
     );
   }
 }

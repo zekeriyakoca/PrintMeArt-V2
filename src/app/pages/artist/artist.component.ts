@@ -17,6 +17,7 @@ import { BasePageComponent } from '../basePageComponent';
 import { INTRO_IMAGES } from '../../shared/intro-images';
 import { NotFoundComponent } from '../not-found/not-found.component';
 import { translated } from '../../shared/translated';
+import { productName } from '../../shared/product-name';
 
 /** The technique groups the catalogue can be filtered on, recognised in the museum's medium text */
 const TECHNIQUES: { key: string; pattern: RegExp }[] = [
@@ -31,6 +32,8 @@ const FIRST_WORKS = 12;
 
 export interface Work {
   product: ArtistWorkDto;
+  /** The title in the page's language */
+  name: string;
   path: string;
   year: string;
   technique: string;
@@ -81,6 +84,7 @@ export class ArtistComponent extends BasePageComponent implements OnInit {
       const location = (m['Location'] ?? '').split(',');
       return {
         product,
+        name: productName(product, this.language),
         path: `/products/${productPath(product)}`,
         year: m['Date'] ?? '',
         technique: TECHNIQUES.find((t) => t.pattern.test(m['Medium'] ?? ''))?.key ?? '',
@@ -191,7 +195,7 @@ export class ArtistComponent extends BasePageComponent implements OnInit {
       count: this.count(),
       price: this.money(this.fromPrice()),
       works: this.featured().concat(this.works()).filter((w, i, all) => all.indexOf(w) === i).slice(0, 4)
-        .map((w) => (w.year ? `${w.product.name} (${w.year})` : w.product.name)).join(', '),
+        .map((w) => (w.year ? `${w.name} (${w.year})` : w.name)).join(', '),
       museums: this.museums().map((m) => `${m.name} (${m.count})`).join(', '),
       died: artist.facts['DeathYear'] ?? '',
       days: this.deliveryDays() ?? '',
@@ -297,7 +301,7 @@ export class ArtistComponent extends BasePageComponent implements OnInit {
               position: i + 1,
               item: {
                 '@type': 'Product',
-                name: `${work.product.name} – ${artist.name}`,
+                name: `${work.name} – ${artist.name}`,
                 url: this.seo.absoluteUrl(this.language, work.path),
                 image: work.product.image?.large,
                 brand: { '@type': 'Brand', name: 'PrintMeArt' },

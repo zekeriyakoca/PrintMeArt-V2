@@ -36,9 +36,9 @@
         </div>
         @if (hero(); as h) {
         <figure class="hang">
-          <a class="hang__frame" [routerLink]="h.path"><img [src]="h.product.image.large || h.image" [alt]="h.product.name + ' – ' + a.name" fetchpriority="high" /></a>
+          <a class="hang__frame" [routerLink]="h.path"><img [src]="h.product.image.large || h.image" [alt]="h.name + ' – ' + a.name" fetchpriority="high" /></a>
           <figcaption class="hang__label">
-            <strong>{{ h.product.name }}@if (h.year) {, {{ h.year }}}</strong>
+            <strong>{{ h.name }}@if (h.year) {, {{ h.year }}}</strong>
             <span>@if (h.dimensions) {{{ h.dimensions }}<br />}{{ h.museum }}</span>
             <a [routerLink]="h.path">{{ 'artist.asPrint' | t: { price: money(h.product.cheapestPrice) } }} →</a>
           </figcaption>
@@ -106,10 +106,10 @@
       <div class="plates">
         @for (w of featured(); track w.product.id; let i = $index; let odd = $odd) {
         <article class="plate" [class.plate--flip]="odd">
-          <a class="plate__art" [routerLink]="w.path"><span class="plate__no">Nº {{ i + 1 | number: '2.0-0' }}</span><img [src]="w.image" [alt]="w.product.name + ' – ' + a.name" loading="lazy" /></a>
+          <a class="plate__art" [routerLink]="w.path"><span class="plate__no">Nº {{ i + 1 | number: '2.0-0' }}</span><img [src]="w.image" [alt]="w.name + ' – ' + a.name" loading="lazy" /></a>
           <div class="plate__text">
             <p class="kicker">{{ w.year }}@if (w.year && w.technique) { · }{{ techniqueLabel(w.technique) }}</p>
-            <h3>{{ w.product.name }}</h3>
+            <h3>{{ w.name }}</h3>
             @for (p of w.story.slice(0, 2); track $index) {<p class="plate__story">{{ p }}</p>}
             <dl class="label">
               @if (w.dimensions) {<div><dt>{{ 'artist.original' | t }}</dt><dd>{{ w.dimensions }}</dd></div>}
@@ -170,10 +170,10 @@
         @for (w of shown(); track w.product.id) {
         <a class="work" [routerLink]="w.path">
           <div class="work__img" [style.aspect-ratio]="w.product.imageRatio?.toFixed(2) ?? '4/3'">
-            <img [src]="w.product.image.small" [alt]="w.product.name + ' – ' + a.name" loading="lazy" decoding="async" />
+            <img [src]="w.product.image.small" [alt]="w.name + ' – ' + a.name" loading="lazy" decoding="async" />
             <span class="work__cta">{{ 'artist.viewPrint' | t }}</span>
           </div>
-          <h3>{{ w.product.name }}</h3>
+          <h3>{{ w.name }}</h3>
           <p class="work__meta">{{ w.year }}@if (w.year && w.museum) { · }{{ w.museum }}</p>
           <p class="work__price"><small>{{ 'product.fromUpper' | t }}</small> {{ money(w.product.cheapestPrice) }}</p>
         </a>
@@ -196,7 +196,7 @@
             <tbody>
               @for (w of works(); track w.product.id) {
               <tr>
-                <th><a [routerLink]="w.path">{{ w.product.name }}</a></th>
+                <th><a [routerLink]="w.path">{{ w.name }}</a></th>
                 <td>{{ w.year }}</td><td>{{ techniqueLabel(w.technique) }}</td><td>{{ w.museum }}</td><td>{{ w.dimensions }}</td>
                 <td class="num">{{ 'artist.from' | t }} {{ money(w.product.cheapestPrice) }}</td>
               </tr>

@@ -18,6 +18,8 @@ export interface ProductSimpleDto {
   discountRate: number;
   discountAmount: number;
   imageRatio: number;
+  /** The title in other languages (Name_nl / Name_de / Name_fr), keyed by language code */
+  names?: Record<string, string> | null;
 }
 
 export interface ProductDto {

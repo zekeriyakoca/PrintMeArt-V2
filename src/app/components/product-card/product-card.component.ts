@@ -1,3 +1,4 @@
+import { ProductNamePipe } from '../../shared/product-name.pipe';
 import { TranslatePipe } from '../../services/i18n/translate.pipe';
 import { Component, computed, input, signal } from '@angular/core';
 import { ProductSimpleDto } from '../../models/product';
@@ -8,7 +9,7 @@ import { StudioSetImageComponent } from '../studio-set-image/studio-set-image.co
 
 @Component({
   selector: 'app-product-card',
-  imports: [TranslatePipe, RouterLink, StudioSetImageComponent],
+  imports: [ProductNamePipe, TranslatePipe, RouterLink, StudioSetImageComponent],
   templateUrl: './product-card.component.html',
   styleUrl: './product-card.component.scss',
 })
