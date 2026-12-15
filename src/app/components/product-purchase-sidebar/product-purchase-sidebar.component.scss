@@ -119,26 +119,30 @@
   font-weight: 700;
 }
 
-// Action buttons (side by side)
+// Action buttons (side by side): one line each, never taller than a normal button.
+// Preview takes its own width; add to cart, the main action, takes the rest.
+// When the two labels do not fit side by side (French on a 375px phone, a narrow desktop column),
+// the row wraps and each button takes a full line, so no label is cut.
 .action-buttons {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
 }
 
-// Preview button
-.preview-btn {
+.preview-btn,
+.add-to-cart-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.35rem;
-  flex: 1;
-  padding: 0.85rem 1rem;
+  min-width: 0;
+  height: 3rem;
+  padding: 0 1.1rem;
   border: none;
   border-radius: 999px;
-  // background: #167a92;
   color: #ffffff;
   font-size: 0.9rem;
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
   transition: background 0.15s ease, opacity 0.15s ease;
 
@@ -146,32 +150,45 @@
     opacity: 0.5;
     cursor: not-allowed;
   }
+
+  @media (min-width: 1024px) {
+    height: 3.25rem;
+    font-size: 0.95rem;
+  }
 }
 
-// Add to cart button
+.preview-btn {
+  gap: 0.4rem;
+  flex: 1 1 auto;
+}
+
 .add-to-cart-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
   gap: 0.5rem;
-  flex: 1;
-  padding: 0.85rem 1rem;
-  border: none;
-  border-radius: 999px;
+  // Far more grow than preview: on a shared row it takes nearly all the spare width
+  flex: 999 1 auto;
   background: #0f172a;
-  color: #ffffff;
-  font-size: 0.95rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.15s ease, opacity 0.15s ease;
 
   &:hover:not(.disabled) {
     background: #1e293b;
   }
 
-  &.disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
+  app-icon {
+    flex-shrink: 0;
+  }
+
+  .btn-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+// Desktop: equal halves while both labels fit, otherwise one per line
+@media (min-width: 1024px) {
+  .preview-btn,
+  .add-to-cart-btn {
+    flex: 1 1 0;
+    min-width: max-content;
   }
 }
 
