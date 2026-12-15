@@ -10,6 +10,7 @@ import { TranslationService } from '../../services/i18n/translation.service';
 import { SeoService } from '../../services/seo/seo.service';
 import { artistPath, MIN_INDEXED_WORKS } from '../../shared/artist-path';
 import { environment } from '../../../environments/environment';
+import { translated } from '../../shared/translated';
 
 /** The masters shown as cards above the list, in this order, when they have prints */
 const FEATURED = ['vincent-van-gogh', 'claude-monet', 'winslow-homer', 'hendrick-avercamp', 'j-m-w-turner', 'pierre-auguste-renoir', 'thomas-moran', 'johannes-vermeer'];
@@ -31,7 +32,6 @@ export class ArtistsComponent implements OnInit {
   private readonly seo = inject(SeoService);
   private readonly i18n = inject(TranslationService);
   private readonly language = inject(LanguageService).currentLanguageCode();
-  private readonly dutch = this.language === 'nl';
 
   artists = signal<ArtistSummaryDto[]>([]);
   query = signal('');
@@ -89,7 +89,7 @@ export class ArtistsComponent implements OnInit {
   }
 
   movement(artist: ArtistSummaryDto): string {
-    return (this.dutch && artist.facts['Movement_nl']) || artist.facts['Movement'] || '';
+    return translated(artist.facts, 'Movement', this.language);
   }
 
   ngOnInit() {

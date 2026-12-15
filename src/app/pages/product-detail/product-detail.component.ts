@@ -26,6 +26,7 @@ import { categoryLink } from '../../shared/category-path';
 import { Bootstrap } from '../../services/bootstrap/bootstrap';
 import { NotFoundComponent } from '../not-found/not-found.component';
 import { artistPath, artistSlug } from '../../shared/artist-path';
+import { translated } from '../../shared/translated';
 
 const ARTIST_GROUP = 'Artist';
 
@@ -37,7 +38,6 @@ const ARTIST_GROUP = 'Artist';
   styleUrl: './product-detail.component.scss',
 })
 export class ProductDetailComponent extends BasePageComponent implements OnInit {
-  private readonly dutch = inject(LanguageService).currentLanguageCode() === 'nl';
   private readonly i18n = inject(TranslationService);
   private readonly seo = inject(SeoService);
   private readonly bootstrap = inject(Bootstrap);
@@ -73,10 +73,10 @@ export class ProductDetailComponent extends BasePageComponent implements OnInit 
       this.fetchProduct();
     });
   }
-  // The museum-based story where we have one (in Dutch on /nl when written), otherwise the short product description
+  // The museum-based story where we have one (in the page's language when translated), otherwise the short product description
   storyParagraphs = computed(() => {
     const metadata = this.product().metadata;
-    return ((this.dutch && metadata?.Story_nl) || metadata?.Story || this.product().description || '').split('\n\n');
+    return (translated(metadata, 'Story', this.language) || this.product().description || '').split('\n\n');
   });
 
   /** Product images with the detail crops as gallery tiles after the first three, when the main image has them.
@@ -108,7 +108,7 @@ export class ProductDetailComponent extends BasePageComponent implements OnInit 
 
   artistBio = computed(() => {
     const artist = this.product().attributeDetails?.find((a) => a.group === ARTIST_GROUP);
-    return (this.dutch && artist?.metadata?.['Description_nl']) || artist?.description;
+    return (this.language !== 'en' && artist?.metadata?.[`Description_${this.language}`]) || artist?.description;
   });
 
   // Story starts collapsed to two lines; the artist bio is only shown when expanded

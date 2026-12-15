@@ -16,6 +16,7 @@ import { environment } from '../../../environments/environment';
 import { BasePageComponent } from '../basePageComponent';
 import { INTRO_IMAGES } from '../../shared/intro-images';
 import { NotFoundComponent } from '../not-found/not-found.component';
+import { translated } from '../../shared/translated';
 
 /** The technique groups the catalogue can be filtered on, recognised in the museum's medium text */
 const TECHNIQUES: { key: string; pattern: RegExp }[] = [
@@ -72,8 +73,7 @@ export class ArtistComponent extends BasePageComponent implements OnInit {
   readonly artistLink = (slug: string) => artistPath(this.language, slug);
 
   /** A fact in the page's language, falling back to the English value */
-  fact = (key: string, artist: ArtistSummaryDto | null = this.artist()) =>
-    (this.dutch && artist?.facts[`${key}_nl`]) || artist?.facts[key] || '';
+  fact = (key: string, artist: ArtistSummaryDto | null = this.artist()) => translated(artist?.facts, key, this.language);
 
   works = computed<Work[]>(() =>
     (this.artist()?.works ?? []).map((product) => {
@@ -87,7 +87,7 @@ export class ArtistComponent extends BasePageComponent implements OnInit {
         museum: m['Museum'] ?? '',
         city: location.length > 1 ? location.slice(0, -1).join(',').trim() : '',
         dimensions: m['Dimensions'] ?? '',
-        story: ((this.dutch && m['Story_nl']) || m['Story'] || '').split('\n\n').filter(Boolean),
+        story: translated(m, 'Story', this.language).split('\n\n').filter(Boolean),
         image: product.image?.medium || product.image?.small,
       };
     }),
@@ -166,7 +166,7 @@ export class ArtistComponent extends BasePageComponent implements OnInit {
 
   bio = computed(() => {
     const artist = this.artist();
-    const text = ((this.dutch && artist?.descriptionNl) || artist?.description || '').trim();
+    const text = (artist?.descriptions?.[this.language] || (this.dutch && artist?.descriptionNl) || artist?.description || '').trim();
     // Sentences are the lead and the rest; the first two read as the introduction
     const sentences = text.match(/[^.!?]+(?:[.!?](?=\s|$)|$)/g)?.map((s) => s.trim()) ?? [];
     return { lead: sentences.slice(0, 2).join(' '), rest: sentences.slice(2).join(' ') };
