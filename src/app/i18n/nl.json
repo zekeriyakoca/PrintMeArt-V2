@@ -760,6 +760,7 @@
     "promoLabel": "Kortingscode",
     "promoApply": "Toepassen",
     "promoRemove": "Kortingscode verwijderen",
+    "promoApplied": "Kortingscode {{code}} toegepast",
     "offerNote": "Deze bestelling plaats je zonder online betaling. We nemen per e-mail contact met je op over de betaling.",
     "placeOrder": "Bestelling plaatsen",
     "promoErrors": {
@@ -768,7 +769,8 @@
       "EmailMismatch": "Deze code is niet geldig voor dit e-mailadres.",
       "UsedUp": "Deze code is al gebruikt.",
       "TooLow": "Deze code kan niet worden gebruikt voor dit totaalbedrag.",
-      "generic": "We konden deze code niet controleren. Probeer het opnieuw."
+      "generic": "We konden deze code niet controleren. Probeer het opnieuw.",
+      "TooManyAttempts": "Te veel pogingen. Wacht een minuut en probeer het opnieuw."
     }
   },
   "summary": {

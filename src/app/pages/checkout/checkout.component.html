@@ -72,8 +72,13 @@
               <p id="promo-code-error" class="m-0 text-sm text-red-600" role="alert">{{ error | t }}</p>
               }
               } @else if (!promotion()) {
-              <button type="button" class="self-start p-0 text-sm text-slate-500 underline hover:text-slate-800" (click)="promoOpen.set(true)">{{ 'checkout.promoToggle' | t }}</button>
+              <button #promoToggle type="button" class="self-start p-0 text-sm text-slate-500 underline hover:text-slate-800" (click)="openPromotion()">{{ 'checkout.promoToggle' | t }}</button>
               }
+              <p class="sr-only" aria-live="polite">
+                @if (promoApplied(); as code) {
+                {{ 'checkout.promoApplied' | t: { code } }}
+                }
+              </p>
             </promo-code>
             <order-button>
               @if (isOffer()) {

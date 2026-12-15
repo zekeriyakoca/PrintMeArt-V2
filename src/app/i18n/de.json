@@ -760,6 +760,7 @@
     "promoLabel": "Rabattcode",
     "promoApply": "Anwenden",
     "promoRemove": "Rabattcode entfernen",
+    "promoApplied": "Rabattcode {{code}} angewendet",
     "offerNote": "Diese Bestellung gibst du ohne Online-Zahlung auf. Wir melden uns per E-Mail bei dir wegen der Zahlung.",
     "placeOrder": "Bestellung aufgeben",
     "promoErrors": {
@@ -768,7 +769,8 @@
       "EmailMismatch": "Dieser Code gilt nicht für diese E-Mail-Adresse.",
       "UsedUp": "Dieser Code wurde bereits verwendet.",
       "TooLow": "Dieser Code kann für diesen Gesamtbetrag nicht verwendet werden.",
-      "generic": "Wir konnten diesen Code nicht prüfen. Bitte versuche es erneut."
+      "generic": "Wir konnten diesen Code nicht prüfen. Bitte versuche es erneut.",
+      "TooManyAttempts": "Zu viele Versuche. Bitte warte eine Minute und versuche es erneut."
     }
   },
   "summary": {

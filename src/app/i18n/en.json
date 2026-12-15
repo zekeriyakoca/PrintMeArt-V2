@@ -617,6 +617,7 @@
     "promoLabel": "Discount code",
     "promoApply": "Apply",
     "promoRemove": "Remove discount code",
+    "promoApplied": "Discount code {{code}} applied",
     "offerNote": "This order is placed without online payment. We'll contact you by email about payment.",
     "placeOrder": "Place order",
     "promoErrors": {
@@ -625,7 +626,8 @@
       "EmailMismatch": "This code is not valid for this email address.",
       "UsedUp": "This code has already been used.",
       "TooLow": "This code cannot be used on this order total.",
-      "generic": "We couldn't check this code. Please try again."
+      "generic": "We couldn't check this code. Please try again.",
+      "TooManyAttempts": "Too many attempts, please wait a minute and try again."
     }
   },
   "summary": {

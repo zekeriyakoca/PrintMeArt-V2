@@ -1,6 +1,6 @@
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '../../../services/i18n/translate.pipe';
-import { Component, computed, input, output } from '@angular/core';
+import { Component, computed, ElementRef, input, output, viewChild } from '@angular/core';
 import { CartItemDto } from '../../../models/cart-item';
 import { CurrencyPipe } from '@angular/common';
 import { Bootstrap } from '../../../services/bootstrap/bootstrap';
@@ -21,6 +21,7 @@ export class OrderSummaryComponent {
   discount = input<{ code: string; amount: number } | null>(null);
   /** The customer removed the discount code */
   discountRemoved = output<void>();
+  private readonly discountRemove = viewChild<ElementRef<HTMLButtonElement>>('discountRemove');
   shippingFee = computed(() =>
     this.bootstrap.shippingCost(this.country(), this.itemsTotal()),
   );
@@ -40,4 +41,9 @@ export class OrderSummaryComponent {
   vatAmount = computed(() => this.total() - this.total() / 1.21);
 
   constructor(private bootstrap: Bootstrap) {}
+
+  /** Checkout: after a code is applied, focus goes to its remove control */
+  focusDiscountRemove() {
+    this.discountRemove()?.nativeElement.focus();
+  }
 }

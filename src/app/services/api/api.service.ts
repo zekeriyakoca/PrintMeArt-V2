@@ -1,6 +1,6 @@
 import { ProductTags } from './../../models/product';
 import { HttpClient, HttpContext } from '@angular/common/http';
-import { SILENT_STATUSES } from '../../interceptors/error.interceptor';
+import { SILENT_ERRORS, SILENT_STATUSES } from '../../interceptors/error.interceptor';
 import { Inject, Injectable, PLATFORM_ID } from '@angular/core';
 import { CategoryDto } from '../../models/category';
 import { EMPTY, Observable, map, of, shareReplay } from 'rxjs';
@@ -140,10 +140,10 @@ export class ApiService {
     return this._httpClient.post(`${this.BFF_URL}/bff/v1/ordering/checkout-contact`, contact);
   }
 
-  /** Checks a discount code against the basket; a refused code answers 422 `{ reason }`, which checkout shows itself */
+  /** Checks a discount code against the basket; a refused code answers 422 `{ reason }`. Checkout shows every error inline itself */
   checkPromotionCode(request: PromotionCodeRequest): Observable<AppliedPromotionCode> {
     return this._httpClient.post<AppliedPromotionCode>(`${this.BFF_URL}/bff/v1/ordering/promotion-code`, request, {
-      context: new HttpContext().set(SILENT_STATUSES, [422]),
+      context: new HttpContext().set(SILENT_ERRORS, true),
     });
   }
 
@@ -202,10 +202,10 @@ export class ApiService {
     if (this.isSSR) {
       return of({ checkoutUrl: '', sessionId: '' });
     }
-    return this._httpClient.post<{ checkoutUrl: string; sessionId: string }>(
-      `${this.BFF_URL}/bff/v1/ordering/checkout`,
-      data,
-    );
+    // The order's discount code no longer applies: 422 `{ reason }`, which checkout shows itself
+    return this._httpClient.post<{ checkoutUrl: string; sessionId: string }>(`${this.BFF_URL}/bff/v1/ordering/checkout`, data, {
+      context: new HttpContext().set(SILENT_STATUSES, [422]),
+    });
   }
 
   /**

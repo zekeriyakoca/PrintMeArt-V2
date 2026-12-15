@@ -1,5 +1,5 @@
 import { TranslatePipe } from '../../services/i18n/translate.pipe';
-import { Component, computed, CUSTOM_ELEMENTS_SCHEMA, HostBinding, HostListener, inject, Input, PLATFORM_ID, signal, viewChild } from '@angular/core';
+import { afterNextRender, Component, computed, CUSTOM_ELEMENTS_SCHEMA, ElementRef, HostBinding, HostListener, inject, Injector, Input, PLATFORM_ID, signal, viewChild } from '@angular/core';
 import { toObservable } from '@angular/core/rxjs-interop';
 import { Subscription } from 'rxjs';
 import { first } from 'rxjs/operators';
@@ -41,8 +41,13 @@ const ORDER_FIELDS: Record<string, keyof CheckoutUserInfo> = {
 
 const PROMOTION_REASONS: PromotionCodeReason[] = ['NotFound', 'Expired', 'EmailMismatch', 'UsedUp', 'TooLow'];
 
+/** The applied discount code, kept for the session so a reload or a return from Stripe keeps it; the paid page reads it too */
+const PROMOTION_STORAGE_KEY = 'checkoutCoupon';
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 /** Translation key of why a discount code was refused */
 function promotionErrorKey(err: HttpErrorResponse): string {
+  if (err?.status === 429) return 'checkout.promoErrors.TooManyAttempts';
   const reason = err?.status === 422 ? err.error?.reason : null;
   return PROMOTION_REASONS.includes(reason) ? `checkout.promoErrors.${reason}` : 'checkout.promoErrors.generic';
 }
@@ -66,6 +71,7 @@ export class CheckoutComponent extends BasePageComponent {
   private readonly analytics = inject(AnalyticsService);
   private readonly userService = inject(UserService);
   private readonly router = inject(Router);
+  private readonly injector = inject(Injector);
 
   /** Offered to signed-out customers only; not on the server, which does not know who is signed in */
   readonly showGoogleFill = computed(() => isPlatformBrowser(this.platformId) && !this.authService.currentUser());
@@ -94,6 +100,12 @@ export class CheckoutComponent extends BasePageComponent {
   readonly applyingPromotion = computed(() => this.promoChecking() && !this.promotion());
   /** Translation key of why the code was refused */
   readonly promoError = signal<string | null>(null);
+  /** The code the customer just applied, announced to screen readers */
+  readonly promoApplied = signal<string | null>(null);
+  private readonly promoField = viewChild<ElementRef<HTMLInputElement>>('promoField');
+  private readonly promoToggle = viewChild<ElementRef<HTMLButtonElement>>('promoToggle');
+  // A code refused for the email it was checked with (EmailMismatch): tried again once another valid email is entered
+  private pendingPromotion: { code: string; email: string } | null = null;
   // The email and country the applied code was checked for
   private promotionFor = '';
   // The check on its way; a newer check or a removal drops it, so a late answer never brings a code back
@@ -140,6 +152,9 @@ export class CheckoutComponent extends BasePageComponent {
         }
       });
     }
+    // A code applied before a reload or a return from Stripe is checked again for the details known now
+    const storedCode = isPlatformBrowser(this.platformId) ? sessionStorage.getItem(PROMOTION_STORAGE_KEY) : null;
+    if (storedCode) this.checkPromotion(storedCode, true);
     // The backend checks the basket and brings its prices up to date
     this.checkoutService.checkBasket().subscribe({
       next: (result: { pricesUpdated?: boolean } | null) => {
@@ -167,7 +182,8 @@ export class CheckoutComponent extends BasePageComponent {
   saveContact() {
     this.recheckPromotion();
     const email = this.userDetails.email.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return;
+    if (!EMAIL_PATTERN.test(email)) return;
+    this.retryPendingPromotion(email);
 
     const contact = { email, firstName: this.userDetails.firstName.trim(), lastName: this.userDetails.lastName.trim() };
     const key = `${contact.email}|${contact.firstName}|${contact.lastName}`;
@@ -195,14 +211,39 @@ export class CheckoutComponent extends BasePageComponent {
   applyPromotion() {
     const code = this.promoInput().trim();
     if (!code || this.promoChecking()) return;
-    this.checkPromotion(code, false);
+    this.checkPromotion(code, false, true);
+  }
+
+  /** Opens the code field and puts the cursor in it */
+  openPromotion() {
+    this.promoOpen.set(true);
+    afterNextRender(() => this.promoField()?.nativeElement.focus(), { injector: this.injector });
   }
 
   removePromotion() {
     this.promotionCheck?.unsubscribe();
     this.promoChecking.set(false);
-    this.promotion.set(null);
+    this.setPromotion(null);
     this.promoError.set(null);
+    this.pendingPromotion = null;
+    // The remove control is gone; focus goes back to the link that opens the field
+    afterNextRender(() => this.promoToggle()?.nativeElement.focus(), { injector: this.injector });
+  }
+
+  /** The applied code, also kept in the session */
+  private setPromotion(promotion: AppliedPromotionCode | null) {
+    this.promotion.set(promotion);
+    if (!promotion) this.promoApplied.set(null);
+    if (!isPlatformBrowser(this.platformId)) return;
+    if (promotion) sessionStorage.setItem(PROMOTION_STORAGE_KEY, promotion.code);
+    else sessionStorage.removeItem(PROMOTION_STORAGE_KEY);
+  }
+
+  /** A code refused for another email is tried once more for a new valid one */
+  private retryPendingPromotion(email: string) {
+    const pending = this.pendingPromotion;
+    if (!pending || this.promotion() || pending.email === email.toLowerCase()) return;
+    this.checkPromotion(pending.code, false);
   }
 
   /** The email or country changed after a code was applied: check it again; when it no longer applies, take it off and say why */
@@ -211,35 +252,42 @@ export class CheckoutComponent extends BasePageComponent {
     if (promotion && this.promotionFor !== this.promotionKey()) this.checkPromotion(promotion.code, true);
   }
 
-  private checkPromotion(code: string, recheck: boolean) {
+  /** `recheck`: an applied code checked again, quietly. `focusApplied`: the customer applied it, so focus moves to its remove control */
+  private checkPromotion(code: string, recheck: boolean, focusApplied = false) {
     const key = this.promotionKey();
+    const email = this.userDetails.email.trim();
     this.promoChecking.set(true);
     this.promoError.set(null);
+    this.pendingPromotion = null;
     this.promotionCheck?.unsubscribe();
     this.promotionCheck = this.checkoutService
-      .checkPromotionCode({ code, email: this.userDetails.email.trim(), country: this.userDetails.country || undefined })
+      .checkPromotionCode({ code, email, country: this.userDetails.country || undefined })
       .subscribe({
         next: (result) => {
-          this.promotion.set(result);
+          this.setPromotion(result);
           this.promotionFor = key;
           this.promoOpen.set(false);
           this.promoInput.set('');
           this.promoChecking.set(false);
+          if (!recheck) this.promoApplied.set(result.code);
+          if (focusApplied) afterNextRender(() => this.orderSummary()?.focusDiscountRemove(), { injector: this.injector });
         },
         error: (err: HttpErrorResponse) => {
           this.promoChecking.set(false);
-          if (recheck) {
-            this.dropPromotion(code, promotionErrorKey(err));
-          } else {
+          if (err?.status === 422 && err.error?.reason === 'EmailMismatch') this.pendingPromotion = { code, email: email.toLowerCase() };
+          if (!recheck) {
             this.promoError.set(promotionErrorKey(err));
+          } else if (err?.status === 422) {
+            this.dropPromotion(code, promotionErrorKey(err));
           }
+          // Any other failure of a re-check keeps the applied code: the order checks it again itself
         },
       });
   }
 
   /** The applied code no longer applies: the summary goes back to the full price and the field shows why */
   private dropPromotion(code: string, errorKey: string) {
-    this.promotion.set(null);
+    this.setPromotion(null);
     this.promoInput.set(code);
     this.promoOpen.set(true);
     this.promoError.set(errorKey);
@@ -338,10 +386,11 @@ export class CheckoutComponent extends BasePageComponent {
       next: (orderResponse) => {
         console.log('Order created:', orderResponse.orderId);
         if (orderResponse.manualPayment) {
-          this.showOfferReceived(orderResponse);
+          this.showOfferReceived(orderResponse, orderData);
           return;
         }
         const coupon = orderData.discountCode;
+        const discount = this.promotion()?.discountAmount ?? 0;
 
         // Step 2: Initiate Stripe checkout
         this.checkoutService
@@ -353,14 +402,12 @@ export class CheckoutComponent extends BasePageComponent {
           .subscribe({
             next: (checkoutResponse) => {
               console.log('Checkout initiated:', checkoutResponse);
-              this.analytics.trackPaymentStarted(orderResponse.orderId, 'EUR', this.cartItems(), coupon);
+              this.analytics.trackPaymentStarted(orderResponse.orderId, 'EUR', this.cartItems(), coupon, discount);
 
               // Store session ID for verification after redirect
               if (isPlatformBrowser(this.platformId)) {
                 sessionStorage.setItem('checkoutSessionId', checkoutResponse.sessionId);
                 sessionStorage.setItem('checkoutEmail', this.userDetails.email);
-                if (coupon) sessionStorage.setItem('checkoutCoupon', coupon);
-                else sessionStorage.removeItem('checkoutCoupon');
               }
 
               // Redirect to Stripe checkout
@@ -372,6 +419,12 @@ export class CheckoutComponent extends BasePageComponent {
               }
             },
             error: (err) => {
+              // The order's discount code no longer applies: the customer stays here, sees why and pays again (a new order)
+              if (err?.status === 422 && coupon) {
+                this.isProcessing.set(false);
+                this.dropPromotion(coupon, promotionErrorKey(err));
+                return;
+              }
               console.error('Checkout initiation failed:', err);
               this.analytics.trackPaymentFailed('checkout_initiation_failed', orderResponse.orderId);
               this.analytics.trackCheckoutFailed('payment', `http_${err?.status ?? 'unknown'}`);
@@ -412,7 +465,14 @@ export class CheckoutComponent extends BasePageComponent {
   }
 
   /** An Offer order is placed without online payment: the basket is emptied like after a payment, the page says we will be in touch */
-  private showOfferReceived(order: CreateOrderResult) {
+  private showOfferReceived(order: CreateOrderResult, orderData: CreateOrderDto) {
+    this.analytics.trackOfferOrderPlaced({
+      orderNumber: order.orderNumber,
+      coupon: orderData.discountCode,
+      value: orderData.expectedTotal,
+      currency: 'EUR',
+    });
+    this.setPromotion(null);
     this.cartService.clearCart();
     this.router.navigate(['/checkout/received'], {
       queryParams: order.orderNumber ? { order: order.orderNumber } : {},

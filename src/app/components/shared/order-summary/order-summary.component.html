@@ -21,7 +21,7 @@
         @if (discount.amount > 0) {
         −{{ discount.amount | currency:'EUR' }}
         }
-        <button type="button" class="text-slate-400 hover:text-slate-700" (click)="discountRemoved.emit()" [attr.aria-label]="'checkout.promoRemove' | t">
+        <button #discountRemove type="button" class="-m-1 p-1 text-slate-400 hover:text-slate-700" (click)="discountRemoved.emit()" [attr.aria-label]="'checkout.promoRemove' | t">
           <app-icon iconName="close" class="w-4 h-4"></app-icon>
         </button>
       </span>

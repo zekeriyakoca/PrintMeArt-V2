@@ -270,12 +270,13 @@ export class AnalyticsService {
     });
   }
 
-  trackPaymentStarted(orderId: number, currency: string, items: CartItemDto[], coupon?: string): void {
+  /** `discount` is what the coupon takes off the items, so the value is what the customer pays for them */
+  trackPaymentStarted(orderId: number, currency: string, items: CartItemDto[], coupon?: string, discount = 0): void {
     this.track('add_payment_info', {
       order_id: String(orderId),
       currency,
       coupon,
-      value: this.cartValue(items),
+      value: this.money(this.cartValue(items) - discount),
       items: items.map((item) => this.toCartGa4Item(item)),
     });
   }
@@ -338,6 +339,15 @@ export class AnalyticsService {
         quantity: item.units,
       })),
     });
+  }
+
+  /** An order placed with an Offer code, paid by hand later: PostHog only, it is no purchase for GA or the ad platforms */
+  trackOfferOrderPlaced(data: { orderNumber?: string; coupon?: string; value: number; currency: string }): void {
+    this.track(
+      'offer_order_placed',
+      { order_number: data.orderNumber, coupon: data.coupon, value: this.money(data.value), currency: data.currency },
+      { ga4: false, posthog: true },
+    );
   }
 
   /** False when this order was already tracked in this browser */

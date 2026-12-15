@@ -760,6 +760,7 @@
     "promoLabel": "Code de réduction",
     "promoApply": "Appliquer",
     "promoRemove": "Retirer le code de réduction",
+    "promoApplied": "Code de réduction {{code}} appliqué",
     "offerNote": "Cette commande est passée sans paiement en ligne. Nous vous contacterons par e-mail au sujet du paiement.",
     "placeOrder": "Passer la commande",
     "promoErrors": {
@@ -768,7 +769,8 @@
       "EmailMismatch": "Ce code n’est pas valable pour cette adresse e-mail.",
       "UsedUp": "Ce code a déjà été utilisé.",
       "TooLow": "Ce code ne peut pas être utilisé pour ce montant total.",
-      "generic": "Nous n’avons pas pu vérifier ce code. Veuillez réessayer."
+      "generic": "Nous n’avons pas pu vérifier ce code. Veuillez réessayer.",
+      "TooManyAttempts": "Trop de tentatives. Veuillez patienter une minute et réessayer."
     }
   },
   "summary": {

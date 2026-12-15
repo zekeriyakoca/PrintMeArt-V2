@@ -5,6 +5,8 @@ import { ToastService } from '../services/toast/toast.service';
 
 /** HTTP statuses the caller handles itself (e.g. a 404 that shows the not-found page), so no toast */
 export const SILENT_STATUSES = new HttpContextToken<number[]>(() => []);
+/** The caller shows every error of the request itself, so never a toast */
+export const SILENT_ERRORS = new HttpContextToken<boolean>(() => false);
 
 export const ErrorInterceptor: HttpInterceptorFn = (req, next) => {
   const toastService = inject(ToastService);
@@ -17,7 +19,7 @@ export const ErrorInterceptor: HttpInterceptorFn = (req, next) => {
       }
 
       if (error instanceof HttpErrorResponse) {
-        if (req.context.get(SILENT_STATUSES).includes(error.status)) {
+        if (req.context.get(SILENT_ERRORS) || req.context.get(SILENT_STATUSES).includes(error.status)) {
           return throwError(() => error);
         }
         // Common cases we typically don't toast globally.
