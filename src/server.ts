@@ -308,8 +308,9 @@ app.use((req, res, next) => {
     return next();
   }
   const remembered = req.get('cookie')?.match(new RegExp(`(?:^|; )${LANGUAGE_COOKIE}=(\\w+)`))?.[1];
-  const browser = req.acceptsLanguages(DEFAULT_LANGUAGE, 'de', 'fr') || undefined;
-  const target = isLanguage(remembered) ? remembered : isLanguage(browser) ? browser : DEFAULT_LANGUAGE;
+  // English is offered too, so a browser that prefers English over German keeps getting Dutch, as before
+  const browser = req.acceptsLanguages('en', DEFAULT_LANGUAGE, 'de', 'fr');
+  const target = isLanguage(remembered) ? remembered : browser === 'de' || browser === 'fr' ? browser : DEFAULT_LANGUAGE;
   res.set({ 'Cache-Control': 'no-store', Vary: 'Accept-Language, Cookie' }).redirect(302, `/${target}${req.originalUrl === '/' ? '' : req.originalUrl}`);
 });
 
