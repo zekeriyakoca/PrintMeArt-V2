@@ -50,16 +50,41 @@
               <p class="section-subtitle">{{ 'checkout.contactHint' | t }}</p>
             </div>
           </div>
-          <app-checkout-user-info [(userDetails)]="userDetails" [(isFormValid)]="isFormValid" [(serverErrors)]="serverErrors" (contactEntered)="saveContact()" />
+          <app-checkout-user-info [userDetails]="userDetails" (userDetailsChange)="onDetailsChange($event)" [(isFormValid)]="isFormValid" [(serverErrors)]="serverErrors" (contactEntered)="saveContact()" />
         </div>
       </div>
 
       <!-- Summary Sidebar -->
       <div class="summary-section">
         <div class="summary-sticky">
-          <app-order-summary [cartItems]="cartItems()" [country]="userDetails.country" [linksInNewTab]="true">
+          <app-order-summary [cartItems]="cartItems()" [country]="userDetails.country" [linksInNewTab]="true" [discount]="summaryDiscount()"
+            (discountRemoved)="removePromotion()">
+            <promo-code class="flex flex-col gap-2">
+              @if (promoOpen()) {
+              <form class="flex gap-2" (submit)="$event.preventDefault(); applyPromotion()">
+                <label for="promo-code" class="sr-only">{{ 'checkout.promoLabel' | t }}</label>
+                <input #promoField id="promo-code" type="text" class="flex-1 min-w-0 rounded-lg border border-slate-200 px-3 py-2 text-sm uppercase placeholder:normal-case" autocomplete="off"
+                  [value]="promoInput()" (input)="promoInput.set(promoField.value)" [placeholder]="'checkout.promoLabel' | t" [attr.aria-invalid]="promoError() ? true : null"
+                  [attr.aria-describedby]="promoError() ? 'promo-code-error' : null" />
+                <button type="submit" class="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-50" [disabled]="!promoInput().trim() || promoChecking()">{{ 'checkout.promoApply' | t }}</button>
+              </form>
+              @if (promoError(); as error) {
+              <p id="promo-code-error" class="m-0 text-sm text-red-600" role="alert">{{ error | t }}</p>
+              }
+              } @else if (!promotion()) {
+              <button #promoToggle type="button" class="self-start p-0 text-sm text-slate-500 underline hover:text-slate-800" (click)="openPromotion()">{{ 'checkout.promoToggle' | t }}</button>
+              }
+              <p class="sr-only" aria-live="polite">
+                @if (promoApplied(); as code) {
+                {{ 'checkout.promoApplied' | t: { code } }}
+                }
+              </p>
+            </promo-code>
             <order-button>
-              <button class="confirm-btn" (click)="confirmOrder()" [disabled]="!isFormValid() || isProcessing()">
+              @if (isOffer()) {
+              <p class="mb-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-900">{{ 'checkout.offerNote' | t }}</p>
+              }
+              <button class="confirm-btn" (click)="confirmOrder()" [disabled]="!isFormValid() || isProcessing() || applyingPromotion()">
                 @if (isProcessing()) {
                 <svg class="animate-spin w-5 h-5" fill="none" viewBox="0 0 24 24">
                   <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -68,6 +93,9 @@
                   </path>
                 </svg>
                 Processing...
+                } @else if (isOffer()) {
+                {{ 'checkout.placeOrder' | t }}
+                <app-icon iconName="arrow-right" class="w-4 h-4"></app-icon>
                 } @else {
                 <app-icon iconName="credit-card" class="w-5 h-5"></app-icon>
                 {{ 'checkout.proceed' | t }}

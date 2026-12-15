@@ -756,7 +756,23 @@
     "lastNamePlaceholder": "Mustermann",
     "emailPlaceholder": "max.mustermann@beispiel.de",
     "addressPlaceholder": "Wohnung, Etage usw.",
-    "street": "Straße und Hausnummer"
+    "street": "Straße und Hausnummer",
+    "promoToggle": "Hast du einen Rabattcode?",
+    "promoLabel": "Rabattcode",
+    "promoApply": "Anwenden",
+    "promoRemove": "Rabattcode entfernen",
+    "promoApplied": "Rabattcode {{code}} angewendet",
+    "offerNote": "Diese Bestellung gibst du ohne Online-Zahlung auf. Wir melden uns per E-Mail bei dir wegen der Zahlung.",
+    "placeOrder": "Bestellung aufgeben",
+    "promoErrors": {
+      "NotFound": "Dieser Code ist nicht gültig.",
+      "Expired": "Dieser Code ist abgelaufen.",
+      "EmailMismatch": "Dieser Code gilt nicht für diese E-Mail-Adresse.",
+      "UsedUp": "Dieser Code wurde bereits verwendet.",
+      "TooLow": "Dieser Code kann für diesen Gesamtbetrag nicht verwendet werden.",
+      "generic": "Wir konnten diesen Code nicht prüfen. Bitte versuche es erneut.",
+      "TooManyAttempts": "Zu viele Versuche. Bitte warte eine Minute und versuche es erneut."
+    }
   },
   "summary": {
     "title": "Übersicht",
@@ -769,7 +785,8 @@
     "agree": "Mit deiner Bestellung akzeptierst du unsere",
     "terms": "AGB",
     "and": "und",
-    "privacy": "Datenschutzerklärung"
+    "privacy": "Datenschutzerklärung",
+    "discount": "Rabatt ({{code}})"
   },
   "confirm": {
     "title": "Bestellung bestätigt",
@@ -835,6 +852,12 @@
     "contactSupport": "Glaubst du, dass hier ein Fehler vorliegt? Dann kontaktiere unseren Kundenservice und gib deine Bestelldaten an.",
     "tryAgain": "Erneut versuchen",
     "home": "Zur Startseite"
+  },
+  "received": {
+    "title": "Bestellung eingegangen",
+    "orderNumber": "Bestellnummer",
+    "paymentTitle": "Zahlung",
+    "paymentText": "Wir melden uns per E-Mail bei dir wegen der Zahlung."
   },
   "cancelled": {
     "title": "Zahlung abgebrochen",

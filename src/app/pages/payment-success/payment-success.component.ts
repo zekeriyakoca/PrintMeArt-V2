@@ -61,12 +61,14 @@ export class PaymentSuccessComponent extends BasePageComponent implements OnInit
             currency: session.currency,
             items: session.items,
             email: session.customerEmail || sessionStorage.getItem('checkoutEmail') || undefined,
+            coupon: sessionStorage.getItem('checkoutCoupon') || undefined,
           });
           // Clear the cart after successful payment
           this.cartService.clearCart();
           // Clean up session storage
           sessionStorage.removeItem('checkoutSessionId');
           sessionStorage.removeItem('checkoutEmail');
+          sessionStorage.removeItem('checkoutCoupon');
         } else {
           this.analytics.trackPaymentFailed('payment_not_completed', session.orderId);
           this.errorMessage.set('paid.notCompleted');

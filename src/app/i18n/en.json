@@ -613,7 +613,23 @@
     "lastNamePlaceholder": "Doe",
     "emailPlaceholder": "john.doe@company.com",
     "addressPlaceholder": "Apartment, suite, floor, etc.",
-    "street": "Street and house number"
+    "street": "Street and house number",
+    "promoToggle": "Have a discount code?",
+    "promoLabel": "Discount code",
+    "promoApply": "Apply",
+    "promoRemove": "Remove discount code",
+    "promoApplied": "Discount code {{code}} applied",
+    "offerNote": "This order is placed without online payment. We'll contact you by email about payment.",
+    "placeOrder": "Place order",
+    "promoErrors": {
+      "NotFound": "This code is not valid.",
+      "Expired": "This code has expired.",
+      "EmailMismatch": "This code is not valid for this email address.",
+      "UsedUp": "This code has already been used.",
+      "TooLow": "This code cannot be used on this order total.",
+      "generic": "We couldn't check this code. Please try again.",
+      "TooManyAttempts": "Too many attempts, please wait a minute and try again."
+    }
   },
   "summary": {
     "title": "Order Summary",
@@ -626,7 +642,8 @@
     "agree": "By placing your order, you agree to our",
     "terms": "Terms of Service",
     "and": "and",
-    "privacy": "Privacy Policy"
+    "privacy": "Privacy Policy",
+    "discount": "Discount ({{code}})"
   },
   "confirm": {
     "title": "Order Confirmed",
@@ -692,6 +709,12 @@
     "contactSupport": "If you believe this is an error, please contact our support team with your order details.",
     "tryAgain": "Try Again",
     "home": "Back to Home"
+  },
+  "received": {
+    "title": "Order received",
+    "orderNumber": "Order number",
+    "paymentTitle": "Payment",
+    "paymentText": "We'll contact you by email about payment."
   },
   "cancelled": {
     "title": "Payment Cancelled",

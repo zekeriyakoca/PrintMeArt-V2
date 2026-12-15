@@ -119,6 +119,12 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/payment-success/payment-success.component').then((m) => m.PaymentSuccessComponent),
     data: { seo: 'private' },
   },
+  // An order placed with an Offer code, without online payment
+  {
+    path: 'checkout/received',
+    loadComponent: () => import('./pages/order-received/order-received.component').then((m) => m.OrderReceivedComponent),
+    data: { seo: 'private' },
+  },
   {
     path: 'checkout/cancel',
     loadComponent: () => import('./pages/payment-cancel/payment-cancel.component').then((m) => m.PaymentCancelComponent),

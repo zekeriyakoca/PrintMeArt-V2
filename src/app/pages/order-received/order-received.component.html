@@ -1,0 +1,45 @@
+<div class="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 py-12 px-4">
+  <div class="max-w-lg mx-auto bg-white rounded-2xl shadow-xl overflow-hidden">
+    <div class="bg-gradient-to-r from-emerald-500 to-green-500 px-8 py-10 text-center">
+      <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-white/20 flex items-center justify-center">
+        <app-icon iconName="check" class="w-10 h-10 text-white"></app-icon>
+      </div>
+      <h1 class="text-2xl md:text-3xl font-bold text-white mb-2">{{ 'received.title' | t }}</h1>
+      <p class="text-emerald-100">{{ 'paid.thanks' | t }}</p>
+    </div>
+
+    <div class="p-8">
+      @if (orderNumber) {
+      <div class="flex justify-between items-center py-3 mb-6 border-b border-slate-100">
+        <span class="text-slate-500">{{ 'received.orderNumber' | t }}</span>
+        <span class="font-semibold text-slate-800">{{ orderNumber }}</span>
+      </div>
+      }
+
+      <div class="flex items-start gap-4 p-4 mb-8 rounded-xl bg-blue-50 border border-blue-100">
+        <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0">
+          <app-icon iconName="email" class="w-5 h-5 text-blue-600"></app-icon>
+        </div>
+        <div>
+          <h2 class="font-semibold text-blue-900">{{ 'received.paymentTitle' | t }}</h2>
+          <p class="text-sm text-blue-700">{{ 'received.paymentText' | t }}</p>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-3">
+        <a routerLink="/products"
+          class="w-full flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-medium py-3 px-6 rounded-xl transition-colors">
+          <span>{{ 'cart.continueShopping' | t }}</span>
+          <app-icon iconName="arrow-right" class="w-4 h-4"></app-icon>
+        </a>
+        @if (isAuthenticated()) {
+        <a routerLink="/orders"
+          class="w-full flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium py-3 px-6 rounded-xl transition-colors">
+          <app-icon iconName="order" class="w-4 h-4"></app-icon>
+          <span>{{ 'confirm.history' | t }}</span>
+        </a>
+        }
+      </div>
+    </div>
+  </div>
+</div>

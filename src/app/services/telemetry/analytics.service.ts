@@ -270,11 +270,13 @@ export class AnalyticsService {
     });
   }
 
-  trackPaymentStarted(orderId: number, currency: string, items: CartItemDto[]): void {
+  /** `discount` is what the coupon takes off the items, so the value is what the customer pays for them */
+  trackPaymentStarted(orderId: number, currency: string, items: CartItemDto[], coupon?: string, discount = 0): void {
     this.track('add_payment_info', {
       order_id: String(orderId),
       currency,
-      value: this.cartValue(items),
+      coupon,
+      value: this.money(this.cartValue(items) - discount),
       items: items.map((item) => this.toCartGa4Item(item)),
     });
   }
@@ -316,6 +318,8 @@ export class AnalyticsService {
     items?: { productId: number; variantId: number; productName: string; unitPrice: number; units: number }[];
     /** The buyer's email, for Google Ads enhanced conversions; the Google tag hashes it before it leaves the browser */
     email?: string;
+    /** The discount code the order was placed with */
+    coupon?: string;
   }): void {
     const transactionId = data.orderNumber || (data.orderId ? String(data.orderId) : undefined);
     // The success page can be opened again (reload, back button); an order counts once
@@ -326,6 +330,7 @@ export class AnalyticsService {
       transaction_id: transactionId,
       value: data.amountTotal ? data.amountTotal / 100 : undefined,
       currency: (data.currency || 'EUR').toUpperCase(),
+      coupon: data.coupon,
       items: data.items?.map((item) => ({
         item_id: String(item.productId),
         item_name: item.productName,
@@ -334,6 +339,15 @@ export class AnalyticsService {
         quantity: item.units,
       })),
     });
+  }
+
+  /** An order placed with an Offer code, paid by hand later: PostHog only, it is no purchase for GA or the ad platforms */
+  trackOfferOrderPlaced(data: { orderNumber?: string; coupon?: string; value: number; currency: string }): void {
+    this.track(
+      'offer_order_placed',
+      { order_number: data.orderNumber, coupon: data.coupon, value: this.money(data.value), currency: data.currency },
+      { ga4: false, posthog: true },
+    );
   }
 
   /** False when this order was already tracked in this browser */
