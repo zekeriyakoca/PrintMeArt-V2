@@ -63,12 +63,13 @@
               @if (promoOpen()) {
               <form class="flex gap-2" (submit)="$event.preventDefault(); applyPromotion()">
                 <label for="promo-code" class="sr-only">{{ 'checkout.promoLabel' | t }}</label>
-                <input id="promo-code" type="text" class="flex-1 min-w-0 rounded-lg border border-slate-200 px-3 py-2 text-sm uppercase" autocomplete="off" [value]="promoInput()"
-                  (input)="promoInput.set($any($event.target).value)" [placeholder]="'checkout.promoLabel' | t" />
+                <input #promoField id="promo-code" type="text" class="flex-1 min-w-0 rounded-lg border border-slate-200 px-3 py-2 text-sm uppercase placeholder:normal-case" autocomplete="off"
+                  [value]="promoInput()" (input)="promoInput.set(promoField.value)" [placeholder]="'checkout.promoLabel' | t" [attr.aria-invalid]="promoError() ? true : null"
+                  [attr.aria-describedby]="promoError() ? 'promo-code-error' : null" />
                 <button type="submit" class="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-50" [disabled]="!promoInput().trim() || promoChecking()">{{ 'checkout.promoApply' | t }}</button>
               </form>
               @if (promoError(); as error) {
-              <p class="m-0 text-sm text-red-600" role="alert">{{ error | t }}</p>
+              <p id="promo-code-error" class="m-0 text-sm text-red-600" role="alert">{{ error | t }}</p>
               }
               } @else if (!promotion()) {
               <button type="button" class="self-start p-0 text-sm text-slate-500 underline hover:text-slate-800" (click)="promoOpen.set(true)">{{ 'checkout.promoToggle' | t }}</button>

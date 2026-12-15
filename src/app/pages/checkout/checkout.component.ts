@@ -1,6 +1,7 @@
 import { TranslatePipe } from '../../services/i18n/translate.pipe';
 import { Component, computed, CUSTOM_ELEMENTS_SCHEMA, HostBinding, HostListener, inject, Input, PLATFORM_ID, signal, viewChild } from '@angular/core';
 import { toObservable } from '@angular/core/rxjs-interop';
+import { Subscription } from 'rxjs';
 import { first } from 'rxjs/operators';
 import { isPlatformBrowser } from '@angular/common';
 import { CheckoutUserInfoComponent } from '../../components/checkout-user-info/checkout-user-info.component';
@@ -93,6 +94,8 @@ export class CheckoutComponent extends BasePageComponent {
   readonly promoError = signal<string | null>(null);
   // The email and country the applied code was checked for
   private promotionFor = '';
+  // The check on its way; a newer check or a removal drops it, so a late answer never brings a code back
+  private promotionCheck?: Subscription;
   // After the backend refused a total: the basket it was looking at and the total it will charge for it
   private agreedTotal: { basket: string; total: number } | null = null;
 
@@ -194,6 +197,8 @@ export class CheckoutComponent extends BasePageComponent {
   }
 
   removePromotion() {
+    this.promotionCheck?.unsubscribe();
+    this.promoChecking.set(false);
     this.promotion.set(null);
     this.promoError.set(null);
   }
@@ -208,7 +213,8 @@ export class CheckoutComponent extends BasePageComponent {
     const key = this.promotionKey();
     this.promoChecking.set(true);
     this.promoError.set(null);
-    this.checkoutService
+    this.promotionCheck?.unsubscribe();
+    this.promotionCheck = this.checkoutService
       .checkPromotionCode({ code, email: this.userDetails.email.trim(), country: this.userDetails.country || undefined })
       .subscribe({
         next: (result) => {
@@ -329,7 +335,7 @@ export class CheckoutComponent extends BasePageComponent {
           this.showOfferReceived(orderResponse);
           return;
         }
-        const coupon = this.promotion()?.code;
+        const coupon = orderData.discountCode;
 
         // Step 2: Initiate Stripe checkout
         this.checkoutService
@@ -374,9 +380,9 @@ export class CheckoutComponent extends BasePageComponent {
           return;
         }
         // The discount code no longer applies: no order was made, the customer stays here and sees why
-        if (err?.status === 422 && this.promotion()) {
+        if (err?.status === 422 && orderData.discountCode) {
           this.isProcessing.set(false);
-          this.dropPromotion(this.promotion()!.code, promotionErrorKey(err));
+          this.dropPromotion(orderData.discountCode, promotionErrorKey(err));
           return;
         }
         console.error('Order creation failed:', err);
@@ -399,9 +405,9 @@ export class CheckoutComponent extends BasePageComponent {
     });
   }
 
-  /** An Offer order is placed without online payment: the backend emptied the basket, the page says we will be in touch */
+  /** An Offer order is placed without online payment: the basket is emptied like after a payment, the page says we will be in touch */
   private showOfferReceived(order: CreateOrderResult) {
-    this.cartService.cart.set([]);
+    this.cartService.clearCart();
     this.router.navigate(['/checkout/received'], {
       queryParams: order.orderNumber ? { order: order.orderNumber } : {},
     });
