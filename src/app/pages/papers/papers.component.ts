@@ -1,7 +1,9 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { PAPER_PAGES, paperName, paperPath, paperText, paperThumb } from '../../papers/papers';
+import { PAPER_PAGES, paperName, paperPath, paperThumb } from '../../papers/papers';
+import { paperText } from '../../papers/paper-text';
 import { LanguageService } from '../../services/i18n/language.service';
+import { languagePaths } from '../../services/i18n/languages';
 import { TranslatePipe } from '../../services/i18n/translate.pipe';
 import { TranslationService } from '../../services/i18n/translation.service';
 import { SeoService } from '../../services/seo/seo.service';
@@ -37,7 +39,7 @@ export class PapersComponent implements OnInit {
       title: this.i18n.t('paperPages.seoTitle'),
       description: this.i18n.t('paperPages.seoDescription'),
       path,
-      paths: { nl: paperPath('nl'), en: paperPath('en') },
+      paths: languagePaths((language) => paperPath(language)),
       structuredData: [
         {
           '@type': 'CollectionPage',

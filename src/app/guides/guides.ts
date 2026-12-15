@@ -1,4 +1,4 @@
-/** The guides: practical articles on paper, sizes and how a print is made, in Dutch and English */
+/** The guides: practical articles on paper, sizes and how a print is made, in Dutch and English; German and French in guides.de.ts and guides.fr.ts */
 
 export type GuideBlock =
   | { t: 'p'; html: string }
@@ -27,20 +27,11 @@ export interface Guide {
 }
 
 /** The guides have a translated address: /nl/gids/welk-papier, /en/guides/which-paper */
-export const GUIDES_SEGMENT: Record<string, string> = { nl: 'gids', en: 'guides' };
+export const GUIDES_SEGMENT: Record<string, string> = { nl: 'gids', en: 'guides', de: 'ratgeber', fr: 'guides' };
 
 export function guidePath(language: string, slug?: string): string {
   const segment = GUIDES_SEGMENT[language] ?? GUIDES_SEGMENT['en'];
   return slug ? `/${segment}/${slug}` : `/${segment}`;
-}
-
-export function guideText(guide: Guide, language: string): GuideText {
-  return language === 'nl' ? guide.nl : guide.en;
-}
-
-/** The guide with this address in either language */
-export function guideBySlug(slug: string): Guide | undefined {
-  return GUIDES.find((g) => g.nl.slug === slug || g.en.slug === slug);
 }
 
 export const GUIDES: Guide[] = [

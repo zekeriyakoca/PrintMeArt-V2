@@ -414,7 +414,7 @@
       <!-- Language -->
       <div class="px-6 pb-5">
         <p class="px-1 mb-2 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-slate-400">{{ 'header.language' | t }}</p>
-        <div class="grid grid-cols-2 gap-1 p-1 rounded-full bg-slate-100" role="radiogroup" [attr.aria-label]="'header.language' | t">
+        <div class="grid grid-cols-2 gap-1 p-1 rounded-3xl bg-slate-100" role="radiogroup" [attr.aria-label]="'header.language' | t">
           @for (language of languageService.availableLanguages; track language.code) {
             <button type="button" role="radio"
               [attr.aria-checked]="languageService.isCurrentLanguage(language.code)"

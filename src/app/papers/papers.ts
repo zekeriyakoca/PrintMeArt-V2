@@ -1,4 +1,4 @@
-/** The paper pages: one page per paper we print on, in Dutch and English */
+/** The paper pages: one page per paper we print on, in Dutch and English; German and French in papers.de.ts and papers.fr.ts */
 
 /** The product behind Your design; its price table is the one the paper pages show */
 export const CUSTOM_PRINT_PRODUCT_ID = 719;
@@ -82,15 +82,11 @@ export function paperThumb(paper: PaperPage): { src: string; srcset?: string; av
 }
 
 /** The paper pages have a translated address: /nl/papier, /en/paper */
-export const PAPERS_SEGMENT: Record<string, string> = { nl: 'papier', en: 'paper' };
+export const PAPERS_SEGMENT: Record<string, string> = { nl: 'papier', en: 'paper', de: 'papier', fr: 'papier' };
 
 export function paperPath(language: string, slug?: string): string {
   const segment = PAPERS_SEGMENT[language] ?? PAPERS_SEGMENT['en'];
   return slug ? `/${segment}/${slug}` : `/${segment}`;
-}
-
-export function paperText(paper: PaperPage, language: string): PaperText {
-  return language === 'nl' ? paper.nl : paper.en;
 }
 
 export function paperBySlug(slug: string): PaperPage | undefined {

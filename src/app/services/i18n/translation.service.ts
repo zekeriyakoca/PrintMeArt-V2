@@ -6,6 +6,8 @@ type Dictionary = { [key: string]: string | Dictionary };
 const DICTIONARIES: Record<string, () => Promise<{ default: Dictionary }>> = {
   en: () => import('../../i18n/en.json'),
   nl: () => import('../../i18n/nl.json'),
+  de: () => import('../../i18n/de.json'),
+  fr: () => import('../../i18n/fr.json'),
 };
 
 /** The interface texts for the page's language, from src/app/i18n/<language>.json. */

@@ -1,7 +1,9 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { GUIDES, guidePath, guideText } from '../../guides/guides';
+import { GUIDES, guidePath } from '../../guides/guides';
+import { guideText } from '../../guides/guide-text';
 import { LanguageService } from '../../services/i18n/language.service';
+import { languagePaths } from '../../services/i18n/languages';
 import { TranslatePipe } from '../../services/i18n/translate.pipe';
 import { TranslationService } from '../../services/i18n/translation.service';
 import { SeoService } from '../../services/seo/seo.service';
@@ -33,7 +35,7 @@ export class GuidesComponent implements OnInit {
       title: this.i18n.t('guides.seoTitle'),
       description: this.i18n.t('guides.seoDescription'),
       path,
-      paths: { nl: guidePath('nl'), en: guidePath('en') },
+      paths: languagePaths((language) => guidePath(language)),
       structuredData: [
         {
           '@type': 'CollectionPage',

@@ -6,6 +6,7 @@ import { ArtistDetailDto, ArtistSummaryDto, ArtistWorkDto } from '../../models/a
 import { ApiService } from '../../services/api/api.service';
 import { Bootstrap } from '../../services/bootstrap/bootstrap';
 import { LanguageService } from '../../services/i18n/language.service';
+import { languagePaths } from '../../services/i18n/languages';
 import { TranslatePipe } from '../../services/i18n/translate.pipe';
 import { TranslationService } from '../../services/i18n/translation.service';
 import { SeoService, summary } from '../../services/seo/seo.service';
@@ -256,7 +257,7 @@ export class ArtistComponent extends BasePageComponent implements OnInit {
   }
 
   money(value: number): string {
-    return Number.isFinite(value) ? `€ ${value.toFixed(2).replace('.', this.dutch ? ',' : '.')}` : '';
+    return Number.isFinite(value) ? `€ ${value.toFixed(2).replace('.', this.language === 'en' ? '.' : ',')}` : '';
   }
 
   techniqueLabel(key: string): string {
@@ -275,7 +276,7 @@ export class ArtistComponent extends BasePageComponent implements OnInit {
       title: this.i18n.t('artist.seo.title', params),
       description,
       path,
-      paths: { nl: artistPath('nl', artist.slug), en: artistPath('en', artist.slug) },
+      paths: languagePaths((language) => artistPath(language, artist.slug)),
       image,
       noindex: this.count() < MIN_INDEXED_WORKS && artist.facts['Indexable'] !== 'true',
       structuredData: [
