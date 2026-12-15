@@ -274,11 +274,13 @@ export class CheckoutComponent extends BasePageComponent {
         },
         error: (err: HttpErrorResponse) => {
           this.promoChecking.set(false);
-          if (err?.status === 422 && err.error?.reason === 'EmailMismatch') this.pendingPromotion = { code, email: email.toLowerCase() };
+          const emailMismatch = err?.status === 422 && err.error?.reason === 'EmailMismatch';
+          if (emailMismatch) this.pendingPromotion = { code, email: email.toLowerCase() };
           if (!recheck) {
             this.promoError.set(promotionErrorKey(err));
           } else if (err?.status === 422) {
-            this.dropPromotion(code, promotionErrorKey(err));
+            // Without an email yet (a reload emptied the form) the code only waits in its field for one: no toast
+            this.dropPromotion(code, promotionErrorKey(err), !emailMismatch || EMAIL_PATTERN.test(email));
           }
           // Any other failure of a re-check keeps the applied code: the order checks it again itself
         },
@@ -286,12 +288,12 @@ export class CheckoutComponent extends BasePageComponent {
   }
 
   /** The applied code no longer applies: the summary goes back to the full price and the field shows why */
-  private dropPromotion(code: string, errorKey: string) {
+  private dropPromotion(code: string, errorKey: string, toast = true) {
     this.setPromotion(null);
     this.promoInput.set(code);
     this.promoOpen.set(true);
     this.promoError.set(errorKey);
-    this.toastService.error(errorKey);
+    if (toast) this.toastService.error(errorKey);
   }
 
   /** Signs in with Google and comes back here, where the form is filled from the account */
