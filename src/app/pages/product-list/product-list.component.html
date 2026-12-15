@@ -302,10 +302,9 @@
           <p class="text-neutral-400 text-sm">{{ 'list.tryAdjusting' | t }}</p>
         </div>
       }
-      <div class="flex justify-center mt-12">
+      <div class="flex justify-center mt-6">
         <app-pagination
           (paginationChanged)="onPaginationChanged()"
-          [className]="'mt-8'"
           [totalPages]="products().totalPage"
           [(pageIndex)]="selectedFilterOptions().pageIndex"
           [(pageSize)]="selectedFilterOptions().pageSize"
