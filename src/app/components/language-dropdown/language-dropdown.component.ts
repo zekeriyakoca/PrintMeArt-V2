@@ -5,11 +5,12 @@ import {
   Language,
 } from '../../services/i18n/language.service';
 import { IconComponent } from '../shared/icon/icon.component';
+import { TranslatePipe } from '../../services/i18n/translate.pipe';
 
 @Component({
   selector: 'app-language-dropdown',
   standalone: true,
-  imports: [IconComponent],
+  imports: [IconComponent, TranslatePipe],
   templateUrl: './language-dropdown.component.html',
   styleUrl: './language-dropdown.component.scss',
 })
