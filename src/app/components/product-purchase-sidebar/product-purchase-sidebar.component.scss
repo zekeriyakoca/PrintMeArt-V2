@@ -119,26 +119,27 @@
   font-weight: 700;
 }
 
-// Action buttons (side by side)
+// Action buttons (side by side): one line each, never taller than a normal button.
+// Preview takes its own width; add to cart, the main action, takes the rest and trims a long label.
 .action-buttons {
   display: flex;
   gap: 0.5rem;
 }
 
-// Preview button
-.preview-btn {
+.preview-btn,
+.add-to-cart-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.35rem;
-  flex: 1;
-  padding: 0.85rem 1rem;
+  min-width: 0;
+  height: 3rem;
+  padding: 0 1.1rem;
   border: none;
   border-radius: 999px;
-  // background: #167a92;
   color: #ffffff;
   font-size: 0.9rem;
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
   transition: background 0.15s ease, opacity 0.15s ease;
 
@@ -146,32 +147,39 @@
     opacity: 0.5;
     cursor: not-allowed;
   }
+
+  @media (min-width: 1024px) {
+    height: 3.25rem;
+    font-size: 0.95rem;
+  }
 }
 
-// Add to cart button
+.preview-btn {
+  gap: 0.4rem;
+  flex: 0 1 auto;
+
+  @media (min-width: 1024px) {
+    flex: 1;
+  }
+}
+
 .add-to-cart-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
   gap: 0.5rem;
-  flex: 1;
-  padding: 0.85rem 1rem;
-  border: none;
-  border-radius: 999px;
+  flex: 1 1 0;
   background: #0f172a;
-  color: #ffffff;
-  font-size: 0.95rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.15s ease, opacity 0.15s ease;
 
   &:hover:not(.disabled) {
     background: #1e293b;
   }
 
-  &.disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
+  app-icon {
+    flex-shrink: 0;
+  }
+
+  .btn-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 }
 

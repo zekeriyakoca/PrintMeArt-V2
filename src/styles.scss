@@ -108,9 +108,13 @@ body {
   overflow-x: clip;
 }
 
-p {
-  letter-spacing: 0.6px;
-  line-height: 29px;
+// In the base layer, so a paragraph's own Tailwind classes (text-sm, leading-*, tracking-*) win over it.
+// Unlayered, it beat every utility and gave small text a 29px line on every page.
+@layer base {
+  p {
+    letter-spacing: 0.6px;
+    line-height: 29px;
+  }
 }
 
 .content-container {
