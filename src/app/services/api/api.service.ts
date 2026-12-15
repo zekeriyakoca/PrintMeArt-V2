@@ -3,7 +3,7 @@ import { HttpClient, HttpContext } from '@angular/common/http';
 import { SILENT_STATUSES } from '../../interceptors/error.interceptor';
 import { Inject, Injectable, PLATFORM_ID } from '@angular/core';
 import { CategoryDto } from '../../models/category';
-import { EMPTY, Observable, forkJoin, map, of, shareReplay } from 'rxjs';
+import { EMPTY, Observable, map, of, shareReplay } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import {
   ProductDto,
@@ -73,30 +73,33 @@ export class ApiService {
     const size = group('size')?.options[0];
     if (!paper || !frame || !mat || !size) return of([]);
     const tierOf = (id: PaperTier['id']) => PAPER_TIERS.find((tier) => tier.id === id)!;
-    const price = (s: { name: string; val1: number; val2: number }, tier: PaperTier) => {
+    const item = (s: { name: string; val1: number; val2: number }, tier: PaperTier) => {
       const option = paper.options.find((o) => o.value === tier.grade) ?? paper.options[0];
       // Every paper of a tier costs the same; the name is only what the order would say
       const paperName = tier.studioChoiceName;
       const specs = { spec1: s.val1.toString(), spec2: s.val2.toString() };
-      return this._httpClient
-        .post<{ price: number }>(`${this.PRICING_API_URL}/pricing/v1/product/calculate-price`, {
-          productId: product.id.toString(),
-          selectedOptions: [
-            { optionId: option.id, optionName: paperName, ...specs, spec3: paperName },
-            { optionId: frame.id, optionName: frame.value, ...specs },
-            { optionId: mat.id, optionName: 'No Mat', spec1: 'false' },
-            { optionId: size.id, optionName: s.name, ...specs },
-          ],
-        })
-        .pipe(map((r) => r.price));
+      return {
+        productId: product.id.toString(),
+        selectedOptions: [
+          { optionId: option.id, optionName: paperName, ...specs, spec3: paperName },
+          { optionId: frame.id, optionName: frame.value, ...specs },
+          { optionId: mat.id, optionName: 'No Mat', spec1: 'false' },
+          { optionId: size.id, optionName: s.name, ...specs },
+        ],
+      };
     };
-    return forkJoin(
-      sizes.map((s) =>
-        forkJoin({ poster: price(s, tierOf('poster')), cotton: price(s, tierOf('cotton')) }).pipe(
-          map(({ poster, cotton }) => ({ size: s.name, poster, cotton })),
+    // One call for the whole table: a rendered page costs the gateway one request, not one per size and paper
+    const items = sizes.flatMap((s) => [item(s, tierOf('poster')), item(s, tierOf('cotton'))]);
+    return this._httpClient
+      .post<({ price: number } | null)[]>(`${this.PRICING_API_URL}/pricing/v1/product/calculate-prices`, { items })
+      .pipe(
+        map((prices) =>
+          sizes
+            .map((s, i) => ({ size: s.name, poster: prices[2 * i]?.price, cotton: prices[2 * i + 1]?.price }))
+            // A size the product is not sold in is left out of the table
+            .filter((row): row is PriceTableRow => row.poster !== undefined && row.cotton !== undefined),
         ),
-      ),
-    );
+      );
   }
 
   calculatePrice(
