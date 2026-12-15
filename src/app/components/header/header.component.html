@@ -414,15 +414,15 @@
       <!-- Language -->
       <div class="px-6 pb-5">
         <p class="px-1 mb-2 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-slate-400">{{ 'header.language' | t }}</p>
-        <div class="grid grid-cols-2 gap-1 p-1 rounded-3xl bg-slate-100" role="radiogroup" [attr.aria-label]="'header.language' | t">
+        <div class="flex gap-1 p-1 rounded-2xl bg-slate-100" role="radiogroup" [attr.aria-label]="'header.language' | t">
           @for (language of languageService.availableLanguages; track language.code) {
-            <button type="button" role="radio"
-              [attr.aria-checked]="languageService.isCurrentLanguage(language.code)"
+            @let current = languageService.isCurrentLanguage(language.code);
+            <button type="button" role="radio" [attr.aria-checked]="current" [attr.lang]="language.code"
               (click)="languageService.setLanguage(language.code)"
-              [class]="'flex items-center justify-center gap-2 py-2.5 rounded-full text-sm font-medium transition-all ' +
-                (languageService.isCurrentLanguage(language.code) ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-800')">
-              <span [class]="'text-[0.7rem] font-semibold uppercase tracking-wider ' + (languageService.isCurrentLanguage(language.code) ? 'text-[#384f8c]' : 'text-slate-400')">{{ language.code }}</span>
-              <span>{{ language.name }}</span>
+              [class]="'flex-1 min-w-0 flex flex-col items-center gap-0.5 py-2 rounded-xl transition-all ' +
+                (current ? 'bg-white shadow-sm' : 'hover:bg-white/60')">
+              <span [class]="'text-[0.8rem] font-semibold uppercase tracking-wider ' + (current ? 'text-[#384f8c]' : 'text-slate-500')">{{ language.code }}</span>
+              <span [class]="'text-[0.66rem] leading-tight tracking-tight whitespace-nowrap ' + (current ? 'text-slate-900 font-medium' : 'text-slate-500')">{{ language.name }}</span>
             </button>
           }
         </div>
