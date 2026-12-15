@@ -454,7 +454,7 @@ export class ProductListComponent extends BasePageComponent implements OnInit, A
     if (categoryName || !attribute || !firstProductId) return this.describeForSearch();
     this.apiService.getProductById(String(firstProductId)).subscribe((product) => {
       const details = product.attributeDetails?.find((a) => a.name === attribute);
-      this.namedText.set((this.i18n.language === 'nl' && details?.metadata?.['Description_nl']) || details?.description || undefined);
+      this.namedText.set((this.i18n.language !== 'en' && details?.metadata?.[`Description_${this.i18n.language}`]) || details?.description || undefined);
       this.describeForSearch();
     });
   }
