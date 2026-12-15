@@ -120,9 +120,12 @@
 }
 
 // Action buttons (side by side): one line each, never taller than a normal button.
-// Preview takes its own width; add to cart, the main action, takes the rest and trims a long label.
+// Preview takes its own width; add to cart, the main action, takes the rest.
+// When the two labels do not fit side by side (French on a 375px phone, a narrow desktop column),
+// the row wraps and each button takes a full line, so no label is cut.
 .action-buttons {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
 }
 
@@ -156,16 +159,13 @@
 
 .preview-btn {
   gap: 0.4rem;
-  flex: 0 1 auto;
-
-  @media (min-width: 1024px) {
-    flex: 1;
-  }
+  flex: 1 1 auto;
 }
 
 .add-to-cart-btn {
   gap: 0.5rem;
-  flex: 1 1 0;
+  // Far more grow than preview: on a shared row it takes nearly all the spare width
+  flex: 999 1 auto;
   background: #0f172a;
 
   &:hover:not(.disabled) {
@@ -180,6 +180,15 @@
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+}
+
+// Desktop: equal halves while both labels fit, otherwise one per line
+@media (min-width: 1024px) {
+  .preview-btn,
+  .add-to-cart-btn {
+    flex: 1 1 0;
+    min-width: max-content;
   }
 }
 
