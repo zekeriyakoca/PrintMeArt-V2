@@ -755,7 +755,21 @@
     "lastNamePlaceholder": "Jansen",
     "emailPlaceholder": "jan.jansen@voorbeeld.nl",
     "addressPlaceholder": "Appartement, verdieping, enz.",
-    "street": "Straat en huisnummer"
+    "street": "Straat en huisnummer",
+    "promoToggle": "Heb je een kortingscode?",
+    "promoLabel": "Kortingscode",
+    "promoApply": "Toepassen",
+    "promoRemove": "Kortingscode verwijderen",
+    "offerNote": "Deze bestelling plaats je zonder online betaling. We nemen per e-mail contact met je op over de betaling.",
+    "placeOrder": "Bestelling plaatsen",
+    "promoErrors": {
+      "NotFound": "Deze code is niet geldig.",
+      "Expired": "Deze code is verlopen.",
+      "EmailMismatch": "Deze code is niet geldig voor dit e-mailadres.",
+      "UsedUp": "Deze code is al gebruikt.",
+      "TooLow": "Deze code kan niet worden gebruikt voor dit totaalbedrag.",
+      "generic": "We konden deze code niet controleren. Probeer het opnieuw."
+    }
   },
   "summary": {
     "title": "Overzicht",
@@ -768,7 +782,8 @@
     "agree": "Door je bestelling te plaatsen, ga je akkoord met onze",
     "terms": "algemene voorwaarden",
     "and": "en",
-    "privacy": "privacyverklaring"
+    "privacy": "privacyverklaring",
+    "discount": "Korting ({{code}})"
   },
   "confirm": {
     "title": "Bestelling bevestigd",
@@ -834,6 +849,12 @@
     "contactSupport": "Denk je dat dit een fout is? Neem dan contact op met onze klantenservice en vermeld je bestelgegevens.",
     "tryAgain": "Opnieuw proberen",
     "home": "Naar de homepage"
+  },
+  "received": {
+    "title": "Bestelling ontvangen",
+    "orderNumber": "Bestelnummer",
+    "paymentTitle": "Betaling",
+    "paymentText": "We nemen per e-mail contact met je op over de betaling."
   },
   "cancelled": {
     "title": "Betaling geannuleerd",

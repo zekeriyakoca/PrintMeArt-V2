@@ -15,6 +15,7 @@ import {
 import { SelectedOptionDto } from '../../models/cart-item';
 import { ArtistDetailDto, ArtistSummaryDto } from '../../models/artist';
 import { PAPER_TIERS, PaperTier } from '../../papers/papers';
+import type { AppliedPromotionCode, CreateOrderDto, CreateOrderResult, PromotionCodeRequest } from '../checkout/checkout.service';
 
 @Injectable({
   providedIn: 'root',
@@ -139,14 +140,21 @@ export class ApiService {
     return this._httpClient.post(`${this.BFF_URL}/bff/v1/ordering/checkout-contact`, contact);
   }
 
-  submitOrder(userInfo: any): Observable<any> {
+  /** Checks a discount code against the basket; a refused code answers 422 `{ reason }`, which checkout shows itself */
+  checkPromotionCode(request: PromotionCodeRequest): Observable<AppliedPromotionCode> {
+    return this._httpClient.post<AppliedPromotionCode>(`${this.BFF_URL}/bff/v1/ordering/promotion-code`, request, {
+      context: new HttpContext().set(SILENT_STATUSES, [422]),
+    });
+  }
+
+  submitOrder(order: CreateOrderDto): Observable<CreateOrderResult> {
     if (this.isSSR) {
-      return of({});
+      return EMPTY;
     }
-    return this._httpClient.post<any>(
-      `${this.BFF_URL}/bff/v1/ordering/order`,
-      userInfo,
-    );
+    // A discount code that no longer applies answers 422 `{ reason }`; checkout shows that itself
+    return this._httpClient.post<CreateOrderResult>(`${this.BFF_URL}/bff/v1/ordering/order`, order, {
+      context: new HttpContext().set(SILENT_STATUSES, [422]),
+    });
   }
 
   getArtists(): Observable<ArtistSummaryDto[]> {

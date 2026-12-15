@@ -70,6 +70,11 @@ export interface OrderDto {
   orderItems: OrderItemDto[];
   subtotal: number;
   shippingCost: number;
+  /** The discount code the order was placed with, and what it took off the items */
+  discountCode?: string | null;
+  discountAmount?: number;
+  isOffer?: boolean;
+  /** Net: subtotal + shipping - discount */
   total: number;
   trackingNumber: string;
   canCancel: boolean;

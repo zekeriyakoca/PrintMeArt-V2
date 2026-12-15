@@ -1,6 +1,6 @@
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '../../../services/i18n/translate.pipe';
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
 import { CartItemDto } from '../../../models/cart-item';
 import { CurrencyPipe } from '@angular/common';
 import { Bootstrap } from '../../../services/bootstrap/bootstrap';
@@ -17,6 +17,10 @@ export class OrderSummaryComponent {
   country = input<string>('');
   /** Checkout: the address typed so far lives on the page only, so a link away opens in a new tab */
   linksInNewTab = input(false);
+  /** Checkout: an applied discount code and what it takes off the items */
+  discount = input<{ code: string; amount: number } | null>(null);
+  /** The customer removed the discount code */
+  discountRemoved = output<void>();
   shippingFee = computed(() =>
     this.bootstrap.shippingCost(this.country(), this.itemsTotal()),
   );
@@ -29,8 +33,8 @@ export class OrderSummaryComponent {
     );
   });
 
-  // Fiyatlar BTW dahil: toplam = ara toplam + kargo (Stripe'ın çektiği tutar)
-  total = computed(() => this.itemsTotal() + (this.shippingFee() ?? 0));
+  // Fiyatlar BTW dahil: toplam = ara toplam + kargo - indirim (Stripe'ın çektiği tutar)
+  total = computed(() => this.itemsTotal() + (this.shippingFee() ?? 0) - (this.discount()?.amount ?? 0));
 
   // Toplamın içindeki BTW payı (%21, fiyata dahil)
   vatAmount = computed(() => this.total() - this.total() / 1.21);

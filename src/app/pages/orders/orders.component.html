@@ -272,6 +272,12 @@
             <span class="text-slate-500">{{ 'orders.shippingCost' | t }}</span>
             <span>{{ formatCurrency(order.shippingCost) }}</span>
           </div>
+          @if (order.discountAmount) {
+          <div class="flex justify-between text-sm">
+            <span class="text-slate-500">{{ 'summary.discount' | t: { code: order.discountCode ?? '' } }}</span>
+            <span>−{{ formatCurrency(order.discountAmount) }}</span>
+          </div>
+          }
           <div class="flex justify-between border-t border-slate-200 pt-2 text-base font-bold">
             <span>{{ 'summary.total' | t }}</span>
             <span>{{ formatCurrency(order.total) }}</span>

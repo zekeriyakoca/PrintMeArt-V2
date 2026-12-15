@@ -5,13 +5,21 @@ import { first } from 'rxjs/operators';
 import { isPlatformBrowser } from '@angular/common';
 import { CheckoutUserInfoComponent } from '../../components/checkout-user-info/checkout-user-info.component';
 import { OrderSummaryComponent } from '../../components/shared/order-summary/order-summary.component';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { CartItemDto, isMadeToOrder } from '../../models/cart-item';
 import { CartService } from '../../services/cart/cart.service';
 import { BasePageComponent } from '../basePageComponent';
 import { IconComponent } from '../../components/shared/icon/icon.component';
 import { CheckoutUserInfo } from '../../models/checkout-user-info';
-import { CheckoutService, CreateOrderDto, OrderTotalMismatch } from '../../services/checkout/checkout.service';
+import { HttpErrorResponse } from '@angular/common/http';
+import {
+  AppliedPromotionCode,
+  CheckoutService,
+  CreateOrderDto,
+  CreateOrderResult,
+  OrderTotalMismatch,
+  PromotionCodeReason,
+} from '../../services/checkout/checkout.service';
 import { ToastService } from '../../services/toast/toast.service';
 import { AuthenticationService } from '../../services/authentication/authentication.service';
 import { AnalyticsService } from '../../services/telemetry/analytics.service';
@@ -29,6 +37,14 @@ const ORDER_FIELDS: Record<string, keyof CheckoutUserInfo> = {
   'shipmentAddress.country': 'country',
   'shipmentAddress.zipCode': 'postalCode',
 };
+
+const PROMOTION_REASONS: PromotionCodeReason[] = ['NotFound', 'Expired', 'EmailMismatch', 'UsedUp', 'TooLow'];
+
+/** Translation key of why a discount code was refused */
+function promotionErrorKey(err: HttpErrorResponse): string {
+  const reason = err?.status === 422 ? err.error?.reason : null;
+  return PROMOTION_REASONS.includes(reason) ? `checkout.promoErrors.${reason}` : 'checkout.promoErrors.generic';
+}
 
 @Component({
   selector: 'app-checkout',
@@ -48,6 +64,7 @@ export class CheckoutComponent extends BasePageComponent {
   private readonly authService = inject(AuthenticationService);
   private readonly analytics = inject(AnalyticsService);
   private readonly userService = inject(UserService);
+  private readonly router = inject(Router);
 
   /** Offered to signed-out customers only; not on the server, which does not know who is signed in */
   readonly showGoogleFill = computed(() => isPlatformBrowser(this.platformId) && !this.authService.currentUser());
@@ -61,6 +78,21 @@ export class CheckoutComponent extends BasePageComponent {
   // The name and email last sent to the backend, so each blur does not send them again
   private savedContactKey = '';
   private readonly orderSummary = viewChild(OrderSummaryComponent);
+  /** The discount code the backend accepted, shown in the summary and sent with the order */
+  readonly promotion = signal<AppliedPromotionCode | null>(null);
+  readonly summaryDiscount = computed(() => {
+    const promotion = this.promotion();
+    return promotion ? { code: promotion.code, amount: promotion.discountAmount } : null;
+  });
+  /** An Offer code: the order is placed without online payment */
+  readonly isOffer = computed(() => this.promotion()?.isOffer ?? false);
+  readonly promoOpen = signal(false);
+  readonly promoInput = signal('');
+  readonly promoChecking = signal(false);
+  /** Translation key of why the code was refused */
+  readonly promoError = signal<string | null>(null);
+  // The email and country the applied code was checked for
+  private promotionFor = '';
   // After the backend refused a total: the basket it was looking at and the total it will charge for it
   private agreedTotal: { basket: string; total: number } | null = null;
 
@@ -128,6 +160,7 @@ export class CheckoutComponent extends BasePageComponent {
 
   /** Sends the name and email as soon as they are typed, so a checkout that fails later can still be followed up */
   saveContact() {
+    this.recheckPromotion();
     const email = this.userDetails.email.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return;
 
@@ -140,6 +173,69 @@ export class CheckoutComponent extends BasePageComponent {
     this.checkoutService.saveCheckoutContact(contact).subscribe({
       error: () => (this.savedContactKey = ''),
     });
+  }
+
+  /** The country select changes the shipping the minimum total counts, so an applied code is checked again */
+  onDetailsChange(details: CheckoutUserInfo) {
+    const countryChanged = details.country !== this.userDetails.country;
+    this.userDetails = details;
+    if (countryChanged) this.recheckPromotion();
+  }
+
+  /** The email and country a discount code is checked for */
+  private promotionKey(): string {
+    return `${this.userDetails.email.trim().toLowerCase()}|${this.userDetails.country}`;
+  }
+
+  applyPromotion() {
+    const code = this.promoInput().trim();
+    if (!code || this.promoChecking()) return;
+    this.checkPromotion(code, false);
+  }
+
+  removePromotion() {
+    this.promotion.set(null);
+    this.promoError.set(null);
+  }
+
+  /** The email or country changed after a code was applied: check it again; when it no longer applies, take it off and say why */
+  private recheckPromotion() {
+    const promotion = this.promotion();
+    if (promotion && this.promotionFor !== this.promotionKey()) this.checkPromotion(promotion.code, true);
+  }
+
+  private checkPromotion(code: string, recheck: boolean) {
+    const key = this.promotionKey();
+    this.promoChecking.set(true);
+    this.promoError.set(null);
+    this.checkoutService
+      .checkPromotionCode({ code, email: this.userDetails.email.trim(), country: this.userDetails.country || undefined })
+      .subscribe({
+        next: (result) => {
+          this.promotion.set(result);
+          this.promotionFor = key;
+          this.promoOpen.set(false);
+          this.promoInput.set('');
+          this.promoChecking.set(false);
+        },
+        error: (err: HttpErrorResponse) => {
+          this.promoChecking.set(false);
+          if (recheck) {
+            this.dropPromotion(code, promotionErrorKey(err));
+          } else {
+            this.promoError.set(promotionErrorKey(err));
+          }
+        },
+      });
+  }
+
+  /** The applied code no longer applies: the summary goes back to the full price and the field shows why */
+  private dropPromotion(code: string, errorKey: string) {
+    this.promotion.set(null);
+    this.promoInput.set(code);
+    this.promoOpen.set(true);
+    this.promoError.set(errorKey);
+    this.toastService.error(errorKey);
   }
 
   /** Signs in with Google and comes back here, where the form is filled from the account */
@@ -160,7 +256,11 @@ export class CheckoutComponent extends BasePageComponent {
 
   /** The basket and destination a total belongs to */
   private basketKey(): string {
-    return JSON.stringify([this.userDetails.country, this.cartItems().map((item) => [item.id, item.quantity, item.unitPrice])]);
+    return JSON.stringify([
+      this.userDetails.country,
+      this.promotion()?.code ?? null,
+      this.cartItems().map((item) => [item.id, item.quantity, item.unitPrice]),
+    ]);
   }
 
   /**
@@ -177,6 +277,8 @@ export class CheckoutComponent extends BasePageComponent {
   private showChangedBasket(change: OrderTotalMismatch) {
     this.cartService.reloadWithPrices(change.items ?? []).subscribe({
       next: () => {
+        const promotion = this.promotion();
+        if (promotion) this.promotion.set({ ...promotion, discountAmount: change.discountAmount ?? promotion.discountAmount });
         this.agreedTotal = { basket: this.basketKey(), total: change.total };
         this.isProcessing.set(false);
         this.toastService.info(change.pricesUpdated ? 'checkout.pricesUpdated' : 'checkout.basketChanged');
@@ -191,6 +293,7 @@ export class CheckoutComponent extends BasePageComponent {
   private prepareOrderData(): CreateOrderDto {
     return {
       expectedTotal: this.expectedTotal(),
+      discountCode: this.promotion()?.code,
       customerFullName: `${this.userDetails.firstName} ${this.userDetails.lastName}`,
       customerEmail: this.userDetails.email,
       shipmentAddress: {
@@ -204,7 +307,7 @@ export class CheckoutComponent extends BasePageComponent {
   }
 
   confirmOrder() {
-    if (!this.isFormValid() || this.isProcessing()) {
+    if (!this.isFormValid() || this.isProcessing() || this.promoChecking()) {
       return;
     }
 
@@ -222,6 +325,11 @@ export class CheckoutComponent extends BasePageComponent {
     this.checkoutService.createOrder(orderData).subscribe({
       next: (orderResponse) => {
         console.log('Order created:', orderResponse.orderId);
+        if (orderResponse.manualPayment) {
+          this.showOfferReceived(orderResponse);
+          return;
+        }
+        const coupon = this.promotion()?.code;
 
         // Step 2: Initiate Stripe checkout
         this.checkoutService
@@ -233,12 +341,14 @@ export class CheckoutComponent extends BasePageComponent {
           .subscribe({
             next: (checkoutResponse) => {
               console.log('Checkout initiated:', checkoutResponse);
-              this.analytics.trackPaymentStarted(orderResponse.orderId, 'EUR', this.cartItems());
+              this.analytics.trackPaymentStarted(orderResponse.orderId, 'EUR', this.cartItems(), coupon);
 
               // Store session ID for verification after redirect
               if (isPlatformBrowser(this.platformId)) {
                 sessionStorage.setItem('checkoutSessionId', checkoutResponse.sessionId);
                 sessionStorage.setItem('checkoutEmail', this.userDetails.email);
+                if (coupon) sessionStorage.setItem('checkoutCoupon', coupon);
+                else sessionStorage.removeItem('checkoutCoupon');
               }
 
               // Redirect to Stripe checkout
@@ -263,6 +373,12 @@ export class CheckoutComponent extends BasePageComponent {
           this.showChangedBasket(err.error);
           return;
         }
+        // The discount code no longer applies: no order was made, the customer stays here and sees why
+        if (err?.status === 422 && this.promotion()) {
+          this.isProcessing.set(false);
+          this.dropPromotion(this.promotion()!.code, promotionErrorKey(err));
+          return;
+        }
         console.error('Order creation failed:', err);
         this.analytics.trackPaymentFailed('order_creation_failed');
         this.analytics.trackCheckoutFailed('create_order', `http_${err?.status ?? 'unknown'}`);
@@ -280,6 +396,14 @@ export class CheckoutComponent extends BasePageComponent {
           this.toastService.error('errors.order');
         }
       },
+    });
+  }
+
+  /** An Offer order is placed without online payment: the backend emptied the basket, the page says we will be in touch */
+  private showOfferReceived(order: CreateOrderResult) {
+    this.cartService.cart.set([]);
+    this.router.navigate(['/checkout/received'], {
+      queryParams: order.orderNumber ? { order: order.orderNumber } : {},
     });
   }
 }

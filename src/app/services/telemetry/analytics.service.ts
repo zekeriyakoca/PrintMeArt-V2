@@ -270,10 +270,11 @@ export class AnalyticsService {
     });
   }
 
-  trackPaymentStarted(orderId: number, currency: string, items: CartItemDto[]): void {
+  trackPaymentStarted(orderId: number, currency: string, items: CartItemDto[], coupon?: string): void {
     this.track('add_payment_info', {
       order_id: String(orderId),
       currency,
+      coupon,
       value: this.cartValue(items),
       items: items.map((item) => this.toCartGa4Item(item)),
     });
@@ -316,6 +317,8 @@ export class AnalyticsService {
     items?: { productId: number; variantId: number; productName: string; unitPrice: number; units: number }[];
     /** The buyer's email, for Google Ads enhanced conversions; the Google tag hashes it before it leaves the browser */
     email?: string;
+    /** The discount code the order was placed with */
+    coupon?: string;
   }): void {
     const transactionId = data.orderNumber || (data.orderId ? String(data.orderId) : undefined);
     // The success page can be opened again (reload, back button); an order counts once
@@ -326,6 +329,7 @@ export class AnalyticsService {
       transaction_id: transactionId,
       value: data.amountTotal ? data.amountTotal / 100 : undefined,
       currency: (data.currency || 'EUR').toUpperCase(),
+      coupon: data.coupon,
       items: data.items?.map((item) => ({
         item_id: String(item.productId),
         item_name: item.productName,

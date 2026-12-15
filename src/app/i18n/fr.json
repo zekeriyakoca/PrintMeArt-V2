@@ -755,7 +755,21 @@
     "lastNamePlaceholder": "Dupont",
     "emailPlaceholder": "jean.dupont@entreprise.fr",
     "addressPlaceholder": "Appartement, bâtiment, étage, etc.",
-    "street": "Rue et numéro"
+    "street": "Rue et numéro",
+    "promoToggle": "Vous avez un code de réduction ?",
+    "promoLabel": "Code de réduction",
+    "promoApply": "Appliquer",
+    "promoRemove": "Retirer le code de réduction",
+    "offerNote": "Cette commande est passée sans paiement en ligne. Nous vous contacterons par e-mail au sujet du paiement.",
+    "placeOrder": "Passer la commande",
+    "promoErrors": {
+      "NotFound": "Ce code n’est pas valide.",
+      "Expired": "Ce code a expiré.",
+      "EmailMismatch": "Ce code n’est pas valable pour cette adresse e-mail.",
+      "UsedUp": "Ce code a déjà été utilisé.",
+      "TooLow": "Ce code ne peut pas être utilisé pour ce montant total.",
+      "generic": "Nous n’avons pas pu vérifier ce code. Veuillez réessayer."
+    }
   },
   "summary": {
     "title": "Récapitulatif",
@@ -768,7 +782,8 @@
     "agree": "En passant commande, vous acceptez nos",
     "terms": "Conditions générales",
     "and": "et notre",
-    "privacy": "Politique de confidentialité"
+    "privacy": "Politique de confidentialité",
+    "discount": "Réduction ({{code}})"
   },
   "confirm": {
     "title": "Commande confirmée",
@@ -834,6 +849,12 @@
     "contactSupport": "Si vous pensez qu’il s’agit d’une erreur, contactez notre service client en indiquant les détails de votre commande.",
     "tryAgain": "Réessayer",
     "home": "Retour à l’accueil"
+  },
+  "received": {
+    "title": "Commande reçue",
+    "orderNumber": "Numéro de commande",
+    "paymentTitle": "Paiement",
+    "paymentText": "Nous vous contacterons par e-mail au sujet du paiement."
   },
   "cancelled": {
     "title": "Paiement annulé",
