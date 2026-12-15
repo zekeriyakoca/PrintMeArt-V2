@@ -2,7 +2,8 @@ import { CurrencyPipe, NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, ElementRef, computed, effect, inject, input, model, output, signal, untracked } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { OptionGroupDto } from '../../models/product';
-import { PAPER_TIERS, PaperPage, PaperChoice, PaperText, PaperTier, paperName, paperPath, paperText, papersOfTier } from '../../papers/papers';
+import { PAPER_TIERS, PaperPage, PaperChoice, PaperText, PaperTier, paperName, paperPath, papersOfTier } from '../../papers/papers';
+import { paperText } from '../../papers/paper-text';
 import { LanguageService } from '../../services/i18n/language.service';
 import { TranslatePipe } from '../../services/i18n/translate.pipe';
 

@@ -14,5 +14,5 @@ import { LanguageService } from '../../services/i18n/language.service';
 })
 export class CustomDesignHowItWorksComponent {
   /** The sample digital proof of a real Your design case, in the visitor's language */
-  readonly sampleProof = `/samples/sample-proof-${inject(LanguageService).currentLanguageCode() === 'en' ? 'en' : 'nl'}.pdf`;
+  readonly sampleProof = `/samples/sample-proof-${inject(LanguageService).currentLanguageCode() === 'nl' ? 'nl' : 'en'}.pdf`;
 }

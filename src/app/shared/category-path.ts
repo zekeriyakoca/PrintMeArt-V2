@@ -1,5 +1,5 @@
 /** The category pages have a translated address: /nl/categorie/landschap, /en/category/landscape */
-export const CATEGORY_SEGMENT: Record<string, string> = { nl: 'categorie', en: 'category' };
+export const CATEGORY_SEGMENT: Record<string, string> = { nl: 'categorie', en: 'category', de: 'kategorie', fr: 'categorie' };
 
 /**
  * The slug of each catalog category (keyed by its English name, as the backend stores it) in each language.
@@ -7,21 +7,21 @@ export const CATEGORY_SEGMENT: Record<string, string> = { nl: 'categorie', en: '
  * A category missing here stays reachable as a catalog filter (/products?categoryName=…) until it is added.
  */
 export const CATEGORY_SLUGS: Record<string, Record<string, string>> = {
-  'Art Prints': { nl: 'kunstprints', en: 'art-prints' },
-  Landscape: { nl: 'landschap', en: 'landscape' },
-  'Botanical Art': { nl: 'botanische-kunst', en: 'botanical-art' },
-  'Animal Art': { nl: 'dierenkunst', en: 'animal-art' },
-  'Still Life': { nl: 'stilleven', en: 'still-life' },
-  'Cityscapes & Architecture': { nl: 'stadsgezichten-architectuur', en: 'cityscapes-architecture' },
-  Seascapes: { nl: 'zeegezichten', en: 'seascapes' },
-  'Portraits & Figures': { nl: 'portretten', en: 'portraits' },
-  'Abstract Art': { nl: 'abstracte-kunst', en: 'abstract-art' },
-  'Famous Painters': { nl: 'beroemde-schilders', en: 'famous-painters' },
-  'Renaissance Masters': { nl: 'renaissancemeesters', en: 'renaissance-masters' },
-  'Dutch Masters': { nl: 'hollandse-meesters', en: 'dutch-masters' },
-  'Modern Masters': { nl: 'moderne-meesters', en: 'modern-masters' },
-  'Romantic & Realist Masters': { nl: 'romantiek-realisme-meesters', en: 'romantic-realist-masters' },
-  'Japanese Masters': { nl: 'japanse-meesters', en: 'japanese-masters' },
+  'Art Prints': { nl: 'kunstprints', en: 'art-prints', de: 'kunstdrucke', fr: 'reproductions-d-art' },
+  Landscape: { nl: 'landschap', en: 'landscape', de: 'landschaft', fr: 'paysages' },
+  'Botanical Art': { nl: 'botanische-kunst', en: 'botanical-art', de: 'botanische-kunst', fr: 'art-botanique' },
+  'Animal Art': { nl: 'dierenkunst', en: 'animal-art', de: 'tierkunst', fr: 'art-animalier' },
+  'Still Life': { nl: 'stilleven', en: 'still-life', de: 'stillleben', fr: 'nature-morte' },
+  'Cityscapes & Architecture': { nl: 'stadsgezichten-architectuur', en: 'cityscapes-architecture', de: 'stadtansichten-architektur', fr: 'paysages-urbains-architecture' },
+  Seascapes: { nl: 'zeegezichten', en: 'seascapes', de: 'seestuecke', fr: 'marines' },
+  'Portraits & Figures': { nl: 'portretten', en: 'portraits', de: 'portraets', fr: 'portraits' },
+  'Abstract Art': { nl: 'abstracte-kunst', en: 'abstract-art', de: 'abstrakte-kunst', fr: 'art-abstrait' },
+  'Famous Painters': { nl: 'beroemde-schilders', en: 'famous-painters', de: 'beruehmte-maler', fr: 'peintres-celebres' },
+  'Renaissance Masters': { nl: 'renaissancemeesters', en: 'renaissance-masters', de: 'renaissance-meister', fr: 'maitres-de-la-renaissance' },
+  'Dutch Masters': { nl: 'hollandse-meesters', en: 'dutch-masters', de: 'niederlaendische-meister', fr: 'maitres-hollandais' },
+  'Modern Masters': { nl: 'moderne-meesters', en: 'modern-masters', de: 'moderne-meister', fr: 'maitres-modernes' },
+  'Romantic & Realist Masters': { nl: 'romantiek-realisme-meesters', en: 'romantic-realist-masters', de: 'romantik-realismus-meister', fr: 'maitres-romantiques-realistes' },
+  'Japanese Masters': { nl: 'japanse-meesters', en: 'japanese-masters', de: 'japanische-meister', fr: 'maitres-japonais' },
 };
 
 /** '/categorie/landschap' for a category with a page of its own, else undefined */

@@ -5,6 +5,7 @@ import { Bootstrap } from '../../services/bootstrap/bootstrap';
 import { TranslatePipe } from '../../services/i18n/translate.pipe';
 import { TranslationService } from '../../services/i18n/translation.service';
 import { LanguageService } from '../../services/i18n/language.service';
+import { languagePaths } from '../../services/i18n/languages';
 import { SeoService } from '../../services/seo/seo.service';
 import { SizeOptions } from '../../shared/constants';
 import { RouterLink } from '@angular/router';
@@ -29,7 +30,7 @@ export class CustomDesignPricesComponent {
   private readonly seo = inject(SeoService);
 
   private readonly language = inject(LanguageService).currentLanguageCode();
-  private readonly dutch = this.language === 'nl';
+  private readonly decimalComma = this.language !== 'en';
 
   /** The router adds the language itself */
   readonly papersLink = paperPath(this.language);
@@ -71,11 +72,11 @@ export class CustomDesignPricesComponent {
     }));
   });
 
-  /** Euros the way the reader writes them: €10,16 in Dutch, €10.16 in English */
+  /** Euros the way the reader writes them: €10,16 in Dutch, German and French, €10.16 in English */
   euro(value: number, digits = 2): string {
     // Rounded like the currency pipe in the cart (40.305 → 40.31), not like toFixed
     const text = new Intl.NumberFormat('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits, useGrouping: false }).format(value);
-    return `€${this.dutch ? text.replace('.', ',') : text}`;
+    return `€${this.decimalComma ? text.replace('.', ',') : text}`;
   }
 
   private readonly load = effect(() => {
@@ -113,7 +114,7 @@ export class CustomDesignPricesComponent {
       title: this.i18n.t('seo.yourDesign.title'),
       description: this.i18n.t('seo.yourDesign.description'),
       path,
-      paths: { nl: designPath('nl'), en: designPath('en') },
+      paths: languagePaths(designPath),
       structuredData: [
         {
           '@type': 'Product',

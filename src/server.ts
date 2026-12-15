@@ -5,12 +5,13 @@ import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import type { ReadableStream as WebStream } from 'node:stream/web';
 import { fileURLToPath } from 'node:url';
-import { DEFAULT_LANGUAGE, isLanguage, LANGUAGE_COOKIE } from './app/services/i18n/languages';
+import { AVAILABLE_LANGUAGES, DEFAULT_LANGUAGE, isLanguage, LANGUAGE_COOKIE } from './app/services/i18n/languages';
 import { productFeedXml, refreshProductFeed } from './feed';
 import { indexedArtists, sitemapXml, wrongArtistsSegment } from './sitemap';
-import { artistPath } from './app/shared/artist-path';
-import { categoryBySlug, categoryPath } from './app/shared/category-path';
-import { guideBySlug, guidePath, guideText } from './app/guides/guides';
+import { ARTISTS_SEGMENT, artistPath } from './app/shared/artist-path';
+import { CATEGORY_SEGMENT, categoryBySlug, categoryPath } from './app/shared/category-path';
+import { GUIDES_SEGMENT, guidePath } from './app/guides/guides';
+import { guideBySlug, guideText } from './app/guides/guide-text';
 import { PAPERS_SEGMENT, paperPath } from './app/papers/papers';
 import { DESIGN_SEGMENT, designPath } from './app/shared/design-path';
 import { environment } from './environments/environment';
@@ -57,7 +58,7 @@ app.get('/.well-known/security.txt', (_req, res) => {
   res
     .type('text/plain')
     .set('Cache-Control', 'public, max-age=86400')
-    .send(`Contact: mailto:support@printmeart.nl\nExpires: ${expires}\nPreferred-Languages: nl, en\nCanonical: https://printmeart.nl/.well-known/security.txt\n`);
+    .send(`Contact: mailto:support@printmeart.nl\nExpires: ${expires}\nPreferred-Languages: nl, en, de, fr\nCanonical: https://printmeart.nl/.well-known/security.txt\n`);
 });
 
 app.get('/sitemap.xml', (_req, res, next) => {
@@ -287,7 +288,13 @@ app.use('/media', (req, res) => {
     });
 });
 
-// Every page lives under /en or /nl, and the language of the last page opened is remembered.
+/** '/(en|nl|de|fr)/(kunstenaars|artists|…)' + rest: a page under any language, with any language's word for it */
+function translatedPage(segments: Record<string, string> | string[], rest: string): RegExp {
+  const words = [...new Set(Array.isArray(segments) ? segments : Object.values(segments))];
+  return new RegExp(`^/(${AVAILABLE_LANGUAGES.map(({ code }) => code).join('|')})/(${words.join('|')})${rest}$`);
+}
+
+// Every page lives under its language (/nl, /en, /de, /fr), and the language of the last page opened is remembered.
 // An address without one goes to that language, or Dutch the first time.
 app.use((req, res, next) => {
   const [, language, second] = req.path.split('/');
@@ -304,15 +311,15 @@ app.use((req, res, next) => {
   res.set('Cache-Control', 'no-store').redirect(302, `/${target}${req.originalUrl === '/' ? '' : req.originalUrl}`);
 });
 
-// The artist pages: /nl/kunstenaars and /en/artists, so the other language's word moves to the right one
-app.get(/^\/(en|nl)\/(kunstenaars|artists)(\/.*)?$/, (req, res, next) => {
+// The artist pages: /nl/kunstenaars and /en/artists, so another language's word moves to the right one
+app.get(translatedPage(ARTISTS_SEGMENT, '(/.*)?'), (req, res, next) => {
   const [, language, segment] = req.path.split('/');
   if (!wrongArtistsSegment(language, segment)) return next();
   return res.redirect(301, `/${language}${artistPath(language)}${req.originalUrl.slice(language.length + segment.length + 2)}`);
 });
 
-// The guides: /nl/gids/welk-papier-kiezen and /en/guides/which-paper; the other language's word or slug moves to this language's
-app.get(/^\/(en|nl)\/(gids|guides)(\/[^/]*)?\/?$/, (req, res, next) => {
+// The guides: /nl/gids/welk-papier-kiezen and /en/guides/which-paper; another language's word or slug moves to this language's
+app.get(translatedPage(GUIDES_SEGMENT, '(/[^/]*)?/?'), (req, res, next) => {
   const [, language, segment, slug] = req.path.split('/');
   const guide = slug ? guideBySlug(slug) : undefined;
   if (slug && !guide) return next();
@@ -322,15 +329,15 @@ app.get(/^\/(en|nl)\/(gids|guides)(\/[^/]*)?\/?$/, (req, res, next) => {
 });
 
 
-// The papers: /nl/papier and /en/paper, so the other language's word moves to the right one
-app.get(/^\/(en|nl)\/(papier|paper)(\/.*)?$/, (req, res, next) => {
+// The papers: /nl/papier and /en/paper, so another language's word moves to the right one
+app.get(translatedPage(PAPERS_SEGMENT, '(/.*)?'), (req, res, next) => {
   const [, language, segment] = req.path.split('/');
   if (PAPERS_SEGMENT[language] === segment) return next();
   return res.redirect(301, `/${language}${paperPath(language)}${req.originalUrl.slice(language.length + segment.length + 2)}`);
 });
 
-// Your design: /nl/eigen-foto-afdrukken and /en/your-design, so the other language's word moves to the right one
-app.get(/^\/(en|nl)\/(eigen-foto-afdrukken|your-design)\/?$/, (req, res, next) => {
+// Your design: /nl/eigen-foto-afdrukken and /en/your-design, so another language's word moves to the right one
+app.get(translatedPage(DESIGN_SEGMENT, '/?'), (req, res, next) => {
   const [, language, segment] = req.path.split('/');
   if (DESIGN_SEGMENT[language] === segment) return next();
   const query = req.originalUrl.indexOf('?');
@@ -347,8 +354,8 @@ function remainingQuery(originalUrl: string, drop: string[]): string {
   return rest ? `?${rest}` : '';
 }
 
-// The category pages: /nl/categorie/landschap and /en/category/landscape; the other language's word or slug moves to this language's
-app.get(/^\/(en|nl)\/(categorie|category)\/([^/]+)\/?$/, (req, res, next) => {
+// The category pages: /nl/categorie/landschap and /en/category/landscape; another language's word or slug moves to this language's
+app.get(translatedPage(CATEGORY_SEGMENT, '/([^/]+)/?'), (req, res, next) => {
   const [, language, segment, slug] = req.path.split('/');
   const name = categoryBySlug(slug);
   const target = name && categoryPath(language, name);
@@ -358,7 +365,7 @@ app.get(/^\/(en|nl)\/(categorie|category)\/([^/]+)\/?$/, (req, res, next) => {
 
 // The catalog filtered to one category or one artist was that page before it had its own; those links move to the page.
 // Only a bare filter moves (a page number and tracking tags come along): with other filters it stays a listing
-app.get(/^\/(en|nl)\/products\/?$/, (req, res, next) => {
+app.get(translatedPage(['products'], '/?'), (req, res, next) => {
   const language = req.path.split('/')[1];
   const meaningful = Object.keys(req.query).filter((key) => !TRACKING_PARAM.test(key) && key !== 'pageIndex');
   const category = req.query['categoryName'];
@@ -380,7 +387,7 @@ app.get(/^\/(en|nl)\/products\/?$/, (req, res, next) => {
 });
 
 // Pages that depend on the visitor render in the browser only
-app.get(/^\/(en|nl)\/(cart|checkout|profile|orders|login|order-confirmation)(\/|$)/, (_req, res) => {
+app.get(translatedPage(['cart', 'checkout', 'profile', 'orders', 'login', 'order-confirmation'], '(/.*)?'), (_req, res) => {
   res.set('Cache-Control', 'no-cache').sendFile(join(browserDistFolder, 'index.csr.html'));
 });
 

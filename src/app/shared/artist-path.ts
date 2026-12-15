@@ -1,5 +1,5 @@
 /** The artist pages have a translated address: /nl/kunstenaars/winslow-homer, /en/artists/winslow-homer */
-export const ARTISTS_SEGMENT: Record<string, string> = { nl: 'kunstenaars', en: 'artists' };
+export const ARTISTS_SEGMENT: Record<string, string> = { nl: 'kunstenaars', en: 'artists', de: 'kuenstler', fr: 'artistes' };
 
 /** Path without the language, e.g. '/kunstenaars/winslow-homer'; the index when no slug is given */
 export function artistPath(language: string, slug?: string): string {

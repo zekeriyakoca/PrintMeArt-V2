@@ -49,7 +49,7 @@ export class WhyUsComponent {
   ];
 
   /** A real Your design case: the proof's colour proof (page 2) and first before/after page (page 3), and the certificate. The proof exists in both languages, the certificate in English only. Heights are for the 960 px wide previews */
-  private readonly proof = `sample-proof-${this.language === 'en' ? 'en' : 'nl'}`;
+  private readonly proof = `sample-proof-${this.language === 'nl' ? 'nl' : 'en'}`;
   readonly samples: Sample[] = [
     { key: 'proof', image: `${this.proof}-2`, pdf: `${this.proof}.pdf`, height: 1359 },
     { key: 'enhancement', image: `${this.proof}-3`, pdf: `${this.proof}.pdf`, height: 1359 },

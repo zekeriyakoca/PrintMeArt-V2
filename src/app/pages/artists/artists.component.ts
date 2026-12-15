@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { ArtistSummaryDto } from '../../models/artist';
 import { ApiService } from '../../services/api/api.service';
 import { LanguageService } from '../../services/i18n/language.service';
+import { languagePaths } from '../../services/i18n/languages';
 import { TranslatePipe } from '../../services/i18n/translate.pipe';
 import { TranslationService } from '../../services/i18n/translation.service';
 import { SeoService } from '../../services/seo/seo.service';
@@ -101,7 +102,7 @@ export class ArtistsComponent implements OnInit {
         title: this.i18n.t('artists.seo.title'),
         description: this.i18n.t('artists.seo.description', params),
         path,
-        paths: { nl: artistPath('nl'), en: artistPath('en') },
+        paths: languagePaths((language) => artistPath(language)),
         image: this.heroImage(),
         structuredData: [
           {

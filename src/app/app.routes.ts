@@ -3,6 +3,7 @@ import { categoryBySlug } from './shared/category-path';
 import { DESIGN_SEGMENT, designPath } from './shared/design-path';
 import { HomeComponent } from './pages/home/home.component';
 import { AuthenticationGuard } from './services/authentication/authentication.guard';
+import { languagePaths } from './services/i18n/languages';
 
 // The home page is in the main bundle; every other page loads the first time it is visited
 export const routes: Routes = [
@@ -22,24 +23,24 @@ export const routes: Routes = [
     path: 'products/:productId',
     loadComponent: () => import('./pages/product-detail/product-detail.component').then((m) => m.ProductDetailComponent),
   },
-  // A category's own page: /nl/categorie/landschap, /en/category/landscape. An unknown slug falls through to the 404 page;
+  // A category's own page: /nl/categorie/landschap, /en/category/landscape, /de/kategorie/landschaft (French shares 'categorie'). An unknown slug falls through to the 404 page;
   // server.ts moves the other language's word or slug to this language's
-  ...['categorie', 'category'].map((segment) => ({
+  ...['categorie', 'category', 'kategorie'].map((segment) => ({
     path: `${segment}/:categorySlug`,
     canMatch: [(_route: Route, segments: UrlSegment[]) => !!categoryBySlug(segments[1]?.path ?? '')],
     loadComponent: () => import('./pages/product-list/product-list.component').then((m) => m.ProductListComponent),
   })),
   // The artist pages have a translated address; server.ts moves the other language's word to the right one
-  ...['kunstenaars', 'artists'].flatMap((segment) => [
+  ...['kunstenaars', 'artists', 'kuenstler', 'artistes'].flatMap((segment) => [
     { path: segment, loadComponent: () => import('./pages/artists/artists.component').then((m) => m.ArtistsComponent) },
     { path: `${segment}/:slug`, loadComponent: () => import('./pages/artist/artist.component').then((m) => m.ArtistComponent) },
   ]),
-  // The guides too: /nl/gids, /en/guides
-  ...['gids', 'guides'].flatMap((segment) => [
+  // The guides too: /nl/gids, /en/guides, /de/ratgeber (French shares 'guides')
+  ...['gids', 'guides', 'ratgeber'].flatMap((segment) => [
     { path: segment, loadComponent: () => import('./pages/guides/guides.component').then((m) => m.GuidesComponent) },
     { path: `${segment}/:slug`, loadComponent: () => import('./pages/guide/guide.component').then((m) => m.GuideComponent) },
   ]),
-  // The papers too: /nl/papier, /en/paper
+  // The papers too: /nl/papier, /en/paper (German and French share 'papier')
   ...['papier', 'paper'].flatMap((segment) => [
     { path: segment, loadComponent: () => import('./pages/papers/papers.component').then((m) => m.PapersComponent) },
     { path: `${segment}/:slug`, loadComponent: () => import('./pages/paper/paper.component').then((m) => m.PaperComponent) },
@@ -73,7 +74,7 @@ export const routes: Routes = [
   ...Object.values(DESIGN_SEGMENT).map((path) => ({
     path,
     loadComponent: () => import('./pages/custom-design/custom-design.component').then((m) => m.CustomDesignComponent),
-    data: { seo: 'yourDesign', paths: { nl: designPath('nl'), en: designPath('en') } },
+    data: { seo: 'yourDesign', paths: languagePaths(designPath) },
   })),
   {
     path: 'profile',

@@ -195,11 +195,11 @@ export class ProductDetailComponent extends BasePageComponent implements OnInit 
     });
   }
 
-  /** Euros the way the reader writes them: €10,16 in Dutch, €10.16 in English */
+  /** Euros the way the reader writes them: €10,16 in Dutch, German and French, €10.16 in English */
   euro(value: number): string {
     // Rounded like the currency pipe in the cart (40.305 → 40.31), not like toFixed
     const text = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: false }).format(value);
-    return `€${this.dutch ? text.replace('.', ',') : text}`;
+    return `€${this.language === 'en' ? text : text.replace('.', ',')}`;
   }
 
   /** Shipping cost per zone and the return policy, as Google's merchant listings ask for */

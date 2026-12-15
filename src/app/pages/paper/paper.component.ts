@@ -2,9 +2,11 @@ import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { takeUntil } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { CUSTOM_PRINT_PRODUCT_ID, PAPER_PAGES, PaperPage, PaperShot, paperBySlug, paperName, paperPath, paperText, shotSrcset, shotUrl } from '../../papers/papers';
+import { CUSTOM_PRINT_PRODUCT_ID, PAPER_PAGES, PaperPage, PaperShot, paperBySlug, paperName, paperPath, shotSrcset, shotUrl } from '../../papers/papers';
+import { paperText, shotAlt } from '../../papers/paper-text';
 import { ApiService, PriceTableRow } from '../../services/api/api.service';
 import { LanguageService } from '../../services/i18n/language.service';
+import { languagePaths, withoutLanguage } from '../../services/i18n/languages';
 import { TranslatePipe } from '../../services/i18n/translate.pipe';
 import { TranslationService } from '../../services/i18n/translation.service';
 import { SeoService } from '../../services/seo/seo.service';
@@ -76,7 +78,7 @@ export class PaperComponent extends BasePageComponent implements OnInit {
   }
 
   caption(shot: PaperShot): string {
-    return this.language === 'nl' ? shot.nl : shot.en;
+    return shotAlt(shot, this.language);
   }
 
   /** The router adds the language itself */
@@ -91,7 +93,7 @@ export class PaperComponent extends BasePageComponent implements OnInit {
     if (!href?.startsWith('/') || event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();
     // The links in the text carry the language ('/nl/papier/…'); the router adds it itself
-    this.router.navigateByUrl(href.replace(/^\/(nl|en)(?=\/|$)/, '') || '/');
+    this.router.navigateByUrl(withoutLanguage(href));
   }
 
   private loadPrices(paper: PaperPage, column: 'poster' | 'cotton') {
@@ -106,10 +108,10 @@ export class PaperComponent extends BasePageComponent implements OnInit {
     });
   }
 
-  /** Euros the way the reader writes them: €10,16 in Dutch, €10.16 in English */
+  /** Euros the way the reader writes them: €10,16 in Dutch, German and French, €10.16 in English */
   private euro(value: number): string {
     const text = this.amount(value);
-    return `€${this.language === 'nl' ? text.replace('.', ',') : text}`;
+    return `€${this.language === 'en' ? text : text.replace('.', ',')}`;
   }
 
   /** Rounded like the currency pipe in the cart (40.305 → 40.31), not like toFixed */
@@ -127,7 +129,7 @@ export class PaperComponent extends BasePageComponent implements OnInit {
       title: text.title,
       description: text.description,
       path,
-      paths: { nl: paperPath('nl', paper.slug), en: paperPath('en', paper.slug) },
+      paths: languagePaths((language) => paperPath(language, paper.slug)),
       image: paper.image,
       structuredData: [
         {

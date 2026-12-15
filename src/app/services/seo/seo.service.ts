@@ -12,7 +12,7 @@ import { COMPANY, PHONE_DIGITS } from '../../shared/company';
 const SITE_NAME = 'PrintMeArt';
 /** Shared look of the home page and collections: logo, tagline and three framed artworks (1200×630) */
 const DEFAULT_IMAGE = `${environment.siteUrl}/share.jpg`;
-const OG_LOCALES: Record<string, string> = { nl: 'nl_NL', en: 'en_GB' };
+const OG_LOCALES: Record<string, string> = { nl: 'nl_NL', en: 'en_GB', de: 'de_DE', fr: 'fr_FR' };
 /** Query parameters that change which artworks the catalog lists; all others are left out of the canonical link */
 const INDEXED_PARAMS = ['categoryName', 'attributeName', 'optionName', 'tags', 'pageIndex'];
 
@@ -168,7 +168,7 @@ export class SeoService {
         contactType: 'customer service',
         email: COMPANY.email,
         ...(PHONE_DIGITS && { telephone: PHONE_DIGITS }),
-        availableLanguage: ['nl', 'en'],
+        availableLanguage: AVAILABLE_LANGUAGES.map(({ code }) => code),
       },
       description: this.i18n.t('seo.home.description'),
     };

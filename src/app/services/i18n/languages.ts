@@ -7,7 +7,17 @@ export interface Language {
 export const AVAILABLE_LANGUAGES: Language[] = [
   { code: 'en', name: 'English', description: 'United States' },
   { code: 'nl', name: 'Nederlands', description: 'Netherlands' },
+  { code: 'de', name: 'Deutsch', description: 'Germany' },
+  { code: 'fr', name: 'Français', description: 'France' },
 ];
+
+/** The locale dates are written in: '15 december 2026', '15. Dezember 2026' */
+export const LOCALES: Record<string, string> = { en: 'en-GB', nl: 'nl-NL', de: 'de-DE', fr: 'fr-FR' };
+
+/** A page's path in every language, for pages whose address is translated */
+export function languagePaths(path: (language: string) => string): Record<string, string> {
+  return Object.fromEntries(AVAILABLE_LANGUAGES.map(({ code }) => [code, path(code)]));
+}
 
 export const DEFAULT_LANGUAGE = 'nl';
 
@@ -18,7 +28,13 @@ export function isLanguage(code: string | undefined): code is string {
   return AVAILABLE_LANGUAGES.some((language) => language.code === code);
 }
 
-/** Every page lives under its language: /en/... or /nl/... */
+/** A link with its language taken off, for the router, which adds it itself: '/de/papier/x' → '/papier/x' */
+export function withoutLanguage(href: string): string {
+  const code = href.split('/')[1];
+  return (isLanguage(code) ? href.slice(code.length + 1) : href) || '/';
+}
+
+/** Every page lives under its language: /en/..., /nl/..., /de/... or /fr/... */
 export function languageOfPath(path: string): string {
   const code = path.split('/')[1];
   return isLanguage(code) ? code : DEFAULT_LANGUAGE;

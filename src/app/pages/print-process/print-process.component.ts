@@ -1,6 +1,7 @@
 import { Component, effect, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { PaperShot, paperPath, shotSrcset, shotUrl } from '../../papers/papers';
+import { shotAlt } from '../../papers/paper-text';
 import { LanguageService } from '../../services/i18n/language.service';
 import { TranslatePipe } from '../../services/i18n/translate.pipe';
 import { TranslationService } from '../../services/i18n/translation.service';
@@ -84,7 +85,7 @@ export class PrintProcessComponent {
   }
 
   alt(shot: PaperShot): string {
-    return this.language === 'nl' ? shot.nl : shot.en;
+    return shotAlt(shot, this.language);
   }
 
   // The page's FAQ, also as structured data so search engines and AI assistants can quote it

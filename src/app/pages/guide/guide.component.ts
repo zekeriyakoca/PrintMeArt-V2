@@ -1,8 +1,10 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { takeUntil } from 'rxjs';
-import { Guide, GUIDES, guideBySlug, guidePath, guideText } from '../../guides/guides';
+import { Guide, GUIDES, guidePath } from '../../guides/guides';
+import { guideBySlug, guideText } from '../../guides/guide-text';
 import { LanguageService } from '../../services/i18n/language.service';
+import { languagePaths, LOCALES, withoutLanguage } from '../../services/i18n/languages';
 import { TranslatePipe } from '../../services/i18n/translate.pipe';
 import { TranslationService } from '../../services/i18n/translation.service';
 import { SeoService } from '../../services/seo/seo.service';
@@ -37,7 +39,7 @@ export class GuideComponent extends BasePageComponent implements OnInit {
   );
   updated = computed(() => {
     const guide = this.guide();
-    return guide ? new Date(guide.updated).toLocaleDateString(this.language === 'nl' ? 'nl-NL' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+    return guide ? new Date(guide.updated).toLocaleDateString(LOCALES[this.language], { day: 'numeric', month: 'long', year: 'numeric' }) : '';
   });
   readonly indexLink = this.link();
 
@@ -61,7 +63,7 @@ export class GuideComponent extends BasePageComponent implements OnInit {
     if (!href?.startsWith('/') || anchor?.target || event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();
     // The article links carry the language ('/nl/eigen-foto-afdrukken'); the router adds it itself
-    this.router.navigateByUrl(href.replace(/^\/(nl|en)(?=\/|$)/, '') || '/');
+    this.router.navigateByUrl(withoutLanguage(href));
   }
 
   private describeForSearch(guide: Guide) {
@@ -72,7 +74,7 @@ export class GuideComponent extends BasePageComponent implements OnInit {
       title: text.title,
       description: text.description,
       path,
-      paths: { nl: guidePath('nl', guide.nl.slug), en: guidePath('en', guide.en.slug) },
+      paths: languagePaths((language) => guidePath(language, guideText(guide, language).slug)),
       type: 'article',
       structuredData: [
         {
