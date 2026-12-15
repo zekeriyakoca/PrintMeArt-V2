@@ -18,7 +18,9 @@
     <div class="summary-row">
       <span class="row-label">{{ 'summary.discount' | t: { code: discount.code } }}</span>
       <span class="row-value flex items-center gap-2">
+        @if (discount.amount > 0) {
         −{{ discount.amount | currency:'EUR' }}
+        }
         <button type="button" class="text-slate-400 hover:text-slate-700" (click)="discountRemoved.emit()" [attr.aria-label]="'checkout.promoRemove' | t">
           <app-icon iconName="close" class="w-4 h-4"></app-icon>
         </button>

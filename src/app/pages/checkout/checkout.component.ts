@@ -90,6 +90,8 @@ export class CheckoutComponent extends BasePageComponent {
   readonly promoOpen = signal(false);
   readonly promoInput = signal('');
   readonly promoChecking = signal(false);
+  /** A code is being applied for the first time: paying waits for it. A silent re-check of an applied code never holds up paying */
+  readonly applyingPromotion = computed(() => this.promoChecking() && !this.promotion());
   /** Translation key of why the code was refused */
   readonly promoError = signal<string | null>(null);
   // The email and country the applied code was checked for
@@ -313,9 +315,13 @@ export class CheckoutComponent extends BasePageComponent {
   }
 
   confirmOrder() {
-    if (!this.isFormValid() || this.isProcessing() || this.promoChecking()) {
+    if (!this.isFormValid() || this.isProcessing() || this.applyingPromotion()) {
       return;
     }
+
+    // A silent re-check still on its way is dropped: the order checks the code itself and answers 422 or 409 when it changed
+    this.promotionCheck?.unsubscribe();
+    this.promoChecking.set(false);
 
     // A framed print that is out of stock for now can't be ordered; the bag shows which one
     if (this.cartItems().some((item) => item.selectedOptions?.some((o) => isFrameOutOfStock(o.optionName)))) {

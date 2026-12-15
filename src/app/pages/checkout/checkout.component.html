@@ -79,7 +79,7 @@
               @if (isOffer()) {
               <p class="mb-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-900">{{ 'checkout.offerNote' | t }}</p>
               }
-              <button class="confirm-btn" (click)="confirmOrder()" [disabled]="!isFormValid() || isProcessing() || promoChecking()">
+              <button class="confirm-btn" (click)="confirmOrder()" [disabled]="!isFormValid() || isProcessing() || applyingPromotion()">
                 @if (isProcessing()) {
                 <svg class="animate-spin w-5 h-5" fill="none" viewBox="0 0 24 24">
                   <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
