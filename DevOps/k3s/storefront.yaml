@@ -30,7 +30,7 @@ spec:
               value: http://gateway.ecommbone.svc.cluster.local:8080
           resources:
             requests: { cpu: 50m, memory: 128Mi }
-            limits: { cpu: 1000m, memory: 512Mi }
+            limits: { cpu: 1000m, memory: 768Mi }
           # 5s timeout: while the server renders a burst of pages, a 1s probe fails and the pod is taken out or restarted
           readinessProbe:
             httpGet: { path: /robots.txt, port: 4000 }

@@ -15,6 +15,8 @@ import { guideBySlug, guideText } from './app/guides/guide-text';
 import { PAPERS_SEGMENT, paperPath } from './app/papers/papers';
 import { DESIGN_SEGMENT, designPath } from './app/shared/design-path';
 import { environment } from './environments/environment';
+import { INCOMPLETE_RENDER_HEADER } from './app/interceptors/server-request';
+import { allowRender, clientIp, takeRenderSlot } from './render-guard';
 
 const browserDistFolder = join(dirname(fileURLToPath(import.meta.url)), '../browser');
 
@@ -395,41 +397,96 @@ app.get(translatedPage(['cart', 'checkout', 'profile', 'orders', 'login', 'order
 });
 
 // Rendered pages are kept for 30 minutes: every visitor gets the same page (prices are worked out in the browser),
-// so a burst of visits or a crawler does not render the same page again and again
+// so a burst of visits or a crawler does not render the same page again and again. The pages kept are capped by size
+// (a page is ~250 KB): on 2026-12-15 a crawler filled a count-capped cache past the pod's memory and both servers died.
 const PAGE_CACHE_MS = 30 * 60 * 1000;
-const PAGE_CACHE_MAX = 2000;
+const PAGE_CACHE_MAX_BYTES = 128 * 1024 * 1024;
 const pageCache = new Map<string, { expires: number; headers: [string, string][]; body: Buffer }>();
+let pageCacheBytes = 0;
+
+function forgetPage(key: string) {
+  const page = pageCache.get(key);
+  if (!page) return;
+  pageCacheBytes -= page.body.length;
+  pageCache.delete(key);
+}
+
+/** Keeps the page as the most recently used, dropping the least recently used ones to stay under the cap */
+function keepPage(key: string, headers: [string, string][], body: Buffer) {
+  forgetPage(key);
+  while (pageCache.size && pageCacheBytes + body.length > PAGE_CACHE_MAX_BYTES) forgetPage(pageCache.keys().next().value!);
+  pageCache.set(key, { expires: Date.now() + PAGE_CACHE_MS, headers, body });
+  pageCacheBytes += body.length;
+}
+
+/** The address a page is kept under: tracking tags added by ads and search engines never change the page */
+function pageCacheKey(originalUrl: string): string {
+  const [path, query] = originalUrl.split('?');
+  if (!query) return path;
+  const params = new URLSearchParams(query);
+  [...params.keys()].filter((key) => TRACKING_PARAM.test(key)).forEach((key) => params.delete(key));
+  const rest = params.toString();
+  return rest ? `${path}?${rest}` : path;
+}
 
 // Angular renders the page without its language prefix and is told the language alongside
-app.use((req, res, next) => {
-  const key = req.originalUrl;
+app.use(async (req, res, next) => {
+  const key = pageCacheKey(req.originalUrl);
   const cached = req.method === 'GET' ? pageCache.get(key) : undefined;
   if (cached && cached.expires > Date.now()) {
+    // Used again: it moves to the back of the line for dropping
+    pageCache.delete(key);
+    pageCache.set(key, cached);
     cached.headers.forEach(([name, value]) => res.setHeader(name, value));
     res.status(200).send(cached.body);
     return;
   }
 
-  const language = req.originalUrl.slice(1, 3);
-  const page = req.originalUrl.slice(3);
-  req.url = req.originalUrl = page.startsWith('/') ? page : `/${page}`;
-  angularApp
-    .handle(req, { language })
-    .then(async (response) => {
-      if (!response) return next();
-      const location = response.headers.get('location');
-      if (location?.startsWith('/')) return res.redirect(response.status, `/${language}${location}`);
-      if (req.method !== 'GET' || response.status !== 200) return writeResponseToNodeResponse(response, res);
+  try {
+    // A page not kept costs a render: one visitor may only ask for so many a minute (proven search crawlers excepted)
+    const ip = clientIp(req.get('x-forwarded-for'), req.socket.remoteAddress);
+    const userAgent = req.get('user-agent') ?? '';
+    const render = await allowRender(ip, userAgent);
+    if (!render.allowed) {
+      if (render.firstRefusal) console.warn(`Render limit reached for ${ip} (${userAgent || 'no user agent'}) on ${req.originalUrl}`);
+      res
+        .status(429)
+        .set({ 'Retry-After': String(render.retryAfter), 'Cache-Control': 'no-store' })
+        .type('text/plain')
+        .send('Too many pages at once; please try again in a minute.');
+      return;
+    }
 
-      const headers = [...response.headers.entries()];
-      const body = Buffer.from(await response.arrayBuffer());
-      pageCache.delete(key);
-      if (pageCache.size >= PAGE_CACHE_MAX) pageCache.delete(pageCache.keys().next().value!);
-      pageCache.set(key, { expires: Date.now() + PAGE_CACHE_MS, headers, body });
-      headers.forEach(([name, value]) => res.setHeader(name, value));
-      return res.status(200).send(body);
-    })
-    .catch(next);
+    const release = await takeRenderSlot();
+    if (!release) {
+      res.status(503).set({ 'Retry-After': '5', 'Cache-Control': 'no-store' }).type('text/plain').send('Busy; please try again in a few seconds.');
+      return;
+    }
+    res.on('close', release);
+
+    const language = req.originalUrl.slice(1, 3);
+    const page = req.originalUrl.slice(3);
+    req.url = req.originalUrl = page.startsWith('/') ? page : `/${page}`;
+    const response = await angularApp.handle(req, { language });
+    if (!response) {
+      release();
+      return next();
+    }
+    const location = response.headers.get('location');
+    if (location?.startsWith('/')) return res.redirect(response.status, `/${language}${location}`);
+    // A page rendered while an API call failed is sent, but not kept for the next visitor
+    const incomplete = response.headers.has(INCOMPLETE_RENDER_HEADER);
+    response.headers.delete(INCOMPLETE_RENDER_HEADER);
+    if (req.method !== 'GET' || response.status !== 200 || incomplete) return await writeResponseToNodeResponse(response, res);
+
+    const headers = [...response.headers.entries()];
+    const body = Buffer.from(await response.arrayBuffer());
+    keepPage(key, headers, body);
+    headers.forEach(([name, value]) => res.setHeader(name, value));
+    res.status(200).send(body);
+  } catch (error) {
+    next(error);
+  }
 });
 
 if (isMainModule(import.meta.url) || process.env['pm_id']) {
