@@ -62,10 +62,10 @@
             @if (introOverflows() && !introExpanded()) {
               <button
                 type="button"
-                class="absolute bottom-0 right-0 bg-white pl-1 text-sm leading-[29px] tracking-[0.6px] cursor-pointer group"
+                class="absolute bottom-0 right-0 bg-white pl-1 text-sm leading-relaxed tracking-[0.6px] cursor-pointer group"
                 (click)="introExpanded.set(true)"
               >
-                <!-- Same line height as the global p rule, so it sits on the last line's baseline -->
+                <!-- Same line height as the intro paragraph (leading-relaxed), so it sits on the last line's baseline -->
                 <span class="text-slate-500">…</span>
                 <span class="ml-4 font-medium text-[#384f8c] group-hover:text-[#2c3e70]">{{ 'list.readMore' | t }}</span>
                 <app-icon iconName="chevron-right" class="inline-block h-3.5 w-3.5 align-[-2px] text-[#384f8c]"></app-icon>

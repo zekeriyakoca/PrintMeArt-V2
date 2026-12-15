@@ -70,13 +70,14 @@
                 <img [src]="item.thumbnail" [alt]="'name.' + item.name | t" class="h-11 w-11 rounded-lg object-cover" loading="lazy" />
                 <div class="min-w-0 flex-1">
                   <div class="text-[0.95rem] font-semibold text-slate-900 truncate">{{ 'name.' + item.name | t }}</div>
-                  @if (item.description) {
+                  <!-- Sold out takes the place of the description, under the name, so the name keeps the full width -->
+                  @if (item.outOfStock) {
+                    <span class="mt-0.5 inline-block rounded-full bg-slate-200 px-2 py-0.5 text-[0.7rem] font-semibold text-slate-600 whitespace-nowrap">{{ 'frames.outOfStock' | t }}</span>
+                  } @else if (item.description) {
                     <div class="text-xs text-slate-500 truncate">{{ 'name.' + item.description | t }}</div>
                   }
                 </div>
-                @if (item.outOfStock) {
-                  <span class="shrink-0 rounded-full bg-slate-200 px-2 py-0.5 text-[0.7rem] font-semibold text-slate-600 whitespace-nowrap">{{ 'frames.outOfStock' | t }}</span>
-                } @else if (selectedId() === item.id) {
+                @if (!item.outOfStock && selectedId() === item.id) {
                   <span class="text-cyan-600 text-sm font-medium">✓</span>
                 }
               </div>
