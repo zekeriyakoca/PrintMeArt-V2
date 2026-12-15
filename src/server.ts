@@ -295,7 +295,8 @@ function translatedPage(segments: Record<string, string> | string[], rest: strin
 }
 
 // Every page lives under its language (/nl, /en, /de, /fr), and the language of the last page opened is remembered.
-// An address without one goes to that language, or Dutch the first time.
+// An address without one goes to that language; the first time to German or French when the browser asks for it
+// before Dutch, else Dutch (crawlers send no Accept-Language and get Dutch).
 app.use((req, res, next) => {
   const [, language, second] = req.path.split('/');
   // A doubled prefix such as /nl/nl/products is a broken link to /nl/products
@@ -307,8 +308,9 @@ app.use((req, res, next) => {
     return next();
   }
   const remembered = req.get('cookie')?.match(new RegExp(`(?:^|; )${LANGUAGE_COOKIE}=(\\w+)`))?.[1];
-  const target = isLanguage(remembered) ? remembered : DEFAULT_LANGUAGE;
-  res.set('Cache-Control', 'no-store').redirect(302, `/${target}${req.originalUrl === '/' ? '' : req.originalUrl}`);
+  const browser = req.acceptsLanguages(DEFAULT_LANGUAGE, 'de', 'fr') || undefined;
+  const target = isLanguage(remembered) ? remembered : isLanguage(browser) ? browser : DEFAULT_LANGUAGE;
+  res.set({ 'Cache-Control': 'no-store', Vary: 'Accept-Language, Cookie' }).redirect(302, `/${target}${req.originalUrl === '/' ? '' : req.originalUrl}`);
 });
 
 // The artist pages: /nl/kunstenaars and /en/artists, so another language's word moves to the right one

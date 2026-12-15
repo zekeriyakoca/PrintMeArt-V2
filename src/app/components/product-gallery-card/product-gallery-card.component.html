@@ -3,8 +3,8 @@
   <a [routerLink]="['/products', productPath(product())]" class="gallery-card block cursor-pointer" (pointerenter)="hovered.set(true)" (pointerleave)="hovered.set(false)">
     <app-studio-set-image [product]="product()" [size]="showLargeImage() ? 'large' : 'medium'" [hovered]="hovered()" />
     <div class="flex flex-col pt-3 px-1">
-      <p class="text-sm !leading-[1.3rem] font-extralight uppercase tracking-tight text-gray-700 mb-0 truncate" [title]="product().name">
-        {{ product().name }}
+      <p class="text-sm !leading-[1.3rem] font-extralight uppercase tracking-tight text-gray-700 mb-0 truncate" [title]="product() | productName">
+        {{ product() | productName }}
       </p>
       <p class="text-sm mt-1 tracking-tight text-balance text-[#535981]" style="line-height: 12px">
         <span class="text-xs">{{ 'product.fromUpper' | t }} </span>
@@ -15,7 +15,7 @@
 } @else {
   <a [routerLink]="['/products', productPath(product())]" class="gallery-card block cursor-pointer group">
     <div class="gallery-card-inner relative overflow-hidden rounded-sm" [style.aspect-ratio]="aspectRatio()">
-      <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" [src]="firstImage()" [alt]="product().name" loading="lazy" decoding="async" />
+      <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" [src]="firstImage()" [alt]="product() | productName" loading="lazy" decoding="async" />
 
       <!-- The hover image is a room mockup in the artwork's own ratio, so the card keeps its shape;
            with the new image set it is the 4:5 grey studio, shown whole on the studio's own wall grey -->
@@ -26,15 +26,15 @@
           [class.object-contain]="hoverWhole()"
           [class.bg-[#eae9e7]]="hoverWhole()"
           [src]="secondImage()"
-          [alt]="product().name"
+          [alt]="product() | productName"
           loading="lazy"
           decoding="async"
         />
       }
 
       <div class="absolute bottom-0 left-0 right-0 bg-black/25 px-6 py-3 translate-y-1 group-hover:translate-y-0 transition-transform duration-300">
-        <p class="text-white font-light uppercase tracking-wide !leading-[15px] truncate" [title]="product().name">
-          {{ product().name }}
+        <p class="text-white font-light uppercase tracking-wide !leading-[15px] truncate" [title]="product() | productName">
+          {{ product() | productName }}
         </p>
         <p class="text-white/80 text-sm sm:text-base tracking-tight">
           <span class="text-xs font-light">{{ 'product.fromUpper' | t }} </span>

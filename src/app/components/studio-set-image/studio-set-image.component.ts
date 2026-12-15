@@ -1,3 +1,4 @@
+import { ProductNamePipe } from '../../shared/product-name.pipe';
 import { isPlatformBrowser } from '@angular/common';
 import { Component, computed, effect, inject, input, PLATFORM_ID, signal } from '@angular/core';
 import { ProductImageDto, ProductSimpleDto } from '../../models/product';
@@ -14,6 +15,7 @@ export type StudioImageSize = 'small' | 'medium' | 'large';
  */
 @Component({
   selector: 'app-studio-set-image',
+  imports: [ProductNamePipe],
   templateUrl: './studio-set-image.component.html',
   styleUrl: './studio-set-image.component.scss',
   host: {
