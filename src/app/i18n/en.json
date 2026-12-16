@@ -168,6 +168,7 @@
     "designSaved": "Your design is saved",
     "designSavedStyle": "style: {{style}}",
     "tryStyle": "Try a style",
+    "tryStyleSub": "{{count}} styles, with your own text and colours",
     "new": "New",
     "addToCart": "Add to cart",
     "updateCart": "Update cart",

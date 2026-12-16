@@ -149,9 +149,22 @@
   <!-- The way to the styles, until a design in a style is saved -->
   @if (selectedSize() && !awaitingUpload() && !savedStyled()) {
     <button type="button" class="try-style" (pointerenter)="warmPreview()" (focus)="warmPreview()" (click)="onPreviewClick('style')">
-      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.2" /><rect x="13.5" y="3.5" width="7" height="7" rx="1.2" /><rect x="3.5" y="13.5" width="7" height="7" rx="1.2" /><rect x="13.5" y="13.5" width="7" height="7" rx="1.2" /></svg>
-      <span>{{ 'product.tryStyle' | t }}</span>
-      <span class="try-style-arrow" aria-hidden="true">→@if (showNewStamp) {<app-new-stamp />}</span>
+      <!-- Three small prints of this artwork, each on a paper of the styles -->
+      <span class="try-style-fan" aria-hidden="true">
+        @for (paper of fanPapers; track paper) {
+          <span class="fan-print" [class]="'fan-print fan-print--' + paper">
+            @if (stickyThumb(); as thumb) {
+              <img [src]="thumb" alt="" loading="lazy" decoding="async" />
+            }
+            <span class="fan-line"></span>
+          </span>
+        }
+      </span>
+      <span class="try-style-text">
+        <span class="try-style-title">{{ 'product.tryStyle' | t }}@if (showNewStamp) {<app-new-stamp />}</span>
+        <span class="try-style-sub">{{ 'product.tryStyleSub' | t: { count: styleCount } }}</span>
+      </span>
+      <span class="try-style-arrow" aria-hidden="true">→</span>
     </button>
   }
 
