@@ -168,6 +168,7 @@
     "designSaved": "Dein Design ist gespeichert",
     "designSavedStyle": "Stil: {{style}}",
     "tryStyle": "Stil ausprobieren",
+    "tryStyleSub": "{{count}} Stile, mit eigenem Text und eigenen Farben",
     "new": "Neu",
     "addToCart": "In den Warenkorb",
     "updateCart": "Warenkorb aktualisieren",

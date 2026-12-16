@@ -34,6 +34,7 @@ import { EnhancementOptionsComponent } from '../enhancement-options/enhancement-
 import { SavedDesignChangedDialogComponent } from '../saved-design-changed-dialog/saved-design-changed-dialog.component';
 import { customDesignMemory, SavedDesign } from '../../shared/custom-design-memory';
 import { DesignShelf } from '../../shared/design-shelf';
+import { STYLE_IDS } from '../../shared/design-styles';
 import { DesignCustomization, DesignEdit, designKeyOf } from '../../shared/design-customization';
 
 @Component({
@@ -45,6 +46,9 @@ import { DesignCustomization, DesignEdit, designKeyOf } from '../../shared/desig
 export class ProductPurchaseSidebarComponent extends BasePageComponent {
   /** The "New" stamp beside the way to the styles */
   readonly showNewStamp = SHOW_NEW_STYLE_STAMP;
+  /** How many styles there are, and the papers of the three small prints on the way to them (back left, back right, front) */
+  readonly styleCount = STYLE_IDS.length;
+  readonly fanPapers = ['navy', 'pine', 'cream'] as const;
   private variantId: number = 1;
   SizeOptions = SizeOptions;
   readonly shippingInfo = inject(Bootstrap).shippingInfo;
