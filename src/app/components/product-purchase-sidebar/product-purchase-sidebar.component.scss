@@ -189,6 +189,18 @@
     text-decoration: underline;
     text-underline-offset: 3px;
   }
+
+  // The "New" stamp hangs off the arrow, out of the flow: the link stays centred and on one line
+  .try-style-arrow {
+    position: relative;
+  }
+
+  app-new-stamp {
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    margin: -1.1em 0 0 0.9em;
+  }
 }
 
 .preview-btn,

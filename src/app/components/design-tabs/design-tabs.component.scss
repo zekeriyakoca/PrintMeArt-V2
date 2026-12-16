@@ -15,6 +15,7 @@ $line: #e2e8f0;
 }
 
 .tab-btn {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -50,6 +51,14 @@ $line: #e2e8f0;
     color: $accent;
     font-weight: 500;
   }
+}
+
+// The "New" stamp on the Style tab: on its top right corner, clear of the icon and the label
+app-new-stamp {
+  position: absolute;
+  top: -5px;
+  right: -7px;
+  font-size: 6.5px;
 }
 
 // Size apart; the design tools (style, text, colour) in a soft group of their own
@@ -160,5 +169,10 @@ $line: #e2e8f0;
 
   .tab-caption {
     display: none;
+  }
+
+  app-new-stamp {
+    top: -8px;
+    right: -6px;
   }
 }

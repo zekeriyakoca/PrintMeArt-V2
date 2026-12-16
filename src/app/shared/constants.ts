@@ -1,5 +1,11 @@
 import { SizeOption } from '../models/size-option';
 
+/**
+ * The "New" stamp that points at the styles: beside "Try a style" on the product page and on the Style tab of
+ * Preview & Design. Set to false to take both away.
+ */
+export const SHOW_NEW_STYLE_STAMP = true;
+
 export const SizeOptions = [
   { id: 1, name: '13x18', val1: 13, val2: 18 },
   { id: 2, name: '21x30', val1: 21, val2: 30 },
