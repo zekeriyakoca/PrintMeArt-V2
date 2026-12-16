@@ -1,0 +1,612 @@
+$accent: #384f8c;
+$tint: #eef1f8;
+$line: #e2e8f0;
+
+.label {
+  font-size: 0.85rem;
+  color: $accent;
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: -0.8rem;
+}
+
+.head.next {
+  margin-top: 0.25rem;
+}
+
+.value {
+  font-size: 0.95rem;
+  color: $accent;
+}
+
+.note {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: #94a3b8;
+}
+
+.text-fields + .note,
+.note + .link {
+  margin-top: -0.75rem;
+}
+
+.link {
+  align-self: flex-start;
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: $accent;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// Style tiles: each a small print of this artwork in that style
+.style-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.style-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 0.4rem;
+  min-width: 0;
+  padding: 0.45rem 0.45rem 0.4rem;
+  border: 1px solid $line;
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+
+  app-style-print {
+    margin: auto 0;
+    box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.08);
+  }
+
+  &:hover:not(.selected) {
+    border-color: #cbd5e1;
+  }
+
+  &:focus-visible {
+    outline: 2px solid rgba($accent, 0.45);
+    outline-offset: 2px;
+  }
+
+  &.selected {
+    border-color: $accent;
+    background: $tint;
+
+    .style-name {
+      color: $accent;
+      font-weight: 500;
+    }
+  }
+}
+
+.style-name {
+  font-size: 0.7rem;
+  line-height: 1.3;
+  color: #64748b;
+  text-align: center;
+}
+
+// Styles cost nothing for now: said by the grid
+.free {
+  margin: 0 0 -0.9rem;
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.style-grid + .made-note {
+  margin-top: -0.75rem;
+}
+
+// The way to the styles not shown yet
+.more-styles {
+  justify-content: center;
+  align-items: center;
+  border-style: dashed;
+
+  .more-plus {
+    margin: auto 0;
+    font-size: 1rem;
+    font-weight: 500;
+    color: $accent;
+  }
+}
+
+// Text fields
+.text-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.text-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.text-field-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.7rem;
+  color: #94a3b8;
+
+  // How much of the field is used, in the label's own row
+  i {
+    font-style: normal;
+    font-size: 0.65rem;
+    font-variant-numeric: tabular-nums;
+    color: #cbd5e1;
+  }
+}
+
+.text-input {
+  width: 100%;
+  height: 2.25rem;
+  padding: 0 0.7rem;
+  border: 1px solid $line;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 0.875rem;
+  color: #334155;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+  &::placeholder {
+    color: #cbd5e1;
+  }
+
+  &:focus {
+    border-color: $accent;
+    box-shadow: 0 0 0 3px rgba($accent, 0.12);
+  }
+
+  // As the style sets it, whatever is typed
+  &.upper:not(:placeholder-shown) {
+    text-transform: uppercase;
+  }
+
+  &.lower:not(:placeholder-shown) {
+    text-transform: lowercase;
+  }
+}
+
+// Longer than the style takes: nothing is cut, the counter and the field say so
+$over: #dc2626;
+
+.text-field.over {
+  .text-field-label i {
+    color: $over;
+    font-weight: 600;
+  }
+
+  .text-input {
+    border-color: $over;
+
+    &:focus {
+      box-shadow: 0 0 0 3px rgba($over, 0.12);
+    }
+  }
+}
+
+.note.too-long {
+  color: $over;
+}
+
+// Colour: one left line and one right line for everything; both rows of swatches on the same ten columns
+.colours {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.colour-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+}
+
+// Ten equal columns from edge to edge: the first swatch on the label's line, the last on the name's
+.swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+// The swatch is the colour itself; the chosen one wears its ring inside, so its edge stays on the shared lines
+.swatch {
+  aspect-ratio: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.16);
+  cursor: pointer;
+  transition: box-shadow 0.15s ease;
+
+  &:hover:not(.selected) {
+    box-shadow: inset 0 0 0 2px #cbd5e1, inset 0 0 0 4px #fff;
+  }
+
+  &:focus-visible {
+    outline: 2px solid rgba($accent, 0.45);
+    outline-offset: 2px;
+  }
+
+  &.selected {
+    box-shadow: inset 0 0 0 2px $accent, inset 0 0 0 4.5px #fff;
+  }
+}
+
+// Show more: a quiet word beside the row's name, on its baseline
+.swatch-more {
+  margin-right: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #64748b;
+  cursor: pointer;
+
+  span {
+    font-weight: 400;
+    color: #94a3b8;
+  }
+
+  &:hover {
+    color: $accent;
+  }
+}
+
+// The link between paper and text: a hairline from edge to edge with a padlock at its middle. Locked, it is one
+// unbroken line in the site's blue and the padlock is shut on a blue chip; unlocked, the line is broken, grey and
+// drawn back from the chip, and the padlock stands open. The switch moves transforms and opacity only
+$muted: #cbd5e1;
+$spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+.colour-link {
+  display: flex;
+  align-items: center;
+  margin: 0.55rem 0 0.4rem;
+}
+
+// One half of the line: the solid blue one and the dashed grey one lie on each other, and one of them shows
+.link-line {
+  position: relative;
+  flex: 1;
+  height: 1px;
+  transform: scaleX(0.93);
+  transform-origin: left center;
+  transition: transform 0.42s $spring;
+
+  &:last-child {
+    transform-origin: right center;
+  }
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  &::before {
+    background: rgba($accent, 0.55);
+    opacity: 0;
+  }
+
+  &::after {
+    background: repeating-linear-gradient(to right, $muted 0 4px, transparent 4px 8px);
+  }
+
+  .colour-link.on & {
+    transform: none;
+
+    &::before {
+      opacity: 1;
+    }
+
+    &::after {
+      opacity: 0;
+    }
+  }
+}
+
+.colour-lock {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  // A finger's worth of room around it
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+  }
+
+  &:focus-visible {
+    outline: 2px solid rgba($accent, 0.45);
+    outline-offset: 3px;
+  }
+}
+
+// The chip: white with a grey edge, and the blue one over it when locked
+.lock-chip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px $muted;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: $accent;
+    opacity: 0;
+    transform: scale(0.55);
+    transition: opacity 0.22s ease, transform 0.4s $spring;
+  }
+
+  .colour-link.on &::before {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// The padlock, drawn twice on the same spot: grey for open, white for shut
+.padlock {
+  position: absolute;
+  overflow: visible;
+  transition: opacity 0.2s ease;
+
+  &.open {
+    color: #8492a6;
+
+    .keyhole {
+      stroke: #fff;
+    }
+  }
+
+  &.shut {
+    color: #fff;
+    opacity: 0;
+
+    .keyhole {
+      stroke: $accent;
+    }
+  }
+
+  .colour-link.on &.open {
+    opacity: 0;
+  }
+
+  .colour-link.on &.shut {
+    opacity: 1;
+  }
+}
+
+// The shackle: shut, it sits in the body; open, it is lifted and swung round its left leg, which stays in the body
+.shackle {
+  transform-box: view-box;
+  transform-origin: 8px 13.5px;
+  transform: translateY(-2.4px) rotate(-30deg);
+  transition: transform 0.5s $spring;
+
+  .colour-link.on & {
+    transform: none;
+  }
+}
+
+.body {
+  transform-box: view-box;
+}
+
+// The one ring that leaves the chip as the lock shuts
+.lock-pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba($accent, 0.5);
+  opacity: 0;
+  pointer-events: none;
+}
+
+// Only after the customer has switched it: the body drops and settles as the shackle springs open, and takes the
+// shackle's click as it shuts
+.colour-link.moved {
+  &:not(.on) .body {
+    animation: lock-drop 0.42s ease-out;
+  }
+
+  &.on .body {
+    animation: lock-click 0.46s ease-out;
+  }
+
+  &.on .lock-pulse {
+    animation: lock-pulse 0.42s ease-out 0.12s;
+  }
+}
+
+@keyframes lock-drop {
+  35% {
+    transform: translateY(1.6px);
+  }
+  70% {
+    transform: translateY(-0.4px);
+  }
+}
+
+@keyframes lock-click {
+  45% {
+    transform: none;
+  }
+  62% {
+    transform: translateY(1.5px);
+  }
+  82% {
+    transform: translateY(-0.4px);
+  }
+}
+
+@keyframes lock-pulse {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.75);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swatch,
+  .link-line,
+  .link-line::before,
+  .link-line::after,
+  .lock-chip::before,
+  .padlock,
+  .shackle {
+    transition: none;
+  }
+
+  .colour-link.moved .body,
+  .colour-link.moved .lock-pulse {
+    animation: none;
+  }
+}
+
+.note.colour-hint {
+  margin-top: 0.8rem;
+  color: #92600a;
+}
+
+// Phones and tablets: everything in rows that fit the sheet
+@media (max-width: 1024px) {
+  .head {
+    margin-bottom: -0.4rem;
+  }
+
+  // One strip of styles to slide through
+  .style-grid {
+    display: flex;
+    gap: 0.45rem;
+    margin: 0 -1rem;
+    padding: 1px 1rem 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .style-tile {
+    flex: none;
+    width: 4.9rem;
+    padding: 0.3rem 0.3rem 0.25rem;
+    gap: 0.25rem;
+  }
+
+  // Two fields side by side
+  .text-fields {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .text-field {
+    flex: 1 1 40%;
+    gap: 0.15rem;
+
+  }
+
+  .text-input {
+    height: 2.25rem;
+    padding: 0 0.65rem;
+  }
+
+  // The editor stops iOS from zooming in on focus (viewport, while open), so these fields may stay small;
+  // strong enough to win over the site-wide 16 px rule for phone fields
+  :host .text-input.text-input.text-input {
+    font-size: 0.85rem !important;
+  }
+
+  .text-fields + .note,
+  .note + .link {
+    margin-top: -0.4rem;
+  }
+
+  .free {
+    margin-bottom: -0.55rem;
+  }
+
+  .style-grid + .made-note {
+    margin-top: -0.5rem;
+  }
+
+  .more-styles {
+    justify-content: space-between;
+  }
+
+  // The same ten columns from edge to edge, the swatches a touch smaller so both rows show in the sheet at once
+  .swatch-grid {
+    grid-template-columns: repeat(10, 1.625rem);
+    justify-content: space-between;
+    gap: 0.4rem 0;
+  }
+
+  .colour-head {
+    margin-bottom: 0.4rem;
+  }
+
+  // The chip stands a little over the line's own height, so the rows stay as close as they were
+  .colour-link {
+    height: 26px;
+    margin: 0.3rem 0 0.2rem;
+  }
+}
+
+/* Until a tile comes into view: its print place */
+.style-blank {
+  display: block;
+  width: 100%;
+}

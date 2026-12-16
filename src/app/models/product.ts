@@ -66,6 +66,8 @@ export class ProductMetadata {
   Name_nl?: string;
   CreditLine?: string;
   ObjectNumber?: string;
+  /** When the work was made, as the museum gives it: a year, or about one */
+  Date?: string;
 }
 
 export interface ProductImageDto {
@@ -81,6 +83,8 @@ export interface ProductImageDto {
   detail?: string;
   /** Set on the gallery tile that shows the detail crop, so the gallery can label it */
   isDetail?: boolean;
+  /** Set on the tile that shows the customer's saved design, put first by the product page */
+  isDesign?: boolean;
   original: string;
   order: number;
 }

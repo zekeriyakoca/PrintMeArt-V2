@@ -1,0 +1,164 @@
+$accent: #384f8c;
+$tint: #eef1f8;
+$line: #e2e8f0;
+
+// The tabs, on the outer right edge
+:host {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 84px;
+  flex: none;
+  padding: 1.5rem 0;
+  border-left: 1px solid $line;
+}
+
+.tab-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 68px;
+  padding: 11px 0 9px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: #64748b;
+  font-size: 11px;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+
+  svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+  }
+
+  &:hover {
+    color: $accent;
+  }
+
+  &:focus-visible {
+    outline: 2px solid rgba($accent, 0.45);
+    outline-offset: 2px;
+  }
+
+  &.active {
+    background: $tint;
+    color: $accent;
+    font-weight: 500;
+  }
+}
+
+// Size apart; the design tools (style, text, colour) in a soft group of their own
+.tab-sep {
+  flex: none;
+  width: 32px;
+  height: 1px;
+  margin: 8px 0 6px;
+  background: $line;
+}
+
+.tab-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 72px;
+  padding: 8px 0 4px;
+  border-radius: 16px;
+  background: #f5f6f9;
+
+  .tab-btn {
+    width: 64px;
+
+    &.active {
+      background: #fff;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08), 0 2px 8px -4px rgba(15, 23, 42, 0.18);
+    }
+  }
+}
+
+.tab-caption {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+// Small laptops: the print keeps most of the width
+@media (min-width: 1025px) and (max-width: 1279px) {
+  :host {
+    width: 72px;
+  }
+
+  .tab-btn {
+    width: 60px;
+  }
+
+  .tab-group {
+    width: 64px;
+
+    .tab-btn {
+      width: 56px;
+    }
+  }
+}
+
+@media (max-width: 1024px) {
+  // The tabs: one compact row at the top of the sheet, icon beside label
+  :host {
+    flex-direction: row;
+    gap: 4px;
+    width: auto;
+    padding: 0 1rem;
+    border-left: none;
+  }
+
+  .tab-btn {
+    flex: 1;
+    flex-direction: row;
+    justify-content: center;
+    gap: 0.4rem;
+    width: auto;
+    height: 2.2rem;
+    padding: 0;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+
+    svg {
+      width: 17px;
+      height: 17px;
+      flex: none;
+    }
+  }
+
+  // Size, a hairline, then the design tools in one soft track
+  .tab-sep {
+    width: 1px;
+    height: 1.3rem;
+    margin: 0 4px;
+  }
+
+  .tab-group {
+    flex: 3;
+    flex-direction: row;
+    gap: 2px;
+    width: auto;
+    padding: 3px;
+    border-radius: 999px;
+
+    .tab-btn {
+      width: auto;
+      height: 2rem;
+    }
+  }
+
+  .tab-caption {
+    display: none;
+  }
+}

@@ -110,14 +110,29 @@
     </li>
   </ul>
 
+  <!-- A design is saved: said here, with the way back into it -->
+  @if (savedDesignUrl()) {
+    <div class="saved-design">
+      <p class="saved-design__line">
+        <span class="trust-check">✓</span>
+        <span>{{ 'product.designSaved' | t }}@if (savedStyleName(); as style) { — {{ 'product.designSavedStyle' | t: { style: style } }}}</span>
+        <button type="button" class="saved-design__edit" (pointerenter)="warmPreview()" (click)="onPreviewClick()">{{ 'design.editSaved' | t }}</button>
+      </p>
+      <!-- A catalog print in a style is made for this customer alone -->
+      @if (savedStyled() && !ownImage()) {
+        <p class="saved-design__note">{{ 'design.madeForYou' | t }}</p>
+      }
+    </div>
+  }
+
   <!-- Action buttons (side by side) -->
   <div class="action-buttons">
-    <button type="button" class="preview-btn bg-rose-700 hover:bg-rose-600" [class.disabled]="!selectedSize()" [disabled]="!selectedSize()" (click)="onPreviewClick()">
+    <button type="button" class="preview-btn bg-rose-700 hover:bg-rose-600" [class.disabled]="!selectedSize()" [disabled]="!selectedSize()" (pointerenter)="warmPreview()" (focus)="warmPreview()" (click)="onPreviewClick()">
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
         <circle cx="12" cy="12" r="3"></circle>
       </svg>
-      <span>{{ 'product.previewDesign' | t }}</span>
+      <span>{{ (savedDesignUrl() ? 'product.editDesign' : 'product.previewDesign') | t }}</span>
     </button>
     <button
       type="button"
@@ -130,6 +145,15 @@
       <span class="btn-label">{{ (editingCartLine() ? 'product.updateCart' : 'product.addToCart') | t }}</span>
     </button>
   </div>
+
+  <!-- The way to the styles, until a design in a style is saved -->
+  @if (selectedSize() && !awaitingUpload() && !savedStyled()) {
+    <button type="button" class="try-style" (pointerenter)="warmPreview()" (focus)="warmPreview()" (click)="onPreviewClick('style')">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.2" /><rect x="13.5" y="3.5" width="7" height="7" rx="1.2" /><rect x="3.5" y="13.5" width="7" height="7" rx="1.2" /><rect x="13.5" y="13.5" width="7" height="7" rx="1.2" /></svg>
+      <span>{{ 'product.tryStyle' | t }}</span>
+      <span aria-hidden="true">→</span>
+    </button>
+  }
 
   <!-- Payment Methods -->
   <!-- One row on every phone: the label and the marks shrink a little below sm -->
@@ -191,9 +215,9 @@
       <div class="sticky-buy__actions">
         @if (hasAllOptionsSelected() && calculatedPrice() > 0) {
           <span class="sticky-buy__price"><b>{{ calculatedPrice() | currency: 'EUR' : 'symbol' : '1.2-2' }}</b><small>{{ 'product.taxIncluded' | t }}</small></span>
-          <button type="button" class="sticky-buy__ghost" [class.sticky-buy__ghost--compact]="!!customImageUrl()" [disabled]="!selectedSize()" (click)="onPreviewClick()" [attr.aria-label]="'product.previewDesign' | t">
+          <button type="button" class="sticky-buy__ghost" [class.sticky-buy__ghost--compact]="!!customImageUrl()" [disabled]="!selectedSize()" (pointerenter)="warmPreview()" (focus)="warmPreview()" (click)="onPreviewClick()" [attr.aria-label]="(savedDesignUrl() ? 'product.editDesign' : 'product.previewDesign') | t">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-            <span>{{ 'product.previewDesign' | t }}</span>
+            <span>{{ (savedDesignUrl() ? 'product.editDesign' : 'product.previewDesign') | t }}</span>
           </button>
           <button type="button" class="sticky-buy__btn" (click)="addToCart()" [attr.aria-label]="(editingCartLine() ? 'product.updateCart' : 'product.addToCart') | t">
             <app-icon iconName="cart"></app-icon>
@@ -218,10 +242,12 @@
   </div>
 }
 
-<!-- Product Preview Modal -->
+<!-- Preview & Design: the design is on the page from the start; its editor is fetched when the browser has a moment and made when
+     first wanted (the pointer on its button, or opened) -->
 @if (selectedSize(); as size) {
   @if (customImageUrl() || product().images?.length) {
-    <app-product-preview
+    <ng-container
+      appDesignSession
       [isOpen]="showPreview()"
       [imageUrl]="designImageUrl()"
       [sizes]="availableSizes()"
@@ -233,10 +259,15 @@
       [metadata]="imageMetadata()"
       [openFit]="customImageUrl() ? 'contain' : 'cover'"
       [restoreEdit]="restoredEdit()"
+      [textSuggestion]="textSuggestion()"
       (onClose)="onPreviewClosed()"
       (onDesignSaved)="onDesignSaved($event)"
       (onViewInRoom)="onViewInRoom()"
-    ></app-product-preview>
+    >
+      @defer (when editorWanted(); prefetch on idle) {
+        <app-product-preview></app-product-preview>
+      }
+    </ng-container>
   }
 }
 

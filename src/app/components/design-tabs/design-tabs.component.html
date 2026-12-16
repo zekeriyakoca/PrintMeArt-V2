@@ -1,0 +1,35 @@
+<ng-template #tabButton let-item>
+<button type="button" role="tab" class="tab-btn" [class.active]="tab() === item" [attr.aria-selected]="tab() === item" (click)="tab.set(item)">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    @switch (item) {
+      @case ('size') {
+        <rect x="3.5" y="3.5" width="17" height="17" rx="1.5" />
+        <rect x="7.5" y="7.5" width="9" height="9" rx=".5" />
+      }
+      @case ('style') {
+        <rect x="3.5" y="3.5" width="7" height="7" rx="1.2" />
+        <rect x="13.5" y="3.5" width="7" height="7" rx="1.2" />
+        <rect x="3.5" y="13.5" width="7" height="7" rx="1.2" />
+        <rect x="13.5" y="13.5" width="7" height="7" rx="1.2" />
+      }
+      @case ('text') {
+        <path d="M5 7V5h14v2M12 5v14M9.5 19h5" />
+      }
+      @case ('color') {
+        <path d="M12 3.5s6 6.3 6 10.6a6 6 0 0 1-12 0C6 9.8 12 3.5 12 3.5z" />
+      }
+    }
+  </svg>
+  <span>{{ 'design.tab.' + item | t }}</span>
+</button>
+</ng-template>
+
+<!-- Size first; style, text and colour are the design tools: a group of their own -->
+<ng-container *ngTemplateOutlet="tabButton; context: { $implicit: 'size' }"></ng-container>
+<span class="tab-sep" aria-hidden="true"></span>
+<div class="tab-group" role="group" [attr.aria-label]="'design.tab.design' | t">
+  <span class="tab-caption" aria-hidden="true">{{ 'design.tab.design' | t }}</span>
+  @for (item of designTabs; track item) {
+    <ng-container *ngTemplateOutlet="tabButton; context: { $implicit: item }"></ng-container>
+  }
+</div>

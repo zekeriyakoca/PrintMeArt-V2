@@ -1,0 +1,119 @@
+@switch (tab()) {
+  <!-- Style: every layout as a small print of this artwork, ten at a time -->
+  @case ('style') {
+    <div class="head">
+      <span class="label">{{ 'design.tab.style' | t }}</span>
+      <span class="value">{{ style() ? name(style()!.id) : ('design.style.original' | t) }}</span>
+    </div>
+    <p class="free">{{ 'design.stylesFree' | t }}</p>
+    <div class="style-grid" role="radiogroup" [attr.aria-label]="'design.tab.style' | t">
+      <button type="button" role="radio" class="style-tile" [class.selected]="!style()" [attr.aria-checked]="!style()" (click)="pick.emit(null)">
+        <app-style-print [imageUrl]="imageUrl()" [imageRatio]="imageRatio()" [widthCm]="widthCm()" [heightCm]="heightCm()" [layout]="layout()"></app-style-print>
+        <span class="style-name">{{ 'design.style.original' | t }}</span>
+      </button>
+      @for (choice of shown(); track choice.id) {
+        <button type="button" role="radio" class="style-tile" [attr.data-style]="choice.id" [class.selected]="style()?.id === choice.id" [attr.aria-checked]="style()?.id === choice.id" (click)="pick.emit(choice.id)">
+          <!-- A tile's print is made when the tile comes into view -->
+          @defer (on viewport) {
+            <app-style-print [imageUrl]="imageUrl()" [imageRatio]="imageRatio()" [widthCm]="widthCm()" [heightCm]="heightCm()" [layout]="layout()" [style]="choice" [hints]="hintsFor(choice.id)"></app-style-print>
+          } @placeholder {
+            <span class="style-blank" [style.aspect-ratio]="widthCm() + ' / ' + heightCm()"></span>
+          }
+          <span class="style-name">{{ name(choice.id) }}</span>
+        </button>
+      }
+      @if (moreStyles() > 0) {
+        <button type="button" class="style-tile more-styles" (click)="showMoreStyles()">
+          <span class="more-plus" aria-hidden="true">+{{ moreStyles() }}</span>
+          <span class="style-name">{{ 'design.showMore' | t }}</span>
+        </button>
+      }
+    </div>
+    @if (catalog() && style()) {
+      <p class="note made-note">{{ 'design.madeForYou' | t }}</p>
+    }
+  }
+
+  <!-- Text: Text 1 to 4, as many as the chosen style has a place for -->
+  @case ('text') {
+    @if (style(); as style) {
+      <div class="text-fields">
+        @for (slot of slots(); track slot.index) {
+          <label class="text-field" [class.over]="slot.over">
+            <span class="text-field-label"><span>{{ 'design.textN' | t: { n: slot.index + 1 } }}</span><i>{{ slot.count }}/{{ slot.max }}</i></span>
+            <input type="text" class="text-input" [class.upper]="slot.case === 'upper'" [class.lower]="slot.case === 'lower'" autocomplete="off" enterkeyhint="done" [attr.aria-invalid]="slot.over" [placeholder]="placeholders()[slot.role]" [value]="slot.value" (input)="onType(slot.index, $event)" />
+          </label>
+        }
+      </div>
+      @if (tooLong()) {
+        <p class="note too-long" role="alert">{{ 'design.textTooLong' | t }}</p>
+      } @else {
+        <p class="note">{{ 'design.textNote' | t: { style: name(style.id) } }}</p>
+      }
+    } @else {
+      <p class="note">{{ 'design.textNoStyle' | t }}</p>
+      <button type="button" class="link" (click)="chooseStyle.emit()">{{ 'design.chooseStyle' | t }} <span aria-hidden="true">→</span></button>
+    }
+  }
+
+  <!-- Colour: the paper (the sheet behind the artwork) and the text, each on its own, and the lock that ties them.
+       Labels, swatches, lock and names share one left and one right line; both rows sit on the same ten columns -->
+  @case ('color') {
+    @if (style(); as style) {
+      <div class="colours">
+        <div class="colour-head">
+          <span class="label">{{ 'design.paperColor' | t }}</span>
+          @if (morePapers() > 0) {
+            <button type="button" class="swatch-more" data-more="paper" (click)="showMorePapers()">{{ 'design.showMore' | t }} <span aria-hidden="true">+{{ morePapers() }}</span></button>
+          }
+          <span class="value">{{ 'design.paper.' + style.paper | t }}</span>
+        </div>
+        <div class="swatch-grid" data-row="paper" role="radiogroup" [attr.aria-label]="'design.paperColor' | t">
+          @for (colour of papers(); track colour.id) {
+            <button type="button" role="radio" class="swatch" [attr.data-colour]="colour.id" [class.selected]="style.paper === colour.id" [attr.aria-checked]="style.paper === colour.id" [attr.aria-label]="'design.paper.' + colour.id | t" [title]="'design.paper.' + colour.id | t" [style.background]="colour.hex" (click)="pickPaper.emit(colour.id)"></button>
+          }
+        </div>
+
+        <!-- The link between the two: closed, a paper brings its own text colour; open, each goes its own way -->
+        <div class="colour-link" [class.on]="locked()" [class.moved]="lockMoved()">
+          <span class="link-line"></span>
+          <button type="button" class="colour-lock" [attr.aria-pressed]="locked()" [attr.aria-label]="(locked() ? 'design.colourLock.on' : 'design.colourLock.off') | t" [title]="(locked() ? 'design.colourLock.on' : 'design.colourLock.off') | t" (click)="toggleLock()">
+            <span class="lock-pulse" aria-hidden="true"></span>
+            <span class="lock-chip" aria-hidden="true">
+              <!-- The padlock twice, grey for open and white for shut: one fades into the other, both move alike -->
+              @for (tone of lockTones; track tone) {
+                <svg [attr.class]="'padlock ' + tone" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path class="shackle" d="M8 14.5V8a4 4 0 0 1 8 0v3.5"></path>
+                  <g class="body">
+                    <rect x="5" y="11.5" width="14" height="9.5" rx="2.6" fill="currentColor" stroke="none"></rect>
+                    <path class="keyhole" d="M12 15v2.4"></path>
+                  </g>
+                </svg>
+              }
+            </span>
+          </button>
+          <span class="link-line"></span>
+        </div>
+
+        <div class="colour-head">
+          <span class="label">{{ 'design.inkColor' | t }}</span>
+          @if (moreInks() > 0) {
+            <button type="button" class="swatch-more" data-more="ink" (click)="showMoreInks()">{{ 'design.showMore' | t }} <span aria-hidden="true">+{{ moreInks() }}</span></button>
+          }
+          <span class="value">{{ 'design.ink.' + style.ink | t }}</span>
+        </div>
+        <div class="swatch-grid" data-row="ink" role="radiogroup" [attr.aria-label]="'design.inkColor' | t">
+          @for (colour of inks(); track colour.id) {
+            <button type="button" role="radio" class="swatch" [attr.data-colour]="colour.id" [class.selected]="style.ink === colour.id" [attr.aria-checked]="style.ink === colour.id" [attr.aria-label]="'design.ink.' + colour.id | t" [title]="'design.ink.' + colour.id | t" [style.background]="colour.hex" (click)="pickInk.emit(colour.id)"></button>
+          }
+        </div>
+        @if (hardToRead()) {
+          <p class="note colour-hint" role="status">{{ 'design.colourHint' | t }}</p>
+        }
+      </div>
+    } @else {
+      <p class="note">{{ 'design.colorNoStyle' | t }}</p>
+      <button type="button" class="link" (click)="chooseStyle.emit()">{{ 'design.chooseStyle' | t }} <span aria-hidden="true">→</span></button>
+    }
+  }
+}

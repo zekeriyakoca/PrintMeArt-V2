@@ -27,6 +27,7 @@ import { Bootstrap } from '../../services/bootstrap/bootstrap';
 import { NotFoundComponent } from '../not-found/not-found.component';
 import { artistPath, artistSlug } from '../../shared/artist-path';
 import { translated } from '../../shared/translated';
+import { DesignShelf } from '../../shared/design-shelf';
 
 const ARTIST_GROUP = 'Artist';
 
@@ -34,6 +35,8 @@ const ARTIST_GROUP = 'Artist';
   selector: 'app-product-detail',
   standalone: true,
   imports: [TranslatePipe, RouterLink, ImageGallery1Component, ImageGallery2Component, ProductPurchaseSidebarComponent, AccordionInfoComponent, PolicyComponent, RelatedProductsComponent, NotFoundComponent],
+  // One saved design for the page's two sidebars and its gallery
+  providers: [DesignShelf],
   templateUrl: './product-detail.component.html',
   styleUrl: './product-detail.component.scss',
 })
@@ -81,12 +84,19 @@ export class ProductDetailComponent extends BasePageComponent implements OnInit 
 
   /** Product images with the detail crops as gallery tiles after the first three, when the main image has them.
    *  An image the image service hasn't processed yet (no sizes) waits until it has, instead of showing empty */
+  /** The design saved in Preview & Design, while it still matches the options chosen */
+  savedDesignUrl = signal<string | null>(null);
+
   galleryImages = computed(() => {
     const images = (this.product().images ?? []).filter((image, index) => index === 0 || image.large);
     const tiles = detailUrls(images[0]?.detail).map((url) => ({
       ...images[0], thumb: url, small: url, medium: url, large: url, xLarge: url, original: url, isDetail: true,
     }));
-    return [...images.slice(0, 3), ...tiles, ...images.slice(3)];
+    const all = [...images.slice(0, 3), ...tiles, ...images.slice(3)];
+    // The customer's saved design goes first; without one the gallery is the product's own
+    const design = this.savedDesignUrl();
+    if (!design || !images[0]) return all;
+    return [{ ...images[0], thumb: design, small: design, medium: design, large: design, xLarge: design, original: design, detail: undefined, isDesign: true }, ...all];
   });
 
   /** The title shown and announced on this page: Dutch on /nl when we have it */

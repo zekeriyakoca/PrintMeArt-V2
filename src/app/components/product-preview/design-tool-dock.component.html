@@ -1,0 +1,77 @@
+<!-- Toolbar (compact, centered) -->
+<div class="toolbar">
+  <span class="fit-group">
+    <button class="tool-btn" [class.active]="d.fitMode() === 'contain'" (click)="d.setFitMode('contain')">{{ 'design.contain' | t }}</button>
+    <button class="tool-btn" [class.active]="d.fitMode() === 'cover'" (click)="d.setFitMode('cover')">{{ 'design.cover' | t }}</button>
+    <button class="tool-btn" [class.active]="d.fitMode() === 'free'" (click)="d.setFitMode('free')">{{ 'design.free' | t }}</button>
+  </span>
+
+  <div class="toolbar-divider"></div>
+
+  <!-- Rotate 90° -->
+  <button class="tool-btn" [class.active]="d.isLandscape()" (click)="d.toggleLandscape()" [title]="'design.rotate' | t">
+    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="1 4 1 10 7 10"></polyline>
+      <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+    </svg>
+    <span>90°</span>
+  </button>
+
+  <!-- Center -->
+  <button class="tool-btn" (click)="d.centerImage()" [title]="'design.centerKey' | t">
+    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="3"></circle>
+      <line x1="12" y1="1" x2="12" y2="4"></line>
+      <line x1="12" y1="20" x2="12" y2="23"></line>
+      <line x1="1" y1="12" x2="4" y2="12"></line>
+      <line x1="20" y1="12" x2="23" y2="12"></line>
+    </svg>
+    <span class="tool-label">{{ 'design.center' | t }}</span>
+  </button>
+
+  <!-- Reset -->
+  <button class="tool-btn" (click)="d.resetZoom()" [title]="'design.resetKey' | t">
+    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+      <path d="M3 3v5h5"></path>
+    </svg>
+    <span class="tool-label">{{ 'design.reset' | t }}</span>
+  </button>
+
+  <div class="toolbar-divider"></div>
+
+  <!-- Guides toggle -->
+  <button class="guides-btn" [class.active]="guides()" (click)="guides.set(!guides())" [title]="'design.dimensions' | t">
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2 2v20h20"></path>
+      <path d="M6 16l4-8 4 4 4-12"></path>
+    </svg>
+    <span class="tool-label">{{ 'design.guides' | t }}</span>
+  </button>
+  <span class="guide-info">
+    <button type="button" class="guide-info-btn" [attr.aria-label]="'design.guideInfo' | t" [attr.aria-expanded]="showGuideInfo()" (click)="showGuideInfo.set(!showGuideInfo())">i</button>
+    <span class="guide-pop" role="tooltip" [class.open]="showGuideInfo()">
+      <span><strong>{{ 'design.weHandle' | t }}</strong>{{ 'design.weHandleText' | t }}</span>
+      @if (d.showsMat()) {
+        <span><strong>{{ 'design.museumMat' | t }}</strong>{{ 'design.matText' | t }}</span>
+      }
+    </span>
+  </span>
+</div>
+
+<!-- Zoom bar (bottom) -->
+<div class="zoom-bar">
+  <span class="zoom-label">{{ 'design.zoom' | t }}</span>
+  <div class="zoom-divider"></div>
+  <button class="zoom-btn" (click)="d.zoomOut()" [aria-label]="'design.zoomOut' | t">
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+  </button>
+  <input type="range" class="zoom-slider" [min]="minScale()" [max]="maxScale" step="0.01" [ngModel]="d.clampedScale()" (ngModelChange)="d.scale.set($event)" />
+  <button class="zoom-btn" (click)="d.zoomIn()" [aria-label]="'design.zoomIn' | t">
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="12" y1="5" x2="12" y2="19"></line>
+      <line x1="5" y1="12" x2="19" y2="12"></line>
+    </svg>
+  </button>
+  <span class="zoom-value">{{ zoomPercent() }}%</span>
+</div>

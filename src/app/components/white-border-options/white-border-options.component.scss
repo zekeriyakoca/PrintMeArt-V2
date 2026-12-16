@@ -332,11 +332,126 @@ $lock: 1.5rem;
   display: none;
 }
 
+.wb-custom-icon {
+  height: 1.7rem;
+  width: 1.5rem;
+  fill: none;
+  stroke: #64748b;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+// Stacked, the lock to the right on a bracket joining the two sliders: a lock that plainly reads as a button
+@mixin stacked-axes {
+  .custom-open .wb-axes {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 2.5rem;
+    grid-template-areas: 'x link' 'y link';
+    row-gap: 0.35rem;
+    margin-top: 0.75rem;
+  }
+
+  .wb-link {
+    height: auto;
+    align-self: stretch;
+    // From the first slider's top to the last one's bottom: the middle lies halfway between the two
+    padding-top: $axis-head;
+  }
+
+  .wb-link-box {
+    &::before,
+    &::after {
+      left: 0.1rem;
+      right: auto;
+      width: calc(50% - 0.1rem);
+      height: calc(50% - #{$slider-h} / 2 - #{$lock} / 2 - 0.15rem);
+      border-right: 1.5px solid $ink;
+      transition: border-color 0.2s ease, transform 0.25s ease;
+    }
+
+    &::before {
+      top: calc(#{$slider-h} / 2);
+      border-bottom: none;
+      border-top-right-radius: 5px;
+    }
+
+    &::after {
+      top: auto;
+      bottom: calc(#{$slider-h} / 2);
+      border-top: none;
+      border-bottom: 1.5px solid $ink;
+      border-bottom-right-radius: 5px;
+    }
+  }
+
+  .unlocked .wb-link-box {
+    &::before,
+    &::after {
+      width: calc(50% - 0.1rem);
+      border-style: dashed;
+      border-color: #cbd5e1;
+    }
+
+    &::before {
+      border-bottom: none;
+      transform: translateY(-3px);
+    }
+
+    &::after {
+      border-top: none;
+      transform: translateY(3px);
+    }
+  }
+}
+
+// Preview & Design on a wide screen: lighter tiles, the chosen one filled with the tabs' tint; the sliders and their
+// lock only show once the customer asks for a width of their own, as on phones
+@media (min-width: 1025px) {
+  :host(.in-editor) {
+    .wb-tiles {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      margin-bottom: 0;
+    }
+
+    .wb-tile {
+      border-radius: 10px;
+
+      &.selected {
+        background: #eef1f8;
+        box-shadow: none;
+
+        .wb-tile-label {
+          font-weight: 500;
+        }
+
+        .wb-custom-icon {
+          stroke: $ink;
+        }
+      }
+    }
+
+    .wb-custom {
+      display: flex;
+      order: 1;
+    }
+
+    .wb-axes {
+      display: none;
+    }
+
+    @include stacked-axes;
+  }
+}
+
 // Preview & Design on a phone or tablet: one row of names, the slider only for a custom width
 @media (max-width: 1024px) {
   :host(.phone-strip) {
     // Scrolled into view, it stays clear of the sheet's handle above and the pinned actions below
     scroll-margin: 2rem 0 5.5rem;
+
+    .wb-value {
+      font-size: 0.85rem;
+    }
 
     .wb-tiles {
       display: flex;
@@ -373,69 +488,11 @@ $lock: 1.5rem;
     }
 
     .wb-mini,
+    .wb-custom-icon,
     .wb-axes {
       display: none;
     }
 
-    // Stacked, the lock to the right on a bracket joining the two sliders
-    .custom-open .wb-axes {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 2.5rem;
-      grid-template-areas: 'x link' 'y link';
-      row-gap: 0.35rem;
-      margin-top: 0.75rem;
-    }
-
-    .wb-link {
-      height: auto;
-      align-self: stretch;
-      // From the first slider's top to the last one's bottom: the middle lies halfway between the two
-      padding-top: $axis-head;
-    }
-
-    .wb-link-box {
-      &::before,
-      &::after {
-        left: 0.1rem;
-        right: auto;
-        width: calc(50% - 0.1rem);
-        height: calc(50% - #{$slider-h} / 2 - #{$lock} / 2 - 0.15rem);
-        border-right: 1.5px solid $ink;
-        transition: border-color 0.2s ease, transform 0.25s ease;
-      }
-
-      &::before {
-        top: calc(#{$slider-h} / 2);
-        border-bottom: none;
-        border-top-right-radius: 5px;
-      }
-
-      &::after {
-        top: auto;
-        bottom: calc(#{$slider-h} / 2);
-        border-top: none;
-        border-bottom: 1.5px solid $ink;
-        border-bottom-right-radius: 5px;
-      }
-    }
-
-    .unlocked .wb-link-box {
-      &::before,
-      &::after {
-        width: calc(50% - 0.1rem);
-        border-style: dashed;
-        border-color: #cbd5e1;
-      }
-
-      &::before {
-        border-bottom: none;
-        transform: translateY(-3px);
-      }
-
-      &::after {
-        border-top: none;
-        transform: translateY(3px);
-      }
-    }
+    @include stacked-axes;
   }
 }
