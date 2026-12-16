@@ -23,10 +23,15 @@ export async function sitemapXml(): Promise<string> {
   const [products, artists] = await Promise.all([fetchProducts(), indexedArtists()]);
   const { categories, listings } = await fetchListings(new Set(artists.keys()));
   // A page's path in each language; the category, artist and paper pages and guides have a translated address
-  type Paths = (language: string) => string;
+  type Paths = ((language: string) => string) & { lastmod?: string };
   const same = (path: string): Paths => () => path;
+  // A product page carries the day it was last saved, so search engines know which pages to fetch again;
+  // the other pages show several products or fixed text and have no single date that would be right
+  const productPage = (product: CatalogProduct): Paths =>
+    Object.assign(same(`/products/${productPath(product)}`), { lastmod: lastmod(product.updatedAt) });
   const pages: Paths[] = [
-    ...[...STATIC_PAGES, ...listings, ...products.map((product) => `/products/${productPath(product)}`)].map(same),
+    ...[...STATIC_PAGES, ...listings].map(same),
+    ...products.map(productPage),
     ...categories.map((name) => (language: string) => categoryPath(language, name)!),
     (language) => artistPath(language),
     ...[...artists.values()].map((slug) => (language: string) => artistPath(language, slug)),
@@ -41,7 +46,7 @@ export async function sitemapXml(): Promise<string> {
     AVAILABLE_LANGUAGES.map(
       ({ code }) => `  <url>
     <loc>${url(code, path(code))}</loc>
-${AVAILABLE_LANGUAGES.map((other) => `    <xhtml:link rel="alternate" hreflang="${other.code}" href="${url(other.code, path(other.code))}"/>`).join('\n')}
+${path.lastmod ? `    <lastmod>${path.lastmod}</lastmod>\n` : ''}${AVAILABLE_LANGUAGES.map((other) => `    <xhtml:link rel="alternate" hreflang="${other.code}" href="${url(other.code, path(other.code))}"/>`).join('\n')}
     <xhtml:link rel="alternate" hreflang="x-default" href="${url(DEFAULT_LANGUAGE, path(DEFAULT_LANGUAGE))}"/>
   </url>`,
     ),
@@ -56,7 +61,20 @@ ${entries.join('\n')}
   return xml;
 }
 
-async function fetchProducts(): Promise<{ id: number; name: string }[]> {
+interface CatalogProduct {
+  id: number;
+  name: string;
+  /** When the product was last saved (ISO date and time) */
+  updatedAt?: string;
+}
+
+/** The day part of a saved time, or nothing when it is missing or not a real date (an older API answer has none) */
+function lastmod(updatedAt: string | undefined): string | undefined {
+  const day = updatedAt?.slice(0, 10);
+  return day && /^20\d\d-\d\d-\d\d$/.test(day) ? day : undefined;
+}
+
+async function fetchProducts(): Promise<CatalogProduct[]> {
   return (await catalog('/storefront/products/search', { pageSize: 5000, pageIndex: 0 })).data;
 }
 

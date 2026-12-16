@@ -24,9 +24,12 @@ export const CATEGORY_SLUGS: Record<string, Record<string, string>> = {
   'Japanese Masters': { nl: 'japanse-meesters', en: 'japanese-masters', de: 'japanische-meister', fr: 'maitres-japonais' },
 };
 
-/** '/categorie/landschap' for a category with a page of its own, else undefined */
+/**
+ * '/categorie/landschap' for a category with a page of its own, else undefined. The name's case does not matter:
+ * old links such as /products?categoryName=Animal%20art (before the category was renamed Animal Art) still find the page
+ */
 export function categoryPath(language: string, name: string): string | undefined {
-  const slugs = CATEGORY_SLUGS[name];
+  const slugs = CATEGORY_SLUGS[name] ?? Object.entries(CATEGORY_SLUGS).find(([key]) => key.toLowerCase() === name.toLowerCase())?.[1];
   if (!slugs) return undefined;
   const lang = slugs[language] ? language : 'en';
   return `/${CATEGORY_SEGMENT[lang]}/${slugs[lang]}`;

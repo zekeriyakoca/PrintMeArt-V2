@@ -296,17 +296,13 @@ export class ArtistComponent extends BasePageComponent implements OnInit {
           mainEntity: {
             '@type': 'ItemList',
             numberOfItems: this.count(),
+            // A list page names and links each work; the full Product (price, shipping, returns) is on the work's own
+            // page, as Google asks: Product markup on a list page drew "missing field" warnings in Merchant listings
             itemListElement: this.works().map((work, i) => ({
               '@type': 'ListItem',
               position: i + 1,
-              item: {
-                '@type': 'Product',
-                name: `${work.name} – ${artist.name}`,
-                url: this.seo.absoluteUrl(this.language, work.path),
-                image: work.product.image?.large,
-                brand: { '@type': 'Brand', name: 'PrintMeArt' },
-                offers: { '@type': 'Offer', price: work.product.cheapestPrice.toFixed(2), priceCurrency: 'EUR', availability: 'https://schema.org/InStock' },
-              },
+              name: `${work.name} – ${artist.name}`,
+              url: this.seo.absoluteUrl(this.language, work.path),
             })),
           },
         },

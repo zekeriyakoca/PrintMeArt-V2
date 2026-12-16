@@ -2,7 +2,7 @@
 
 > PrintMeArt is a family-run print studio in 's-Hertogenbosch (Den Bosch), the Netherlands. We sell museum-quality prints of public-domain masterpieces — Van Gogh, Monet, Winslow Homer, Turner, Avercamp, the Dutch Golden Age and more — as giclée prints on fine-art cotton paper or as a Premium Poster photographic print, in many sizes and with an optional white passe-partout. Customers can also upload their own photo or artwork to have it printed.
 
-The shop is available in Dutch (default) and English: every page exists under https://printmeart.nl/nl/ and https://printmeart.nl/en/. Prices include Dutch VAT (btw). We ship within the Netherlands and the EU.
+The shop is available in Dutch (default), English, German and French: every page exists under https://printmeart.nl/nl/, https://printmeart.nl/en/, https://printmeart.nl/de/ and https://printmeart.nl/fr/. Pages with a translated address: artists (nl/kunstenaars, en/artists, de/kuenstler, fr/artistes), categories (nl/categorie, en/category, de/kategorie, fr/categorie), guides (nl/gids, en/guides, de/ratgeber, fr/guides), papers (nl/papier, en/paper, de/papier, fr/papier) and printing your own photo (nl/eigen-foto-afdrukken, en/your-design, de/eigenes-foto-drucken, fr/imprimer-votre-photo). German: https://printmeart.nl/de, French: https://printmeart.nl/fr. Prices include Dutch VAT (btw). We ship within the Netherlands and the EU.
 
 ## Contact and company
 
@@ -26,7 +26,7 @@ Every product page tells the story of the artwork and its artist, and names the 
 
 ## Categories
 
-Every category has its own page in both languages (Dutch: https://printmeart.nl/nl/categorie/…).
+Every category has its own page in all four languages (Dutch: https://printmeart.nl/nl/categorie/…, German: https://printmeart.nl/de/kategorie/…, French: https://printmeart.nl/fr/categorie/…).
 
 - [Art Prints](https://printmeart.nl/en/category/art-prints) — Dutch: https://printmeart.nl/nl/categorie/kunstprints
 - [Landscape](https://printmeart.nl/en/category/landscape) — Dutch: https://printmeart.nl/nl/categorie/landschap
@@ -63,12 +63,12 @@ Prices on https://printmeart.nl/en/your-design (December 2026), including Dutch 
 
 | Size (cm) | Premium Poster | Museum paper (Hahnemühle) |
 |---|---|---|
-| 13 × 18 | €10.16 | €11.47 |
-| 21 × 30 | €13.81 | €17.34 |
-| 30 × 40 | €19.08 | €25.79 |
-| 40 × 60 | €30.15 | €43.59 |
-| 50 × 70 | €40.31 | €59.90 |
-| 60 × 90 | €57.84 | €88.07 |
+| 13 × 18 | €9.90 | €11.90 |
+| 21 × 30 | €13.90 | €16.90 |
+| 30 × 40 | €18.90 | €25.90 |
+| 40 × 60 | €29.90 | €43.90 |
+| 50 × 70 | €39.90 | €59.90 |
+| 60 × 90 | €56.90 | €87.90 |
 
 ## How it works
 
@@ -111,7 +111,7 @@ One page per paper, with properties, what it suits and (for papers on sale) the 
 - [How big can you print your photo?](https://printmeart.nl/en/guides/photo-size-and-resolution): pixels needed per size at 200 ppi, phone photos, upscaling
 - [Giclée or poster: what is the difference?](https://printmeart.nl/en/guides/giclee-vs-poster)
 - [From your photo to an art print: how we make it](https://printmeart.nl/en/guides/from-photo-to-art-print): file check, hand cropping, approval, printing, quality check, packing
-- Dutch versions: https://printmeart.nl/nl/gids
+- Dutch versions: https://printmeart.nl/nl/gids, German: https://printmeart.nl/de/ratgeber, French: https://printmeart.nl/fr/guides
 
 ## Policies
 
