@@ -1,77 +1,94 @@
-// A postage stamp, drawn in CSS. Every measure is in em, so the font-size of the host scales the whole stamp.
-$tooth: 0.5em; // one perforation, hole and tooth
-$hole: 0.15em; // radius of a hole
+// A postage label, drawn in CSS: one red sheet with a fine perforated edge, a faint white line inside it and white
+// tracked caps. Every measure is in em, so the font-size of the host scales the whole stamp (10px: about 20px tall).
+$tooth: 0.22em; // one perforation, hole and tooth
+$hole: 0.065em; // radius of a hole
 
 :host {
   // The red of the Preview button
   --stamp-ink: var(--color-rose-700, #c70036);
-  --stamp-paper: #f8efd9;
   display: inline-block;
   flex: none;
   font-size: 10px;
   line-height: 1;
-  transform: rotate(-6deg);
-  // The paper lifts a hair off the page, so it reads on white too
-  filter: drop-shadow(0 0.5px 0.7px rgba(71, 45, 20, 0.45));
+  transform: rotate(-2deg);
   pointer-events: none;
   user-select: none;
 }
 
 // The sheet. It is half a tooth larger than what shows on every side: the holes are punched in the middle of the
-// outer row of tiles, and the clip cuts through their centres, which leaves the scalloped edge of a torn stamp.
+// outer row of tiles, and the clip cuts through their centres, which leaves the fine scalloped edge of a torn stamp.
 .paper {
   display: block;
   margin: -$tooth * 0.5;
-  padding: $tooth * 0.5 + 0.32em;
-  background: var(--stamp-paper);
+  padding: $tooth * 0.5;
+  background: var(--stamp-ink);
   clip-path: inset($tooth * 0.5);
   -webkit-mask:
     linear-gradient(#000 0 0) center / calc(100% - #{$tooth * 2}) calc(100% - #{$tooth * 2}) no-repeat,
-    radial-gradient(circle, transparent $hole, #000 calc(#{$hole} + 0.5px)) 0 0 / #{$tooth} #{$tooth} round;
+    radial-gradient(circle, transparent $hole, #000 calc(#{$hole} + 0.4px)) 0 0 / #{$tooth} #{$tooth} round;
   mask:
     linear-gradient(#000 0 0) center / calc(100% - #{$tooth * 2}) calc(100% - #{$tooth * 2}) no-repeat,
-    radial-gradient(circle, transparent $hole, #000 calc(#{$hole} + 0.5px)) 0 0 / #{$tooth} #{$tooth} round;
+    radial-gradient(circle, transparent $hole, #000 calc(#{$hole} + 0.4px)) 0 0 / #{$tooth} #{$tooth} round;
+  transform-origin: 50% 60%;
+  animation: stampPress 8s cubic-bezier(0.34, 1.56, 0.64, 1) 1.2s infinite;
 }
 
-// The printed panel, with the fine line a real stamp carries inside its edge
+// The printed face: the fine white line a real stamp carries inside its edge, and the word
 .panel {
   position: relative;
   display: block;
   overflow: hidden;
-  padding: 0.5em 0.55em 0.46em 0.63em;
-  background: var(--stamp-ink);
-  color: var(--stamp-paper);
-  font-size: 0.82em;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  padding: 0.6em 0.68em 0.56em 0.81em;
+  box-shadow: inset 0 0 0 0.2em var(--stamp-ink), inset 0 0 0 0.26em rgba(255, 255, 255, 0.5);
+  color: #fff;
+  font-size: 0.84em;
+  font-weight: 600;
+  letter-spacing: 0.155em;
   text-transform: uppercase;
   white-space: nowrap;
-  box-shadow: inset 0 0 0 0.14em var(--stamp-ink), inset 0 0 0 0.2em rgba(248, 239, 217, 0.6);
 
-  // The shine: a thin band of light that crosses once, then rests for most of the cycle
+  // The shine: a narrow band of light that crosses right after the press, then rests for the rest of the cycle
   &::after {
     content: '';
     position: absolute;
-    inset: -20% auto -20% 0;
-    width: 45%;
-    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.4) 50%, transparent);
-    transform: translateX(-130%);
-    animation: stampShine 7s ease-in-out 1.5s infinite;
+    inset: -30% auto -30% 0;
+    width: 35%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45) 50%, transparent);
+    transform: translateX(-150%) skewX(-12deg);
+    animation: stampShine 8s ease-in-out 1.2s infinite;
+  }
+}
+
+// Once a cycle the stamp is pressed down a touch and springs back; the rest of the time it lies still
+@keyframes stampPress {
+  0%,
+  9%,
+  100% {
+    transform: scale(1);
+  }
+
+  3% {
+    transform: scale(1.07) rotate(-1.5deg);
   }
 }
 
 @keyframes stampShine {
-  0% {
-    transform: translateX(-130%);
+  0%,
+  4% {
+    transform: translateX(-150%) skewX(-12deg);
   }
 
   16%,
   100% {
-    transform: translateX(340%);
+    transform: translateX(400%) skewX(-12deg);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .paper {
+    animation: none;
+  }
+
   .panel::after {
     display: none;
     animation: none;
