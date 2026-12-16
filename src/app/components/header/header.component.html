@@ -413,15 +413,23 @@
 
       <!-- Language -->
       <div class="px-6 pb-5">
-        <p class="px-1 mb-2 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-slate-400">{{ 'header.language' | t }}</p>
-        <div class="flex flex-col gap-0.5 p-1 rounded-2xl bg-slate-100" role="radiogroup" [attr.aria-label]="'header.language' | t">
+        <button type="button"
+          class="flex items-center gap-3 w-full px-4 py-3 rounded-xl text-slate-700 hover:bg-slate-50 transition-colors"
+          [attr.aria-expanded]="mobileLanguageMenuOpen()"
+          aria-controls="mobile-language-menu"
+          (click)="mobileLanguageMenuOpen.set(!mobileLanguageMenuOpen())">
+          <app-icon iconName="world" class="w-5 h-5 opacity-50"></app-icon>
+          <span class="flex-1 text-left font-medium">{{ languageService.currentLanguage.name }}</span>
+          <span class="text-[0.72rem] font-semibold uppercase tracking-wider text-slate-400">{{ languageService.currentLanguage.code }}</span>
+          <app-icon iconName="chevron-down" class="work-menu-chevron w-4 h-4" [class.is-open]="mobileLanguageMenuOpen()"></app-icon>
+        </button>
+        <div id="mobile-language-menu" class="ml-[1.6rem] mt-1 border-l border-slate-100 pl-3" role="radiogroup" [attr.aria-label]="'header.language' | t" [class.hidden]="!mobileLanguageMenuOpen()">
           @for (language of languageService.availableLanguages; track language.code) {
             @let current = languageService.isCurrentLanguage(language.code);
             <button type="button" role="radio" [attr.aria-checked]="current" [attr.lang]="language.code"
               (click)="languageService.setLanguage(language.code)"
-              [class]="'flex items-center gap-3 w-full px-3 py-2.5 rounded-xl transition-all ' + (current ? 'bg-white shadow-sm' : 'hover:bg-white/60')">
-              <span [class]="'w-7 text-left text-[0.72rem] font-semibold uppercase tracking-wider ' + (current ? 'text-[#384f8c]' : 'text-slate-400')">{{ language.code }}</span>
-              <span [class]="'flex-1 text-left text-sm ' + (current ? 'font-semibold text-slate-900' : 'font-medium text-slate-600')">{{ language.name }}</span>
+              [class]="'flex items-center gap-3 w-full rounded-lg px-3 py-2 text-sm transition-colors ' + (current ? 'font-semibold text-slate-900' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900')">
+              <span class="flex-1 text-left">{{ language.name }}</span>
               @if (current) {
                 <app-icon iconName="check" class="w-4 h-4 text-[#384f8c]"></app-icon>
               }

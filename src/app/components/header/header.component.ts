@@ -174,6 +174,7 @@ export class HeaderComponent extends BaseAppComponent {
   ];
   readonly workMenuOpen = signal(false);
   readonly mobileWorkMenuOpen = signal(false);
+  readonly mobileLanguageMenuOpen = signal(false);
   private readonly workMenuItem = viewChild<ElementRef<HTMLElement>>('workMenuItem');
   private readonly workMenuButton = viewChild<ElementRef<HTMLElement>>('workMenuButton');
   private workMenuHovered = false;
@@ -284,6 +285,7 @@ export class HeaderComponent extends BaseAppComponent {
   closeMobileMenu() {
     this.isMobileMenuOpen.set(false);
     this.mobileWorkMenuOpen.set(false);
+    this.mobileLanguageMenuOpen.set(false);
   }
   showDropdown(dropdown: MegaMenu) {
     if (!this.openedMenus()[dropdown]) this.openedMenus.update((opened) => ({ ...opened, [dropdown]: true }));
