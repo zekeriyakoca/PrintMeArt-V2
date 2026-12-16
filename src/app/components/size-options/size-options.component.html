@@ -11,33 +11,28 @@
   <!-- Rows of tiles; Preview & Design on a phone lays them out as one strip -->
   <div class="size-rows">
     @for (row of rows(); track $index) {
-      <div class="size-row" [style.grid-template-columns]="'repeat(' + row.length + ', minmax(0, 1fr))'">
+      <div class="size-row" [style.grid-template-columns]="editor() ? 'repeat(' + row.length + ', minmax(0, 1fr))' : null" [style.--cols-wide]="cols().wide" [style.--cols-narrow]="cols().narrow">
         @for (size of row; track size.id) {
-          @if (size.id === 'original') {
+          @if (size.id === 'original' && !editor()) {
             <app-tooltip ariaLabel="Original artwork size" tabIndex="-1" class="original-tooltip-wrapper">
               <button type="button" class="size-tile original" [class.selected]="isActive(size)" [attr.aria-pressed]="isActive(size)" (click)="selectSize(size)">
                 <span class="original-tag">{{ 'sizes.originalShort' | t }}</span>
                 <ng-container *ngTemplateOutlet="tile; context: { $implicit: size }"></ng-container>
               </button>
 
-              <div tooltip>
-                <div class="px-4 pt-3 pb-2 text-center text-[rgb(22,122,146)]">
-                  <div class="font-semibold text-sm">{{ 'sizes.original' | t }}</div>
-                </div>
-                <div class="px-4 pb-3 space-y-2">
-                  <div class="flex items-center justify-between text-xs">
-                    <span class="text-slate-500">{{ 'sizes.dimensions' | t }}</span>
-                    <span class="font-medium text-slate-900">{{ size.val1 }}×{{ size.val2 }} cm</span>
-                  </div>
-                  <div class="flex items-center justify-between text-xs pt-1 border-t border-slate-100">
-                    <span class="text-slate-500">{{ 'sizes.quality' | t }}</span>
-                    <span class="font-bold text-[rgb(22,122,146)]">{{ 'sizes.trueToOriginal' | t }}</span>
-                  </div>
-                </div>
+              <!-- One short card: what the size is and why it is special -->
+              <div tooltip class="original-card">
+                <span class="oc-title">{{ 'sizes.original' | t }}</span>
+                <span class="oc-size">{{ size.val1 }}<span class="oc-times">×</span>{{ size.val2 }}<span class="oc-unit">cm</span></span>
+                <span class="oc-note">{{ 'sizes.trueToOriginal' | t }}</span>
               </div>
             </app-tooltip>
           } @else {
-            <button type="button" class="size-tile" [class.selected]="isActive(size)" [attr.aria-pressed]="isActive(size)" (click)="selectSize(size)">
+            <!-- In the editor the Original tile says what it is itself; a hover card there would be clipped by the panel -->
+            <button type="button" class="size-tile" [class.original]="size.id === 'original'" [class.selected]="isActive(size)" [attr.aria-pressed]="isActive(size)" (click)="selectSize(size)">
+              @if (size.id === 'original') {
+                <span class="original-tag">{{ 'sizes.originalShort' | t }}</span>
+              }
               <ng-container *ngTemplateOutlet="tile; context: { $implicit: size }"></ng-container>
             </button>
           }

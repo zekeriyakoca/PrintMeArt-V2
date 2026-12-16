@@ -1,63 +1,28 @@
-<div class="preview-modal" [class.view-framed]="view() === 'framed'" [class.view-room]="view() === 'room'" [style.display]="isOpen() ? null : 'none'">
+<div class="preview-modal" [class.view-framed]="d.view() === 'framed'" [class.view-room]="d.view() === 'room'" [style.display]="d.isOpen() ? null : 'none'">
     <!-- Backdrop -->
-    <div class="backdrop" (click)="close()"></div>
-
-    <!-- Top-right buttons -->
-    <div class="top-right-actions">
-      <!-- Close button -->
-      <button class="close-btn" (click)="close()" [aria-label]="'design.close' | t">
-        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
-      </button>
-    </div>
+    <div class="backdrop" (click)="d.close()"></div>
 
     <div class="preview-layout">
       <!-- LEFT: Preview area -->
       <div class="preview-area">
+        <!-- Close, at the canvas's top right corner -->
+        <button class="close-btn" (click)="d.close()" [aria-label]="'design.close' | t">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+
         <!-- How the print is shown -->
-        <div class="view-toggle" role="group">
-          <button type="button" class="view-btn" [class.active]="view() === 'paper'" [attr.aria-pressed]="view() === 'paper'" (click)="view.set('paper')">{{ 'design.viewPaper' | t }}</button>
-          <!-- In frame; hovering it swings down the frames to try the print in -->
-          <span class="frame-pick" [class.open]="ringOpen()" (pointerenter)="onRingEnter($event)" (pointerleave)="onRingLeave($event)">
-            <button type="button" class="view-btn" [class.active]="view() === 'framed'" [attr.aria-pressed]="view() === 'framed'" (click)="onFramedClick()">
-              {{ 'design.viewFramed' | t }}
-              <!-- The frame the print is shown in; it pops in anew when another is picked -->
-              @for (frame of shownFrameInfo(); track frame.name) {
-                <img class="frame-dot" [src]="frame.swatch" [alt]="'name.' + frame.name | t" draggable="false" />
-              }
-            </button>
-            <span class="frame-ring" role="radiogroup" [attr.aria-label]="'design.frameChoice' | t" [style.--radius]="swatchRadius() + 'rem'">
-              @for (frame of previewFrames; track frame.name; let i = $index) {
-                <button
-                  type="button"
-                  class="swatch"
-                  role="radio"
-                  [class.selected]="shownFrame() === frame.name"
-                  [attr.aria-checked]="shownFrame() === frame.name"
-                  [attr.aria-label]="'name.' + frame.name | t"
-                  [title]="'name.' + frame.name | t"
-                  [style.--a]="swatchAngle(i) + 'deg'"
-                  [style.--i]="i"
-                  [style.--back]="previewFrames.length - 1 - i"
-                  (click)="pickFrame(frame.name)"
-                >
-                  <img [src]="frame.swatch" alt="" draggable="false" />
-                </button>
-              }
-            </span>
-          </span>
-          <button type="button" class="view-btn" [class.active]="view() === 'room'" [attr.aria-pressed]="view() === 'room'" (click)="showRoom()">{{ 'design.inRoom' | t }}</button>
-        </div>
+        <app-design-view-toggle></app-design-view-toggle>
 
         <!-- Artboard area -->
-        <div class="artboard-container">
+        <div class="artboard-container" [class.guiding]="showGuides()" [style.--ratio]="artboardRatioNum()">
           <!-- Artboard -->
-          <div class="artboard" [style.aspect-ratio]="artboardRatio()" [style.--ratio]="artboardRatioNum()" [style.--frame-cm]="geometry().width">
+          <div class="artboard" [style.aspect-ratio]="artboardRatio()" [style.--ratio]="artboardRatioNum()" [style.--frame-cm]="d.geometry().width">
             <!-- Frame mask overlay -->
             <div class="frame-overlay" [class.ghost-active]="showGuides()">
-              <img [src]="frameMaskUrl()" alt="frame overlay" />
+              <img [src]="d.frameMaskUrl()" alt="frame overlay" />
             </div>
 
             <!-- The sheet; every box inside comes from the same geometry the saved design is drawn with -->
@@ -65,235 +30,185 @@
               #viewport
               class="image-viewport"
               [style]="paperBox()"
-              [style.background-color]="showsMat() ? matColor : null"
-              [style.background-image]="view() === 'framed' ? sheetImage : null"
+              [style.background-color]="d.showsMat() ? matColor : null"
+              [style.background-image]="d.view() === 'framed' ? sheetImage : null"
               [style.background-size]="sheetTile()"
-              [class.cover-mode]="fitMode() !== 'contain'"
-              [class.paper-border]="showGuides()"
-              (wheel)="onWheel($event)"
-              (pointerdown)="onPointerDown($event); onMultiPointerDown($event)"
-              (pointermove)="onPointerMove($event); onMultiPointerMove($event)"
-              (pointerup)="onPointerUp($event); onMultiPointerUp($event)"
-              (pointercancel)="onPointerUp($event); onMultiPointerUp($event)"
+              [class.cover-mode]="d.fitMode() !== 'contain'"
+              [class.guided]="showGuides()"
             >
-              @if (showGuides()) {
-                @if (showsMat()) {
-                  <span class="matt-label"> {{ 'design.matArea' | t }}</span>
-                }
-                <span class="paper-area-label">{{ 'design.paperArea' | t }}</span>
-              }
               <!-- The paper showing in the mat's opening -->
-              @if (showsMat()) {
+              @if (d.showsMat()) {
                 <div
                   class="mat-opening"
                   [style]="openingBox()"
-                  [style.background-image]="view() === 'framed' ? sheetImage : null"
+                  [style.background-image]="d.view() === 'framed' ? sheetImage : null"
                   [style.background-size]="openingTile()"
                 ></div>
               }
-              <!-- Where the artwork is cut off, the artwork after zoom and pan, and the image behind it -->
-              <div class="print-window" [class.on-mat]="hasWhiteBorder()" [style]="windowBox()">
+              <!-- A style: its paper over the visible sheet and its shapes under the artwork -->
+              @if (styled(); as styled) {
+                <app-style-layer class="style-ground" [style]="openingBox()" [style.background-color]="styled.ground" [width]="styleUnits().w" [height]="styleUnits().h" [shapes]="styled.under" [runs]="styleTextUnder()"></app-style-layer>
+              }
+              <!-- Where the artwork is cut off, the artwork after zoom and pan, and the image behind it (fetched only once the editor shows:
+                   the page warms it when the pointer comes over Preview & Design) -->
+              <div class="print-window" [class.on-mat]="hasWhiteBorder() && !d.style()" [class.in-style]="d.style()" [style]="windowBox()">
                 <div class="print-picture" [style]="pictureBox()">
-                  <img [src]="imageUrl()" class="preview-image" [style]="imageBox()" [style.visibility]="imageRatio() ? null : 'hidden'" (load)="onImageLoad($event)" [alt]="'design.previewAlt' | t" draggable="false" />
+                  <img [src]="d.imageUrl()" loading="lazy" class="preview-image" [style]="imageBox()" [style.visibility]="d.imageRatio() ? null : 'hidden'" (load)="onImageLoad($event)" [alt]="'design.previewAlt' | t" draggable="false" />
                 </div>
               </div>
+              <!-- The style's shapes over the artwork and its text, from the same runs the saved design is drawn with -->
+              @if (styled(); as styled) {
+                <app-style-layer [style]="openingBox()" [width]="styleUnits().w" [height]="styleUnits().h" [shapes]="styled.over" [runs]="styleTextOver()"></app-style-layer>
+              }
+              <!-- Guides: the mat's opening, or the artwork inside a white border -->
+              @if (showGuides()) {
+                @if (d.showsMat()) {
+                  <div class="guide-line" [style]="openingBox()"></div>
+                } @else if (hasWhiteBorder() && !d.style()) {
+                  <div class="guide-line" [style]="windowBox()"></div>
+                }
+              }
             </div>
 
-            <!-- Dimension guides -->
             @if (showGuides()) {
-              <div class="guides-overlay has-frame">
-                <div class="paper-overlay">
-                  <div class="dim-v"></div>
-                  <span class="dim-label dim-label-v">{{ effectiveSize().val2 }} cm</span>
-                  <div class="dim-h"></div>
-                  <span class="dim-label dim-label-h">{{ effectiveSize().val1 }} cm</span>
-                </div>
-              </div>
+              <!-- The mat lies in the frame's mask, so its hatch lies over that -->
+              @if (d.showsMat()) {
+                <div class="guide-mat" [style]="paperBox()" [style.clip-path]="matHole()"></div>
+              }
             }
           </div>
-
-          <!-- Guide info boxes (left of artboard) -->
-          @if (showGuides() && showGuideInfo()) {
-            <div class="guide-info-stack">
-              <button class="guide-info-dismiss" (click)="showGuideInfo.set(false)" [aria-label]="'design.dismiss' | t">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="18" y1="6" x2="6" y2="18"></line>
-                  <line x1="6" y1="6" x2="18" y2="18"></line>
-                </svg>
-              </button>
-              @if (showsMat()) {
-                <div class="guide-info-box guide-info-mat">
-                  <div class="guide-info-icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                      <rect x="7" y="7" width="10" height="10" rx="1" ry="1"></rect>
-                    </svg>
-                  </div>
-                  <div class="guide-info-body">
-                    <strong>{{ 'design.museumMat' | t }}</strong>
-                    <span>{{ 'design.matText' | t }}</span>
-                  </div>
-                </div>
+          <!-- Guides: the print's size, under it (the artboard cuts off what leaves it) -->
+          @if (showGuides()) {
+            <span class="guide-size">
+              <span class="guide-chip">{{ sizeChip() }}</span>
+              @if (d.showsMat()) {
+                <span class="guide-chip"><i class="guide-mat"></i>{{ 'design.matNotPrinted' | t }}</span>
               }
-              <div class="guide-info-box guide-info-tip">
-                <div class="guide-info-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M14 9V5a3 3 0 00-3-3l-4 9v11h11.28a2 2 0 002-1.7l1.38-9a2 2 0 00-2-2.3H14z"></path>
-                    <path d="M7 22H4a2 2 0 01-2-2v-7a2 2 0 012-2h3"></path>
-                  </svg>
-                </div>
-                <div class="guide-info-body">
-                  <strong>{{ 'design.weHandle' | t }}</strong>
-                  <span>{{ 'design.weHandleText' | t }}</span>
-                </div>
-              </div>
-            </div>
+            </span>
           }
+
         </div>
 
         <!-- The room takes the stage, over the editor -->
-        @if (view() === 'room') {
-          <app-room-view class="room-stage" [imageUrl]="imageUrl()" [frameName]="shownFrame()" [matIncluded]="showsMat()" [layout]="layout()" [printSize]="print()"></app-room-view>
+        @if (d.view() === 'room') {
+          <app-room-view class="room-stage" [imageUrl]="d.imageUrl()" [frameName]="d.shownFrame()" [matIncluded]="d.showsMat()" [layout]="d.layout()" [printSize]="d.print()"></app-room-view>
         }
 
         <!-- Tools: fit, turn, centre, guides and zoom in one dock -->
-        <div class="tool-dock">
-          <!-- Toolbar (compact, centered) -->
-          <div class="toolbar">
-            <button class="tool-btn" [class.active]="fitMode() === 'contain'" (click)="setFitMode('contain')">{{ 'design.contain' | t }}</button>
-            <button class="tool-btn" [class.active]="fitMode() === 'cover'" (click)="setFitMode('cover')">{{ 'design.cover' | t }}</button>
-            <button class="tool-btn" [class.active]="fitMode() === 'free'" (click)="setFitMode('free')">{{ 'design.free' | t }}</button>
-
-            <div class="toolbar-divider"></div>
-
-            <!-- Rotate 90° -->
-            <button class="tool-btn" [class.active]="isLandscape()" (click)="toggleLandscape()" [title]="'design.rotate' | t">
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="1 4 1 10 7 10"></polyline>
-                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
-              </svg>
-              <span>90°</span>
-            </button>
-
-            <!-- Center -->
-            <button class="tool-btn" (click)="centerImage()" [title]="'design.centerKey' | t">
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="3"></circle>
-                <line x1="12" y1="1" x2="12" y2="4"></line>
-                <line x1="12" y1="20" x2="12" y2="23"></line>
-                <line x1="1" y1="12" x2="4" y2="12"></line>
-                <line x1="20" y1="12" x2="23" y2="12"></line>
-              </svg>
-              <span class="tool-label">{{ 'design.center' | t }}</span>
-            </button>
-
-            <!-- Reset -->
-            <button class="tool-btn" (click)="resetZoom()" [title]="'design.resetKey' | t">
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
-                <path d="M3 3v5h5"></path>
-              </svg>
-              <span class="tool-label">{{ 'design.reset' | t }}</span>
-            </button>
-
-            <div class="toolbar-divider"></div>
-
-            <!-- Guides toggle -->
-            <button class="guides-btn" [class.active]="showGuides()" (click)="showGuides.set(!showGuides())" [title]="'design.dimensions' | t">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M2 2v20h20"></path>
-                <path d="M6 16l4-8 4 4 4-12"></path>
-              </svg>
-              <span class="tool-label">{{ 'design.guides' | t }}</span>
-            </button>
-          </div>
-
-          <!-- Zoom bar (bottom) -->
-          <div class="zoom-bar">
-            <span class="zoom-label">{{ 'design.zoom' | t }}</span>
-            <div class="zoom-divider"></div>
-            <button class="zoom-btn" (click)="zoomOut()" [aria-label]="'design.zoomOut' | t">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-            </button>
-            <input type="range" class="zoom-slider" [min]="minScale()" [max]="maxScale" step="0.01" [ngModel]="clampedScale()" (ngModelChange)="scale.set($event)" />
-            <button class="zoom-btn" (click)="zoomIn()" [aria-label]="'design.zoomIn' | t">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <line x1="12" y1="5" x2="12" y2="19"></line>
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-              </svg>
-            </button>
-            <span class="zoom-value">{{ zoomPercent() }}%</span>
-          </div>
-        </div>
+        <app-design-tool-dock class="tool-dock" [(guides)]="showGuides"></app-design-tool-dock>
       </div>
 
-      <!-- RIGHT: Side panel -->
+      <!-- RIGHT: the options, one tab at a time, with the actions pinned under them; the tabs on the outer edge -->
       <div class="side-panel" [class.collapsed]="sheetCollapsed()">
         <button type="button" class="sheet-handle" [attr.aria-expanded]="!sheetCollapsed()" [attr.aria-label]="'design.printDetails' | t" (pointerdown)="onSheetGrab($event)" (pointerup)="onSheetRelease($event)"></button>
-        <h3 class="panel-title">{{ 'design.printDetails' | t }}</h3>
 
-        <!-- Size selector -->
-        <div class="panel-section">
-          <label class="panel-label">{{ 'product.size' | t }}</label>
-          <app-size-options class="phone-strip" [sizes]="sizes()" [(sizeSelected)]="selectedSize" [moreSizes]="hasFrame() ? [] : moreSizes"></app-size-options>
-        </div>
+        <div class="panel-main">
+          <h3 class="panel-title">{{ 'design.tab.' + tab() | t }}</h3>
 
-        <!-- Divider: Your selections -->
-        <div class="selections-divider">
-          <span>{{ 'design.selections' | t }}</span>
-        </div>
+          <div class="panel-body">
+            <!-- Size: the print itself. Kept (hidden) under the other tabs, so More sizes and a custom border stay as they were -->
+            <div class="pane pane-size" [hidden]="tab() !== 'size'">
+              <div class="panel-section">
+                <label class="panel-label">{{ 'product.size' | t }}</label>
+                <app-size-options class="phone-strip in-editor" [editor]="true" [sizes]="d.sizes()" [(sizeSelected)]="d.selectedSize" [moreSizes]="d.hasFrame() ? [] : moreSizes"></app-size-options>
+              </div>
 
-        <!-- White border -->
-        <div class="panel-section">
-          <app-white-border-options class="phone-strip" [widthCm]="effectiveSize().val1" [heightCm]="effectiveSize().val2" [(border)]="whiteBorder"></app-white-border-options>
-        </div>
+              <!-- White border; a style brings its own margins -->
+              <div class="panel-section">
+                @if (d.style(); as style) {
+                  <p class="border-note">{{ 'design.styleBorderNote' | t: { style: styleName(style.id) } }} <button type="button" class="border-note-link" (click)="pickStyle(null)">{{ 'design.backToOriginal' | t }}</button></p>
+                } @else {
+                  <app-white-border-options class="phone-strip in-editor" [widthCm]="d.effectiveSize().val1" [heightCm]="d.effectiveSize().val2" [(border)]="d.whiteBorder"></app-white-border-options>
+                }
+              </div>
 
-        <!-- Mat showcase -->
-        @if (hasFrame()) {
-          <div class="showcase-card showcase-mat" [class.showcase-active]="isMatIncluded()">
-            <div class="showcase-body">
-              <span class="showcase-name">{{ (isMatIncluded() ? 'design.matIncluded' : 'design.noMat') | t }}</span>
-              <span class="showcase-meta">{{ (isMatIncluded() ? 'design.matBoard' : 'design.directInFrame') | t }}</span>
+              <!-- Mat showcase -->
+              @if (d.hasFrame()) {
+                <div class="showcase-card showcase-mat" [class.showcase-active]="d.isMatIncluded()">
+                  <div class="showcase-body">
+                    <span class="showcase-name">{{ (d.isMatIncluded() ? 'design.matIncluded' : 'design.noMat') | t }}</span>
+                    <span class="showcase-meta">{{ (d.isMatIncluded() ? 'design.matBoard' : 'design.directInFrame') | t }}</span>
+                  </div>
+                </div>
+              }
+
+              <!-- Frame showcase; hidden (not removed) while there is no frame, so the panel stays calm -->
+              <div class="showcase-card" [hidden]="!frameInfo()">
+                @if (frameInfo(); as frame) {
+                  <img [src]="frame.thumbnail" class="showcase-img" alt="" />
+                  <div class="showcase-body">
+                    <span class="showcase-name">{{ 'name.' + frame.name | t }}</span>
+                    <span class="showcase-meta">{{ frame.description }}</span>
+                  </div>
+                }
+              </div>
+
+              <!-- The way to the styles: a few of them, small, with the artwork in them -->
+              <button type="button" class="style-teaser" (click)="tab.set('style')">
+                @if (!narrow && tab() === 'size' && d.isOpen() && d.imageRatio(); as ratio) {
+                  <span class="teaser-prints" aria-hidden="true">
+                    @for (choice of teaserChoices(); track choice.id) {
+                      <app-style-print [imageUrl]="d.imageUrl()" [imageRatio]="ratio" [widthCm]="d.effectiveSize().val1" [heightCm]="d.effectiveSize().val2" [layout]="d.layout()" [style]="choice" [hints]="teaserHints(choice.id)"></app-style-print>
+                    }
+                  </span>
+                }
+                <span class="teaser-text">{{ 'design.styleTeaser' | t }}</span>
+                <span class="teaser-arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+
+            <!-- Style, its words and its colours -->
+            @if (tab() !== 'size' && d.isOpen() && d.imageRatio(); as ratio) {
+              <app-design-style-panes
+                class="pane"
+                [tab]="tab()"
+                [style]="d.style()"
+                [choices]="styleChoices()"
+                [placeholders]="placeholders()"
+                [examples]="printExamples()"
+                [imageUrl]="d.imageUrl()"
+                [imageRatio]="ratio"
+                [widthCm]="d.effectiveSize().val1"
+                [heightCm]="d.effectiveSize().val2"
+                [layout]="d.layout()"
+                (pick)="pickStyle($event)"
+                (type)="d.typeText($event.slot, $event.value)"
+                (pickPaper)="d.setPaper($event)"
+                (pickInk)="d.setInk($event)"
+                [locked]="d.colourLock()"
+                (lock)="d.colourLock.set($event)"
+                [catalog]="!!d.textSuggestion()"
+                (chooseStyle)="tab.set('style')"
+              ></app-design-style-panes>
+            }
+          </div>
+
+          <!-- Pinned under every tab: the actions and the reassurance -->
+          <div class="panel-foot">
+            <app-design-actions [saving]="d.isSaving()" [saved]="d.isAlreadySaved()" (reset)="d.resetDesign()" (save)="d.saveDesign()"></app-design-actions>
+
+            <div class="reassurance-banner">
+              <div class="reassurance-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+              </div>
+              <div class="reassurance-text">
+                <!-- A style is printed as it shows here, so the banner promises just that -->
+                <strong>{{ (d.style() ? 'design.styledPromise' : 'design.previewOnly') | t }}</strong>
+                <span>{{ (d.style() ? 'design.styledOptimize' : 'design.optimize') | t }}</span>
+              </div>
             </div>
           </div>
-        }
-
-        <!-- Frame showcase; hidden (not removed) while there is no frame, so the panel stays calm -->
-        <div class="showcase-card" [hidden]="!frameInfo()">
-          @if (frameInfo(); as frame) {
-            <img [src]="frame.thumbnail" class="showcase-img" alt="" />
-            <div class="showcase-body">
-              <span class="showcase-name">{{ 'name.' + frame.name | t }}</span>
-              <span class="showcase-meta">{{ frame.description }}</span>
-            </div>
-          } @else {
-            <div class="showcase-body">
-              <span class="showcase-name">{{ 'design.noFrame' | t }}</span>
-              <span class="showcase-meta">{{ 'design.rolledUp' | t }}</span>
-            </div>
-          }
         </div>
 
-        <!-- Design actions -->
-        <app-design-actions class="design-actions" [saving]="isSaving()" [saved]="isAlreadySaved()" (reset)="resetDesign()" (save)="saveDesign()"></app-design-actions>
-
-        <!-- Reassurance banner -->
-        <div class="reassurance-banner">
-          <div class="reassurance-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-            </svg>
-          </div>
-          <div class="reassurance-text">
-            <strong>{{ 'design.previewOnly' | t }}</strong>
-            <span>{{ 'design.optimize' | t }}</span>
-          </div>
-        </div>
+        <!-- The tabs: a rail on the outer edge; on phones a row at the top of the sheet -->
+        <app-design-tabs class="tab-rail" [(tab)]="tab"></app-design-tabs>
       </div>
     </div>
 
     <!-- Unsaved changes -->
-    @if (showDiscardConfirm()) {
-      <app-unsaved-changes-dialog [saving]="isSaving()" (save)="saveFromConfirm()" (keepEditing)="keepEditing()" (discard)="discardChanges()"></app-unsaved-changes-dialog>
+    @if (d.showDiscardConfirm()) {
+      <app-unsaved-changes-dialog [saving]="d.isSaving()" (save)="d.saveDesign()" (keepEditing)="d.keepEditing()" (discard)="d.discardChanges()"></app-unsaved-changes-dialog>
     }
   </div>

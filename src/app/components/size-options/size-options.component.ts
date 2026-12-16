@@ -26,6 +26,8 @@ export class SizeOptionsComponent {
   moreSizes = input<SizeOption[]>([]);
   /** Your design with an upload: a mark per size id in the tile's corner, and the legend under the grid */
   sharpness = input<Map<SizeOption['id'], SizeSharpness> | null>(null);
+  /** Inside Preview & Design: smaller tiles and no hover card on the Original size */
+  editor = input(false);
 
   showMoreSizes = signal(false);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
@@ -39,9 +41,17 @@ export class SizeOptionsComponent {
 
   rows = computed(() => {
     const all = this.sizes();
-    if (all.length <= 3) return [all];
+    // The product page lays all sizes in one grid; its columns come from cols()
+    if (!this.editor() || all.length <= 3) return [all];
     const topCount = Math.ceil(all.length / 2);
     return [all.slice(0, topCount), all.slice(topCount)];
+  });
+
+  /** Product page columns: a wide screen fits up to six sizes in one row, a phone up to four; more go in two even rows */
+  cols = computed(() => {
+    const n = this.sizes().length;
+    const half = Math.ceil(n / 2);
+    return { wide: n <= 6 ? n : half, narrow: n <= 4 ? n : half };
   });
 
   /**

@@ -1,0 +1,23 @@
+<svg [attr.viewBox]="viewBox()" preserveAspectRatio="none" aria-hidden="true">
+  @for (shape of shapes(); track $index) {
+    @if (shape.fade) {
+      <linearGradient [attr.id]="id + '-' + $index" x1="0" [attr.y1]="shape.fade === 'up' ? 1 : 0" [attr.x2]="shape.fade === 'right' ? 1 : 0" [attr.y2]="shape.fade === 'down' ? 1 : 0">
+        @for (stop of fade; track $index) {
+          <stop [attr.offset]="stop[0]" [attr.stop-color]="shape.fill" [attr.stop-opacity]="stop[1]" />
+        }
+      </linearGradient>
+    }
+    @if (shape.radius || shape.line || shape.diamond) {
+      <path [attr.transform]="turned(shape.turn)" [attr.d]="path(shape)" [attr.opacity]="shape.opacity ?? null" [attr.fill]="shape.line ? 'none' : shape.fade ? 'url(#' + id + '-' + $index + ')' : shape.fill" [attr.stroke]="shape.line ? shape.fill : null" [attr.stroke-width]="shape.line ?? null" />
+    } @else {
+    <rect [attr.transform]="turned(shape.turn)" [attr.x]="shape.x" [attr.y]="shape.y" [attr.width]="shape.w" [attr.height]="shape.h" [attr.opacity]="shape.opacity ?? null" [attr.fill]="shape.fade ? 'url(#' + id + '-' + $index + ')' : shape.fill" />
+    }
+  }
+  @for (run of runs(); track $index) {
+    @if (run.box; as box) {
+      <rect [attr.transform]="turned(run.turn)" [attr.x]="box.x" [attr.y]="box.y" [attr.width]="box.w" [attr.height]="box.h" [attr.fill]="run.color" [attr.opacity]="run.opacity" />
+    } @else {
+    <text [attr.transform]="turned(run.turn)" [attr.y]="run.y" [attr.text-anchor]="run.anchor" [attr.font-family]="run.family" [attr.font-weight]="run.weight" [attr.font-style]="run.italic ? 'italic' : 'normal'" [attr.font-size]="run.size" [attr.fill]="run.color" [attr.opacity]="run.opacity" [attr.stroke]="run.stroke?.color ?? null" [attr.stroke-width]="run.stroke?.width ?? null" [attr.stroke-linejoin]="run.stroke ? 'round' : null" [attr.paint-order]="run.stroke ? 'stroke' : null">@for (part of run.parts; track $index) {<tspan [attr.x]="part.x">{{ part.text }}</tspan>}</text>
+    }
+  }
+</svg>

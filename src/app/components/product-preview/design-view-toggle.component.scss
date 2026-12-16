@@ -1,0 +1,208 @@
+@use './studio' as *;
+
+// Paper / framed / room
+:host {
+  display: inline-flex;
+  align-self: center;
+  flex-shrink: 0;
+  padding: 4px;
+  background: #fff;
+  border-radius: 999px;
+  box-shadow: $float-shadow;
+}
+
+.view-btn {
+  padding: 0.6rem 1.4rem;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: #475569;
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.15s ease, background 0.15s ease;
+
+  &:hover {
+    color: #384f8c;
+  }
+
+  &.active {
+    background: #384f8c;
+    color: #fff;
+  }
+}
+
+// In frame, and the frames to try the print in: hovering it swings a ring of round wood samples down from under
+// the button, like the hours on a dial's lower half. They float over the print; nothing moves or resizes
+:host {
+  position: relative;
+  z-index: 30;
+}
+
+.frame-pick {
+  position: relative;
+  display: inline-flex;
+
+  .view-btn {
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+// The frame the print is shown in, right next to In frame
+.frame-dot {
+  width: 1.05rem;
+  height: 1.05rem;
+  margin: -0.2rem -0.35rem -0.2rem 0.5rem;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1.5px #fff,
+    0 1px 3px rgba(0, 0, 0, 0.35);
+  animation: framePop 0.45s cubic-bezier(0.34, 1.7, 0.5, 1);
+}
+
+@keyframes framePop {
+  from {
+    transform: scale(0.2) rotate(-90deg);
+    opacity: 0;
+  }
+
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.frame-ring {
+  --size: 2.1rem;
+  // Just past the button's lower edge, measured from its centre, where the ring hangs from
+  --edge: 1.15rem;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+
+  // The way down to the samples, from the button's middle over the toggle's edge: the pointer travels there without
+  // leaving the ring. It lies under the toggle's buttons (z-index -1), so they all stay clickable
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: calc(-1 * (var(--radius) + var(--size) / 2 + 0.6rem));
+    width: calc(2 * var(--radius) + var(--size) + 1.2rem);
+    height: calc(var(--radius) + var(--size) / 2 + 0.6rem);
+  }
+}
+
+.swatch {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--size);
+  height: var(--size);
+  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  // Folded: hanging straight down just under the button (never over it, so a tap on the button stays the button's),
+  // tiny; open: swung out to its hour on the dial
+  transform: rotate(90deg) translateX(calc(var(--edge) + var(--size) / 2)) rotate(-90deg) scale(0.3);
+  transition:
+    transform 0.25s ease calc(var(--back, 0) * 40ms + 0.1s),
+    opacity 0.2s ease calc(var(--back, 0) * 40ms + 0.1s),
+    box-shadow 0.2s ease;
+  box-shadow:
+    0 0 0 2px #fff,
+    0 3px 8px rgba(31, 29, 26, 0.25);
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  &.selected {
+    box-shadow:
+      0 0 0 2px #fff,
+      0 0 0 4px #384f8c,
+      0 4px 10px rgba(0, 0, 0, 0.35);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 5px;
+  }
+}
+
+@mixin ring-open {
+  &::before {
+    pointer-events: auto;
+  }
+
+  .swatch {
+    pointer-events: auto;
+    opacity: 1;
+    transform: rotate(var(--a)) translateX(var(--radius)) rotate(calc(-1 * var(--a))) scale(1);
+    // A pendulum's swing: past its place and back, one after another
+    transition:
+      transform 0.55s cubic-bezier(0.34, 1.7, 0.5, 1) calc(var(--i, 0) * 60ms),
+      opacity 0.2s ease calc(var(--i, 0) * 60ms),
+      box-shadow 0.2s ease;
+
+    &:hover {
+      transform: rotate(var(--a)) translateX(var(--radius)) rotate(calc(-1 * var(--a))) scale(1.12);
+      transition-delay: 0s;
+    }
+  }
+}
+
+// Opened by the mouse coming over In frame (and folded a moment after it leaves, in the component), by keyboard focus
+// (a click's focus does not count), or on touch screens by a tap on In frame
+.frame-pick:has(:focus-visible) .frame-ring,
+.frame-pick.open .frame-ring {
+  @include ring-open;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swatch,
+  .frame-pick .frame-ring .swatch,
+  .frame-pick.open .frame-ring .swatch {
+    transition: opacity 0.15s ease !important;
+  }
+
+  .frame-dot {
+    animation: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  // Starts left so it stays clear of the close button on the right, and is as tall
+  :host {
+    align-self: flex-start;
+    height: 2.25rem;
+    padding: 3px;
+  }
+
+  .view-btn {
+    padding: 0 0.95rem;
+    font-size: 0.8rem;
+  }
+
+  // The narrowest phones (360 px)
+  @media (max-width: 380px) {
+    .view-btn {
+      padding: 0 0.75rem;
+    }
+  }
+}

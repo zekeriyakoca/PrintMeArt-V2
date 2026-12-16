@@ -1,3 +1,5 @@
+import type { DesignStyle } from './design-style-model';
+
 /**
  * Where everything sits on a print: the one model behind Preview & Design on screen, the saved design,
  * the room view and the mockups. The screen turns these boxes into CSS percentages, the composer into
@@ -18,6 +20,11 @@ export interface DesignLayout {
   /** White border inside the print, in cm: left and right, top and bottom */
   borderXCm?: number;
   borderYCm?: number;
+  /**
+   * A style lays the sheet out itself (design-styles.ts): the artwork is fitted, zoomed and panned in the style's own
+   * box, and the white border does not apply. None: the print as it always was
+   */
+  style?: DesignStyle | null;
 }
 
 export interface PrintSpec {
@@ -42,6 +49,13 @@ export interface Box {
   h: number;
 }
 
+/** How far each corner is rounded: top left, top right, bottom right, bottom left */
+export type Radii = [number, number, number, number];
+/** A box that may have rounded corners: an arched window, a disc */
+export interface RoundBox extends Box {
+  radius?: Radii;
+}
+
 export interface DesignGeometry {
   /** The whole design in cm: the frame's outer edge when framed, else the sheet. Every box is in cm from its top left corner */
   width: number;
@@ -57,18 +71,23 @@ export interface DesignGeometry {
   area: Box;
   /** The artwork area: the opening less the white border */
   art: Box;
-  /** The artwork is cut off here: at its own area when there is a white border, else at the sheet's edge */
-  clip: Box;
+  /** The artwork is cut off here: at its own area when there is a white border, else at the sheet's edge; a style's window may be rounded */
+  clip: RoundBox;
   /** Where the artwork is drawn after zoom and pan */
   picture: Box;
   /** The part of the image the picture shows, as fractions of the image */
   source: Box;
+  /**
+   * Zoom and pan as the picture is drawn with them: the layout's own, but in a style's window a picture that covers
+   * (cover) is kept covering it, so no zooming out or dragging shows the paper behind
+   */
+  placing: { scale: number; offsetX: number; offsetY: number };
 }
 
 /** The frame's moulding covers this share of the design's width and height on every side, with the sheet's edge behind it */
 export const FRAME_OVERLAP = 0.02;
 /** Width of the mat on every side, as a share of the frame's outer width */
-export const MAT_SHARE = 0.1;
+const MAT_SHARE = 0.1;
 /** Zoom limits of Preview & Design */
 export const MIN_SCALE = 0.7;
 export const MAX_SCALE = 2;
@@ -76,9 +95,17 @@ export const MAX_SCALE = 2;
 export const FREE_MIN_SCALE = 0.2;
 
 /**
- * @param imageRatio width / height of the artwork's image
+ * A style's window for the artwork on a sheet of this size, in cm from the sheet's corner: styleWindow of
+ * design-styles.ts. It is handed in, so the geometry (and all that only places a print) never loads the styles
  */
-export function designGeometry(print: PrintSpec, layout: DesignLayout, imageRatio: number): DesignGeometry {
+export type StyleWindow = (style: DesignStyle, widthCm: number, heightCm: number) => RoundBox;
+
+/**
+ * @param imageRatio width / height of the artwork's image
+ * @param windowOf styleWindow, for a layout in a style; null where the styles are not loaded (yet): the print is then
+ * laid out as it is without one
+ */
+export function designGeometry(print: PrintSpec, layout: DesignLayout, imageRatio: number, windowOf: StyleWindow | null): DesignGeometry {
   // The frame's outer edge has the print's own shape, a little larger than the sheet
   const reach = print.frameOverlap != null ? print.frameOverlap * Math.min(print.width, print.height) : null;
   const frameWidth = reach != null ? print.width + 2 * reach : print.width / (1 - 2 * FRAME_OVERLAP);
@@ -90,14 +117,17 @@ export function designGeometry(print: PrintSpec, layout: DesignLayout, imageRati
   const mat = print.mat ? MAT_SHARE * frameWidth : 0;
   const opening = inset(paper, mat, mat);
 
-  const borderX = Math.max(0, layout.borderXCm ?? 0);
-  const borderY = Math.max(0, layout.borderYCm ?? 0);
-  const art = inset(opening, borderX, borderY);
+  // A style has its own window for the artwork on the visible sheet, whatever the artwork, and no white border
+  const styled = layout.style && windowOf ? windowOf(layout.style, opening.w, opening.h) : null;
+  const borderX = styled ? 0 : Math.max(0, layout.borderXCm ?? 0);
+  const borderY = styled ? 0 : Math.max(0, layout.borderYCm ?? 0);
+  const art = styled ? { ...styled, x: opening.x + styled.x, y: opening.y + styled.y } : inset(opening, borderX, borderY);
 
   // The picture is placed in the opening, whatever the white border: the border lies over its edges like a mat.
   // Contain shows the whole image, fitted inside the opening. Cover and Free show the whole image too, sized to
   // cover the opening, so dragging it brings the parts beyond the edges into view
-  const area = opening;
+  // In a style, all of that happens inside the style's box for the artwork
+  const area = styled ? art : opening;
   const artRatio = area.w / area.h;
   const wider = imageRatio > artRatio;
   let base: { w: number; h: number };
@@ -110,17 +140,24 @@ export function designGeometry(print: PrintSpec, layout: DesignLayout, imageRati
     source = { x: 0, y: 0, w: 1, h: 1 };
   }
 
-  const scale = clampScale(layout.scale, layout.fitMode);
+  // In a style's window, cover means covered: never smaller than the window, never dragged off one of its edges
+  const covering = !!styled && layout.fitMode === 'cover';
+  const scale = Math.max(covering ? 1 : 0, clampScale(layout.scale, layout.fitMode));
   const w = base.w * scale;
   const h = base.h * scale;
+  const within = (offset: number, picture: number, window: number) => {
+    const reach = covering ? Math.max(0, (picture / window - 1) / 2) : Infinity;
+    return Math.max(-reach, Math.min(reach, offset));
+  };
+  const placing = { scale, offsetX: within(layout.offsetX, w, area.w), offsetY: within(layout.offsetY, h, area.h) };
   const picture: Box = {
-    x: area.x + area.w / 2 + layout.offsetX * area.w - w / 2,
-    y: area.y + area.h / 2 + layout.offsetY * area.h - h / 2,
+    x: area.x + area.w / 2 + placing.offsetX * area.w - w / 2,
+    y: area.y + area.h / 2 + placing.offsetY * area.h - h / 2,
     w,
     h,
   };
 
-  return { width, height, paper, opening, area, art, clip: borderX > 0 || borderY > 0 ? art : paper, picture, source };
+  return { width, height, paper, opening, area, art, clip: styled || borderX > 0 || borderY > 0 ? art : paper, picture, source, placing };
 }
 
 export function clampScale(scale: number, fitMode: FitMode = 'cover'): number {
@@ -142,4 +179,29 @@ function inset(box: Box, x: number, y: number): Box {
   const w = Math.max(0, box.w - 2 * x);
   const h = Math.max(0, box.h - 2 * y);
   return { x: box.x + (box.w - w) / 2, y: box.y + (box.h - h) / 2, w, h };
+}
+
+const percent = (value: number) => `${+(value * 100).toFixed(4)}%`;
+
+/** A box in fractions of its container, as CSS */
+export function cssBox(box: Box): Record<string, string> {
+  return { left: percent(box.x), top: percent(box.y), width: percent(box.w), height: percent(box.h) };
+}
+
+/** Where the artwork is cut off, seen from `outer`, as CSS */
+export function clipCss(geometry: DesignGeometry, outer: Box): Record<string, string> {
+  const { clip } = geometry;
+  const box = cssBox(within(clip, outer));
+  if (!clip.radius) return box;
+  const share = (side: number) => clip.radius!.map((r) => percent(r / side)).join(' ');
+  return { ...box, 'border-radius': `${share(clip.w)} / ${share(clip.h)}` };
+}
+
+const n2 = (n: number) => Math.round(n * 100) / 100;
+
+/** A box's outline as a path, the same for the screen's SVG and the canvas */
+export function boxPath({ x, y, w, h }: Box, radius: Radii = [0, 0, 0, 0]): string {
+  const [a, b, c, d] = radius.map(n2);
+  const [l, t, r, f] = [x, y, x + w, y + h].map(n2);
+  return `M${l + a},${t}H${r - b}A${b},${b} 0 0 1 ${r},${t + b}V${f - c}A${c},${c} 0 0 1 ${r - c},${f}H${l + d}A${d},${d} 0 0 1 ${l},${f - d}V${t + a}A${a},${a} 0 0 1 ${l + a},${t}Z`;
 }

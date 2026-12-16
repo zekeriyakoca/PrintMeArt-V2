@@ -1,4 +1,5 @@
-import { Box, DesignLayout, designGeometry } from './design-geometry';
+import { Box, DesignLayout, Radii, boxPath, designGeometry } from './design-geometry';
+import { drawRuns, drawShapes, styleParts, styleRuns, styleWindow } from './design-styles';
 
 export type { DesignLayout, FitMode } from './design-geometry';
 
@@ -9,7 +10,7 @@ export const DESIGN_WIDTH_PX = 1200;
  * The sheet, and the mat board where no photo of one is given; Preview & Design paints with the same two.
  * The mat is warm ivory, as the frame masks with a mat draw it
  */
-export const PAPER_COLOR = '#ffffff';
+const PAPER_COLOR = '#ffffff';
 export const MAT_COLOR = '#efe9df';
 /**
  * In a frame, the sheet around the artwork shows as ivory mat board (the Paper view keeps it white paper): a seamless
@@ -19,9 +20,9 @@ export const SHEET_IN_FRAME_URL = 'https://genstorageaccount3116.blob.core.windo
 export const SHEET_TILE_CM = 10;
 
 /** Around a print saved without a frame, so the paper's edge and a white border stand out from a white page */
-export const BACKDROP_COLOR = '#f1f5f9';
+const BACKDROP_COLOR = '#f1f5f9';
 /** Width of that backdrop on every side, as a share of the sheet's width */
-export const BACKDROP_RATIO = 0.05;
+const BACKDROP_RATIO = 0.05;
 
 export interface DesignParts {
   image: HTMLImageElement;
@@ -49,14 +50,17 @@ const MAT_BEVEL_CM = 0.25;
 
 /**
  * Renders the print exactly as Preview & Design shows it, from the same geometry (design-geometry.ts):
- * the sheet, the mat, the artwork placed by fit / zoom / pan, and the frame mask on top when there is one.
+ * the sheet, the mat, the artwork placed by fit / zoom / pan (in its style, when it has one), and the frame mask on top
+ * when there is one.
  */
 export function composeDesign(canvasWidth: number, parts: DesignParts, layout: DesignLayout): HTMLCanvasElement {
   const { image, frame } = parts;
+  const imageRatio = image.naturalWidth / image.naturalHeight;
   const geometry = designGeometry(
     { width: parts.width, height: parts.height, framed: !!frame, mat: parts.matIncluded, frameOverlap: parts.frameOverlap },
     layout,
-    image.naturalWidth / image.naturalHeight,
+    imageRatio,
+    styleWindow,
   );
 
   const canvas = document.createElement('canvas');
@@ -88,17 +92,40 @@ export function composeDesign(canvasWidth: number, parts: DesignParts, layout: D
   }
 
   // 2b. In a frame the sheet is white paper; a white border shows as the board lying on it, the paper inside it
-  const onMat = !!frame && !!parts.sheet && ((layout.borderXCm ?? 0) > 0 || (layout.borderYCm ?? 0) > 0);
-  if (frame && parts.sheet) fill(px(geometry.clip), PAPER_COLOR);
+  const style = layout.style;
+  const onMat = !style && !!frame && !!parts.sheet && ((layout.borderXCm ?? 0) > 0 || (layout.borderYCm ?? 0) > 0);
+  if (!style && frame && parts.sheet) fill(px(geometry.clip), PAPER_COLOR);
+
+  // 2c. A style: its paper over the visible sheet, its shapes under the artwork; from here in the style's own measure
+  // (canvas pixels from the opening's corner)
+  const styled = style ? styleParts(style, geometry.opening.w, geometry.opening.h, kx) : null;
+  // Its text (the caller has its fonts loaded: loadStyleFonts)
+  const text = style ? styleRuns(style, geometry.opening.w, geometry.opening.h, kx) : [];
+  ctx.save();
+  if (styled) {
+    fill(opening, styled.ground);
+    ctx.beginPath();
+    ctx.rect(opening.x, opening.y, opening.w, opening.h);
+    ctx.clip();
+    ctx.translate(opening.x, opening.y);
+    drawShapes(ctx, styled.under);
+    drawRuns(ctx, text.filter((run) => run.under));
+    ctx.translate(-opening.x, -opening.y);
+  }
 
   // 3. The artwork; a board of real thickness always hides what lies under it
   const clip = px(board ? geometry.art : geometry.clip);
   const picture = px(geometry.picture);
   const { source } = geometry;
   ctx.save();
-  ctx.beginPath();
-  ctx.rect(clip.x, clip.y, clip.w, clip.h);
-  ctx.clip();
+  const round = board ? undefined : geometry.clip.radius;
+  if (round) {
+    ctx.clip(new Path2D(boxPath(clip, round.map((r) => r * kx) as Radii)));
+  } else {
+    ctx.beginPath();
+    ctx.rect(clip.x, clip.y, clip.w, clip.h);
+    ctx.clip();
+  }
   ctx.drawImage(
     image,
     source.x * image.naturalWidth,
@@ -110,6 +137,14 @@ export function composeDesign(canvasWidth: number, parts: DesignParts, layout: D
     picture.w,
     picture.h,
   );
+  ctx.restore();
+
+  // 3b. The style's shapes over the artwork, and its text
+  if (styled) {
+    ctx.translate(opening.x, opening.y);
+    drawShapes(ctx, styled.over);
+    drawRuns(ctx, text.filter((run) => !run.under));
+  }
   ctx.restore();
 
   if (onMat) drawBoardEdge(ctx, px(geometry.clip), kx);
@@ -240,8 +275,10 @@ export function loadCorsImage(url: string): Promise<HTMLImageElement> {
     img.crossOrigin = 'anonymous';
     img.onload = () => resolve(img);
     img.onerror = () => reject(new Error('Failed to load: ' + url));
+    // An address of its own for the copy the canvas may read: it never meets the page's own (not shared) copy of the
+    // image in the browser's cache, and is fetched once instead of on every render
     const sep = url.includes('?') ? '&' : '?';
-    img.src = url + sep + '_t=' + Date.now();
+    img.src = url + sep + 'cors=1';
   });
 }
 

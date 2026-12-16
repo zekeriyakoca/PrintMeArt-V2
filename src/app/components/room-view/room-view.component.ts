@@ -3,6 +3,7 @@ import { Component, ElementRef, PLATFORM_ID, Signal, computed, effect, inject, i
 import { isPlatformBrowser } from '@angular/common';
 import { FrameOptionsByValue, frameMaskFor } from '../../shared/constants';
 import { DESIGN_WIDTH_PX, DesignLayout, composeDesign, loadCorsImage, loadSheetTexture } from '../../shared/design-composer';
+import { loadStyleFonts } from '../../shared/design-styles';
 import { ROOM_SCENES, RoomScene } from './rooms';
 import { RoomCrop, RoomRenderer } from './room-renderer';
 import { PreparingStateComponent } from '../shared/preparing-state/preparing-state.component';
@@ -53,8 +54,16 @@ export class RoomViewComponent {
   /** The mat board tile for the sheet around the artwork; undefined until fetched, null if it could not be */
   private readonly sheet = signal<HTMLImageElement | null | undefined>(undefined);
 
+  /** The style whose fonts are loaded: the room waits for them, so its text never shows in a fallback font */
+  private readonly fontsFor = signal<string | null>(null);
+
   constructor() {
     if (isPlatformBrowser(inject(PLATFORM_ID))) loadSheetTexture().then((sheet) => this.sheet.set(sheet));
+    effect(() => {
+      const id = this.layout().style?.id;
+      // Only the style still chosen counts: a font that arrives late never takes its place
+      if (id) loadStyleFonts(id).then(() => this.layout().style?.id === id && this.fontsFor.set(id));
+    });
     effect(() => {
       const canvas = this.stage()?.nativeElement;
       const art = this.art();
@@ -62,7 +71,8 @@ export class RoomViewComponent {
       const photo = this.roomPhoto();
       const size = this.printSize();
       const sheet = this.sheet();
-      if (!canvas || !art || !frame || !photo || !size || sheet === undefined) return;
+      const style = this.layout().style;
+      if (!canvas || !art || !frame || !photo || !size || sheet === undefined || (style && this.fontsFor() !== style.id)) return;
 
       const room = this.room();
       // A frame that grows outwards around the print hangs at its own outer size

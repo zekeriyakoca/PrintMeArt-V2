@@ -7,10 +7,11 @@ import { IconComponent } from '../shared/icon/icon.component';
 import { CloseupCycleDirective } from '../shared/closeup/closeup-cycle.directive';
 import { CloseupSliderComponent } from '../shared/closeup/closeup-slider.component';
 import { ImageGalleryMobileComponent } from '../image-gallery-mobile/image-gallery-mobile.component';
+import { DesignBadgeComponent } from '../design-badge/design-badge.component';
 
 @Component({
   selector: 'app-image-gallery-1',
-  imports: [NgTemplateOutlet, TranslatePipe, ImageGalleryModalComponent, IconComponent, CloseupCycleDirective, CloseupSliderComponent, ImageGalleryMobileComponent],
+  imports: [NgTemplateOutlet, TranslatePipe, ImageGalleryModalComponent, IconComponent, CloseupCycleDirective, CloseupSliderComponent, ImageGalleryMobileComponent, DesignBadgeComponent],
   templateUrl: './image-gallery-1.component.html',
   styleUrl: './image-gallery-1.component.scss',
 })

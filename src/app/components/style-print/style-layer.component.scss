@@ -1,0 +1,20 @@
+:host {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+
+// Nothing of the page's type reaches the text: the canvas knows none of that either
+svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  letter-spacing: 0;
+  word-spacing: 0;
+  text-transform: none;
+  line-height: 1;
+  white-space: pre;
+  // One cut of a font with optical sizes, the display one, at every size: as the canvas draws it (drawRuns)
+  font-variation-settings: 'opsz' 144;
+}

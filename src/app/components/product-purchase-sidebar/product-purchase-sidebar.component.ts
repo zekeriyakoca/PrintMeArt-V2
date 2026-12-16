@@ -14,7 +14,7 @@ import { IconComponent } from '../shared/icon/icon.component';
 import { MatOptionsComponent } from '../mat-options/mat-options.component';
 import { PaperOptionsComponent } from '../paper-options/paper-options.component';
 import { SizeOptionsComponent } from '../size-options/size-options.component';
-import { FramedSizeNames, isFrameOutOfStock, SizeOptions } from '../../shared/constants';
+import { FramedSizeNames, MoreSizeOptions, isFrameOutOfStock, SizeOptions } from '../../shared/constants';
 import { CUSTOM_PRINT_PRODUCT_ID, PAPER_TIERS, PaperChoice, PaperTier, defaultPaperChoice, paperChoiceFromName, paperChoiceName, paperName } from '../../papers/papers';
 import { TranslationService } from '../../services/i18n/translation.service';
 import { productName } from '../../shared/product-name';
@@ -24,6 +24,7 @@ import { ToastService } from '../../services/toast/toast.service';
 import { DimensionParser } from '../../utils/dimension-parser';
 import { NO_WHITE_BORDER, WhiteBorder } from '../../shared/white-border';
 import { ProductPreviewComponent } from '../product-preview/product-preview.component';
+import { DesignSessionDirective } from '../product-preview/design-session.directive';
 import { Bootstrap } from '../../services/bootstrap/bootstrap';
 import { EffectiveImagePixelsResolver } from '../../utils/effective-image-pixels';
 import { SizeSharpness } from '../size-options/size-options.component';
@@ -31,11 +32,12 @@ import { TooltipComponent } from '../shared/tooltip/tooltip.component';
 import { EnhancementOptionsComponent } from '../enhancement-options/enhancement-options.component';
 import { SavedDesignChangedDialogComponent } from '../saved-design-changed-dialog/saved-design-changed-dialog.component';
 import { customDesignMemory, SavedDesign } from '../../shared/custom-design-memory';
+import { DesignShelf } from '../../shared/design-shelf';
 import { DesignCustomization, DesignEdit, designKeyOf } from '../../shared/design-customization';
 
 @Component({
   selector: 'app-product-purchase-sidebar',
-  imports: [TranslatePipe, CommonModule, RouterLink, LinkPipe, FrameOptionsComponent, IconComponent, MatOptionsComponent, PaperOptionsComponent, SizeOptionsComponent, PpiBarComponent, ProductPreviewComponent, EnhancementOptionsComponent, TooltipComponent, SavedDesignChangedDialogComponent],
+  imports: [TranslatePipe, CommonModule, RouterLink, LinkPipe, FrameOptionsComponent, IconComponent, MatOptionsComponent, PaperOptionsComponent, SizeOptionsComponent, PpiBarComponent, ProductPreviewComponent, DesignSessionDirective, EnhancementOptionsComponent, TooltipComponent, SavedDesignChangedDialogComponent],
   templateUrl: './product-purchase-sidebar.component.html',
   styleUrl: './product-purchase-sidebar.component.scss',
 })
@@ -86,6 +88,17 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
     const { tier, paper } = this.paperChoice();
     return paper ? paperName(paper) : this.i18n.t(`papers.tier.${tier.id}.studio`);
   });
+
+  /** A style's texts on a catalog print start with its artist, title and year; a customer's own photo starts empty */
+  textSuggestion = computed(
+    () => {
+      if (this.ownImage()) return null;
+      const artist = this.product().attributeDetails?.find((a) => a.group === 'Artist')?.name ?? '';
+      return { artist: /^unknown/i.test(artist) ? '' : artist, title: this.name(), year: (this.product().metadata?.Date ?? '').trim() };
+    },
+    // The same words are the same suggestion: choosing a paper or frame (a new product object) keeps what the customer typed
+    { equal: (a, b) => a === b || (!!a && !!b && a.artist === b.artist && a.title === b.title && a.year === b.year) },
+  );
 
   /** The artwork Preview & Design and the room view show and save: the uploaded image, or the product's 2400 px copy */
   designImageUrl = computed(() => {
@@ -219,7 +232,8 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
   }
 
   showPreview = signal(false);
-  private readonly preview = viewChild(ProductPreviewComponent);
+  /** The design itself: there from the moment there is an artwork and a size; the editor is only fetched when opened */
+  private readonly session = viewChild(DesignSessionDirective);
   onPreviewClosed() {
     this.showPreview.set(false);
     this.previewClosed.emit();
@@ -236,12 +250,13 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
       frameOptionId: frameGroupIndex >= 0 ? (this.product().optionGroups[frameGroupIndex].selectedOptionId ?? null) : null,
       mat: this.isMatIncluded(),
       whiteBorder: this.whiteBorder(),
-      edit: this.preview()?.savedEdit() ?? undefined,
-      customised: this.preview()?.savedIsCustomised() ?? false,
+      edit: this.session()?.savedEdit() ?? undefined,
+      customised: this.session()?.savedIsCustomised() ?? false,
     };
     this.savedDesign.set(design);
     if (this.ownImage()) customDesignMemory.rememberDesign(design);
     this.designSaved.emit(url);
+    this.toastService.success('design.savedToast', 3500);
     this.analytics.trackCustomDesignSaved(this.product().id, {
       custom_image: !!this.customImageUrl(),
       size: this.selectedSize()?.name,
@@ -249,7 +264,21 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
     });
   }
 
-  onPreviewClick() {
+  /**
+   * The pointer on Preview & Design (or the keyboard's focus): the editor is made, and its artwork and frame fetched,
+   * now, so it opens at once. Until then the page carries none of them
+   */
+  private readonly previewWarmed = signal(false);
+  warmPreview() {
+    this.previewWarmed.set(true);
+    this.session()?.warm();
+  }
+  /** The editor is made when it is first wanted, and stays from then on */
+  editorWanted = computed(() => this.showPreview() || this.previewWarmed());
+
+  /** Opens Preview & Design; `tab` opens it on that tab (Try a style) */
+  onPreviewClick(tab: 'style' | 'text' | null = null) {
+    this.session()?.startTab.set(tab);
     this.showPreview.set(true);
     this.analytics.trackDesignPreview('design_preview_opened', this.product().id, { custom_image: !!this.customImageUrl(), mobile: window.innerWidth < 768 });
   }
@@ -257,7 +286,32 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
   onViewInRoom() {
     this.analytics.trackDesignPreview('room_view_opened', this.product().id, { custom_image: !!this.customImageUrl() });
   }
-  private savedDesign = signal<SavedDesign | null>(null);
+  /** The page's one saved design, shared with its other sidebar and its gallery; a sidebar on its own keeps its own */
+  private readonly shelf = inject(DesignShelf, { optional: true }) ?? new DesignShelf();
+  private savedDesign = this.shelf.saved;
+  /** This copy of the sidebar is the one on screen (a page renders one for phones and one for desktop) */
+  private onScreen(): boolean {
+    return this.host.nativeElement.getClientRects().length > 0;
+  }
+  /** The saved design is in a style (not Origineel) */
+  savedStyled = computed(() => !!(this.savedDesignUrl() && this.savedDesign()?.edit?.style?.id));
+  /** That style's name, once the styles are there */
+  savedStyleName = computed(() => (this.savedStyled() ? this.session()?.styleName(this.savedDesign()?.edit?.style?.id) || null : null));
+  /** The gallery's badge asks for the editor, or for the design to go */
+  private readonly editAskedEffect = effect(() => {
+    if (this.shelf.editAsked() > 0 && this.onScreen()) untracked(() => this.onPreviewClick());
+  }, { allowSignalWrites: true });
+  private readonly removeAskedEffect = effect(() => {
+    if (this.shelf.removeAsked() > 0 && this.onScreen()) untracked(() => this.savedDesign() && this.dropSavedDesign());
+  }, { allowSignalWrites: true });
+  /** The design went (here or in the page's other sidebar): this copy's editor forgets it too */
+  private readonly designGoneEffect = effect(() => {
+    if (this.savedDesign()) return;
+    untracked(() => {
+      this.restoredEdit.set(null);
+      this.session()?.forgetSaved();
+    });
+  }, { allowSignalWrites: true });
   /** A size, frame or mat change after saving waits on the customer: keep the design or drop it */
   showSavedDesignChanged = signal(false);
   /** Everything the snapshot depends on: the artwork and the print it sits on */
@@ -290,6 +344,10 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
     untracked(() => {
       if (design.image !== this.designImageUrl()) {
         this.dropSavedDesign();
+      } else if (!this.onScreen()) {
+        // Saved in the page's other sidebar: this copy takes the print it was made for, so both say the same
+        this.keepSavedDesign();
+        if (design.edit) this.restoredEdit.set({ image: design.image, edit: design.edit });
       } else if (!editing) {
         this.showSavedDesignChanged.set(true);
       }
@@ -322,7 +380,7 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
     this.restoredEdit.set(null);
     if (this.ownImage()) customDesignMemory.rememberDesign(null);
     // The editor forgets it too, so Save is offered again for the same design
-    this.preview()?.forgetSaved();
+    this.session()?.forgetSaved();
     this.designSaved.emit(null);
   }
 
@@ -402,7 +460,7 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
    */
   private readonly autoRenderEffect = effect(
     () => {
-      const preview = this.preview();
+      const session = this.session();
       const wanted = !!this.customImageUrl() && !this.savedDesignUrl();
       const editing = this.showPreview();
       // The photo's pixel size turns the print, so it counts as well
@@ -423,11 +481,11 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
         if (this.host.nativeElement.getClientRects().length === 0) return;
         const done = this.autoRender?.key === key;
         // While the bare photo is on the page, it shows as loading: the framed print is on its way
-        this.setAutoRendering(!!preview && !done && this.autoRenderFailedKey !== key);
-        if (!preview || editing || done) return;
+        this.setAutoRendering(!!session && !done && this.autoRenderFailedKey !== key);
+        if (!session || editing || done) return;
         this.autoRenderTimer = setTimeout(() => {
           this.autoRenderTimer = null;
-          preview.renderCurrentDesign().then(
+          session.renderCurrentDesign().then(
             (url) => {
               if (run !== this.autoRenderRun) return URL.revokeObjectURL(url);
               this.setAutoRender({ key, url });
@@ -493,28 +551,7 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
     { allowSignalWrites: true },
   );
   selectedFrameName = signal<string | null>(null);
-  readonly moreSizes: SizeOption[] = [
-    { id: 'more-1', name: '10x15', val1: 10, val2: 15 },
-    { id: 'more-2', name: '15x20', val1: 15, val2: 20 },
-    { id: 'more-3', name: '18x24', val1: 18, val2: 24 },
-    { id: 'more-4', name: '20x25', val1: 20, val2: 25 },
-    { id: 'more-5', name: '20x30', val1: 20, val2: 30 },
-    { id: 'more-6', name: '24x30', val1: 24, val2: 30 },
-    { id: 'more-7', name: '25x35', val1: 25, val2: 35 },
-    { id: 'more-8', name: '28x35', val1: 28, val2: 35 },
-    { id: 'more-9', name: '30x30', val1: 30, val2: 30 },
-    { id: 'more-10', name: '30x45', val1: 30, val2: 45 },
-    { id: 'more-11', name: '35x50', val1: 35, val2: 50 },
-    { id: 'more-12', name: '40x40', val1: 40, val2: 40 },
-    { id: 'more-13', name: '40x50', val1: 40, val2: 50 },
-    { id: 'more-14', name: '45x60', val1: 45, val2: 60 },
-    { id: 'more-15', name: '50x50', val1: 50, val2: 50 },
-    { id: 'more-16', name: '50x70', val1: 50, val2: 70 },
-    { id: 'more-17', name: '60x60', val1: 60, val2: 60 },
-    { id: 'more-18', name: '60x80', val1: 60, val2: 80 },
-    { id: 'more-19', name: '70x100', val1: 70, val2: 100 },
-    { id: 'more-20', name: '80x120', val1: 80, val2: 120 },
-  ];
+  readonly moreSizes = MoreSizeOptions;
 
   calculatedPrice = signal<number>(0);
   /** What the chosen size, frame and mat cost on each paper tier, for the tier cards */
@@ -638,16 +675,24 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
       return;
     }
 
+    // A text longer than its style takes is never cut and never sold: the editor opens on the texts
+    const session = this.session();
+    const styled = this.designEdit()?.style;
+    if (styled && session?.overLimit(styled).length) {
+      this.toastService.error('design.textTooLong');
+      this.onPreviewClick('text');
+      return;
+    }
+
     // An upload added without a saved design: the design is rendered as Preview & Design shows it,
     // so print prep sees the crop the customer saw, as for a saved one
-    const preview = this.preview();
-    if (this.customImageUrl() && !this.savedDesignUrl() && preview) {
+    if (this.customImageUrl() && !this.savedDesignUrl() && session) {
       if (this.addingToCart) return;
       this.addingToCart = true;
       // The same design again reuses its snapshot, so the cart adds to that line instead of a new one
       const key = this.designKey();
       const cached = this.renderedDesign?.key === key ? this.renderedDesign.url : null;
-      (cached ? Promise.resolve(cached) : preview.uploadCurrentDesign().then((url) => ((this.renderedDesign = { key, url }), url)))
+      (cached ? Promise.resolve(cached) : session.uploadCurrentDesign().then((url) => ((this.renderedDesign = { key, url }), url)))
         .catch((error) => {
           // Never blocks the sale: the line goes in without the snapshot
           console.error('Could not save the design snapshot:', error);
@@ -680,15 +725,16 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
       });
   }
 
-  /** Your design: everything the line is made with, so it can be opened again as it is and printed from */
+  /** Your design, or a catalog print in a style: everything the line is made with, so it can be opened again and printed from */
   private customization(designUrl: string | null): string | undefined {
-    const preview = this.preview();
-    if (!this.ownImage() || !preview) return undefined;
+    const session = this.session();
+    const edit = this.designEdit(designUrl);
+    if (!session || !edit) return undefined;
+    const saved = !!designUrl && designUrl === this.savedDesignUrl();
     const size = this.selectedSize() ?? SizeOptions[0];
     const metadata = this.customImageMetadata();
-    const saved = !!designUrl && designUrl === this.savedDesignUrl();
     const customization: DesignCustomization = {
-      v: 1,
+      v: edit.style ? 2 : 1,
       kind: 'design',
       size: { name: size.name, width: size.val1, height: size.val2 },
       // The frame option as chosen, rolled-up included
@@ -698,10 +744,22 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
       enhancement: this.isEnhancementIncluded(),
       image: metadata ? { width: Number(metadata.OriginalImageWidth), height: Number(metadata.OriginalImageHeight) } : null,
       whiteBorder: this.whiteBorder(),
-      edit: (saved ? preview.savedEdit() : null) ?? preview.currentEdit(),
+      edit,
       saved,
     };
     return JSON.stringify(customization);
+  }
+
+  /**
+   * The design that goes to the cart with the line: the saved one, else as it is now. A catalog print carries one only
+   * for a saved design in a style (the studio makes the print from it); null where the line carries none
+   */
+  private designEdit(designUrl: string | null = this.savedDesignUrl()): DesignEdit | null {
+    const session = this.session();
+    if (!session) return null;
+    const saved = !!designUrl && designUrl === this.savedDesignUrl();
+    const edit = (saved ? session.savedEdit() : null) ?? session.currentEdit();
+    return !this.ownImage() && !(saved && edit.style) ? null : edit;
   }
 
   getSelectedOptionName(optionId?: number): string {

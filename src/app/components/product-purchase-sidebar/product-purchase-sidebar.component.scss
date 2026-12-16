@@ -119,6 +119,46 @@
   font-weight: 700;
 }
 
+// A saved design: one calm line with the way back into it
+.saved-design {
+  margin: 0.25rem 0 0.6rem;
+}
+
+.saved-design__line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: #334155;
+}
+
+.saved-design__edit {
+  margin-left: auto;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-weight: 500;
+  color: #334155;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover {
+    color: rgb(22, 122, 146);
+  }
+}
+
+.saved-design__note {
+  margin: 0.2rem 0 0 1.25rem;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: #94a3b8;
+}
+
 // Action buttons (side by side): one line each, never taller than a normal button.
 // Preview takes its own width; add to cart, the main action, takes the rest.
 // When the two labels do not fit side by side (French on a 375px phone, a narrow desktop column),
@@ -127,6 +167,28 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
+}
+
+// The way to the styles: a quiet link under the buttons
+.try-style {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  width: 100%;
+  margin-top: 0.6rem;
+  padding: 0.25rem 0;
+  border: none;
+  background: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #384f8c;
+  cursor: pointer;
+
+  &:hover span:first-of-type {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
 }
 
 .preview-btn,

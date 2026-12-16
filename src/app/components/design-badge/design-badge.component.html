@@ -1,0 +1,13 @@
+<span class="dot" aria-hidden="true"></span>
+@if (!confirming()) {
+  <span class="name">{{ 'design.yourDesign' | t }}</span>
+  <span class="sep" aria-hidden="true">·</span>
+  <button type="button" class="act" (click)="edit()">{{ 'design.editSaved' | t }}</button>
+  <span class="sep" aria-hidden="true">·</span>
+  <button type="button" class="act act--remove" (click)="ask()">{{ 'design.removeSaved' | t }}</button>
+} @else {
+  <span class="name" role="status">{{ 'design.removeSavedConfirm' | t }}</span>
+  <button type="button" class="act act--remove" (click)="remove()">{{ 'upload.removeYes' | t }}</button>
+  <span class="sep" aria-hidden="true">·</span>
+  <button type="button" class="act" (click)="cancel()">{{ 'upload.removeNo' | t }}</button>
+}

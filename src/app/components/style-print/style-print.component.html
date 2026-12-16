@@ -1,0 +1,11 @@
+<span class="sheet" [style.aspect-ratio]="ratio()" [style.background-color]="parts()?.ground">
+  @if (parts(); as parts) {
+    <app-style-layer class="layer" [width]="units().w" [height]="units().h" [shapes]="parts.under" [runs]="under()"></app-style-layer>
+  }
+  <span class="window" [style]="windowBox()">
+    <span class="picture" [style]="pictureBox()"><img [src]="imageUrl()" [style]="imageBox()" alt="" draggable="false" /></span>
+  </span>
+  @if (parts(); as parts) {
+    <app-style-layer class="layer" [width]="units().w" [height]="units().h" [shapes]="parts.over" [runs]="over()"></app-style-layer>
+  }
+</span>

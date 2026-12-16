@@ -4,6 +4,7 @@ import { ProductImageDto } from '../../models/product';
 import { IconComponent } from '../shared/icon/icon.component';
 import { CloseupCycleDirective } from '../shared/closeup/closeup-cycle.directive';
 import { isOwnShapeStudio } from '../../shared/studio-set';
+import { DesignBadgeComponent } from '../design-badge/design-badge.component';
 
 /**
  * The product images on phones: a swipeable full-width carousel with a counter and dots.
@@ -11,7 +12,7 @@ import { isOwnShapeStudio } from '../../shared/studio-set';
  */
 @Component({
   selector: 'app-image-gallery-mobile',
-  imports: [TranslatePipe, IconComponent, CloseupCycleDirective],
+  imports: [TranslatePipe, IconComponent, CloseupCycleDirective, DesignBadgeComponent],
   templateUrl: './image-gallery-mobile.component.html',
   styleUrl: './image-gallery-mobile.component.scss',
 })

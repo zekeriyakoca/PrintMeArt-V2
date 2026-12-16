@@ -11,8 +11,9 @@
   </div>
 
   <div class="wb-tiles" role="radiogroup" [attr.aria-label]="'design.whiteBorder' | t">
-    <!-- Preview & Design on a phone: the sliders wait behind this one -->
+    <!-- Preview & Design: the sliders wait behind this one -->
     <button type="button" role="radio" class="wb-tile wb-custom" [class.selected]="isCustom()" [attr.aria-checked]="isCustom()" (click)="openCustom()">
+      <svg class="wb-custom-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h9M17 8h3M4 16h3M11 16h9" /><circle cx="15" cy="8" r="2" /><circle cx="9" cy="16" r="2" /></svg>
       <span class="wb-tile-label">{{ 'design.border.custom' | t }}</span>
     </button>
     @for (tile of tiles(); track tile.id) {

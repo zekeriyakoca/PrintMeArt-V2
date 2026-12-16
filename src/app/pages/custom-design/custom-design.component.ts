@@ -12,6 +12,7 @@ import { ToastService } from '../../services/toast/toast.service';
 import { ApiService } from '../../services/api/api.service';
 import { CUSTOM_PRINT_PRODUCT_ID } from '../../papers/papers';
 import { customDesignMemory } from '../../shared/custom-design-memory';
+import { DesignShelf } from '../../shared/design-shelf';
 
 @Component({
   selector: 'app-custom-design',
@@ -24,6 +25,8 @@ import { customDesignMemory } from '../../shared/custom-design-memory';
     CustomDesignHowItWorksComponent,
     CustomDesignPricesComponent,
   ],
+  // One saved design for the page's two sidebars and its gallery
+  providers: [DesignShelf],
   templateUrl: './custom-design.component.html',
   styleUrl: './custom-design.component.scss',
 })

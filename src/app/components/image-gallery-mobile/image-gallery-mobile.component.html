@@ -26,6 +26,11 @@
                 </span>
               </button>
             }
+            @if (item.isDesign) {
+              @defer {
+                <app-design-badge />
+              }
+            }
           </div>
         } @else {
           <!-- The studio image in the artwork's own shape is shown whole, on its own wall colour -->
