@@ -21,6 +21,9 @@
     }
   </svg>
   <span>{{ 'design.tab.' + item | t }}</span>
+  @if (item === 'style' && showNewStamp()) {
+    <app-new-stamp />
+  }
 </button>
 </ng-template>
 

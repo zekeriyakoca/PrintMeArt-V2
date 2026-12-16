@@ -1,0 +1,79 @@
+// A postage stamp, drawn in CSS. Every measure is in em, so the font-size of the host scales the whole stamp.
+$tooth: 0.5em; // one perforation, hole and tooth
+$hole: 0.15em; // radius of a hole
+
+:host {
+  // The red of the Preview button
+  --stamp-ink: var(--color-rose-700, #c70036);
+  --stamp-paper: #f8efd9;
+  display: inline-block;
+  flex: none;
+  font-size: 10px;
+  line-height: 1;
+  transform: rotate(-6deg);
+  // The paper lifts a hair off the page, so it reads on white too
+  filter: drop-shadow(0 0.5px 0.7px rgba(71, 45, 20, 0.45));
+  pointer-events: none;
+  user-select: none;
+}
+
+// The sheet. It is half a tooth larger than what shows on every side: the holes are punched in the middle of the
+// outer row of tiles, and the clip cuts through their centres, which leaves the scalloped edge of a torn stamp.
+.paper {
+  display: block;
+  margin: -$tooth * 0.5;
+  padding: $tooth * 0.5 + 0.32em;
+  background: var(--stamp-paper);
+  clip-path: inset($tooth * 0.5);
+  -webkit-mask:
+    linear-gradient(#000 0 0) center / calc(100% - #{$tooth * 2}) calc(100% - #{$tooth * 2}) no-repeat,
+    radial-gradient(circle, transparent $hole, #000 calc(#{$hole} + 0.5px)) 0 0 / #{$tooth} #{$tooth} round;
+  mask:
+    linear-gradient(#000 0 0) center / calc(100% - #{$tooth * 2}) calc(100% - #{$tooth * 2}) no-repeat,
+    radial-gradient(circle, transparent $hole, #000 calc(#{$hole} + 0.5px)) 0 0 / #{$tooth} #{$tooth} round;
+}
+
+// The printed panel, with the fine line a real stamp carries inside its edge
+.panel {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  padding: 0.5em 0.55em 0.46em 0.63em;
+  background: var(--stamp-ink);
+  color: var(--stamp-paper);
+  font-size: 0.82em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: inset 0 0 0 0.14em var(--stamp-ink), inset 0 0 0 0.2em rgba(248, 239, 217, 0.6);
+
+  // The shine: a thin band of light that crosses once, then rests for most of the cycle
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -20% auto -20% 0;
+    width: 45%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.4) 50%, transparent);
+    transform: translateX(-130%);
+    animation: stampShine 7s ease-in-out 1.5s infinite;
+  }
+}
+
+@keyframes stampShine {
+  0% {
+    transform: translateX(-130%);
+  }
+
+  16%,
+  100% {
+    transform: translateX(340%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel::after {
+    display: none;
+    animation: none;
+  }
+}

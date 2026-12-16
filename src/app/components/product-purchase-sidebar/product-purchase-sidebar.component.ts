@@ -14,7 +14,8 @@ import { IconComponent } from '../shared/icon/icon.component';
 import { MatOptionsComponent } from '../mat-options/mat-options.component';
 import { PaperOptionsComponent } from '../paper-options/paper-options.component';
 import { SizeOptionsComponent } from '../size-options/size-options.component';
-import { FramedSizeNames, MoreSizeOptions, isFrameOutOfStock, SizeOptions } from '../../shared/constants';
+import { FramedSizeNames, MoreSizeOptions, isFrameOutOfStock, SHOW_NEW_STYLE_STAMP, SizeOptions } from '../../shared/constants';
+import { NewStampComponent } from '../shared/new-stamp/new-stamp.component';
 import { CUSTOM_PRINT_PRODUCT_ID, PAPER_TIERS, PaperChoice, PaperTier, defaultPaperChoice, paperChoiceFromName, paperChoiceName, paperName } from '../../papers/papers';
 import { TranslationService } from '../../services/i18n/translation.service';
 import { productName } from '../../shared/product-name';
@@ -37,11 +38,13 @@ import { DesignCustomization, DesignEdit, designKeyOf } from '../../shared/desig
 
 @Component({
   selector: 'app-product-purchase-sidebar',
-  imports: [TranslatePipe, CommonModule, RouterLink, LinkPipe, FrameOptionsComponent, IconComponent, MatOptionsComponent, PaperOptionsComponent, SizeOptionsComponent, PpiBarComponent, ProductPreviewComponent, DesignSessionDirective, EnhancementOptionsComponent, TooltipComponent, SavedDesignChangedDialogComponent],
+  imports: [TranslatePipe, CommonModule, RouterLink, LinkPipe, FrameOptionsComponent, IconComponent, MatOptionsComponent, PaperOptionsComponent, SizeOptionsComponent, PpiBarComponent, ProductPreviewComponent, DesignSessionDirective, EnhancementOptionsComponent, TooltipComponent, SavedDesignChangedDialogComponent, NewStampComponent],
   templateUrl: './product-purchase-sidebar.component.html',
   styleUrl: './product-purchase-sidebar.component.scss',
 })
 export class ProductPurchaseSidebarComponent extends BasePageComponent {
+  /** The "New" stamp beside the way to the styles */
+  readonly showNewStamp = SHOW_NEW_STYLE_STAMP;
   private variantId: number = 1;
   SizeOptions = SizeOptions;
   readonly shippingInfo = inject(Bootstrap).shippingInfo;
