@@ -705,15 +705,35 @@ $spring: cubic-bezier(0.34, 1.45, 0.64, 1);
       }
     }
 
-    // Original: the tag sits after the size, in the same line
-    .size-tile.original .original-tag {
-      position: static;
-      order: 1;
-      transform: none;
-      padding: 0;
-      background: none;
-      font-size: 0.52rem;
-      color: $muted;
+    // Original: the tag sits over the size, beside the sheet, so the two fit the tile whatever the size and the language
+    .size-tile.original {
+      display: grid;
+      grid-template-columns: auto minmax(0, auto);
+      align-content: center;
+      justify-content: center;
+      justify-items: start;
+      column-gap: 0.45rem;
+      row-gap: 0.1rem;
+
+      .size-glyph {
+        grid-row: 1 / span 2;
+        align-self: center;
+      }
+
+      .original-tag {
+        position: static;
+        transform: none;
+        padding: 0;
+        background: none;
+        font-size: 0.5rem;
+        line-height: 1;
+        color: $muted;
+      }
+
+      .size-label {
+        line-height: 1.1;
+        white-space: nowrap;
+      }
     }
 
     .more-toggle {
