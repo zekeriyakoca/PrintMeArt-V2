@@ -91,6 +91,8 @@ export interface LineSpec {
   lines?: number;
   leading?: number;
   height?: N;
+  /** Its `height` counts what rises above its capitals: a name with an accent on a capital is set as much smaller, so the accent clears the line above it */
+  accents?: boolean;
   /** Set as large as its room and `height` let it, whatever its `size` */
   fill?: boolean;
   /** Its letters spread over the whole room */

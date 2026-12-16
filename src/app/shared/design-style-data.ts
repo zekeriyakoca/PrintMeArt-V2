@@ -649,7 +649,7 @@ export const STYLES: StyleSpec[] = [
           blocks: [
             one(73, 1172, 'left', '(W-140)*0.42', { slots: [0], part: 'first', font: 'didone', weight: 500, size: 20, spacing: 0.5, letters: 'upper' }),
             one('W-70', 1172, 'right', '(W-140)*0.54', { slots: [1, 2], join: '  ·  ', font: 'didone', weight: 500, size: 14, spacing: 0.34, letters: 'upper' }),
-            one(70, 1330, 'left', 'W-140', { slots: [0], part: 'last', font: 'didone', weight: 400, size: 170, spacing: -0.01, letters: 'upper', fill: true, height: 165 }),
+            one(70, 1330, 'left', 'W-140', { slots: [0], part: 'last', font: 'didone', weight: 400, size: 170, spacing: -0.01, letters: 'upper', fill: true, height: 143, accents: true }),
           ],
         },
       ],
@@ -722,11 +722,11 @@ export const STYLES: StyleSpec[] = [
           x: 0,
           y: 0,
           blocks: [
-            one(43, 1238, 'left', 'W-340', { slots: [0], part: 'first', font: 'geometric', weight: 800, size: 118, spacing: -0.005, letters: 'upper', tone: 'paper', outline: 4 }),
-            one(41, 1340, 'left', 'W-340', { slots: [0], part: 'last', font: 'geometric', weight: 800, size: 118, spacing: -0.005, letters: 'upper' }),
-            one('W-50', 1167, 'right', 280, { slots: [1], font: 'geometric', weight: 600, size: 17, spacing: 0.16, letters: 'upper' }),
-            one('W-50', 1314, 'right', 280, { slots: [3], font: 'geometric', weight: 600, size: 17, spacing: 0.16, letters: 'upper' }),
-            one('W-50', 1340, 'right', 280, { slots: [2], font: 'geometric', weight: 600, size: 17, spacing: 0.16, letters: 'upper' }),
+            one(43, 1238, 'left', 'W-346', { slots: [0], part: 'first', font: 'geometric', weight: 800, size: 118, spacing: -0.005, letters: 'upper', tone: 'paper', outline: 4 }),
+            one(41, 1340, 'left', 'W-346', { slots: [0], part: 'last', font: 'geometric', weight: 800, size: 118, spacing: -0.005, letters: 'upper', height: 97, accents: true }),
+            one('W-50', 1167, 'right', 240, { slots: [1], font: 'geometric', weight: 600, size: 17, spacing: 0.16, letters: 'upper' }),
+            one('W-50', 1314, 'right', 240, { slots: [3], font: 'geometric', weight: 600, size: 17, spacing: 0.16, letters: 'upper' }),
+            one('W-50', 1340, 'right', 240, { slots: [2], font: 'geometric', weight: 600, size: 17, spacing: 0.16, letters: 'upper' }),
           ],
         },
       ],
@@ -747,7 +747,7 @@ export const STYLES: StyleSpec[] = [
           y: 0,
           blocks: [
             one(56, 1262, 'left', 'W-114', { slots: [0], font: 'fraunces', weight: 900, duo: [100, 900], size: 118, fill: true, height: 104 }),
-            one(61, 1320, 'left', 'W-122', { slots: [1, 2], join: ', ', font: 'fraunces', weight: 300, size: 36, spacing: -0.01 }),
+            one(61, 1336, 'left', 'W-122', { slots: [1, 2], join: ', ', font: 'fraunces', weight: 300, size: 36, spacing: -0.01 }),
           ],
         },
       ],
@@ -961,7 +961,7 @@ export const STYLES: StyleSpec[] = [
           y: 0,
           blocks: [
             one('W/2-8', 1238, 'center', 'W-130', { slots: [0], font: 'script', weight: 400, size: 150 }),
-            one('W/2', 1306, 'center', 'W-160', { slots: [1, 2], join: '  ·  ', font: 'geometric', weight: 500, size: 11, spacing: 0.44, letters: 'upper' }),
+            one('W/2', 1326, 'center', 'W-160', { slots: [1, 2], join: '  ·  ', font: 'geometric', weight: 500, size: 11, spacing: 0.44, letters: 'upper' }),
           ],
         },
       ],

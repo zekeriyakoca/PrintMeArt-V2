@@ -574,7 +574,8 @@ function fitLine(line: Line, text: string, room: number): Fit {
   };
   const width = (r: Row, tracking = spacing) => r.em + (r.weights ? 0 : tracking * (r.at.length - 1));
   const fit = (rows: Row[]): Fit => {
-    const tall = capOf(line) + (rows.length - 1) * (line.leading ?? 1.2);
+    const rise = line.accents ? Math.max(capOf(line), riseOf(rows[0].text, line)) : capOf(line);
+    const tall = rise + (rows.length - 1) * (line.leading ?? 1.2);
     let size = line.size;
     for (let pass = 0; pass < 4; pass++) size = Math.min(largest, (line.height ?? Infinity) / tall, ...rows.map((r) => room / Math.max(width(r, spacingAt(size)), 0.01)));
     // Justified: the letters are spread over the whole room
@@ -740,6 +741,9 @@ function measured(key: string, font: Font, measure: (ctx: CanvasRenderingContext
 const widthOf = (text: string, font: Font) => measured(`w${text}`, font, (ctx) => ctx.measureText(text).width, 0.6 * text.length);
 /** A capital's height: text is placed by it, as the styles were designed */
 const capOf = (font: Font) => measured('cap', font, (ctx) => ctx.measureText('H').actualBoundingBoxAscent, 0.7);
+
+/** How far a text's ink rises above its baseline: past the capitals' height where a capital carries an accent */
+const riseOf = (text: string, font: Font) => measured(`r${text}`, font, (ctx) => ctx.measureText(text).actualBoundingBoxAscent, 0.7);
 
 /** Where each piece starts in the line they make together, so letters set one by one keep the font's kerning */
 function starts(pieces: string[], font: Font): number[] {

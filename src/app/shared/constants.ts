@@ -279,5 +279,5 @@ export function frameMaskFor(frameName: string | null, width: number, height: nu
   return mat ? best.mask : best.maskWithoutMat;
 }
 
-/** Frames a print can be tried in, in Preview & Design; the first shows by default */
+/** Frames a print can be tried in, in Preview & Design, in the order of its swatches (the editor opens in DEFAULT_FRAME of design-session.directive.ts) */
 export const PreviewFrameNames = ['Natural Oak', 'Dark Walnut', 'Smoked Oak', 'White Metal', 'Black Metal', 'Museum Gold'];

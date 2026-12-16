@@ -3,7 +3,7 @@ import { DOCUMENT } from '@angular/common';
 import { firstValueFrom } from 'rxjs';
 import { SizeOption } from '../../models/size-option';
 import { ProductMetadata } from '../../models/product';
-import { FrameOptionsByValue, PreviewFrameNames, frameMaskFor } from '../../shared/constants';
+import { FrameOptionsByValue, frameMaskFor } from '../../shared/constants';
 import { ScrollLockService } from '../../services/scroll-lock/scroll-lock.service';
 import { CommonApiService } from '../../services/api/common-api.service';
 import { DesignLayout, FitMode, PrintSpec, StyleWindow, clampScale, designGeometry } from '../../shared/design-geometry';
@@ -80,9 +80,9 @@ export class DesignSessionDirective {
 
   hasFrame = computed(() => !!this.frameName());
 
-  /** The frame picked from the swatches; until then the chosen frame option, else the first of them */
+  /** The frame picked from the swatches; until then the chosen frame option, else the editor's own default */
   chosenFrame = signal<string | null>(null);
-  shownFrame = computed(() => this.chosenFrame() ?? this.frameName() ?? PreviewFrameNames[0]);
+  shownFrame = computed(() => this.chosenFrame() ?? this.frameName() ?? DEFAULT_FRAME);
 
   /** A frame picked from the ring; from the bare sheet it shows the print in it */
   pickFrame(name: string) {
@@ -217,9 +217,25 @@ export class DesignSessionDirective {
       // A design kept in a style or colour that no longer exists opens without it
       const known = styles.knownStyle(style);
       if (known !== style) untracked(() => this.style.set(known));
+      if (this.typedUnknown) untracked(() => this.recallTyped(styles, known));
     },
     { allowSignalWrites: true },
   );
+
+  /** A design was put back (a saved one, a cart line's): which of its texts the customer typed is not known yet */
+  private typedUnknown = false;
+  /**
+   * The texts of a design that was put back count as typed where they are not what the style starts with, so they
+   * stay with the customer through other styles, as they did when they were typed
+   */
+  private recallTyped(styles: StylesApi, style: DesignStyle | null) {
+    this.typedUnknown = false;
+    if (!style) return;
+    const own = styles.newStyle(style.id, this.textSuggestion()).texts;
+    const places = styles.styleSlots(style.id).length;
+    const recalled = style.texts.flatMap((text, slot) => (slot < places && text !== own[slot] ? [[slot, text] as const] : []));
+    if (recalled.length) this.typed.update((typed) => ({ ...Object.fromEntries(recalled), ...typed }));
+  }
 
   /**
    * The slots (from 0) of a style whose text is longer than the style takes. Nothing is ever cut: such a design is
@@ -387,6 +403,7 @@ export class DesignSessionDirective {
     this.panY.set(snapshot.panY);
     const style = readDesignStyle(snapshot.style);
     this.style.set(style);
+    this.typedUnknown = !!style;
     this.forgetBeforeStyle();
   }
 
@@ -637,8 +654,11 @@ export class DesignSessionDirective {
 
 export type DesignView = 'paper' | 'framed' | 'room';
 
+/** The frame the editor shows a print in until one is chosen, on the page or from the swatches (one of PreviewFrameNames) */
+const DEFAULT_FRAME = 'Dark Walnut';
+
 /** What the session needs of design-styles.ts, which is fetched */
-export type StylesApi = Pick<typeof import('../../shared/design-styles'), 'styleWindow' | 'knownStyle' | 'overLimit' | 'styleName' | 'pairedWith'>;
+export type StylesApi = Pick<typeof import('../../shared/design-styles'), 'styleWindow' | 'knownStyle' | 'overLimit' | 'styleName' | 'pairedWith' | 'newStyle' | 'styleSlots'>;
 
 interface DesignSnapshot {
   /** The artwork and print the design was made on */
