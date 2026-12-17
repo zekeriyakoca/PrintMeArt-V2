@@ -132,6 +132,7 @@ export class FramesCatalogComponent {
         'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame-walnut.webp',
         'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame-walnut-detail.webp',
       ],
+      hidden: true,
     },
   ];
 
