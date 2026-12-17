@@ -30,7 +30,7 @@ export class LoginComponent implements OnInit {
   ngOnInit(): void {
     // Check if user is already authenticated
     if (this.authService.isAuthenticated()) {
-      this.showAccountCartAndNavigate(this.route.snapshot.queryParamMap.get('returnUrl') || '/');
+      this.showAccountCartAndNavigate(this.returnUrl());
       return;
     }
 
@@ -38,10 +38,7 @@ export class LoginComponent implements OnInit {
     // The BFF redirects back to returnUrl after setting the cookie
     this.authService.checkAuthState().subscribe((state) => {
       if (state.isAuthenticated) {
-        // Get the intended destination or default to home
-        const returnUrl =
-          this.route.snapshot.queryParamMap.get('returnUrl') || '/';
-        this.showAccountCartAndNavigate(returnUrl);
+        this.showAccountCartAndNavigate(this.returnUrl());
       }
     });
   }
@@ -55,11 +52,14 @@ export class LoginComponent implements OnInit {
     this.isLoading = true;
     this.error = null;
 
-    // Get current URL to return to after login
-    const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') || '/';
-
     // Redirect to BFF login endpoint
-    this.authService.login(returnUrl);
+    this.authService.login(this.returnUrl());
+  }
+
+  /** The page to go back to after signing in: only a path on this site ('//host' is another site), else home */
+  private returnUrl(): string {
+    const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') ?? '';
+    return /^\/(?![\/\\])/.test(returnUrl) ? returnUrl : '/';
   }
 
   /**
@@ -67,6 +67,7 @@ export class LoginComponent implements OnInit {
    */
   private showAccountCartAndNavigate(targetUrl: string): void {
     this.cartService.fetchCartItems();
-    this.router.navigate([targetUrl]);
+    // The return address can carry a query ('/orders?status=shipped')
+    this.router.navigateByUrl(targetUrl);
   }
 }

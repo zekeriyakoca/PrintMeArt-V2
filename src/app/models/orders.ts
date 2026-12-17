@@ -25,6 +25,16 @@ export type OrderStatusGroup =
   | 'delivered'
   | 'cancelled';
 
+/** The name every print of a customer's own photo (Your design) is ordered under */
+export const CUSTOM_PRODUCT_NAME = 'Custom Product';
+
+/** A line of an order as the list shows it */
+export interface OrderSummaryItem {
+  productName: string;
+  pictureUrl: string;
+  units: number;
+}
+
 // List DTO (orders listing)
 export interface OrderSummary {
   id: number;
@@ -37,8 +47,14 @@ export interface OrderSummary {
   total: number;
   buyerName: string;
   trackingNumber: string;
+  /** Only an unpaid Offer order can be cancelled by the customer */
   canCancel: boolean;
+  /** An English sentence from the server; never shown */
   cancelReason: string | null;
+  /** The first three lines of the order */
+  items?: OrderSummaryItem[];
+  /** Paid by hand (bank transfer), not online */
+  isOffer?: boolean;
 }
 
 // Detail DTO (single order details)
@@ -61,6 +77,8 @@ export interface OrderDto {
   statusGroup: number;
   description: string;
   address: {
+    /** The recipient */
+    name?: string | null;
     city: string;
     street: string;
     state: string;
@@ -113,11 +131,3 @@ export const STATUS_GROUP_MAP: Record<OrderStatusGroup, BackendOrderStatus[]> =
       'Refunded',
     ],
   };
-
-// Cancellable statuses
-export const CANCELLABLE_STATUSES: BackendOrderStatus[] = [
-  'PendingForPayment',
-  'PaymentFailed',
-  'Paid',
-  'AwaitingValidation',
-];

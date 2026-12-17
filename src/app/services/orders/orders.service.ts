@@ -1,9 +1,13 @@
 import { Injectable, inject, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpContext, HttpParams } from '@angular/common/http';
 import { Observable, of } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { BackendOrderStatus, CanCancelResponse, CancelOrderRequest, OrderDto, OrdersResponse, OrderStatusGroup, STATUS_GROUP_MAP, CANCELLABLE_STATUSES } from '../../models/orders';
+import { SILENT_ERRORS } from '../../interceptors/error.interceptor';
+import { BackendOrderStatus, CanCancelResponse, CancelOrderRequest, OrderDto, OrdersResponse, OrderStatusGroup, STATUS_GROUP_MAP } from '../../models/orders';
+
+/** My orders shows its own translated errors, so the interceptor's toast (the server's English text) stays away */
+const OWN_ERRORS = { context: new HttpContext().set(SILENT_ERRORS, true) };
 
 // Status group mapping for UI tabs
 @Injectable({
@@ -54,7 +58,7 @@ export class OrdersService {
       httpParams = httpParams.set('searchTerm', params.searchTerm);
     }
 
-    return this.http.get<OrdersResponse>(`${this.bffUrl}/bff/v1/ordering/orders`, { params: httpParams });
+    return this.http.get<OrdersResponse>(`${this.bffUrl}/bff/v1/ordering/orders`, { params: httpParams, ...OWN_ERRORS });
   }
 
   /**
@@ -64,7 +68,7 @@ export class OrdersService {
     if (!this.isBrowser) {
       return of({} as OrderDto);
     }
-    return this.http.get<OrderDto>(`${this.bffUrl}/bff/v1/ordering/orders/${orderId}`);
+    return this.http.get<OrderDto>(`${this.bffUrl}/bff/v1/ordering/orders/${orderId}`, OWN_ERRORS);
   }
 
   /**
@@ -85,14 +89,14 @@ export class OrdersService {
       return of(undefined);
     }
     const body: CancelOrderRequest = reason ? { reason } : {};
-    return this.http.post<void>(`${this.bffUrl}/bff/v1/ordering/orders/${orderId}/cancel`, body);
+    return this.http.post<void>(`${this.bffUrl}/bff/v1/ordering/orders/${orderId}/cancel`, body, OWN_ERRORS);
   }
 
   /**
    * Get display color classes for a status
    */
   getStatusColor(status: BackendOrderStatus): string {
-    const colorMap: Record<string, string> = {
+    const colorMap: Record<BackendOrderStatus, string> = {
       // Pending group - yellow/amber
       PendingForPayment: 'bg-amber-100 text-amber-800',
       PaymentFailed: 'bg-red-100 text-red-800',
@@ -125,34 +129,5 @@ export class OrdersService {
       }
     }
     return 'all';
-  }
-
-  /**
-   * Check if status is in a cancellable state (client-side check)
-   */
-  isCancellable(status: BackendOrderStatus): boolean {
-    return CANCELLABLE_STATUSES.includes(status);
-  }
-
-  /**
-   * Format status for display (spaces and readable format)
-   */
-  formatStatusDisplay(status: BackendOrderStatus): string {
-    const displayMap: Record<BackendOrderStatus, string> = {
-      PendingForPayment: 'Pending Payment',
-      PaymentFailed: 'Payment Failed',
-      Paid: 'Paid',
-      AwaitingValidation: 'Validating',
-      StockConfirmed: 'Confirmed',
-      Shipped: 'Shipped',
-      Delivered: 'Delivered',
-      Completed: 'Completed',
-      Cancelled: 'Cancelled',
-      Returning: 'Returning',
-      Returned: 'Returned',
-      RefundRequested: 'Refund Requested',
-      Refunded: 'Refunded',
-    };
-    return displayMap[status] || status;
   }
 }

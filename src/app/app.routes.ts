@@ -80,6 +80,7 @@ export const routes: Routes = [
     path: 'profile',
     loadComponent: () => import('./pages/profile/profile.component').then((m) => m.ProfileComponent),
     data: { seo: 'private' },
+    canActivate: [AuthenticationGuard],
   },
   {
     path: 'orders',

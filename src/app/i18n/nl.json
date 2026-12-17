@@ -947,7 +947,26 @@
     "tabShipped": "Verzonden",
     "tabDelivered": "Bezorgd",
     "tabCancelled": "Geannuleerd",
-    "cancelledToast": "Je bestelling is geannuleerd."
+    "cancelledToast": "Je bestelling is geannuleerd.",
+    "range": "{{start}}–{{end}} van {{total}}",
+    "cancelling": "Bezig met annuleren…",
+    "helpChange": "Wil je deze bestelling wijzigen of annuleren?",
+    "helpReturn": "Is er iets niet in orde of wil je je bestelling retourneren?",
+    "status": {
+      "PendingForPayment": "Wacht op betaling",
+      "PaymentFailed": "Betaling mislukt",
+      "Paid": "Betaald",
+      "AwaitingValidation": "Wordt gecontroleerd",
+      "StockConfirmed": "Bevestigd",
+      "Shipped": "Verzonden",
+      "Delivered": "Bezorgd",
+      "Completed": "Afgerond",
+      "Cancelled": "Geannuleerd",
+      "Returning": "Wordt geretourneerd",
+      "Returned": "Geretourneerd",
+      "RefundRequested": "Terugbetaling aangevraagd",
+      "Refunded": "Terugbetaald"
+    }
   },
   "paid": {
     "verifying": "Je betaling wordt gecontroleerd...",
@@ -1128,7 +1147,9 @@
     "ordersLoad": "Je bestellingen konden niet worden geladen. Probeer het opnieuw.",
     "orderDetails": "De details van de bestelling konden niet worden geladen.",
     "cancel": "De bestelling kon niet worden geannuleerd. Probeer het opnieuw.",
-    "upload": "Uploaden is mislukt. Probeer het opnieuw."
+    "upload": "Uploaden is mislukt. Probeer het opnieuw.",
+    "profileLoad": "Je gegevens konden niet worden geladen. Probeer het opnieuw.",
+    "profileSave": "Je wijzigingen konden niet worden opgeslagen. Probeer het opnieuw."
   },
   "about": {
     "welcome": "Welkom bij PrintMe",

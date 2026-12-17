@@ -952,7 +952,26 @@
     "tabShipped": "Versendet",
     "tabDelivered": "Zugestellt",
     "tabCancelled": "Storniert",
-    "cancelledToast": "Deine Bestellung wurde storniert."
+    "cancelledToast": "Deine Bestellung wurde storniert.",
+    "range": "{{start}}–{{end}} von {{total}}",
+    "cancelling": "Wird storniert…",
+    "helpChange": "Möchtest du diese Bestellung ändern oder stornieren?",
+    "helpReturn": "Stimmt etwas nicht oder möchtest du deine Bestellung zurückgeben?",
+    "status": {
+      "PendingForPayment": "Warte auf Zahlung",
+      "PaymentFailed": "Zahlung fehlgeschlagen",
+      "Paid": "Bezahlt",
+      "AwaitingValidation": "Wird geprüft",
+      "StockConfirmed": "Bestätigt",
+      "Shipped": "Versandt",
+      "Delivered": "Zugestellt",
+      "Completed": "Abgeschlossen",
+      "Cancelled": "Storniert",
+      "Returning": "Wird zurückgesendet",
+      "Returned": "Zurückgesendet",
+      "RefundRequested": "Erstattung angefordert",
+      "Refunded": "Erstattet"
+    }
   },
   "paid": {
     "verifying": "Deine Zahlung wird geprüft...",
@@ -1133,7 +1152,9 @@
     "ordersLoad": "Deine Bestellungen konnten nicht geladen werden. Bitte versuch es erneut.",
     "orderDetails": "Die Bestelldetails konnten nicht geladen werden.",
     "cancel": "Die Bestellung konnte nicht storniert werden. Bitte versuch es erneut.",
-    "upload": "Der Upload ist fehlgeschlagen. Bitte versuch es erneut."
+    "upload": "Der Upload ist fehlgeschlagen. Bitte versuch es erneut.",
+    "profileLoad": "Deine Daten konnten nicht geladen werden. Bitte versuch es erneut.",
+    "profileSave": "Deine Änderungen konnten nicht gespeichert werden. Bitte versuch es erneut."
   },
   "about": {
     "welcome": "Willkommen bei PrintMe",

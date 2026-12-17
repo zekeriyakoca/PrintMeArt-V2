@@ -23,8 +23,8 @@
       </div>
 
       <!-- Results count -->
-      @if (!isLoading() && totalCount() > 0) {
-      <p class="text-sm text-slate-500">{{ currentPageRange() }}</p>
+      @if (!isLoading() && !loadFailed() && totalCount() > 0) {
+      <p class="text-sm text-slate-500">{{ 'orders.range' | t: pageRange() }}</p>
       }
     </div>
 
@@ -47,6 +47,19 @@
     @if (isLoading()) {
     <div class="flex justify-center py-20">
       <div class="h-10 w-10 animate-spin rounded-full border-4 border-slate-200 border-t-slate-900"></div>
+    </div>
+    } @else if (loadFailed()) {
+    <!-- Load error -->
+    <div class="rounded-2xl bg-white px-6 py-16 text-center shadow-sm" role="alert">
+      <div class="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-red-50">
+        <app-icon iconName="close" class="h-10 w-10 text-red-400"></app-icon>
+      </div>
+      <p class="text-slate-700">{{ 'errors.ordersLoad' | t }}</p>
+      <button type="button" (click)="loadOrders()"
+        class="mt-6 inline-flex items-center gap-2 rounded-xl bg-slate-900 px-6 py-2.5 text-sm font-semibold text-white hover:bg-slate-800">
+        <app-icon iconName="refresh" class="h-4 w-4"></app-icon>
+        {{ 'paid.tryAgain' | t }}
+      </button>
     </div>
     } @else if (!hasOrders()) {
     <!-- Empty State -->
@@ -83,14 +96,14 @@
     <div class="space-y-4">
       @for (order of orders(); track order.id) {
       <div
-        class="cursor-pointer overflow-hidden rounded-2xl bg-white shadow-sm transition-all hover:shadow-md border border-slate-100"
-        (click)="viewOrder(order)">
+        class="cursor-pointer overflow-hidden rounded-2xl bg-white shadow-sm transition-all hover:shadow-md border border-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+        role="button" tabindex="0" (click)="viewOrder(order)" (keydown.enter)="viewOrder(order)">
         <!-- Order Header -->
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-4">
           <div class="flex flex-wrap items-center gap-3">
             <span class="text-sm font-bold text-slate-900">#{{ order.orderNumber }}</span>
             <span [class]="'rounded-full px-3 py-1 text-xs font-semibold ' + getStatusColor(order.status)">
-              {{ 'name.' + formatStatus(order.status) | t }}
+              {{ statusLabel(order.status) }}
             </span>
           </div>
           <div class="flex items-center gap-4">
@@ -102,32 +115,42 @@
         <!-- Order Content -->
         <div class="p-5">
           <div class="flex items-center gap-4">
-            <!-- Product Images -->
+            <!-- Product Images: the order's first lines -->
             <div class="flex -space-x-3">
-              @for (i of getImagePlaceholders(order.orderItemsCount); track i; let idx = $index) {
+              @for (item of order.items ?? []; track $index) {
               <div class="h-14 w-14 overflow-hidden rounded-xl border-2 border-white bg-slate-100 shadow-sm"
-                [style.z-index]="3 - idx">
+                [style.z-index]="3 - $index">
+                @if (item.pictureUrl) {
+                <img [src]="item.pictureUrl" [alt]="lineName(item.productName)" loading="lazy" class="h-full w-full object-contain" />
+                } @else {
                 <div class="flex h-full w-full items-center justify-center">
                   <app-icon iconName="image" class="h-6 w-6 text-slate-300"></app-icon>
                 </div>
+                }
+              </div>
+              } @empty {
+              <div class="flex h-14 w-14 items-center justify-center rounded-xl border-2 border-white bg-slate-100 shadow-sm">
+                <app-icon iconName="image" class="h-6 w-6 text-slate-300"></app-icon>
               </div>
               }
-              @if (order.orderItemsCount > 3) {
+              @if (order.items?.length && order.orderItemsCount > order.items!.length) {
               <div
                 class="flex h-14 w-14 items-center justify-center rounded-xl border-2 border-white bg-slate-800 text-xs font-semibold text-white shadow-sm">
-                +{{ order.orderItemsCount - 3 }}
+                +{{ order.orderItemsCount - order.items!.length }}
               </div>
               }
             </div>
 
             <!-- Order Info -->
             <div class="flex-1 min-w-0">
+              @if (order.items?.[0]; as first) {
               <p class="truncate text-sm font-medium text-slate-900">
-                Order items
+                {{ lineName(first.productName) }}
                 @if (order.orderItemsCount > 1) {
                 <span class="text-slate-400">{{ 'orders.more' | t: { count: order.orderItemsCount - 1 } }}</span>
                 }
               </p>
+              }
               <p class="mt-1 text-sm text-slate-500">{{ (order.orderItemsCount === 1 ? 'cart.oneItem' : 'cart.items') | t: { count: order.orderItemsCount } }}</p>
             </div>
 
@@ -188,17 +211,17 @@
 
 <!-- Order Detail Modal -->
 @if (selectedOrder(); as order) {
-<div class="fixed inset-0 z-50 flex items-center justify-center p-4" (click)="closeOrderDetail()">
+<div class="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-4" (click)="closeOrderDetail()">
   <!-- Backdrop -->
   <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm"></div>
 
   <!-- Modal -->
-  <div class="relative w-full max-w-lg max-h-[90vh] overflow-hidden rounded-2xl bg-white shadow-2xl flex flex-col"
-    (click)="$event.stopPropagation()">
+  <div class="relative w-full max-w-lg max-h-[90dvh] overflow-hidden rounded-t-2xl sm:rounded-2xl bg-white shadow-2xl flex flex-col"
+    role="dialog" aria-modal="true" aria-labelledby="order-detail-title" (click)="$event.stopPropagation()">
     <!-- Header -->
     <div class="flex items-center justify-between border-b border-slate-100 px-6 py-4 flex-shrink-0">
       <div>
-        <h2 class="text-lg font-bold text-slate-900">{{ 'orders.orderNo' | t: { number: order.orderNumber } }}</h2>
+        <h2 id="order-detail-title" class="text-lg font-bold text-slate-900">{{ 'orders.orderNo' | t: { number: order.orderNumber } }}</h2>
         <p class="text-sm text-slate-500">{{ formatDateTime(order.date) }}</p>
       </div>
       <button [attr.aria-label]="'a11y.close' | t" type="button" class="rounded-full p-2 hover:bg-slate-100 transition-colors" (click)="closeOrderDetail()">
@@ -208,17 +231,17 @@
 
     <!-- Loading State -->
     @if (isLoadingDetail()) {
-    <div class="flex justify-center py-12">
+    <div class="flex justify-center py-12 pb-[max(3rem,env(safe-area-inset-bottom))]">
       <div class="h-8 w-8 animate-spin rounded-full border-4 border-slate-200 border-t-slate-900"></div>
     </div>
     } @else {
     <!-- Scrollable Content -->
-    <div class="flex-1 overflow-y-auto">
+    <div class="flex-1 overflow-y-auto overscroll-contain">
       <!-- Status Banner -->
       <div class="bg-slate-50 px-6 py-4">
         <div class="flex items-center justify-between">
           <span [class]="'rounded-full px-4 py-1.5 text-sm font-semibold ' + getStatusColor(order.status)">
-            {{ 'name.' + formatStatus(order.status) | t }}
+            {{ statusLabel(order.status) }}
           </span>
         </div>
         @if (order.trackingNumber) {
@@ -233,11 +256,11 @@
       <div class="px-6 py-4">
         <h3 class="text-xs font-semibold uppercase text-slate-400 mb-3">{{ 'orders.items' | t }}</h3>
         <div class="space-y-3">
-          @for (item of order.orderItems; track item.productId) {
+          @for (item of order.orderItems; track $index) {
           <div class="flex gap-4">
             <div class="h-16 w-16 flex-shrink-0 overflow-hidden rounded-xl bg-slate-100">
               @if (item.pictureUrl) {
-              <img [src]="item.pictureUrl" [alt]="item.productName" class="h-full w-full object-contain" />
+              <img [src]="item.pictureUrl" [alt]="lineName(item.productName)" class="h-full w-full object-contain" />
               } @else {
               <div class="flex h-full w-full items-center justify-center">
                 <app-icon iconName="image" class="h-6 w-6 text-slate-300"></app-icon>
@@ -245,7 +268,7 @@
               }
             </div>
             <div class="flex-1 min-w-0">
-              <p class="font-medium text-slate-900 truncate">{{ item.productName }}</p>
+              <p class="font-medium text-slate-900 truncate">{{ lineName(item.productName) }}</p>
               <p class="text-sm text-slate-500">{{ 'cart.qty' | t }}: {{ item.units }} × {{ formatCurrency(item.unitPrice) }}</p>
               @if (getDisplayableOptions(item.selectedOptions).length) {
               <p class="text-xs text-slate-400 mt-0.5">
@@ -255,7 +278,7 @@
               </p>
               }
             </div>
-            <p class="font-semibold text-slate-900">{{ formatCurrency(item.unitPrice * item.units) }}</p>
+            <p class="font-semibold text-slate-900">{{ formatCurrency(lineTotal(item)) }}</p>
           </div>
           }
         </div>
@@ -290,38 +313,42 @@
       <div class="border-t border-slate-100 px-6 py-4">
         <h3 class="text-xs font-semibold uppercase text-slate-400 mb-2">{{ 'orders.shipTo' | t }}</h3>
         <p class="text-sm text-slate-700">
+          @if (order.address.name) {
+          <span class="font-medium text-slate-900">{{ order.address.name }}</span><br />
+          }
           {{ order.address.street }}<br />
           {{ order.address.zipCode }} {{ order.address.city }}<br />
-          {{ order.address.country }}
+          {{ countryName(order.address.country) }}
         </p>
       </div>
       }
 
-      <!-- Description -->
-      @if (order.description) {
+      <!-- What can still be done about an order the customer cannot cancel themselves -->
+      @if (orderHelp(); as help) {
       <div class="border-t border-slate-100 px-6 py-4">
-        <h3 class="text-xs font-semibold uppercase text-slate-400 mb-2">{{ 'rights.description' | t }}</h3>
-        <p class="text-sm text-slate-700">{{ order.description }}</p>
+        <p class="text-sm text-slate-600">{{ (help === 'return' ? 'orders.helpReturn' : 'orders.helpChange') | t }}</p>
+        <p class="mt-1 flex flex-wrap items-center gap-x-4 text-sm font-medium">
+          @if (help === 'return') {
+          <a routerLink="/legal" fragment="returns" class="text-slate-900 underline underline-offset-2 hover:text-slate-600">{{ 'checkout.returnPolicy' | t }}</a>
+          }
+          <a routerLink="/contact" class="text-slate-900 underline underline-offset-2 hover:text-slate-600">{{ 'cancelled.contact' | t }}</a>
+        </p>
       </div>
       }
     </div>
 
     <!-- Actions -->
-    <div class="flex gap-3 border-t border-slate-100 px-6 py-4 flex-shrink-0 bg-white">
-      @if (canCancelOrder()) {
+    <div class="flex gap-3 border-t border-slate-100 px-6 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] flex-shrink-0 bg-white">
+      @if (order.canCancel) {
       <button type="button" (click)="openCancelModal()"
         class="flex-1 rounded-xl border border-red-200 py-3 text-sm font-semibold text-red-600 hover:bg-red-50 transition-colors">
         {{ 'orders.cancel' | t }}
       </button>
-      } @else if (cancelNotAllowedReason()) {
-      <p class="flex-1 text-center text-sm text-slate-500 py-3">{{ cancelNotAllowedReason() }}</p>
       }
-      @if (!canCancelOrder()) {
       <button type="button" (click)="closeOrderDetail()"
         class="flex-1 rounded-xl bg-slate-100 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-200 transition-colors">
         {{ 'room.close' | t }}
       </button>
-      }
     </div>
     }
   </div>
@@ -330,17 +357,18 @@
 
 <!-- Cancel Confirmation Modal -->
 @if (showCancelModal()) {
-<div class="fixed inset-0 z-[60] flex items-center justify-center p-4" (click)="closeCancelModal()">
+<div class="fixed inset-0 z-[60] flex items-center justify-center p-4" (click)="!isCancelling() && closeCancelModal()">
   <!-- Backdrop -->
   <div class="absolute inset-0 bg-slate-900/70 backdrop-blur-sm"></div>
 
   <!-- Modal -->
-  <div class="relative w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl" (click)="$event.stopPropagation()">
+  <div class="relative w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl" role="dialog" aria-modal="true"
+    aria-labelledby="cancel-order-title" (click)="$event.stopPropagation()">
     <div class="mb-6 text-center">
       <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-red-100">
         <app-icon iconName="close" class="h-7 w-7 text-red-600"></app-icon>
       </div>
-      <h3 class="text-lg font-bold text-slate-900">{{ 'orders.cancelQ' | t }}</h3>
+      <h3 id="cancel-order-title" class="text-lg font-bold text-slate-900">{{ 'orders.cancelQ' | t }}</h3>
       <p class="mt-2 text-sm text-slate-500">
         {{ 'orders.cancelConfirm' | t: { number: selectedOrder()?.orderNumber ?? '' } }}
       </p>
@@ -348,10 +376,10 @@
 
     <!-- Reason Input -->
     <div class="mb-6">
-      <label class="block text-sm font-medium text-slate-700 mb-1.5">
+      <label for="cancel-reason" class="block text-sm font-medium text-slate-700 mb-1.5">
         {{ 'orders.reason' | t }} <span class="text-slate-400 font-normal">{{ 'forms.optional' | t }}</span>
       </label>
-      <textarea rows="3" [placeholder]="'orders.reasonPlaceholder' | t" [ngModel]="cancelReason()"
+      <textarea id="cancel-reason" rows="3" [placeholder]="'orders.reasonPlaceholder' | t" [ngModel]="cancelReason()"
         (ngModelChange)="cancelReason.set($event)"
         class="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-200 resize-none"></textarea>
     </div>
@@ -371,9 +399,9 @@
             d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
           </path>
         </svg>
-        Cancelling...
+        {{ 'orders.cancelling' | t }}
         } @else {
-        Cancel Order
+        {{ 'orders.cancel' | t }}
         }
       </button>
     </div>

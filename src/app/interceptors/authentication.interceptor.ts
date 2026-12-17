@@ -42,9 +42,9 @@ export const AuthenticationInterceptor: HttpInterceptorFn = (req, next) => {
 
   return (isBrowser ? next(newReq) : serverRequest(newReq, next)).pipe(
     catchError((error) => {
-      if (error.status === 401) {
-        // Session expired or invalid - redirect to login
-        router.navigate(['/login']);
+      if (error.status === 401 && !router.url.startsWith('/login')) {
+        // Session expired or invalid: sign in again and come back to the page
+        router.navigate(['/login'], { queryParams: { returnUrl: router.url } });
       }
       return throwError(() => error);
     }),
