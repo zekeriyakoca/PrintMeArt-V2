@@ -84,6 +84,8 @@ export function productFeedXml(language: FeedLanguage): string | undefined {
     const description = plainText(story) || t('seo', 'product.description').replace('{{name}}', product.name);
     // The 2400 px version: Google rates images under 800 px on the short side as low resolution, which the 1200 px one is for narrow artworks
     const images = (product.images ?? []).map((image) => image.xLarge || image.large).filter(Boolean);
+    // Close-ups of the artwork itself, as the product page shows them after its first images
+    const details = (product.images?.[0]?.detail ?? '').split('|').filter(Boolean);
     const category = product.categoryName;
     const productType = [parents.get(category), category].filter((name): name is string => !!name).map((name) => t('name', name));
 
@@ -94,6 +96,7 @@ export function productFeedXml(language: FeedLanguage): string | undefined {
       ['g:link', `${site}/products/${productPath(product)}`],
       // Only the artwork itself: the other images are framed room mock-ups, and frames are not sold
       ['g:image_link', images[0]],
+      ...details.map((url): [string, string] => ['g:additional_image_link', url]),
       ['g:availability', 'in_stock'],
       ['g:price', `${price.toFixed(2)} EUR`],
       ['g:brand', 'PrintMeArt'],
