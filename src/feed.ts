@@ -94,9 +94,9 @@ export function productFeedXml(language: FeedLanguage): string | undefined {
       ['g:title', `${cut([name, painter].filter(Boolean).join(' – '), MAX_TITLE - TITLE_SUFFIX[language].length)}${TITLE_SUFFIX[language]}`],
       ['g:description', cut(description, MAX_DESCRIPTION)],
       ['g:link', `${site}/products/${productPath(product)}`],
-      // Only the artwork itself: the other images are framed room mock-ups, and frames are not sold
       ['g:image_link', images[0]],
-      ...details.map((url): [string, string] => ['g:additional_image_link', url]),
+      // Close-ups of the artwork; a product without them gets its framed mock-ups instead, so it has more than one image
+      ...(details.length ? details : images.slice(1)).map((url): [string, string] => ['g:additional_image_link', url]),
       ['g:availability', 'in_stock'],
       ['g:price', `${price.toFixed(2)} EUR`],
       ['g:brand', 'PrintMeArt'],
