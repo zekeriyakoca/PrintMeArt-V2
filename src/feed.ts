@@ -82,7 +82,8 @@ export function productFeedXml(language: FeedLanguage): string | undefined {
     // The page's own wording: the story (Dutch on /nl when written), otherwise the short description
     const story = (language === 'nl' && facts['Story_nl']) || facts['Story'] || product.description || '';
     const description = plainText(story) || t('seo', 'product.description').replace('{{name}}', product.name);
-    const images = (product.images ?? []).map((image) => image.large).filter(Boolean);
+    // The 2400 px version: Google rates images under 800 px on the short side as low resolution, which the 1200 px one is for narrow artworks
+    const images = (product.images ?? []).map((image) => image.xLarge || image.large).filter(Boolean);
     const category = product.categoryName;
     const productType = [parents.get(category), category].filter((name): name is string => !!name).map((name) => t('name', name));
 
