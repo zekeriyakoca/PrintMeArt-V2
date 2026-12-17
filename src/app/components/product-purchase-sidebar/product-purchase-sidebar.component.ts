@@ -14,7 +14,7 @@ import { IconComponent } from '../shared/icon/icon.component';
 import { MatOptionsComponent } from '../mat-options/mat-options.component';
 import { PaperOptionsComponent } from '../paper-options/paper-options.component';
 import { SizeOptionsComponent } from '../size-options/size-options.component';
-import { framedSizesFor, isMatIncludedWithFrame, MoreSizeOptions, isFrameOutOfStock, SHOW_NEW_STYLE_STAMP, SizeOptions } from '../../shared/constants';
+import { FramedSizeNames, isMatIncludedWithFrame, MoreSizeOptions, isFrameOutOfStock, SHOW_NEW_STYLE_STAMP, SizeOptions } from '../../shared/constants';
 import { NewStampComponent } from '../shared/new-stamp/new-stamp.component';
 import { CUSTOM_PRINT_PRODUCT_ID, PAPER_TIERS, PaperChoice, PaperTier, defaultPaperChoice, paperChoiceFromName, paperChoiceName, paperName } from '../../papers/papers';
 import { TranslationService } from '../../services/i18n/translation.service';
@@ -155,9 +155,8 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
   availableSizes = computed<SizeOption[]>(() => {
     const sizes = DimensionParser.filterSizes(this.product().metadata?.Dimensions ?? '', SizeOptions) ?? SizeOptions;
     if (!this.isFrameSelected()) return sizes;
-    // Frames come in a few sizes only, each frame in the sizes we have it for
-    const framedSizes = framedSizesFor(this.selectedFrameName());
-    const framed = sizes.filter((size) => framedSizes.includes(size.name));
+    // Frames come in a few sizes only
+    const framed = sizes.filter((size) => FramedSizeNames.includes(size.name));
     return framed.length ? framed : sizes;
   });
 

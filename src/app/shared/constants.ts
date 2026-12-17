@@ -40,7 +40,7 @@ export const MoreSizeOptions: SizeOption[] = [
 ];
 
 /** Sizes a frame is offered in; the other sizes are sold rolled up only */
-export const FramedSizeNames = ['21x30', '30x40', '40x60', '50x70'];
+export const FramedSizeNames = ['30x40', '40x60', '50x70'];
 
 /** Zonder lijst in the frame picker: the same print and wall as the frame thumbnails, unframed, its corner curling */
 export const RolledUpDefaultThumbnailUrl = '/assets/images/frames/unframed-curl.webp';
@@ -67,8 +67,6 @@ export interface DesignFrame {
   outOfStock?: boolean;
   /** Masks made for specific print ratios (short side / long side); the closest one is used */
   masksByRatio?: FrameMask[];
-  /** Print sizes this frame is sold for, when fewer than FramedSizeNames (the sizes we have it in stock for) */
-  sizes?: string[];
   /** Sold with its own passe-partout only: the mat is always on and can't be left out */
   matIncluded?: boolean;
 }
@@ -188,7 +186,6 @@ export const FrameOptions: DesignFrame[] = [
     id: 9,
     name: 'Natural Oak',
     description: 'Natural oak frame with a warm, visible wood grain.',
-    sizes: ['30x40', '40x60', '50x70'],
     matIncluded: true,
     thumbnail: `${FRAME_BLOB}/frame21-oak-thumb.webp`,
     swatch: `${FRAME_BLOB}/frame21-oak-swatch.webp`,
@@ -280,11 +277,6 @@ export const FrameOptionsByValue: Record<string, DesignFrame> = FrameOptions.red
 /** True when a frame of this name is out of stock for now */
 export function isFrameOutOfStock(frameName: string | null | undefined): boolean {
   return !!frameName && !!FrameOptionsByValue[frameName]?.outOfStock;
-}
-
-/** The print sizes a frame of this name is sold for (FramedSizeNames unless the frame lists fewer) */
-export function framedSizesFor(frameName: string | null | undefined): string[] {
-  return (frameName && FrameOptionsByValue[frameName]?.sizes) || FramedSizeNames;
 }
 
 /** True when a frame of this name is only sold with its passe-partout */
