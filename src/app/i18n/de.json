@@ -211,7 +211,8 @@
   "mat": {
     "with": "Mit weißem Passepartout",
     "without": "Ohne Passepartout",
-    "hint": "Gibt deinem Druck einen eleganten weißen Rand"
+    "hint": "Gibt deinem Druck einen eleganten weißen Rand",
+    "includedWithFrame": "Gehört zu diesem Rahmen"
   },
   "enhancement": {
     "label": "Professionelle Hochskalierung",
@@ -331,7 +332,7 @@
       "customQ": "Druckt ihr auch eigene Motive?",
       "customA": "Ja, wir drucken auch dein eigenes Design. Schreib uns für mehr Infos.",
       "framesQ": "Welche Rahmen bietet ihr an?",
-      "framesA": "Wir bieten einen Rahmen an: Eiche natur, mit Schutzglas, fertig zum Aufhängen geliefert."
+      "framesA": "Wir bieten einen Rahmen aus Massiveiche an, natur oder schwarz, mit weißem Passepartout und klarer Acrylglasfront."
     }
   },
   "policy": {
@@ -357,6 +358,7 @@
     "Black | LOMVIKEN": "Schwarz | LOMVIKEN",
     "Natural Oak": "Eiche natur",
     "Dark Walnut": "Nussbaum dunkel",
+    "Black Oak": "Eiche schwarz",
     "Smoked Oak": "Räuchereiche",
     "White Metal": "Metall weiß",
     "Black Metal": "Metall schwarz",
@@ -371,6 +373,7 @@
     "Matte black wide frame for strong contrast.": "Breiter mattschwarzer Rahmen für starken Kontrast.",
     "Natural oak frame with a warm, visible wood grain.": "Rahmen aus Eiche natur mit warmer, sichtbarer Holzmaserung.",
     "Dark walnut frame with a fine, straight grain and a flat 1.5 cm deep profile.": "Rahmen aus dunklem Nussbaum mit feiner, gerader Maserung und flachem, 1,5 cm tiefem Profil.",
+    "Black-stained solid oak frame with a slim 1.2 cm profile and a clear acrylic front.": "Rahmen aus schwarz gebeizter Massiveiche mit schlankem 1,2-cm-Profil und klarer Acrylglasfront.",
     "Designers": "Designer",
     "Home": "Zuhause",
     "Illustrations": "Illustrationen",
@@ -1156,21 +1159,21 @@
     "f3Text": "Wähle aus vielen Formaten und Papieren, optional mit Eichenrahmen"
   },
   "framesPage": {
-    "eyebrow": "Unser Rahmen",
-    "title": "Der Rahmen aus natürlicher Eiche",
-    "intro1": "Wir halten es einfach: ein Rahmen aus natürlicher Eiche, der zu klassischen Gemälden ebenso passt wie zu deinen eigenen Fotos.",
+    "eyebrow": "Unsere Rahmen",
+    "title": "Rahmen aus Massiveiche",
+    "intro1": "Wir halten es einfach: ein schlanker Rahmen aus Massiveiche, natur oder schwarz, der zu klassischen Gemälden ebenso passt wie zu deinen eigenen Fotos.",
     "intro2": "Er ist stabil, sauber verarbeitet und bringt dein Kunstwerk richtig zur Geltung.",
     "intro3": "Die warme, natürliche Maserung passt zu fast jedem Interieur.",
     "specs": "Technische Daten",
     "specsText": "Unsere Rahmen werden sorgfältig verarbeitet und kommen aufhängefertig bei dir an. Hier findest du die wichtigsten Daten.",
     "material": "Material",
-    "materialText": "Natürliche Eiche mit glatter, matter Oberfläche.",
+    "materialText": "Massiveiche, lackiert: natur oder schwarz gebeizt.",
     "dimensions": "Maße",
-    "dimensionsText": "In mehreren Formaten erhältlich, passend zu deinem Kunstwerk.",
+    "dimensionsText": "Schlankes Profil: 1,2 cm breit, 1,5 cm tief. Ein weißes Passepartout von etwa 6 cm an jeder Seite. Rahmengrößen: Druck 21×30 im Rahmen 30×40 cm, 30×40 in 40×50, 40×60 in 50×70, 50×70 in 60×80.",
     "finish": "Oberfläche",
-    "finishText": "Von Hand veredelt mit einer langlebigen, kratzfesten Beschichtung.",
+    "finishText": "Lackierte Oberfläche. Mit einem feuchten Tuch reinigen.",
     "includes": "Lieferumfang",
-    "includesText": "Rahmen, Aufhängesystem und Schutzglas.",
+    "includesText": "Rahmen, weißes Passepartout und eine klare Acrylglasfront statt Glas.",
     "considerations": "Gut zu wissen",
     "considerationsText": "Aus natürlichen Materialien gefertigt. Maserung und Farbe können von Rahmen zu Rahmen variieren.",
     "imageAlt": "Rahmen aus natürlicher Eiche"

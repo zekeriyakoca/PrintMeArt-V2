@@ -67,6 +67,10 @@ export interface DesignFrame {
   outOfStock?: boolean;
   /** Masks made for specific print ratios (short side / long side); the closest one is used */
   masksByRatio?: FrameMask[];
+  /** Print sizes this frame is sold for, when fewer than FramedSizeNames (the sizes we have it in stock for) */
+  sizes?: string[];
+  /** Sold with its own passe-partout only: the mat is always on and can't be left out */
+  matIncluded?: boolean;
 }
 
 export interface FrameMask {
@@ -184,7 +188,8 @@ export const FrameOptions: DesignFrame[] = [
     id: 9,
     name: 'Natural Oak',
     description: 'Natural oak frame with a warm, visible wood grain.',
-    outOfStock: true,
+    sizes: ['30x40', '40x60', '50x70'],
+    matIncluded: true,
     thumbnail: `${FRAME_BLOB}/frame21-oak-thumb.webp`,
     swatch: `${FRAME_BLOB}/frame21-oak-swatch.webp`,
     mask: `${FRAME_BLOB}/frame21-oak-3x4-mat.webp`,
@@ -201,6 +206,17 @@ export const FrameOptions: DesignFrame[] = [
     mask: `${FRAME_BLOB}/frame22-walnut-3x4-mat.webp`,
     maskWithoutMat: `${FRAME_BLOB}/frame22-walnut-3x4.webp`,
     masksByRatio: masksFor('frame22-walnut'),
+  },
+  {
+    id: 15,
+    name: 'Black Oak',
+    description: 'Black-stained solid oak frame with a slim 1.2 cm profile and a clear acrylic front.',
+    matIncluded: true,
+    thumbnail: `${FRAME_BLOB}/frame27-black-oak-thumb.webp`,
+    swatch: `${FRAME_BLOB}/frame27-black-oak-swatch.webp`,
+    mask: `${FRAME_BLOB}/frame27-black-oak-3x4-mat.webp`,
+    maskWithoutMat: `${FRAME_BLOB}/frame27-black-oak-3x4.webp`,
+    masksByRatio: masksFor('frame27-black-oak'),
   },
   // Preview only (not sold): frames that grow outwards around the print, their reach measured from their masks
   {
@@ -266,6 +282,16 @@ export function isFrameOutOfStock(frameName: string | null | undefined): boolean
   return !!frameName && !!FrameOptionsByValue[frameName]?.outOfStock;
 }
 
+/** The print sizes a frame of this name is sold for (FramedSizeNames unless the frame lists fewer) */
+export function framedSizesFor(frameName: string | null | undefined): string[] {
+  return (frameName && FrameOptionsByValue[frameName]?.sizes) || FramedSizeNames;
+}
+
+/** True when a frame of this name is only sold with its passe-partout */
+export function isMatIncludedWithFrame(frameName: string | null | undefined): boolean {
+  return !!frameName && !!FrameOptionsByValue[frameName]?.matIncluded;
+}
+
 /** The frame we sell; a rolled-up print is shown in it too */
 const SoldFrame = FrameOptionsByValue['Natural Oak'];
 
@@ -286,4 +312,4 @@ export function frameMaskFor(frameName: string | null, width: number, height: nu
 }
 
 /** Frames a print can be tried in, in Preview & Design, in the order of its swatches (the editor opens in DEFAULT_FRAME of design-session.directive.ts) */
-export const PreviewFrameNames = ['Natural Oak', 'Dark Walnut', 'Smoked Oak', 'White Metal', 'Black Metal', 'Museum Gold'];
+export const PreviewFrameNames = ['Natural Oak', 'Dark Walnut', 'Black Oak', 'Smoked Oak', 'White Metal', 'Black Metal', 'Museum Gold'];

@@ -211,7 +211,8 @@
   "mat": {
     "with": "Met wit passe-partout",
     "without": "Zonder passe-partout",
-    "hint": "Geeft je print een elegante witte rand"
+    "hint": "Geeft je print een elegante witte rand",
+    "includedWithFrame": "Hoort bij deze lijst"
   },
   "enhancement": {
     "label": "Professionele vergroting",
@@ -331,7 +332,7 @@
       "customQ": "Kunnen jullie ook eigen ontwerpen printen?",
       "customA": "Ja, we printen ook je eigen ontwerp. Neem contact met ons op voor meer informatie.",
       "framesQ": "Welke lijsten bieden jullie aan?",
-      "framesA": "We bieden één lijst: natuurlijk eiken, met beschermglas, klaar om op te hangen geleverd."
+      "framesA": "We bieden één lijst van massief eiken, naturel of zwart, met een wit passe-partout en een heldere acrylaat voorkant."
     }
   },
   "policy": {
@@ -357,6 +358,7 @@
     "Black | LOMVIKEN": "Zwart | LOMVIKEN",
     "Natural Oak": "Naturel eiken",
     "Dark Walnut": "Donker notenhout",
+    "Black Oak": "Zwart eiken",
     "Smoked Oak": "Gerookt eiken",
     "White Metal": "Wit metaal",
     "Black Metal": "Zwart metaal",
@@ -371,6 +373,7 @@
     "Matte black wide frame for strong contrast.": "Brede matzwarte lijst voor sterk contrast.",
     "Natural oak frame with a warm, visible wood grain.": "Naturel eikenhouten lijst met een warme, zichtbare houtnerf.",
     "Dark walnut frame with a fine, straight grain and a flat 1.5 cm deep profile.": "Donkere notenhouten lijst met een fijne, rechte nerf en een vlak profiel van 1,5 cm diep.",
+    "Black-stained solid oak frame with a slim 1.2 cm profile and a clear acrylic front.": "Zwart gebeitste massief eikenhouten lijst met een slank profiel van 1,2 cm en een heldere acrylaat voorkant.",
     "Designers": "Ontwerpers",
     "Home": "Thuis",
     "Illustrations": "Illustraties",
@@ -1151,21 +1154,21 @@
     "f3Text": "Kies uit veel formaten en papiersoorten, met een optionele eiken lijst"
   },
   "framesPage": {
-    "eyebrow": "Onze lijst",
-    "title": "De lijst van natuurlijk eiken",
-    "intro1": "We houden het simpel: één lijst, van natuurlijk eiken, die past bij klassieke schilderijen én je eigen foto’s.",
+    "eyebrow": "Onze lijsten",
+    "title": "Lijsten van massief eiken",
+    "intro1": "We houden het simpel: één slanke lijst van massief eiken, naturel of zwart, die past bij klassieke schilderijen én je eigen foto’s.",
     "intro2": "Hij is stevig en netjes afgewerkt, en laat je kunstwerk goed uitkomen.",
     "intro3": "De warme, natuurlijke houtnerf past bij bijna elk interieur.",
     "specs": "Technische specificaties",
     "specsText": "Onze lijsten worden zorgvuldig afgewerkt en zijn klaar om op te hangen. Hieronder vind je de belangrijkste specificaties.",
     "material": "Materiaal",
-    "materialText": "Natuurlijk eiken met een gladde matte afwerking.",
+    "materialText": "Massief eiken, gelakt: naturel of zwart gebeitst.",
     "dimensions": "Afmetingen",
-    "dimensionsText": "Verkrijgbaar in meerdere formaten, passend bij je kunstwerk.",
+    "dimensionsText": "Slank profiel: 1,2 cm breed, 1,5 cm diep. Een wit passe-partout van ongeveer 6 cm rondom. Lijstmaten: print 21×30 in een lijst van 30×40 cm, 30×40 in 40×50, 40×60 in 50×70, 50×70 in 60×80.",
     "finish": "Afwerking",
-    "finishText": "Met de hand afgewerkt met een duurzame, krasbestendige laag.",
+    "finishText": "Gelakte afwerking. Schoonmaken met een vochtige doek.",
     "includes": "Inclusief",
-    "includesText": "Lijst, ophangsysteem en beschermend glas.",
+    "includesText": "Lijst, wit passe-partout en een heldere acrylaat voorkant in plaats van glas.",
     "considerations": "Goed om te weten",
     "considerationsText": "Gemaakt van natuurlijke materialen. Nerf en kleur kunnen per lijst verschillen.",
     "imageAlt": "Lijst van natuurlijk eiken"

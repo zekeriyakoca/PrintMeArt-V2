@@ -211,7 +211,8 @@
   "mat": {
     "with": "With white passe-partout",
     "without": "Without passe-partout",
-    "hint": "Adds elegant border around your print"
+    "hint": "Adds elegant border around your print",
+    "includedWithFrame": "Comes with this frame"
   },
   "enhancement": {
     "label": "Professional upscaling",
@@ -331,7 +332,7 @@
       "customQ": "Do you offer custom prints?",
       "customA": "Yes, we offer custom printing services. Contact us for more details.",
       "framesQ": "What kind of frames do you offer?",
-      "framesA": "We offer one frame: Natural Oak, with protective glass, delivered ready to hang."
+      "framesA": "We offer one solid oak frame in natural oak or black, with a white passe-partout and a clear acrylic front."
     }
   },
   "policy": {
@@ -1008,21 +1009,21 @@
     "f3Text": "Choose from many sizes and papers, with an optional oak frame"
   },
   "framesPage": {
-    "eyebrow": "Our Frame",
-    "title": "The Natural Oak Frame",
-    "intro1": "We keep it simple: one frame, in natural oak, that suits both classic paintings and your own photos.",
+    "eyebrow": "Our Frames",
+    "title": "Solid Oak Frames",
+    "intro1": "We keep it simple: one slim solid oak frame, in natural oak or black, that suits both classic paintings and your own photos.",
     "intro2": "It is sturdy and well finished, and it lets your artwork take centre stage.",
     "intro3": "Its warm, natural grain works with almost any interior.",
     "specs": "Technical Specifications",
     "specsText": "Our frames are carefully finished and arrive ready to hang. Below are the key specifications.",
     "material": "Material",
-    "materialText": "Natural oak with a smooth matte finish.",
+    "materialText": "Solid oak, lacquered: natural or black-stained.",
     "dimensions": "Dimensions",
-    "dimensionsText": "Available in multiple sizes to fit your artwork perfectly.",
+    "dimensionsText": "Slim profile: 1.2 cm wide, 1.5 cm deep. A white passe-partout of about 6 cm on every side. Frame sizes: 21×30 print in a 30×40 cm frame, 30×40 in 40×50, 40×60 in 50×70, 50×70 in 60×80.",
     "finish": "Finish",
-    "finishText": "Hand-finished with a durable, scratch-resistant coating.",
+    "finishText": "Lacquered finish. Clean with a damp cloth.",
     "includes": "Includes",
-    "includesText": "Frame, hanging hardware, and protective glass cover.",
+    "includesText": "Frame, white passe-partout and a clear acrylic front instead of glass.",
     "considerations": "Considerations",
     "considerationsText": "Made from natural materials. Grain and color may vary with each frame.",
     "imageAlt": "Natural Oak frame"

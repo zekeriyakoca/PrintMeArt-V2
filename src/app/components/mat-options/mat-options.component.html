@@ -1,5 +1,5 @@
 <div class="mt-2">
-  <button type="button" (click)="onMatToggle()" class="w-full cursor-pointer">
+  <button type="button" (click)="onMatToggle()" [disabled]="locked()" class="w-full" [class.cursor-pointer]="!locked()">
     <div [class]="'flex items-center justify-between gap-3 rounded-lg border px-3 py-2 text-left transition-all duration-200 ' +
         (isMatIncluded() ? 'border-indigo-200 bg-[#faf6ff]' : 'border-gray-200 bg-white hover:border-gray-300')">
       <div class="flex items-center gap-3 min-w-0">
@@ -11,7 +11,7 @@
           <div [class]="'text-sm font-medium ' + (isMatIncluded() ? 'text-[#384f8c]' : 'text-gray-900')">
             {{ (isMatIncluded() ? 'mat.with' : 'mat.without') | t }}
           </div>
-          <div class="text-xs text-gray-500">{{ 'mat.hint' | t }}</div>
+          <div class="text-xs text-gray-500">{{ (locked() ? 'mat.includedWithFrame' : 'mat.hint') | t }}</div>
         </div>
       </div>
       <div [class]="'w-6 h-6 rounded-full flex items-center justify-center text-sm font-medium transition-colors ' +
