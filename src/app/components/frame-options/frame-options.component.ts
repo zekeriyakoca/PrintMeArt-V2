@@ -18,6 +18,7 @@ import {
   RolledUpDefaultThumbnailUrl,
 } from '../../shared/constants';
 import { IconComponent } from '../shared/icon/icon.component';
+import { LinkPipe } from '../../shared/link.pipe';
 
 interface FrameItem {
   id: number;
@@ -29,7 +30,7 @@ interface FrameItem {
 
 @Component({
   selector: 'app-frame-options',
-  imports: [TranslatePipe, RouterLink, IconComponent],
+  imports: [TranslatePipe, RouterLink, LinkPipe, IconComponent],
   templateUrl: './frame-options.component.html',
   styleUrl: './frame-options.component.scss',
 })
@@ -67,6 +68,9 @@ export class FrameOptionsComponent {
     if (firstId) this.optionSelected.emit(firstId);
     return firstId;
   });
+
+  /** Some frame can't be ordered now: the list says how to get it anyway */
+  hasOutOfStock = computed(() => this.items().some((i) => i.outOfStock));
 
   selectedItem = computed(
     () => this.items().find((i) => i.id === this.selectedId()) ?? null,
