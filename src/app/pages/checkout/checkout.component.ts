@@ -410,6 +410,7 @@ export class CheckoutComponent extends BasePageComponent {
               if (isPlatformBrowser(this.platformId)) {
                 sessionStorage.setItem('checkoutSessionId', checkoutResponse.sessionId);
                 sessionStorage.setItem('checkoutEmail', this.userDetails.email);
+                sessionStorage.setItem('checkoutCountry', this.userDetails.country);
               }
 
               // Redirect to Stripe checkout
