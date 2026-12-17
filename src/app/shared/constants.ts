@@ -199,6 +199,8 @@ export const FrameOptions: DesignFrame[] = [
     name: 'Dark Walnut',
     description: 'Dark walnut frame with a fine, straight grain and a flat 1.5 cm deep profile.',
     outOfStock: true,
+    // Not sold: the editor and room views still show it
+    hidden: true,
     thumbnail: `${FRAME_BLOB}/frame22-walnut-thumb.webp`,
     swatch: `${FRAME_BLOB}/frame22-walnut-swatch.webp`,
     mask: `${FRAME_BLOB}/frame22-walnut-3x4-mat.webp`,
@@ -211,7 +213,7 @@ export const FrameOptions: DesignFrame[] = [
     description: 'Black-stained solid oak frame with a slim 1.2 cm profile and a clear acrylic front.',
     outOfStock: true,
     matIncluded: true,
-    thumbnail: `${FRAME_BLOB}/frame27-black-oak-thumb.webp`,
+    thumbnail: `${FRAME_BLOB}/frame27-black-oak-thumb-v2.webp`,
     swatch: `${FRAME_BLOB}/frame27-black-oak-swatch.webp`,
     mask: `${FRAME_BLOB}/frame27-black-oak-3x4-mat.webp`,
     maskWithoutMat: `${FRAME_BLOB}/frame27-black-oak-3x4.webp`,
