@@ -42,6 +42,19 @@
 
       <!-- Content -->
       <div class="p-8 pt-10">
+        @if (profileLoading()) {
+        <div class="flex justify-center py-16">
+          <div class="h-10 w-10 animate-spin rounded-full border-4 border-slate-200 border-t-slate-900"></div>
+        </div>
+        } @else if (profileLoadFailed()) {
+        <div class="py-12 text-center" role="alert">
+          <p class="text-slate-700">{{ 'errors.profileLoad' | t }}</p>
+          <button type="button" (click)="loadProfile()"
+            class="mt-6 rounded-xl bg-slate-900 px-6 py-2.5 text-sm font-semibold text-white hover:bg-slate-800">
+            {{ 'paid.tryAgain' | t }}
+          </button>
+        </div>
+        } @else {
         <!-- Profile Tab -->
         @if (activeTab() === 'profile') {
         <div class="space-y-8">
@@ -65,11 +78,22 @@
               <label for="full-name" class="mb-2 block text-sm font-medium text-slate-700">{{ 'profile.fullName' | t }}</label>
               <input id="full-name" type="text" [field]="profileForm.fullName"
                 class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 focus:border-slate-900 focus:bg-white focus:outline-none focus:ring-1 focus:ring-slate-900" />
+              @if (profileForm.fullName().touched()) {
+              @for (error of profileForm.fullName().errors(); track error) {
+              <p class="mt-1 text-xs text-red-500">{{ error.message | t }}</p>
+              }
+              }
+              @for (message of profileErrors().fullName; track message) {
+              <p class="mt-1 text-xs text-red-500">{{ message }}</p>
+              }
             </div>
             <div>
               <label for="phone" class="mb-2 block text-sm font-medium text-slate-700">{{ 'profile.phone' | t }}</label>
               <input id="phone" type="tel" [field]="profileForm.phone" placeholder="+31 6 12345678"
                 class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:bg-white focus:outline-none focus:ring-1 focus:ring-slate-900" />
+              @for (message of profileErrors().phone; track message) {
+              <p class="mt-1 text-xs text-red-500">{{ message }}</p>
+              }
             </div>
             <div class="flex gap-3 pt-2">
               <button type="submit" [disabled]="isLoading() || profileForm().invalid()"
@@ -240,6 +264,7 @@
           </div>
           }
         </div>
+        }
         }
       </div>
     </div>

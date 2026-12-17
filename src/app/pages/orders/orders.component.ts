@@ -1,18 +1,22 @@
 import { TranslatePipe } from '../../services/i18n/translate.pipe';
-import { Component, inject, signal, OnInit, computed, PLATFORM_ID } from '@angular/core';
+import { Component, inject, signal, OnInit, OnDestroy, computed, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { AuthenticationService } from '../../services/authentication/authentication.service';
 import { OrdersService } from '../../services/orders/orders.service';
-import { OrderSummary, OrderDto, OrderStatusGroup, BackendOrderStatus } from '../../models/orders';
+import { OrderSummary, OrderDto, OrderItemDto, OrderStatusGroup, BackendOrderStatus, CUSTOM_PRODUCT_NAME } from '../../models/orders';
 import { ToastService } from '../../services/toast/toast.service';
+import { TranslationService } from '../../services/i18n/translation.service';
+import { LOCALES } from '../../services/i18n/languages';
 import { IconComponent } from '../../components/shared/icon/icon.component';
-import { Subject, debounceTime, distinctUntilChanged } from 'rxjs';
+import { Subject, Subscription, debounceTime } from 'rxjs';
 import { SelectedOptionDto } from '../../models/cart-item';
 
 /** Options that should not be displayed in the orders UI (internal options) */
 const HIDDEN_OPTION_NAMES = ['CustomProductUrl', 'PreviewSnapshotUrl'];
+
+/** How long after a load an order still waiting for its payment is looked at again */
+const PENDING_REFETCH_MS = 3000;
 
 interface TabConfig {
   key: OrderStatusGroup;
@@ -20,24 +24,43 @@ interface TabConfig {
   icon: string;
 }
 
+/** What the customer can still do about an order they cannot cancel themselves */
+type OrderHelp = 'change' | 'return';
+
+/** Before it ships we can still change or stop an order by hand; after that it is a return. Cancelled and refunded orders get no help line */
+const ORDER_HELP: Partial<Record<BackendOrderStatus, OrderHelp>> = {
+  PendingForPayment: 'change',
+  PaymentFailed: 'change',
+  Paid: 'change',
+  AwaitingValidation: 'change',
+  StockConfirmed: 'change',
+  Shipped: 'return',
+  Delivered: 'return',
+  Completed: 'return',
+};
+
 @Component({
   selector: 'app-orders',
   standalone: true,
   imports: [TranslatePipe, RouterLink, IconComponent, FormsModule],
   templateUrl: './orders.component.html',
   styleUrls: ['./orders.component.scss'],
+  host: { '(document:keydown.escape)': 'onEscape()' },
 })
-export class OrdersComponent implements OnInit {
-  private readonly auth = inject(AuthenticationService);
+export class OrdersComponent implements OnInit, OnDestroy {
   private readonly ordersService = inject(OrdersService);
   private readonly toastService = inject(ToastService);
+  private readonly i18n = inject(TranslationService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly platformId = inject(PLATFORM_ID);
+  private readonly locale = LOCALES[this.i18n.language];
 
   // State
   orders = signal<OrderSummary[]>([]);
   isLoading = signal(true);
+  /** The list could not be loaded: not the same as having no orders */
+  loadFailed = signal(false);
   activeTab = signal<OrderStatusGroup>('all');
   searchTerm = signal('');
 
@@ -58,9 +81,15 @@ export class OrdersComponent implements OnInit {
 
   // Search debounce
   private searchSubject = new Subject<string>();
+  private searchSubscription?: Subscription;
+
+  /** The running list and detail requests: a newer one replaces them, so a slow answer never overwrites a later one */
+  private listRequest?: Subscription;
+  private detailRequest?: Subscription;
 
   /** Refetches left for an order still waiting for its payment; right after paying, the payment can take a few seconds to land */
   private pendingRefetches = 2;
+  private refetchTimer?: ReturnType<typeof setTimeout>;
 
   readonly tabs: TabConfig[] = [
     { key: 'all', label: 'orders.tabAll', icon: 'order' },
@@ -77,10 +106,17 @@ export class OrdersComponent implements OnInit {
   hasNextPage = computed(() => this.pageIndex() < this.totalPages() - 1);
   showPagination = computed(() => this.totalPages() > 1);
 
-  currentPageRange = computed(() => {
-    const start = this.pageIndex() * this.pageSize() + 1;
-    const end = Math.min((this.pageIndex() + 1) * this.pageSize(), this.totalCount());
-    return `${start}-${end} of ${this.totalCount()}`;
+  /** '1–20 of 43', as the values of orders.range */
+  pageRange = computed(() => ({
+    start: this.pageIndex() * this.pageSize() + 1,
+    end: Math.min((this.pageIndex() + 1) * this.pageSize(), this.totalCount()),
+    total: this.totalCount(),
+  }));
+
+  /** The help line under an order the customer cannot cancel themselves */
+  orderHelp = computed<OrderHelp | null>(() => {
+    const order = this.selectedOrder();
+    return order && !order.canCancel ? (ORDER_HELP[order.status] ?? null) : null;
   });
 
   ngOnInit(): void {
@@ -88,16 +124,9 @@ export class OrdersComponent implements OnInit {
       return;
     }
 
-    // Check authentication
-    if (!this.auth.isAuthenticated()) {
-      this.router.navigate(['/login'], {
-        queryParams: { returnUrl: '/orders' },
-      });
-      return;
-    }
-
-    // Setup search debounce
-    this.searchSubject.pipe(debounceTime(400), distinctUntilChanged()).subscribe((term) => {
+    // Typing the same term again after clearing must search again, so the term is compared with the one in use
+    this.searchSubscription = this.searchSubject.pipe(debounceTime(400)).subscribe((term) => {
+      if (term === this.searchTerm()) return;
       this.searchTerm.set(term);
       this.pageIndex.set(0);
       this.loadOrders();
@@ -112,14 +141,24 @@ export class OrdersComponent implements OnInit {
     this.loadOrders();
   }
 
+  ngOnDestroy(): void {
+    this.searchSubscription?.unsubscribe();
+    this.listRequest?.unsubscribe();
+    this.detailRequest?.unsubscribe();
+    clearTimeout(this.refetchTimer);
+  }
+
   private isValidTab(tab: string): boolean {
     return this.tabs.some((t) => t.key === tab);
   }
 
-  loadOrders(): void {
-    this.isLoading.set(true);
+  /** `quiet`: the list stays on screen while it is fetched again */
+  loadOrders(quiet = false): void {
+    clearTimeout(this.refetchTimer);
+    this.listRequest?.unsubscribe();
+    if (!quiet) this.isLoading.set(true);
 
-    this.ordersService
+    this.listRequest = this.ordersService
       .getOrders({
         status: this.activeTab(),
         pageIndex: this.pageIndex(),
@@ -131,16 +170,17 @@ export class OrdersComponent implements OnInit {
           this.orders.set(response.data);
           this.totalCount.set(response.totalCount);
           this.totalPages.set(response.totalPages);
+          this.loadFailed.set(false);
           this.isLoading.set(false);
           if (this.pendingRefetches > 0 && response.data.some((order) => order.status === 'PendingForPayment')) {
             this.pendingRefetches--;
-            setTimeout(() => this.loadOrders(), 3000);
+            this.refetchTimer = setTimeout(() => this.loadOrders(true), PENDING_REFETCH_MS);
           }
         },
-        error: (err) => {
-          console.error('Failed to load orders:', err);
-          this.toastService.error('errors.ordersLoad');
+        error: () => {
           this.isLoading.set(false);
+          // A failed quiet refetch leaves the list it was refreshing
+          if (!quiet) this.loadFailed.set(true);
         },
       });
   }
@@ -154,7 +194,7 @@ export class OrdersComponent implements OnInit {
     // Update URL without navigation
     this.router.navigate([], {
       relativeTo: this.route,
-      queryParams: tab === 'all' ? {} : { status: tab },
+      queryParams: { status: tab === 'all' ? null : tab },
       queryParamsHandling: 'merge',
       replaceUrl: true,
     });
@@ -168,6 +208,7 @@ export class OrdersComponent implements OnInit {
   }
 
   clearSearch(): void {
+    this.searchSubject.next('');
     this.searchTerm.set('');
     this.pageIndex.set(0);
     this.loadOrders();
@@ -215,20 +256,33 @@ export class OrdersComponent implements OnInit {
     this.isLoadingDetail.set(true);
 
     // Load full order details
-    this.ordersService.getOrder(order.id).subscribe({
+    this.detailRequest?.unsubscribe();
+    this.detailRequest = this.ordersService.getOrder(order.id).subscribe({
       next: (fullOrder) => {
         this.selectedOrder.set(fullOrder);
         this.isLoadingDetail.set(false);
       },
       error: () => {
-        this.isLoadingDetail.set(false);
+        // Without its lines and totals there is nothing true to show
+        this.closeOrderDetail();
         this.toastService.error('errors.orderDetails');
       },
     });
   }
 
   closeOrderDetail(): void {
+    this.detailRequest?.unsubscribe();
+    this.isLoadingDetail.set(false);
     this.selectedOrder.set(null);
+  }
+
+  /** Escape closes the dialog on top */
+  onEscape(): void {
+    if (this.showCancelModal()) {
+      if (!this.isCancelling()) this.closeCancelModal();
+    } else if (this.selectedOrder()) {
+      this.closeOrderDetail();
+    }
   }
 
   // Cancel flow
@@ -244,7 +298,7 @@ export class OrdersComponent implements OnInit {
 
   confirmCancel(): void {
     const order = this.selectedOrder();
-    if (!order) return;
+    if (!order || this.isCancelling()) return;
 
     this.isCancelling.set(true);
 
@@ -256,8 +310,7 @@ export class OrdersComponent implements OnInit {
         this.closeOrderDetail();
         this.loadOrders(); // Refresh the list
       },
-      error: (err) => {
-        console.error('Cancel failed:', err);
+      error: () => {
         this.toastService.error('errors.cancel');
         this.isCancelling.set(false);
       },
@@ -269,12 +322,32 @@ export class OrdersComponent implements OnInit {
     return this.ordersService.getStatusColor(status);
   }
 
-  formatStatus(status: BackendOrderStatus): string {
-    return this.ordersService.formatStatusDisplay(status);
+  /** The status in the page's language; a status this build does not know yet shows as the backend names it */
+  statusLabel(status: BackendOrderStatus): string {
+    return this.i18n.find(`orders.status.${status}`) ?? status;
+  }
+
+  /** A print of the customer's own photo is ordered as 'Custom Product': it shows as Your design */
+  lineName(productName: string): string {
+    return productName === CUSTOM_PRODUCT_NAME ? this.i18n.t('design.yourDesign') : productName;
+  }
+
+  /** What the line cost: its units less the line's own discount */
+  lineTotal(item: OrderItemDto): number {
+    return item.unitPrice * item.units - (item.discount ?? 0);
+  }
+
+  /** In the page's language; the shipping list names countries in English */
+  countryName(code: string): string {
+    try {
+      return new Intl.DisplayNames([this.locale], { type: 'region' }).of(code) ?? code;
+    } catch {
+      return code;
+    }
   }
 
   formatDate(dateString: string): string {
-    return new Date(dateString).toLocaleDateString('en-US', {
+    return new Date(dateString).toLocaleDateString(this.locale, {
       year: 'numeric',
       month: 'short',
       day: 'numeric',
@@ -282,7 +355,7 @@ export class OrdersComponent implements OnInit {
   }
 
   formatDateTime(dateString: string): string {
-    return new Date(dateString).toLocaleDateString('en-US', {
+    return new Date(dateString).toLocaleString(this.locale, {
       year: 'numeric',
       month: 'short',
       day: 'numeric',
@@ -292,7 +365,7 @@ export class OrdersComponent implements OnInit {
   }
 
   formatCurrency(amount: number, currency = 'EUR'): string {
-    return new Intl.NumberFormat('nl-NL', {
+    return new Intl.NumberFormat(this.locale, {
       style: 'currency',
       currency: currency,
     }).format(amount);
@@ -316,23 +389,5 @@ export class OrdersComponent implements OnInit {
   getDisplayableOptions(options: SelectedOptionDto[]): string[] {
     if (!options) return [];
     return options.map((o) => o?.optionName ?? '').filter((n) => n !== '' && !HIDDEN_OPTION_NAMES.includes(n as string));
-  }
-
-  getImagePlaceholders(itemCount: number): number[] {
-    const count = Math.min(Math.max(itemCount, 0), 3);
-    return Array.from({ length: count }, (_, i) => i);
-  }
-
-  getTabCount(tab: OrderStatusGroup): number {
-    // This could be enhanced to show counts from the API
-    return 0;
-  }
-
-  canCancelOrder(): boolean {
-    return this.selectedOrder()?.canCancel ?? false;
-  }
-
-  cancelNotAllowedReason(): string | null {
-    return this.selectedOrder()?.cancelReason ?? null;
   }
 }

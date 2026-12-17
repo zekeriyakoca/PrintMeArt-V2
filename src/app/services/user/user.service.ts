@@ -1,7 +1,11 @@
 import { Injectable, inject } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpContext } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
+import { SILENT_ERRORS } from '../../interceptors/error.interceptor';
+
+/** The profile page shows its own translated errors, so the interceptor's toast stays away */
+const OWN_ERRORS = { context: new HttpContext().set(SILENT_ERRORS, true) };
 
 export interface Address {
   id: number;
@@ -43,16 +47,17 @@ export class UserService {
   private readonly http = inject(HttpClient);
   private readonly baseUrl = `${environment.serviceUrls['bff']}/bff/v1/ordering/profile`;
 
-  getProfile(): Observable<UserProfile> {
-    return this.http.get<UserProfile>(this.baseUrl);
+  /** `ownErrors`: the caller shows a failed load itself */
+  getProfile(ownErrors = false): Observable<UserProfile> {
+    return this.http.get<UserProfile>(this.baseUrl, ownErrors ? OWN_ERRORS : {});
   }
 
   updateProfile(data: UpdateProfileRequest): Observable<UserProfile> {
-    return this.http.put<UserProfile>(this.baseUrl, data);
+    return this.http.put<UserProfile>(this.baseUrl, data, OWN_ERRORS);
   }
 
   /** Creates or replaces the saved address */
   saveAddress(address: AddressRequest): Observable<UserProfile> {
-    return this.http.put<UserProfile>(`${this.baseUrl}/address`, address);
+    return this.http.put<UserProfile>(`${this.baseUrl}/address`, address, OWN_ERRORS);
   }
 }

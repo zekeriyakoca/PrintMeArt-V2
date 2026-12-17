@@ -952,7 +952,26 @@
     "tabShipped": "Expédiées",
     "tabDelivered": "Livrées",
     "tabCancelled": "Annulées",
-    "cancelledToast": "Commande annulée."
+    "cancelledToast": "Commande annulée.",
+    "range": "{{start}}–{{end}} sur {{total}}",
+    "cancelling": "Annulation…",
+    "helpChange": "Vous souhaitez modifier ou annuler cette commande ?",
+    "helpReturn": "Un souci avec votre commande, ou envie de la retourner ?",
+    "status": {
+      "PendingForPayment": "En attente de paiement",
+      "PaymentFailed": "Paiement échoué",
+      "Paid": "Payée",
+      "AwaitingValidation": "En cours de vérification",
+      "StockConfirmed": "Confirmée",
+      "Shipped": "Expédiée",
+      "Delivered": "Livrée",
+      "Completed": "Terminée",
+      "Cancelled": "Annulée",
+      "Returning": "Retour en cours",
+      "Returned": "Retournée",
+      "RefundRequested": "Remboursement demandé",
+      "Refunded": "Remboursée"
+    }
   },
   "paid": {
     "verifying": "Vérification de votre paiement…",
@@ -1133,7 +1152,9 @@
     "ordersLoad": "Impossible de charger les commandes. Veuillez réessayer.",
     "orderDetails": "Impossible de charger le détail de la commande.",
     "cancel": "Impossible d’annuler la commande. Veuillez réessayer.",
-    "upload": "Impossible d’envoyer l’image. Veuillez réessayer."
+    "upload": "Impossible d’envoyer l’image. Veuillez réessayer.",
+    "profileLoad": "Impossible de charger vos informations. Veuillez réessayer.",
+    "profileSave": "Impossible d’enregistrer vos modifications. Veuillez réessayer."
   },
   "about": {
     "welcome": "Bienvenue chez PrintMe",

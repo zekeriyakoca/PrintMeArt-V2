@@ -802,7 +802,26 @@
     "tabShipped": "Shipped",
     "tabDelivered": "Delivered",
     "tabCancelled": "Cancelled",
-    "cancelledToast": "Order cancelled successfully."
+    "cancelledToast": "Order cancelled successfully.",
+    "range": "{{start}}–{{end}} of {{total}}",
+    "cancelling": "Cancelling…",
+    "helpChange": "Want to change or cancel this order?",
+    "helpReturn": "Something not right, or want to return your order?",
+    "status": {
+      "PendingForPayment": "Awaiting payment",
+      "PaymentFailed": "Payment failed",
+      "Paid": "Paid",
+      "AwaitingValidation": "Being checked",
+      "StockConfirmed": "Confirmed",
+      "Shipped": "Shipped",
+      "Delivered": "Delivered",
+      "Completed": "Completed",
+      "Cancelled": "Cancelled",
+      "Returning": "Return in progress",
+      "Returned": "Returned",
+      "RefundRequested": "Refund requested",
+      "Refunded": "Refunded"
+    }
   },
   "paid": {
     "verifying": "Verifying your payment...",
@@ -983,7 +1002,9 @@
     "ordersLoad": "Failed to load orders. Please try again.",
     "orderDetails": "Failed to load order details.",
     "cancel": "Failed to cancel order. Please try again.",
-    "upload": "Failed to upload image. Please try again."
+    "upload": "Failed to upload image. Please try again.",
+    "profileLoad": "Your details could not be loaded. Please try again.",
+    "profileSave": "Your changes could not be saved. Please try again."
   },
   "about": {
     "welcome": "Welcome to PrintMe",

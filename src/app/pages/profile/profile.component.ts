@@ -1,10 +1,13 @@
 import { TranslatePipe } from '../../services/i18n/translate.pipe';
 import { Component, computed, inject, signal, OnInit } from '@angular/core';
 
-import { Router, RouterLink } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { Field, form, required, minLength, validate, customError } from '@angular/forms/signals';
 import { Observable } from 'rxjs';
 import { AuthenticationService } from '../../services/authentication/authentication.service';
+import { ToastService } from '../../services/toast/toast.service';
+import { TranslationService } from '../../services/i18n/translation.service';
+import { LOCALES } from '../../services/i18n/languages';
 import { UserService, UserProfile } from '../../services/user/user.service';
 import { Bootstrap } from '../../services/bootstrap/bootstrap';
 import { IconComponent } from '../../components/shared/icon/icon.component';
@@ -12,6 +15,7 @@ import { validationErrors } from '../../utils/validation-errors';
 
 const EMPTY_ADDRESS = { name: '', street1: '', zip: '', city: '', country: 'NL' };
 type AddressFields = typeof EMPTY_ADDRESS;
+type ProfileFields = { fullName: string; phone: string };
 
 @Component({
   selector: 'app-profile',
@@ -23,10 +27,15 @@ export class ProfileComponent implements OnInit {
   private readonly auth = inject(AuthenticationService);
   private readonly userService = inject(UserService);
   private readonly bootstrap = inject(Bootstrap);
-  private readonly router = inject(Router);
+  private readonly toast = inject(ToastService);
+  private readonly i18n = inject(TranslationService);
 
   user = this.auth.currentUser;
   profile = signal<UserProfile | null>(null);
+  /** The profile is on its way: until it is here the page cannot say there is no address */
+  profileLoading = signal(true);
+  profileLoadFailed = signal(false);
+  /** A save is running */
   isLoading = signal(false);
   activeTab = signal<'profile' | 'addresses'>('profile');
 
@@ -34,10 +43,12 @@ export class ProfileComponent implements OnInit {
 
   // Profile form
   editMode = signal(false);
-  profileModel = signal({ fullName: '', phone: '' });
+  profileModel = signal<ProfileFields>({ fullName: '', phone: '' });
   profileForm = form(this.profileModel, (path) => {
-    required(path.fullName, { message: 'Full name is required' });
+    required(path.fullName, { message: 'forms.nameRequired' });
   });
+  /** Messages the backend gave per field when it refused the profile */
+  profileErrors = signal<Partial<Record<keyof ProfileFields, string[]>>>({});
 
   // The one saved address
   editingAddress = signal(false);
@@ -59,24 +70,40 @@ export class ProfileComponent implements OnInit {
   addressErrors = signal<Partial<Record<keyof AddressFields, string[]>>>({});
 
   ngOnInit(): void {
-    if (!this.auth.isAuthenticated()) {
-      this.router.navigate(['/login']);
-      return;
-    }
+    this.loadProfile();
+  }
 
-    this.userService.getProfile().subscribe((profile) => this.profile.set(profile));
+  loadProfile(): void {
+    this.profileLoading.set(true);
+    this.profileLoadFailed.set(false);
+    this.userService.getProfile(true).subscribe({
+      next: (profile) => {
+        this.profile.set(profile);
+        this.profileLoading.set(false);
+      },
+      error: () => {
+        this.profileLoadFailed.set(true);
+        this.profileLoading.set(false);
+      },
+    });
   }
 
   setActiveTab(tab: 'profile' | 'addresses'): void {
     this.activeTab.set(tab);
   }
 
+  /** In the page's language; the shipping list names countries in English */
   countryName(code: string): string {
-    return this.countries().find((c) => c.code === code)?.name ?? code;
+    try {
+      return new Intl.DisplayNames([LOCALES[this.i18n.language]], { type: 'region' }).of(code) ?? code;
+    } catch {
+      return code;
+    }
   }
 
   toggleEditMode(): void {
     this.editMode.update((v) => !v);
+    this.profileErrors.set({});
     if (this.editMode()) {
       this.profileModel.set({
         fullName: this.profile()?.fullName || this.user()?.name || '',
@@ -87,7 +114,8 @@ export class ProfileComponent implements OnInit {
 
   saveProfile(): void {
     const { fullName, phone } = this.profileModel();
-    this.save(this.userService.updateProfile({ fullName, phone }), () => this.editMode.set(false));
+    this.profileErrors.set({});
+    this.save(this.userService.updateProfile({ fullName, phone }), () => this.editMode.set(false), (errors) => this.profileErrors.set(errors));
   }
 
   openAddressForm(): void {
@@ -124,7 +152,9 @@ export class ProfileComponent implements OnInit {
       error: (err) => {
         this.isLoading.set(false);
         const errors = validationErrors(err);
+        // Field messages show under their fields; anything else (network, server) has no place on the form
         if (errors) onInvalid?.(errors);
+        else this.toast.error('errors.profileSave');
       },
     });
   }
