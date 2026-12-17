@@ -78,7 +78,7 @@
     } @else if (group.name.toLowerCase() == 'including mat' && isFrameSelected()) {
       <div class="option-group">
         <label class="option-label">{{ 'design.matArea' | t }}</label>
-        <app-mat-options [(isMatIncluded)]="isMatIncluded"></app-mat-options>
+        <app-mat-options [(isMatIncluded)]="isMatIncluded" [locked]="matLocked()"></app-mat-options>
       </div>
     }
   }

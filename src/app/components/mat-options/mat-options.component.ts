@@ -1,5 +1,5 @@
 import { TranslatePipe } from '../../services/i18n/translate.pipe';
-import { Component, model } from '@angular/core';
+import { Component, input, model } from '@angular/core';
 
 @Component({
   imports: [TranslatePipe],
@@ -9,7 +9,10 @@ import { Component, model } from '@angular/core';
 })
 export class MatOptionsComponent {
   isMatIncluded = model<boolean>(false);
+  /** The frame comes with its passe-partout: shown as included, can't be taken off */
+  locked = input(false);
   onMatToggle() {
+    if (this.locked()) return;
     this.isMatIncluded.update((current) => !current);
   }
 }

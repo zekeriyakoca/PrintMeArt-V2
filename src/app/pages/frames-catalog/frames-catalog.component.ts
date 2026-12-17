@@ -99,12 +99,25 @@ export class FramesCatalogComponent {
       name: 'Natural Oak',
       description: 'Natural oak frame with a warm, visible wood grain.',
       image:
-        'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame-oak-600.webp',
+        'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame-oak-v2-600.webp',
       hoverImage:
-        'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame-oak-detail-600.webp',
+        'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame-oak-detail-v2-600.webp',
       allImages: [
-        'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame-oak.webp',
-        'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame-oak-detail.webp',
+        'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame-oak-v2.webp',
+        'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame-oak-detail-v2.webp',
+      ],
+    },
+    {
+      id: 15,
+      name: 'Black Oak',
+      description: 'Black-stained solid oak frame with a slim 1.2 cm profile and a clear acrylic front.',
+      image:
+        'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame-black-oak-600.webp',
+      hoverImage:
+        'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame-black-oak-detail-600.webp',
+      allImages: [
+        'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame-black-oak.webp',
+        'https://genstorageaccount3116.blob.core.windows.net/printme-images/frame-black-oak-detail.webp',
       ],
     },
     {

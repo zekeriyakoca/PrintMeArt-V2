@@ -211,7 +211,8 @@
   "mat": {
     "with": "Avec passe-partout blanc",
     "without": "Sans passe-partout",
-    "hint": "Ajoute une élégante bordure autour de votre tirage"
+    "hint": "Ajoute une élégante bordure autour de votre tirage",
+    "includedWithFrame": "Fourni avec ce cadre"
   },
   "enhancement": {
     "label": "Agrandissement professionnel",
@@ -331,7 +332,7 @@
       "customQ": "Imprimez-vous aussi des créations personnelles ?",
       "customA": "Oui, nous imprimons aussi vos propres créations. Contactez-nous pour en savoir plus.",
       "framesQ": "Quels cadres proposez-vous ?",
-      "framesA": "Nous proposons un seul cadre : chêne naturel, avec verre de protection, livré prêt à accrocher."
+      "framesA": "Nous proposons un cadre en chêne massif, naturel ou noir, avec un passe-partout blanc et une façade en acrylique transparent."
     }
   },
   "policy": {
@@ -357,6 +358,7 @@
     "Black | LOMVIKEN": "Noir | LOMVIKEN",
     "Natural Oak": "Chêne naturel",
     "Dark Walnut": "Noyer foncé",
+    "Black Oak": "Chêne noir",
     "Smoked Oak": "Chêne fumé",
     "White Metal": "Métal blanc",
     "Black Metal": "Métal noir",
@@ -371,6 +373,7 @@
     "Matte black wide frame for strong contrast.": "Large cadre noir mat pour un fort contraste.",
     "Natural oak frame with a warm, visible wood grain.": "Cadre en chêne naturel au veinage chaleureux et apparent.",
     "Dark walnut frame with a fine, straight grain and a flat 1.5 cm deep profile.": "Cadre en noyer foncé au veinage fin et droit, profil plat de 1,5 cm de profondeur.",
+    "Black-stained solid oak frame with a slim 1.2 cm profile and a clear acrylic front.": "Cadre en chêne massif teinté noir, profil fin de 1,2 cm et façade en acrylique transparent.",
     "Designers": "Designers",
     "Home": "Maison",
     "Illustrations": "Illustrations",
@@ -1156,21 +1159,21 @@
     "f3Text": "De nombreux formats et papiers, avec cadre en chêne en option"
   },
   "framesPage": {
-    "eyebrow": "Notre cadre",
-    "title": "Le cadre en chêne naturel",
-    "intro1": "Nous faisons simple : un seul cadre, en chêne naturel, qui convient aussi bien aux tableaux classiques qu’à vos propres photos.",
+    "eyebrow": "Nos cadres",
+    "title": "Cadres en chêne massif",
+    "intro1": "Nous faisons simple : un cadre fin en chêne massif, naturel ou noir, qui convient aussi bien aux tableaux classiques qu’à vos propres photos.",
     "intro2": "Robuste et soigneusement fini, il laisse toute la place à votre œuvre.",
     "intro3": "Son veinage chaleureux et naturel s’accorde avec presque tous les intérieurs.",
     "specs": "Caractéristiques techniques",
     "specsText": "Nos cadres sont finis avec soin et arrivent prêts à accrocher. Voici les principales caractéristiques.",
     "material": "Matériau",
-    "materialText": "Chêne naturel, finition mate et lisse.",
+    "materialText": "Chêne massif verni : naturel ou teinté noir.",
     "dimensions": "Dimensions",
-    "dimensionsText": "Disponible en plusieurs formats, parfaitement adaptés à votre œuvre.",
+    "dimensionsText": "Profil fin : 1,2 cm de large, 1,5 cm de profondeur. Un passe-partout blanc d’environ 6 cm de chaque côté. Formats : tirage 30×40 dans un cadre de 40×50 cm, 40×60 dans 50×70, 50×70 dans 60×80.",
     "finish": "Finition",
-    "finishText": "Finition à la main, revêtement durable et résistant aux rayures.",
+    "finishText": "Finition vernie. Nettoyer avec un chiffon humide.",
     "includes": "Inclus",
-    "includesText": "Cadre, système d’accrochage et verre de protection.",
+    "includesText": "Cadre, passe-partout blanc et façade en acrylique transparent à la place du verre.",
     "considerations": "À savoir",
     "considerationsText": "Fabriqué en matériaux naturels. Le veinage et la teinte peuvent varier d’un cadre à l’autre.",
     "imageAlt": "Cadre en chêne naturel"
