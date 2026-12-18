@@ -28,6 +28,7 @@ import { UserService } from '../../services/user/user.service';
 import { validationErrors } from '../../utils/validation-errors';
 import { isFrameOutOfStock } from '../../shared/constants';
 import { LinkPipe } from '../../shared/link.pipe';
+import { ChristmasShippingNoticeComponent } from '../../components/christmas-shipping-notice/christmas-shipping-notice.component';
 
 /** Order request fields the backend validates, and the form field each one is shown under */
 const ORDER_FIELDS: Record<string, keyof CheckoutUserInfo> = {
@@ -55,7 +56,7 @@ function promotionErrorKey(err: HttpErrorResponse): string {
 @Component({
   selector: 'app-checkout',
   standalone: true,
-  imports: [TranslatePipe, CheckoutUserInfoComponent, OrderSummaryComponent, RouterLink, LinkPipe, IconComponent],
+  imports: [TranslatePipe, CheckoutUserInfoComponent, OrderSummaryComponent, RouterLink, LinkPipe, IconComponent, ChristmasShippingNoticeComponent],
   templateUrl: './checkout.component.html',
   styleUrl: './checkout.component.scss',
   schemas: [CUSTOM_ELEMENTS_SCHEMA],

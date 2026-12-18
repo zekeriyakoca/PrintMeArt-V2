@@ -849,6 +849,10 @@
   "checkout": {
     "googleFill": "Doorgaan met Google",
     "googleFillHint": "Vul je gegevens in met één klik",
+    "christmasNotice": {
+      "title": "Bezorging rond kerst",
+      "body": "Onze vervoerder heeft het erg druk en wij hebben deze week veel bestellingen, dus bestellingen die je nu plaatst komen mogelijk net na kerstavond aan in plaats van ervoor."
+    },
     "pricesUpdated": "Sommige prijzen in je winkelwagen zijn bijgewerkt. Je bestelling gebruikt de prijzen die nu getoond worden.",
     "basketChanged": "Je winkelwagen is gewijzigd. Controleer je bestelling en betaal opnieuw.",
     "shipping": "Verzending",
