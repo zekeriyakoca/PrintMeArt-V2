@@ -854,6 +854,10 @@
   "checkout": {
     "googleFill": "Weiter mit Google",
     "googleFillHint": "Deine Daten mit einem Klick ausfüllen",
+    "christmasNotice": {
+      "title": "Lieferung rund um Weihnachten",
+      "body": "Unser Versandpartner ist sehr ausgelastet und wir haben diese Woche viele Bestellungen. Bestellungen, die du jetzt aufgibst, kommen daher möglicherweise erst kurz nach Heiligabend an statt davor."
+    },
     "pricesUpdated": "Einige Preise in deinem Warenkorb wurden aktualisiert. Für deine Bestellung gelten die jetzt angezeigten Preise.",
     "basketChanged": "Dein Warenkorb hat sich geändert. Bitte prüfe deine Bestellung und bezahle erneut.",
     "shipping": "Versand",

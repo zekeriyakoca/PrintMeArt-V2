@@ -854,6 +854,10 @@
   "checkout": {
     "googleFill": "Continuer avec Google",
     "googleFillHint": "Remplissez vos coordonnées en un clic",
+    "christmasNotice": {
+      "title": "Livraison à Noël",
+      "body": "Notre transporteur est très sollicité et nous avons beaucoup de commandes cette semaine : les commandes passées maintenant pourraient arriver juste après le réveillon de Noël plutôt qu'avant."
+    },
     "pricesUpdated": "Certains prix de votre panier ont été mis à jour. Votre commande utilise les prix affichés.",
     "basketChanged": "Votre panier a changé. Vérifiez votre commande et payez à nouveau.",
     "shipping": "Livraison",
