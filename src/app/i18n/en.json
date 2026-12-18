@@ -704,6 +704,10 @@
   "checkout": {
     "googleFill": "Continue with Google",
     "googleFillHint": "Fill in your details in one click",
+    "christmasNotice": {
+      "title": "Christmas delivery notice",
+      "body": "Our shipping partner is very busy and we have a lot of orders this week, so orders placed now may arrive just after Christmas Eve instead of before it."
+    },
     "pricesUpdated": "Some prices in your cart were updated. Your order uses the prices shown now.",
     "basketChanged": "Your cart was changed. Please check your order and pay again.",
     "shipping": "Shipping",
