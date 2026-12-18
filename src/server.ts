@@ -5,6 +5,8 @@ import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import type { ReadableStream as WebStream } from 'node:stream/web';
 import { fileURLToPath } from 'node:url';
+import { brotliCompress, brotliDecompressSync, constants as zlib } from 'node:zlib';
+import { promisify } from 'node:util';
 import { AVAILABLE_LANGUAGES, DEFAULT_LANGUAGE, isLanguage, LANGUAGE_COOKIE } from './app/services/i18n/languages';
 import { productFeedXml, refreshProductFeed } from './feed';
 import { indexedArtists, sitemapXml, wrongArtistsSegment } from './sitemap';
@@ -296,6 +298,18 @@ function translatedPage(segments: Record<string, string> | string[], rest: strin
   return new RegExp(`^/(${AVAILABLE_LANGUAGES.map(({ code }) => code).join('|')})/(${words.join('|')})${rest}$`);
 }
 
+// Empties the kept pages (kept further down), all of them or those whose address contains ?match= (e.g. /products/791- for one product in
+// every language). Only reachable from inside the pod (scripts/flush-page-cache.sh runs it on every pod): a request
+// from outside comes through the ingress, never from the loopback address.
+app.post('/internal/page-cache/flush', (req, res) => {
+  const from = req.socket.remoteAddress ?? '';
+  if (req.get('x-forwarded-for') || !['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(from)) return void res.status(404).end();
+  const match = typeof req.query['match'] === 'string' ? req.query['match'] : '';
+  const before = pageCache.size;
+  [...pageCache.keys()].filter((key) => !match || key.includes(match)).forEach(forgetPage);
+  return void res.type('text/plain').send(`Flushed ${before - pageCache.size} of ${before} pages\n`);
+});
+
 // Every page lives under its language (/nl, /en, /de, /fr), and the language of the last page opened is remembered.
 // An address without one goes to that language; the first time to German or French when the browser asks for it
 // before Dutch, else Dutch (crawlers send no Accept-Language and get Dutch).
@@ -396,13 +410,16 @@ app.get(translatedPage(['cart', 'checkout', 'profile', 'orders', 'login', 'order
   res.set('Cache-Control', 'no-cache').sendFile(join(browserDistFolder, 'index.csr.html'));
 });
 
-// Rendered pages are kept for 30 minutes: every visitor gets the same page (prices are worked out in the browser),
-// so a burst of visits or a crawler does not render the same page again and again. The pages kept are capped by size
-// (a page is ~250 KB): on 2026-12-15 a crawler filled a count-capped cache past the pod's memory and both servers died.
-const PAGE_CACHE_MS = 30 * 60 * 1000;
-const PAGE_CACHE_MAX_BYTES = 128 * 1024 * 1024;
+// Rendered pages are kept for 24 hours: every visitor gets the same page (prices are worked out in the browser),
+// so a burst of visits or a crawler does not render the same page again and again, and a crawler that reaches a page
+// once a day still gets it at once. They are kept brotli-compressed (~60 KB instead of ~460 KB), so a pod holds
+// thousands of pages. The pages kept are capped by size: on 2026-12-15 a crawler filled a count-capped cache past the
+// pod's memory and both servers died. After a change that pages show, empty them with scripts/flush-page-cache.sh.
+const PAGE_CACHE_MS = 24 * 60 * 60 * 1000;
+const PAGE_CACHE_MAX_BYTES = 192 * 1024 * 1024;
 const pageCache = new Map<string, { expires: number; headers: [string, string][]; body: Buffer }>();
 let pageCacheBytes = 0;
+const compress = promisify(brotliCompress);
 
 function forgetPage(key: string) {
   const page = pageCache.get(key);
@@ -411,7 +428,7 @@ function forgetPage(key: string) {
   pageCache.delete(key);
 }
 
-/** Keeps the page as the most recently used, dropping the least recently used ones to stay under the cap */
+/** Keeps the (compressed) page as the most recently used, dropping the least recently used ones to stay under the cap */
 function keepPage(key: string, headers: [string, string][], body: Buffer) {
   forgetPage(key);
   while (pageCache.size && pageCacheBytes + body.length > PAGE_CACHE_MAX_BYTES) forgetPage(pageCache.keys().next().value!);
@@ -438,7 +455,10 @@ app.use(async (req, res, next) => {
     pageCache.delete(key);
     pageCache.set(key, cached);
     cached.headers.forEach(([name, value]) => res.setHeader(name, value));
-    res.status(200).send(cached.body);
+    res.vary('Accept-Encoding');
+    // Sent as kept to a browser that reads brotli (all current ones); unpacked for anything else
+    if (req.acceptsEncodings('br') === 'br') return void res.status(200).set('Content-Encoding', 'br').send(cached.body);
+    res.status(200).send(brotliDecompressSync(cached.body));
     return;
   }
 
@@ -479,9 +499,11 @@ app.use(async (req, res, next) => {
     response.headers.delete(INCOMPLETE_RENDER_HEADER);
     if (req.method !== 'GET' || response.status !== 200 || incomplete) return await writeResponseToNodeResponse(response, res);
 
-    const headers = [...response.headers.entries()];
+    // The length and encoding are set again when the kept page is sent
+    const headers = [...response.headers.entries()].filter(([name]) => !['content-length', 'content-encoding'].includes(name));
     const body = Buffer.from(await response.arrayBuffer());
-    keepPage(key, headers, body);
+    // A quick brotli level: a few milliseconds next to a render of half a second or more
+    keepPage(key, headers, await compress(body, { params: { [zlib.BROTLI_PARAM_QUALITY]: 5 } }));
     headers.forEach(([name, value]) => res.setHeader(name, value));
     res.status(200).send(body);
   } catch (error) {

@@ -39,6 +39,16 @@ export class ImageGalleryMobileComponent {
     el.scrollTo({ left: index * el.clientWidth, behavior: 'smooth' });
   }
 
+  /**
+   * The 600, 900 and 1200 px copies, so a phone downloads the one that matches its screen: the browser takes
+   * the smallest copy that still has at least one image pixel per screen pixel, so the picture is as sharp as before.
+   * A close-up tile has no smaller copies of its crop and keeps its single file.
+   */
+  srcset(item: ProductImageDto): string | null {
+    if (item.isDetail || !item.small || !item.medium) return null;
+    return `${item.small} 600w, ${item.medium} 900w, ${item.large} 1200w`;
+  }
+
   showCloseups(event: Event) {
     event.stopPropagation();
     const index = this.firstCloseup();
