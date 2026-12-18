@@ -10,6 +10,8 @@
           <div class="closeup closeup--touch absolute inset-0 flex items-center justify-center" [appCloseupCycle]="crops()">
             <img
               [src]="item.large"
+              [attr.srcset]="srcset(item)"
+              sizes="86vw"
               [alt]="alt()"
               class="max-w-[86%] max-h-[84%] object-contain shadow-[0_18px_40px_-16px_rgba(15,23,42,0.45)]"
               fetchpriority="high"
@@ -34,7 +36,7 @@
           </div>
         } @else {
           <!-- The studio image in the artwork's own shape is shown whole, on its own wall colour -->
-          <img [src]="item.large" [alt]="alt()" class="h-full w-full" [class]="ownShape(item) ? 'object-contain bg-[#ecebe8]' : 'object-cover'" loading="lazy" decoding="async" />
+          <img [src]="item.large" [attr.srcset]="srcset(item)" sizes="100vw" [alt]="alt()" class="h-full w-full" [class]="ownShape(item) ? 'object-contain bg-[#ecebe8]' : 'object-cover'" loading="lazy" decoding="async" />
           @if (item.isDetail && i === current()) {
             <div class="closeup-frame closeup-frame--below-counter" aria-hidden="true">
               <span class="closeup-frame__corner closeup-frame__corner--tl"></span>
