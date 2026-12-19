@@ -1,5 +1,8 @@
 import { RoomScene } from './rooms';
 
+/** A room photo: an <img>, or a bitmap decoded off the main thread (or a node canvas image, in the mockup scripts) */
+type RoomPhoto = CanvasImageSource & { width: number; height: number; naturalWidth?: number; naturalHeight?: number };
+
 /** The finished print as Preview & Design composes it, and its real size. */
 export interface PrintOnWall {
   design: CanvasImageSource;
@@ -46,22 +49,19 @@ interface Rect {
 export class RoomRenderer {
   private readonly roomCache = new Map<string, ImageData>();
 
-  render(canvas: HTMLCanvasElement, room: RoomScene, roomImage: HTMLImageElement, print: PrintOnWall, crop: RoomCrop | Framing = {}) {
-    const photoW = roomImage.naturalWidth;
-    const photoH = roomImage.naturalHeight;
-    const photoPxPerCm = photoW / room.widthCm;
-    // Where the print hangs and which part of the photo is shown, in photo pixels
-    const outer = this.place(room, photoW, photoH, print, photoPxPerCm);
-    const framing = 'printShare' in crop ? crop : null;
-    const view = framing ? around(outer, photoW, photoH, framing) : roomWindow(room, photoW, photoH, photoPxPerCm, outer, crop as RoomCrop);
-
-    const stageW = framing?.widthPx ?? STAGE_WIDTH_PX;
+  /**
+   * Draws the print into the room. `stagePhoto`, when given, is the whole photo already scaled to the stage's scale
+   * (stageScale() gives its size), so the large photo is not scaled again on the main thread
+   */
+  render(canvas: HTMLCanvasElement, room: RoomScene, roomImage: RoomPhoto, print: PrintOnWall, crop: RoomCrop | Framing = {}, stagePhoto?: CanvasImageSource) {
+    const { photoPxPerCm, outer, view, stageW, stageH } = this.stage(room, roomImage, print, crop);
     const scale = stageW / view.w;
     canvas.width = stageW;
-    canvas.height = Math.round(view.h * scale);
+    canvas.height = stageH;
     const ctx = canvas.getContext('2d')!;
     ctx.imageSmoothingQuality = 'high';
-    ctx.drawImage(roomImage, view.x, view.y, view.w, view.h, 0, 0, canvas.width, canvas.height);
+    if (stagePhoto) ctx.drawImage(stagePhoto, view.x * scale, view.y * scale, view.w * scale, view.h * scale, 0, 0, canvas.width, canvas.height);
+    else ctx.drawImage(roomImage, view.x, view.y, view.w, view.h, 0, 0, canvas.width, canvas.height);
 
     const onStage: Rect = { x: (outer.x - view.x) * scale, y: (outer.y - view.y) * scale, w: outer.w * scale, h: outer.h * scale };
     this.drawShadow(ctx, onStage, room, photoPxPerCm * scale);
@@ -71,14 +71,33 @@ export class RoomRenderer {
     this.applyRoomLight(ctx, this.wallPixels(room, roomImage), outer, onStage, room);
   }
 
+  /** The size the whole photo has at the stage's scale: render's `stagePhoto` is the photo at this size */
+  stageScale(room: RoomScene, roomImage: RoomPhoto, print: PrintOnWall, crop: RoomCrop | Framing = {}): { width: number; height: number } {
+    const { view, stageW } = this.stage(room, roomImage, print, crop);
+    const scale = stageW / view.w;
+    return { width: Math.round((roomImage.naturalWidth ?? roomImage.width) * scale), height: Math.round((roomImage.naturalHeight ?? roomImage.height) * scale) };
+  }
+
+  /** Where the print hangs and which part of the photo is shown (photo pixels), and the stage's size */
+  private stage(room: RoomScene, roomImage: RoomPhoto, print: PrintOnWall, crop: RoomCrop | Framing) {
+    const photoW = roomImage.naturalWidth ?? roomImage.width;
+    const photoH = roomImage.naturalHeight ?? roomImage.height;
+    const photoPxPerCm = photoW / room.widthCm;
+    const outer = this.place(room, photoW, photoH, print, photoPxPerCm);
+    const framing = 'printShare' in crop ? crop : null;
+    const view = framing ? around(outer, photoW, photoH, framing) : roomWindow(room, photoW, photoH, photoPxPerCm, outer, crop as RoomCrop);
+    const stageW = framing?.widthPx ?? STAGE_WIDTH_PX;
+    return { photoPxPerCm, outer, view, stageW, stageH: Math.round(view.h * (stageW / view.w)) };
+  }
+
   /** Room photo pixels, cached per room; the light map reads the wall from them. */
-  private wallPixels(room: RoomScene, image: HTMLImageElement): ImageData {
+  private wallPixels(room: RoomScene, image: RoomPhoto): ImageData {
     const cached = this.roomCache.get(room.id);
     if (cached) return cached;
 
     const canvas = document.createElement('canvas');
-    canvas.width = image.naturalWidth;
-    canvas.height = image.naturalHeight;
+    canvas.width = image.naturalWidth ?? image.width;
+    canvas.height = image.naturalHeight ?? image.height;
     const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
     ctx.drawImage(image, 0, 0);
     const data = ctx.getImageData(0, 0, canvas.width, canvas.height);

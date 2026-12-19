@@ -2,10 +2,10 @@ import { TranslatePipe } from '../../services/i18n/translate.pipe';
 import { Component, ElementRef, PLATFORM_ID, Signal, computed, effect, inject, input, signal, viewChild } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { FrameOptionsByValue, frameMaskFor } from '../../shared/constants';
-import { DESIGN_WIDTH_PX, DesignLayout, composeDesign, loadCorsImage, loadSheetTexture } from '../../shared/design-composer';
+import { ArtworkImage, DESIGN_WIDTH_PX, DesignLayout, composeDesign, decodeImage, fitArtwork, loadArtwork, scaledCopy, loadCorsImage, loadSheetTexture } from '../../shared/design-composer';
 import { loadStyleFonts } from '../../shared/design-styles';
 import { ROOM_SCENES, RoomScene } from './rooms';
-import { RoomCrop, RoomRenderer } from './room-renderer';
+import { PrintOnWall, RoomCrop, RoomRenderer } from './room-renderer';
 import { PreparingStateComponent } from '../shared/preparing-state/preparing-state.component';
 
 /** Narrow screens get fewer rooms and a taller piece of each */
@@ -36,14 +36,14 @@ export class RoomViewComponent {
   readonly rooms = this.phone ? ROOM_SCENES.slice(0, Math.ceil(ROOM_SCENES.length / 2)) : ROOM_SCENES;
   readonly room = signal<RoomScene>(this.rooms[0]);
 
-  private readonly art = loaded(() => loadCorsImage(this.imageUrl()));
+  private readonly art = loaded<ArtworkImage>(() => loadArtwork(this.imageUrl()));
   /** Same frame as Preview & Design, for the print as it hangs (portrait or landscape) */
   private readonly frameMask = loaded(() => {
     const size = this.printSize();
     return size ? loadCorsImage(frameMaskFor(this.frameName(), size.width, size.height, this.matIncluded())) : null;
   });
-  private readonly roomPhotos = new Map<string, Promise<HTMLImageElement>>();
-  private readonly roomPhoto = loaded(() => this.photoOf(this.room()));
+  private readonly roomPhotos = new Map<string, Promise<ArtworkImage>>();
+  private readonly roomPhoto = loaded<ArtworkImage>(() => this.photoOf(this.room()));
 
   /** Room the stage last finished drawing; until it matches, the preparing state shows */
   private readonly renderedRoom = signal<string | null>(null);
@@ -51,6 +51,7 @@ export class RoomViewComponent {
 
   private readonly stage = viewChild<ElementRef<HTMLCanvasElement>>('stage');
   private readonly renderer = new RoomRenderer();
+  private renderRun = 0;
   /** The mat board tile for the sheet around the artwork; undefined until fetched, null if it could not be */
   private readonly sheet = signal<HTMLImageElement | null | undefined>(undefined);
 
@@ -78,14 +79,36 @@ export class RoomViewComponent {
       // A frame that grows outwards around the print hangs at its own outer size
       const frameOverlap = FrameOptionsByValue[this.frameName() ?? '']?.overlap;
       const reach = frameOverlap != null ? frameOverlap * Math.min(size.width, size.height) : 0;
-      const design = composeDesign(
-        DESIGN_WIDTH_PX,
-        { image: art, frame, sheet: sheet ?? undefined, width: size.width, height: size.height, matIncluded: this.matIncluded(), frameOverlap },
-        this.layout(),
-      );
-      this.renderer.render(canvas, room, photo, { design, widthCm: size.width + 2 * reach, heightCm: size.height + 2 * reach }, this.crop(size));
-      this.renderedRoom.set(room.id);
+      const layout = this.layout();
+      const parts = { image: art, frame, sheet: sheet ?? undefined, width: size.width, height: size.height, matIncluded: this.matIncluded(), frameOverlap };
+      const crop = this.crop(size);
+      const onWall = { widthCm: size.width + 2 * reach, heightCm: size.height + 2 * reach };
+      // The artwork and the room photo are scaled in the background first, then drawn at their own size
+      const run = ++this.renderRun;
+      Promise.all([
+        fitArtwork(DESIGN_WIDTH_PX, parts, layout),
+        photo instanceof ImageBitmap ? this.stagePhoto(room, photo, { design: photo, ...onWall }, crop) : null,
+      ]).then(([fitted, stagePhoto]) => {
+        // A newer render has started meanwhile; only the latest one draws
+        if (run !== this.renderRun) return;
+        const design = composeDesign(DESIGN_WIDTH_PX, fitted, layout);
+        this.renderer.render(canvas, room, photo, { design, ...onWall }, crop, stagePhoto ?? undefined);
+        this.renderedRoom.set(room.id);
+      });
     });
+  }
+
+  /** Room photos scaled to the stage, per room and scale: a new size of the print mostly keeps the room's scale */
+  private readonly stagePhotos = new Map<string, Promise<ImageBitmap | null>>();
+  private stagePhoto(room: RoomScene, photo: ImageBitmap, print: PrintOnWall, crop: RoomCrop): Promise<ImageBitmap | null> {
+    const { width, height } = this.renderer.stageScale(room, photo, print, crop);
+    const key = `${room.id} ${width}x${height}`;
+    let scaled = this.stagePhotos.get(key);
+    if (!scaled) {
+      scaled = scaledCopy(photo, width, height);
+      this.stagePhotos.set(key, scaled);
+    }
+    return scaled;
   }
 
   /** Phones are tall: show a tall piece of the room for a tall print and a square one for a wide print, rather than a thin strip */
@@ -94,18 +117,12 @@ export class RoomViewComponent {
     return { aspect: size.height > size.width ? 4 / 5 : 1 };
   }
 
-  /** Room photos are large; each is fetched once and kept while the view is open */
-  private photoOf(room: RoomScene): Promise<HTMLImageElement> {
+  /** Room photos are large; each is fetched and decoded (off the main thread) once and kept while the view is open */
+  private photoOf(room: RoomScene): Promise<ArtworkImage> {
     let photo = this.roomPhotos.get(room.id);
     if (!photo) {
-      photo = new Promise((resolve, reject) => {
-        const image = new Image();
-        // Served from blob storage: CORS keeps the canvas readable for the light map
-        image.crossOrigin = 'anonymous';
-        image.onload = () => resolve(image);
-        image.onerror = () => reject(new Error(`Room photo failed to load: ${room.id}`));
-        image.src = room.image;
-      });
+      // Served from blob storage with CORS, so the canvas stays readable for the light map
+      photo = decodeImage(room.image);
       this.roomPhotos.set(room.id, photo);
     }
     return photo;
@@ -113,9 +130,9 @@ export class RoomViewComponent {
 }
 
 /** The image a loader resolves to, as a signal; null while it loads, and again whenever the loader's inputs change */
-function loaded(load: () => Promise<HTMLImageElement> | null): Signal<HTMLImageElement | null> {
-  const image = signal<HTMLImageElement | null>(null);
-  let latest: Promise<HTMLImageElement> | null = null;
+function loaded<T = HTMLImageElement>(load: () => Promise<T> | null): Signal<T | null> {
+  const image = signal<T | null>(null);
+  let latest: Promise<T> | null = null;
   effect(() => {
     image.set(null);
     const pending = (latest = load());
