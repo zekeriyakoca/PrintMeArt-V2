@@ -957,6 +957,11 @@
     "tabDelivered": "Livrées",
     "tabCancelled": "Annulées",
     "cancelledToast": "Commande annulée.",
+    "cancelledTitle": "Commande annulée",
+    "refundBack": "Vous récupérez {{amount}}.",
+    "refundKept": "Nous conservons les {{amount}} de l’agrandissement professionnel, ce travail étant déjà réalisé.",
+    "refundOnWay": "Votre remboursement de {{amount}} est en route.",
+    "refundTime": "Un remboursement apparaît généralement sur votre relevé sous 5 à 10 jours ouvrés.",
     "range": "{{start}}–{{end}} sur {{total}}",
     "cancelling": "Annulation…",
     "helpChange": "Vous souhaitez modifier ou annuler cette commande ?",
@@ -965,7 +970,7 @@
       "PendingForPayment": "En attente de paiement",
       "PaymentFailed": "Paiement échoué",
       "Paid": "Payée",
-      "AwaitingValidation": "En cours de vérification",
+      "AwaitingValidation": "Épreuve envoyée – en attente de votre accord",
       "StockConfirmed": "Confirmée",
       "Shipped": "Expédiée",
       "Delivered": "Livrée",
@@ -1380,6 +1385,10 @@
       "price": {
         "label": "Prix",
         "text": "Offerte pour Votre création (vos propres photos). €4 par tirage pour les œuvres de notre collection."
+      },
+      "cancel": {
+        "label": "Pas convaincu ?",
+        "text": "Annulez tant que l’épreuve attend votre accord. Nous ne conservons que les €4 de l’agrandissement, si vous l’avez choisi."
       }
     },
     "inksTitle": "Les 12 cartouches",
@@ -1400,6 +1409,10 @@
       "noReply": {
         "q": "Que se passe-t-il si je ne réponds pas à l’épreuve ?",
         "a": "Vous n’avez rien à faire. Vous pouvez répondre sous 24 heures avec vos modifications ou votre accord. Sans réponse sous 24 heures, nous imprimons tel quel."
+      },
+      "cancel": {
+        "q": "Puis-je annuler ma commande ?",
+        "a": "Oui. Tant que nous n’avons pas commencé votre tirage, l’annulation est gratuite et vous êtes remboursé intégralement. Vous avez choisi l’épreuve numérique ? Vous pouvez encore annuler tant qu’elle attend votre accord, par exemple si elle ne vous plaît pas ; nous conservons alors uniquement les €4 de l’agrandissement professionnel, si vous l’avez choisi. Après votre accord ou une fois l’impression commencée, l’annulation n’est plus possible. Annulez depuis Mes commandes dans votre compte, ou écrivez à support@printmeart.nl avec votre numéro de commande."
       },
       "lifespan": {
         "q": "Combien de temps durent les tirages ?",
@@ -1519,7 +1532,7 @@
       },
       "seeFirst": {
         "q": "Puis-je voir mon tirage avant impression ?",
-        "a": "Oui. Vous voyez un aperçu pendant la commande. Vous pouvez aussi choisir une épreuve numérique dans le panier : nous vous envoyons par e-mail le rendu du tirage sur le papier choisi, et vous pouvez répondre sous 24 heures avec vos modifications ou votre accord. Elle est offerte pour vos propres photos et coûte €4 par tirage pour les œuvres de notre collection."
+        "a": "Oui. Vous voyez un aperçu pendant la commande. Vous pouvez aussi choisir une épreuve numérique dans le panier : nous vous envoyons par e-mail le rendu du tirage sur le papier choisi, et vous pouvez répondre sous 24 heures avec vos modifications ou votre accord. Elle est offerte pour vos propres photos et coûte €4 par tirage pour les œuvres de notre collection. L’épreuve ne vous plaît pas ? Vous pouvez encore annuler ; nous ne conservons que les €4 de l’agrandissement professionnel, si vous l’avez choisi."
       },
       "certificate": {
         "q": "Mon tirage est-il accompagné d’un certificat ?",
@@ -1590,6 +1603,11 @@
     "customStep1": "Les tirages sur mesure sont réalisés rien que pour vous : ils ne sont donc pas couverts par le droit de rétractation ni par le retour sous {{days}} jours. Nous vous l’indiquons lors de la commande, avant le paiement.",
     "customStep2": "Arrivé abîmé, mal imprimé ou pas tout à fait ce que vous espériez ? Écrivez à support@printmeart.nl avec votre numéro de commande et une photo.",
     "customStep3": "Abîmé ou mal imprimé : nous vous envoyons une réimpression gratuite ou vous remboursons intégralement. Dans les autres cas, nous cherchons une solution ensemble.",
+    "cancelTitle": "Annuler une commande",
+    "cancelBefore": "Tant que nous n’avons pas commencé votre commande, vous pouvez l’annuler gratuitement. Vous êtes remboursé intégralement.",
+    "cancelProof": "Vous avez choisi l’épreuve numérique ? Tant qu’elle attend votre accord, vous pouvez encore annuler. Si vous avez choisi l’agrandissement professionnel (€4), nous conservons ce montant, le travail étant déjà réalisé ; le reste vous est remboursé.",
+    "cancelAfter": "Une fois l’épreuve approuvée, ou l’impression commencée, une commande ne peut plus être annulée. Les règles de retour de cette page s’appliquent alors.",
+    "cancelHow": "Annulez depuis Mes commandes dans votre compte, ou écrivez à {{email}} avec votre numéro de commande. Le remboursement est versé sur le moyen de paiement utilisé et apparaît généralement sous 5 à 10 jours ouvrés.",
     "termsTitle": "Conditions générales",
     "termsTagline": "Le juridique, en toute simplicité.",
     "general": "Généralités",
@@ -1895,6 +1913,7 @@
     "productName": "Tirage fine art de votre photo",
     "perks": {
       "proof": "En option : une épreuve numérique gratuite par e-mail",
+      "cancel": "Annulation gratuite tant que l’impression n’a pas commencé",
       "shipping": "Livraison offerte aux Pays-Bas dès {{amount}}",
       "pickup": "Ou retrait à notre atelier de Den Bosch",
       "made": "Chaque tirage contrôlé et découpé à la main dans notre atelier"
@@ -1915,6 +1934,8 @@
       "filesA": "JPG, PNG, HEIC, TIFF et autres, jusqu’à 150 Mo. Une photo directement issue de votre téléphone ou appareil photo convient très bien ; plus l’original est grand, plus vous pouvez l’imprimer en grand.",
       "processQ": "Que se passe-t-il après ma commande ?",
       "processA": "Nous examinons nous-mêmes chaque fichier : résolution, couleurs, cadrage et marge blanche. Un graphiste vérifie sur un écran calibré le rendu de votre photo sur le papier. S’il y a un choix à faire, nous vous demandons d’abord ; une épreuve numérique par e-mail est facultative et gratuite (à choisir dans le panier). Ensuite, nous imprimons, laissons sécher l’encre, contrôlons chaque tirage à la main et l’expédions à plat.",
+      "cancelQ": "Puis-je annuler ma commande ?",
+      "cancelA": "Oui. Tant que nous n’avons pas commencé votre tirage, l’annulation est gratuite et vous êtes remboursé intégralement. Vous avez choisi l’épreuve numérique ? Vous pouvez encore annuler tant qu’elle attend votre accord, par exemple si elle ne vous plaît pas ; nous conservons alors uniquement les €4 de l’agrandissement professionnel, si vous l’avez choisi. Après votre accord ou une fois l’impression commencée, l’annulation n’est plus possible. Annulez depuis Mes commandes dans votre compte, ou écrivez à support@printmeart.nl avec votre numéro de commande.",
       "paperQ": "Quel papier choisir ?",
       "paperA": "Choisissez Premium Poster ou papier musée ; notre atelier sélectionne ensuite le papier le mieux adapté à votre photo, au même prix. Ou vous choisissez vous-même. Premium Poster est un véritable tirage photo sur papier Fujifilm, aux couleurs vives et aux noirs profonds, au meilleur prix. Le papier musée est un tirage giclée sur papier Hahnemühle, imprimé sur une Canon imagePROGRAF PRO-2600 à 12 encres pigmentaires ; sur papier coton, il résiste à la décoloration plus de 100 ans.",
       "deliveryQ": "En combien de temps est-ce livré ?",

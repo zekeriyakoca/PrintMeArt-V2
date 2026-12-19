@@ -957,6 +957,11 @@
     "tabDelivered": "Zugestellt",
     "tabCancelled": "Storniert",
     "cancelledToast": "Deine Bestellung wurde storniert.",
+    "cancelledTitle": "Bestellung storniert",
+    "refundBack": "Du bekommst {{amount}} zurück.",
+    "refundKept": "Die {{amount}} für die professionelle Hochskalierung behalten wir ein, weil diese Arbeit bereits erledigt ist.",
+    "refundOnWay": "Deine Erstattung von {{amount}} ist unterwegs.",
+    "refundTime": "Eine Erstattung erscheint in der Regel innerhalb von 5–10 Werktagen auf deinem Konto.",
     "range": "{{start}}–{{end}} von {{total}}",
     "cancelling": "Wird storniert…",
     "helpChange": "Möchtest du diese Bestellung ändern oder stornieren?",
@@ -965,7 +970,7 @@
       "PendingForPayment": "Warte auf Zahlung",
       "PaymentFailed": "Zahlung fehlgeschlagen",
       "Paid": "Bezahlt",
-      "AwaitingValidation": "Wird geprüft",
+      "AwaitingValidation": "Proof verschickt – wartet auf deine Freigabe",
       "StockConfirmed": "Bestätigt",
       "Shipped": "Versandt",
       "Delivered": "Zugestellt",
@@ -1380,6 +1385,10 @@
       "price": {
         "label": "Kosten",
         "text": "Kostenlos bei Dein Design (deine eigenen Fotos). €4 pro Druck bei Kunstwerken aus unserer Kollektion."
+      },
+      "cancel": {
+        "label": "Nicht zufrieden?",
+        "text": "Storniere, solange der Proof auf deine Freigabe wartet. Wir behalten nur die €4 für die Hochskalierung ein, falls du sie gewählt hast."
       }
     },
     "inksTitle": "Die 12 Patronen",
@@ -1400,6 +1409,10 @@
       "noReply": {
         "q": "Was passiert, wenn ich nicht auf den Proof antworte?",
         "a": "Du musst nichts tun. Du kannst innerhalb von 24 Stunden mit Änderungen oder deiner Freigabe antworten. Hören wir innerhalb von 24 Stunden nichts, drucken wir wie gezeigt."
+      },
+      "cancel": {
+        "q": "Kann ich meine Bestellung stornieren?",
+        "a": "Ja. Bis wir mit deinem Druck beginnen, stornierst du kostenlos und bekommst den vollen Betrag zurück. Du hast den digitalen Proof gewählt? Dann kannst du auch noch stornieren, solange der Proof auf deine Freigabe wartet, zum Beispiel wenn er dir nicht gefällt; wir behalten dann nur die €4 für die professionelle Hochskalierung ein, falls du sie gewählt hast. Nach deiner Freigabe oder sobald der Druck begonnen hat, ist eine Stornierung nicht mehr möglich. Stornieren kannst du unter „Meine Bestellungen“ in deinem Konto oder per E-Mail an support@printmeart.nl mit deiner Bestellnummer."
       },
       "lifespan": {
         "q": "Wie lange halten die Drucke?",
@@ -1519,7 +1532,7 @@
       },
       "seeFirst": {
         "q": "Kann ich meinen Druck sehen, bevor er gedruckt wird?",
-        "a": "Ja. Beim Bestellen siehst du eine Vorschau. Im Warenkorb kannst du außerdem einen digitalen Proof wählen: Wir mailen dir, wie der Druck auf dem gewählten Papier aussehen wird, und du kannst innerhalb von 24 Stunden mit Änderungen oder deiner Freigabe antworten. Für deine eigenen Fotos ist das kostenlos, für Kunst aus unserer Kollektion kostet es 4 € pro Druck."
+        "a": "Ja. Beim Bestellen siehst du eine Vorschau. Im Warenkorb kannst du außerdem einen digitalen Proof wählen: Wir mailen dir, wie der Druck auf dem gewählten Papier aussehen wird, und du kannst innerhalb von 24 Stunden mit Änderungen oder deiner Freigabe antworten. Für deine eigenen Fotos ist das kostenlos, für Kunst aus unserer Kollektion kostet es 4 € pro Druck. Der Proof gefällt dir nicht? Dann kannst du noch stornieren; wir behalten nur die €4 für die professionelle Hochskalierung ein, falls du sie gewählt hast."
       },
       "certificate": {
         "q": "Bekomme ich ein Zertifikat zu meinem Druck?",
@@ -1590,6 +1603,11 @@
     "customStep1": "Individuell angefertigte Drucke werden speziell für dich hergestellt. Deshalb gelten für sie weder das Widerrufsrecht noch die {{days}}-tägige Rückgabe. Darauf weisen wir dich beim Bezahlvorgang hin, bevor du bezahlst.",
     "customStep2": "Beschädigt angekommen, falsch gedruckt oder doch nicht das, was du dir erhofft hast? Schreib an support@printmeart.nl mit deiner Bestellnummer und einem Foto.",
     "customStep3": "Bei Beschädigung oder Fehldruck schicken wir dir kostenlos einen neuen Druck oder erstatten den vollen Betrag. In allen anderen Fällen suchen wir gemeinsam nach einer Lösung.",
+    "cancelTitle": "Bestellung stornieren",
+    "cancelBefore": "Bis wir mit deiner Bestellung beginnen, kannst du sie kostenlos stornieren. Du bekommst den vollen Betrag zurück.",
+    "cancelProof": "Du hast den digitalen Proof gewählt? Solange der Proof auf deine Freigabe wartet, kannst du noch stornieren. Hast du die professionelle Hochskalierung (€4) gewählt, behalten wir diesen Betrag ein, weil die Arbeit bereits erledigt ist; alles andere erstatten wir.",
+    "cancelAfter": "Nach deiner Freigabe des Proofs oder sobald der Druck begonnen hat, kann eine Bestellung nicht mehr storniert werden. Dann gelten die Rückgaberegeln auf dieser Seite.",
+    "cancelHow": "Stornieren kannst du unter „Meine Bestellungen“ in deinem Konto oder per E-Mail an {{email}} mit deiner Bestellnummer. Die Erstattung geht an die Zahlungsart, mit der du bezahlt hast, und ist in der Regel innerhalb von 5–10 Werktagen sichtbar.",
     "termsTitle": "Allgemeine Geschäftsbedingungen",
     "termsTagline": "Das Rechtliche, einfach gehalten.",
     "general": "Allgemeines",
@@ -1895,6 +1913,7 @@
     "productName": "Fine-Art-Druck deines eigenen Fotos",
     "perks": {
       "proof": "Optional: ein kostenloser digitaler Proof per E-Mail",
+      "cancel": "Kostenlos stornieren, bis wir mit dem Druck beginnen",
       "shipping": "Kostenloser Versand innerhalb der Niederlande ab {{amount}}",
       "pickup": "Oder hol ihn in unserem Atelier in Den Bosch ab",
       "made": "Jeder Druck von Hand geprüft und beschnitten, in unserem eigenen Atelier"
@@ -1915,6 +1934,8 @@
       "filesA": "JPG, PNG, HEIC, TIFF und mehr, bis 150 MB. Ein Foto direkt vom Handy oder von der Kamera funktioniert bestens; je größer das Original, desto größer kannst du drucken.",
       "processQ": "Was passiert nach meiner Bestellung?",
       "processA": "Wir sehen uns jede Datei selbst an: Auflösung, Farbe, Ausschnitt und weißer Rand. Ein Designer prüft an einem kalibrierten Monitor, wie dein Foto auf dem Papier wirkt. Gibt es etwas zu entscheiden, fragen wir dich vorher; ein digitaler Proof per E-Mail ist optional und kostenlos (wähle ihn im Warenkorb). Dann drucken wir, lassen die Tinte trocknen, prüfen jeden Druck von Hand und versenden ihn flach.",
+      "cancelQ": "Kann ich meine Bestellung stornieren?",
+      "cancelA": "Ja. Bis wir mit deinem Druck beginnen, stornierst du kostenlos und bekommst den vollen Betrag zurück. Du hast den digitalen Proof gewählt? Dann kannst du auch noch stornieren, solange der Proof auf deine Freigabe wartet, zum Beispiel wenn er dir nicht gefällt; wir behalten dann nur die €4 für die professionelle Hochskalierung ein, falls du sie gewählt hast. Nach deiner Freigabe oder sobald der Druck begonnen hat, ist eine Stornierung nicht mehr möglich. Stornieren kannst du unter „Meine Bestellungen“ in deinem Konto oder per E-Mail an support@printmeart.nl mit deiner Bestellnummer.",
       "paperQ": "Welches Papier soll ich wählen?",
       "paperA": "Wähle Premium Poster oder Museumspapier; welches Papier innerhalb davon am besten zu deinem Foto passt, wählt unser Atelier zum gleichen Preis aus. Oder du entscheidest selbst. Premium Poster ist ein echter Fotoabzug auf Fujifilm-Papier mit kräftigen Farben und tiefem Schwarz, zum besten Preis. Museumspapier ist ein Giclée-Druck auf Hahnemühle-Papier, gedruckt auf einem Canon imagePROGRAF PRO-2600 mit 12 Pigmenttinten; auf Baumwollpapier ist er über 100 Jahre lichtbeständig.",
       "deliveryQ": "Wie schnell kommt meine Bestellung an?",

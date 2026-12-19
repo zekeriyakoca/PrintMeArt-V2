@@ -51,7 +51,7 @@ const STEPS: ProcessStep[] = [
   },
 ];
 
-const FAQ = ['printer', 'proof', 'noReply', 'lifespan', 'smallFile'];
+const FAQ = ['printer', 'proof', 'noReply', 'cancel', 'lifespan', 'smallFile'];
 
 /** How we print: the whole process from file to parcel, /nl/print-process and /en/print-process */
 @Component({
@@ -70,7 +70,7 @@ export class PrintProcessComponent {
   readonly steps = STEPS;
   readonly inks = INKS;
   readonly faq = FAQ;
-  readonly proofFacts = ['window', 'silence', 'price'];
+  readonly proofFacts = ['window', 'silence', 'cancel', 'price'];
   readonly glance = ['printer', 'inks', 'papers', 'color', 'lightfast', 'maxSize', 'where'];
   readonly printerImage = PRINTER_IMAGE;
   readonly papersLink = paperPath(this.language);

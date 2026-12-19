@@ -15,7 +15,7 @@ import { environment } from '../../../environments/environment';
 
 /** The size whose price the first answer spells out, besides the smallest and the largest */
 const MID_SIZE = '50x70';
-const PERKS = ['proof', 'shipping', 'pickup', 'made'] as const;
+const PERKS = ['proof', 'cancel', 'shipping', 'pickup', 'made'] as const;
 
 /** Your design: what a print of your own image costs, and the questions people ask before ordering one */
 @Component({
@@ -55,7 +55,7 @@ export class CustomDesignPricesComponent {
     const last = rows[rows.length - 1];
     const days = this.bootstrap.shippingInfo()?.deliveryDays;
     const params = { from: euro(rows[0].poster), cottonFrom: euro(rows[0].cotton), largest: last.size.replace('x', ' × '), largestPrice: euro(last.cotton), days: days ?? '' };
-    const keys = ['cost', 'printReady', 'quality', 'resolution', 'files', 'process', 'paper', ...(days ? ['delivery'] : []), 'pickup', 'damaged', 'privacy'];
+    const keys = ['cost', 'printReady', 'quality', 'resolution', 'files', 'process', 'cancel', 'paper', ...(days ? ['delivery'] : []), 'pickup', 'damaged', 'privacy'];
     const mid = rows.find((row) => row.size === MID_SIZE);
     const costMid = mid
       ? ` ${this.i18n.t('designPrices.faq.costMid', { mid: mid.size.replace('x', ' × '), midPoster: euro(mid.poster), midCotton: euro(mid.cotton) })}`
