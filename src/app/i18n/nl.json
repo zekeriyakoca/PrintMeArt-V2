@@ -1634,7 +1634,18 @@
     "retentionText": "Bestelgegevens bewaren we 7 jaar (wettelijke fiscale bewaarplicht). Accountgegevens bewaren we tot je je account verwijdert. Afbeeldingen die je uploadt, verwijderen we automatisch binnen 90 dagen; afbeeldingen die bij een bestelling horen, bewaren we tot de bestelling is afgerond en verwijderen we daarna.",
     "exercise": "Wil je je rechten uitoefenen of heb je vragen? Mail naar support@printmeart.nl — we reageren binnen 30 dagen.",
     "processors": "Diensten die je gegevens verwerken",
-    "posthogText": "statistieken, sessie-opnames en heatmaps"
+    "posthogText": "statistieken, sessie-opnames en heatmaps",
+    "withdrawalFormTitle": "Modelformulier voor herroeping",
+    "withdrawalFormIntro": "Je mag ook gewoon een mail sturen. Wil je liever dit formulier gebruiken? Kopieer het, vul het in en stuur het naar {{email}}.",
+    "withdrawalFormNote": "(dit formulier alleen invullen en terugzenden wanneer u de overeenkomst wilt herroepen)",
+    "withdrawalFormTo": "Aan: {{to}}",
+    "withdrawalForm1": "Ik/Wij* deel/delen* u hierbij mede, dat ik/wij* onze overeenkomst betreffende de verkoop van de volgende goederen herroep/herroepen*:",
+    "withdrawalForm2": "Besteld op* / ontvangen op*:",
+    "withdrawalForm3": "Naam/Namen consument(en):",
+    "withdrawalForm4": "Adres consument(en):",
+    "withdrawalForm5": "Handtekening van consument(en) (alleen wanneer dit formulier op papier wordt ingediend):",
+    "withdrawalForm6": "Datum:",
+    "withdrawalFormFootnote": "* Doorhalen wat niet van toepassing is."
   },
   "intro": {
     "Art Prints": "Schilderijen, aquarellen, tekeningen en prenten uit vijf eeuwen, allemaal oud genoeg om in het publieke domein te vallen en gefotografeerd door de musea die ze bezitten. We beginnen bij het hoge-resolutiebestand van het museum zelf, controleren kleur en detail, en drukken elk werk als giclée op het fine-art papier van jouw keuze, in ons atelier in Den Bosch. De collectie is ingedeeld naar onderwerp: landschappen, zeegezichten, steden, portretten, stillevens, bloemen, dieren en vroege abstracte kunst. Het meeste komt uit het Rijksmuseum, het Art Institute of Chicago, de National Gallery of Art in Washington en Birmingham Museums, en elke print is ingelijst te bestellen.",

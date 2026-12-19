@@ -18,4 +18,6 @@ export class LegalComponent {
   readonly shippingInfo = inject(Bootstrap).shippingInfo;
   readonly company = COMPANY;
   readonly address = ADDRESS_LINE;
+  /** Trader block of the model withdrawal form: name, address, e-mail */
+  readonly withdrawalTo = `${COMPANY.legalName} (PrintMe Art), ${ADDRESS_LINE}, ${COMPANY.email}`;
 }
