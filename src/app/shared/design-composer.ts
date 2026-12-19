@@ -24,8 +24,13 @@ const BACKDROP_COLOR = '#f1f5f9';
 /** Width of that backdrop on every side, as a share of the sheet's width */
 const BACKDROP_RATIO = 0.05;
 
+/** The artwork, as loadArtwork gives it */
+export type ArtworkImage = HTMLImageElement | ImageBitmap;
+
 export interface DesignParts {
-  image: HTMLImageElement;
+  image: ArtworkImage;
+  /** `image` scaled so the part the picture shows is the picture's size on the canvas (fitArtwork) */
+  fitted?: ImageBitmap;
   /** Frame mask drawn over the whole design; without one the design is the bare sheet, as the Paper view shows it */
   frame?: HTMLImageElement;
   /** Print size in cm, oriented as printed (width × height) */
@@ -55,17 +60,11 @@ const MAT_BEVEL_CM = 0.25;
  */
 export function composeDesign(canvasWidth: number, parts: DesignParts, layout: DesignLayout): HTMLCanvasElement {
   const { image, frame } = parts;
-  const imageRatio = image.naturalWidth / image.naturalHeight;
-  const geometry = designGeometry(
-    { width: parts.width, height: parts.height, framed: !!frame, mat: parts.matIncluded, frameOverlap: parts.frameOverlap },
-    layout,
-    imageRatio,
-    styleWindow,
-  );
+  const { imageW, imageH, geometry, canvasHeight } = placement(canvasWidth, parts, layout);
 
   const canvas = document.createElement('canvas');
   canvas.width = canvasWidth;
-  canvas.height = Math.round(canvasWidth * (geometry.height / geometry.width));
+  canvas.height = canvasHeight;
   const ctx = canvas.getContext('2d')!;
   ctx.imageSmoothingQuality = 'high';
 
@@ -126,17 +125,22 @@ export function composeDesign(canvasWidth: number, parts: DesignParts, layout: D
     ctx.rect(clip.x, clip.y, clip.w, clip.h);
     ctx.clip();
   }
-  ctx.drawImage(
-    image,
-    source.x * image.naturalWidth,
-    source.y * image.naturalHeight,
-    source.w * image.naturalWidth,
-    source.h * image.naturalHeight,
-    picture.x,
-    picture.y,
-    picture.w,
-    picture.h,
-  );
+  if (parts.fitted) {
+    const { fitted } = parts;
+    ctx.drawImage(fitted, source.x * fitted.width, source.y * fitted.height, source.w * fitted.width, source.h * fitted.height, picture.x, picture.y, picture.w, picture.h);
+  } else {
+    ctx.drawImage(
+      image,
+      source.x * imageW,
+      source.y * imageH,
+      source.w * imageW,
+      source.h * imageH,
+      picture.x,
+      picture.y,
+      picture.w,
+      picture.h,
+    );
+  }
   ctx.restore();
 
   // 3b. The style's shapes over the artwork, and its text
@@ -280,6 +284,99 @@ export function loadCorsImage(url: string): Promise<HTMLImageElement> {
     const sep = url.includes('?') ? '&' : '?';
     img.src = url + sep + 'cors=1';
   });
+}
+
+/** The design's geometry and the canvas's height, for an artwork of this size */
+function placement(canvasWidth: number, parts: DesignParts, layout: DesignLayout) {
+  const { image } = parts;
+  const [imageW, imageH] = image instanceof HTMLImageElement ? [image.naturalWidth, image.naturalHeight] : [image.width, image.height];
+  const geometry = designGeometry(
+    { width: parts.width, height: parts.height, framed: !!parts.frame, mat: parts.matIncluded, frameOverlap: parts.frameOverlap },
+    layout,
+    imageW / imageH,
+    styleWindow,
+  );
+  return { imageW, imageH, geometry, canvasHeight: Math.round(canvasWidth * (geometry.height / geometry.width)) };
+}
+
+/**
+ * The parts with the artwork scaled, in the background, so the part the picture shows is the picture's size on the
+ * canvas. A canvas scales a large bitmap again on every draw (about 100 ms for a phone photo); drawn at its own size it
+ * takes a few. Parts without a decoded file behind them, or that cannot be scaled, come back as they are.
+ */
+export async function fitArtwork(canvasWidth: number, parts: DesignParts, layout: DesignLayout): Promise<DesignParts> {
+  if (!(parts.image instanceof ImageBitmap)) return parts;
+  const { geometry, canvasHeight } = placement(canvasWidth, parts, layout);
+  const { source, picture } = geometry;
+  const w = Math.round((picture.w * canvasWidth) / geometry.width / source.w);
+  const h = Math.round((picture.h * canvasHeight) / geometry.height / source.h);
+  // Zoomed far in, the whole image at that scale would be huge: it is drawn from the bitmap, as before
+  if (w < 1 || h < 1 || w * h > 4 * canvasWidth * canvasHeight) return parts;
+  const fitted = await scaledCopy(parts.image, w, h);
+  return fitted ? { ...parts, fitted } : parts;
+}
+
+/** The files behind decoded bitmaps, so a scaled copy is decoded from the file in the background as well */
+const bitmapFiles = new WeakMap<ImageBitmap, Blob>();
+
+/**
+ * A copy of a decoded bitmap at this size, decoded and scaled from its file in the background (a browser scales a
+ * bitmap itself on the main thread); null without a file or where the browser cannot
+ */
+export async function scaledCopy(image: ImageBitmap, width: number, height: number): Promise<ImageBitmap | null> {
+  const file = bitmapFiles.get(image);
+  if (!file) return null;
+  try {
+    return await createImageBitmap(file, { imageOrientation: 'from-image', resizeWidth: width, resizeHeight: height, resizeQuality: 'high' });
+  } catch {
+    return null;
+  }
+}
+
+let lastArtwork: { url: string; image: Promise<ArtworkImage> } | null = null;
+
+/**
+ * The artwork for the canvas, decoded off the main thread. A canvas decodes an <img> itself, on the main thread, the
+ * first time it draws it: about 350 ms for a phone photo on a mid-range phone, and the page does not answer a tap
+ * meanwhile. A bitmap made from the file is decoded in the background. The last artwork is kept, so the page's
+ * renders after each size or frame change and the room view share one decode.
+ */
+export function loadArtwork(url: string): Promise<ArtworkImage> {
+  if (lastArtwork?.url !== url) lastArtwork = { url, image: decodeImage(url) };
+  const entry = lastArtwork;
+  entry.image.catch(() => lastArtwork === entry && (lastArtwork = null));
+  return entry.image;
+}
+
+/** An image for a canvas, decoded off the main thread (see loadArtwork); an <img> where the browser cannot */
+export async function decodeImage(url: string): Promise<ArtworkImage> {
+  if (typeof createImageBitmap !== 'function') return loadCorsImage(url);
+  try {
+    const local = url.startsWith('blob:') || url.startsWith('data:');
+    const response = await fetch(local ? url : url + (url.includes('?') ? '&' : '?') + 'cors=1', { mode: 'cors' });
+    if (!response.ok) throw new Error(`${response.status}`);
+    const file = await response.blob();
+    // The <img> reads only the file's header here: it gives the size as the browser shows the photo, turned by its EXIF
+    const shown = URL.createObjectURL(file);
+    const [bitmap, img] = await Promise.all([
+      createImageBitmap(file, { imageOrientation: 'from-image' }),
+      new Promise<HTMLImageElement>((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = shown;
+      }),
+    ]).finally(() => URL.revokeObjectURL(shown));
+    // A browser that would not turn the bitmap as the photo shows: the canvas decodes the <img> as before
+    if (bitmap.width !== img.naturalWidth || bitmap.height !== img.naturalHeight) {
+      bitmap.close();
+      return loadCorsImage(url);
+    }
+    bitmapFiles.set(bitmap, file);
+    return bitmap;
+  } catch {
+    return loadCorsImage(url);
+  }
 }
 
 /** The composed design as a PNG file, ready to upload. */

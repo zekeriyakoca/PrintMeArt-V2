@@ -504,24 +504,19 @@ export class DesignSessionDirective {
   private async renderDesign(): Promise<File> {
     // The design as it is at this moment, whatever changes while the canvas and the styles are fetched
     const [print, layout, imageUrl, frameMask] = [this.print(), this.layout(), this.imageUrl(), this.frameMaskUrl()];
-    const [{ DESIGN_WIDTH_PX, composeDesign, designToFile, loadCorsImage, loadSheetTexture }, { loadStyleFonts }] = await Promise.all([
+    const [{ DESIGN_WIDTH_PX, composeDesign, designToFile, fitArtwork, loadArtwork, loadCorsImage, loadSheetTexture }, { loadStyleFonts }] = await Promise.all([
       import('../../shared/design-composer'),
       import('../../shared/design-styles'),
     ]);
     const [image, frame, sheet] = await Promise.all([
-      loadCorsImage(imageUrl),
+      loadArtwork(imageUrl),
       loadCorsImage(frameMask),
       loadSheetTexture(),
       loadStyleFonts(layout.style?.id),
     ]);
     // Always in its frame (a rolled-up print in the frame we sell), as the In frame view shows it, also when saved from the Paper view
-    return designToFile(
-      composeDesign(
-        DESIGN_WIDTH_PX,
-        { image, frame, sheet: sheet ?? undefined, width: print.width, height: print.height, matIncluded: print.mat, frameOverlap: print.frameOverlap },
-        layout,
-      ),
-    );
+    const parts = { image, frame, sheet: sheet ?? undefined, width: print.width, height: print.height, matIncluded: print.mat, frameOverlap: print.frameOverlap };
+    return designToFile(composeDesign(DESIGN_WIDTH_PX, await fitArtwork(DESIGN_WIDTH_PX, parts, layout), layout));
   }
 
   /** The design as it shows now, as a local image for the page: nothing is uploaded, and the caller revokes the URL */
