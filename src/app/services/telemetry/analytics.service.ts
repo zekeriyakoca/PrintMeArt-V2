@@ -12,8 +12,19 @@ declare global {
   interface Window {
     dataLayer: unknown[];
     gtag: (...args: unknown[]) => void;
+    fbq?: MetaPixel;
+    _fbq?: MetaPixel;
   }
 }
+
+type MetaPixel = ((...args: unknown[]) => void) & {
+  callMethod?: (...args: unknown[]) => void;
+  queue: unknown[];
+  push: MetaPixel;
+  loaded: boolean;
+  version: string;
+  disablePushState?: boolean;
+};
 
 type AnalyticsValue = string | number | boolean | null | undefined | AnalyticsValue[] | { [key: string]: AnalyticsValue };
 
@@ -25,6 +36,7 @@ type AnalyticsConfig = {
   ga4MeasurementId?: string;
   posthogKey?: string;
   posthogHost?: string;
+  metaPixelId?: string;
 };
 
 type TrackOptions = {
@@ -81,6 +93,15 @@ const TRACKED_ORDERS_KEY = 'pma_tracked_orders';
 // can drop sessionStorage on the way back from Stripe, which split one checkout into two visits.
 const VISIT_SESSION_KEY = 'pma_visit_session';
 const VISIT_IDLE_TIMEOUT_MS = 30 * 60 * 1000;
+// Our events that Meta has a standard event for; the rest stay out of the pixel
+const META_EVENTS: Record<string, string> = {
+  view_item: 'ViewContent',
+  search: 'Search',
+  add_to_cart: 'AddToCart',
+  begin_checkout: 'InitiateCheckout',
+  add_payment_info: 'AddPaymentInfo',
+  purchase: 'Purchase',
+};
 
 @Injectable({
   providedIn: 'root',
@@ -88,6 +109,7 @@ const VISIT_IDLE_TIMEOUT_MS = 30 * 60 * 1000;
 export class AnalyticsService {
   private initialized = false;
   private ga4Initialized = false;
+  private metaPixelInitialized = false;
   private posthogInitialized = false;
   private pageViewsStarted = false;
   private pendingPageView?: () => void;
@@ -139,6 +161,7 @@ export class AnalyticsService {
     });
 
     this.initFirstPartyTracking();
+    this.initMetaPixel();
     this.afterIdle(() => this.initAdapters());
   }
 
@@ -154,6 +177,8 @@ export class AnalyticsService {
     if (FIRST_PARTY_EVENTS.has(name)) {
       this.enqueueFirstParty(name, enriched);
     }
+
+    this.trackMeta(name, properties);
 
     if (!needsGa4 && !needsPosthog) return;
 
@@ -420,6 +445,7 @@ export class AnalyticsService {
   }
 
   private initAdapters(): void {
+    this.loadMetaPixelScript();
     this.initGa4();
     this.startPageViewTracking();
     void this.initPostHog().finally(() => this.flushQueue());
@@ -455,6 +481,76 @@ export class AnalyticsService {
 
     this.ga4Initialized = true;
     this.applyUserId();
+  }
+
+  /**
+   * The pixel's own queue (Meta's standard stub), set up at once so events before the page settles are kept;
+   * fbevents.js itself loads with the other tags, once the page is idle.
+   */
+  private initMetaPixel(): void {
+    const pixelId = this.config.metaPixelId;
+    if (!pixelId || this.metaPixelInitialized || window.fbq) return;
+
+    const fbq = function (...args: unknown[]) {
+      if (fbq.callMethod) {
+        fbq.callMethod(...args);
+      } else {
+        fbq.queue.push(args);
+      }
+    } as MetaPixel;
+    fbq.push = fbq;
+    fbq.loaded = true;
+    fbq.version = '2.0';
+    fbq.queue = [];
+    // The router sends PageView on every navigation; without this the pixel adds its own on each pushState
+    fbq.disablePushState = true;
+    window.fbq = fbq;
+    window._fbq = fbq;
+
+    fbq('init', pixelId);
+    this.metaPixelInitialized = true;
+  }
+
+  private loadMetaPixelScript(): void {
+    if (!this.metaPixelInitialized) return;
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://connect.facebook.net/en_US/fbevents.js';
+    document.head.appendChild(script);
+  }
+
+  private trackMeta(name: string, properties: AnalyticsProperties): void {
+    const event = name === 'page_view' ? 'PageView' : META_EVENTS[name];
+    if (!event || !this.metaPixelInitialized || !window.fbq) return;
+    // A + in the cart is no new add to cart, as in our own funnel
+    if (event === 'AddToCart' && properties['source'] !== 'product') return;
+
+    if (event === 'PageView') {
+      window.fbq('track', 'PageView');
+      return;
+    }
+    if (event === 'Search') {
+      window.fbq('track', 'Search', { search_string: properties['search_term'] });
+      return;
+    }
+
+    const items = (properties['items'] as AnalyticsProperties[] | undefined) ?? [];
+    const data = this.removeUndefined({
+      currency: properties['currency'],
+      // Meta needs a value on Purchase
+      value: event === 'Purchase' ? (properties['value'] ?? 0) : properties['value'],
+      content_type: 'product',
+      content_ids: items.map((item) => item['item_id']),
+      contents: items.map((item) => ({ id: item['item_id'], quantity: item['quantity'] ?? 1, item_price: item['price'] })),
+      num_items: event === 'InitiateCheckout' || event === 'Purchase' ? items.reduce((total, item) => total + Number(item['quantity'] ?? 1), 0) : undefined,
+    });
+    // The order number as event id, so Meta counts a purchase once even if a server-side copy is added later
+    const transactionId = properties['transaction_id'];
+    if (event === 'Purchase' && transactionId) {
+      window.fbq('track', event, data, { eventID: String(transactionId) });
+    } else {
+      window.fbq('track', event, data);
+    }
   }
 
   private applyUserId(): void {
