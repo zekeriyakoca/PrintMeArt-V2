@@ -14,6 +14,7 @@ import { ARTISTS_SEGMENT, artistPath } from './app/shared/artist-path';
 import { CATEGORY_SEGMENT, categoryBySlug, categoryPath } from './app/shared/category-path';
 import { guideIn, GUIDES_SEGMENT, guidePath } from './app/guides/guides';
 import { guideBySlug, guideText } from './app/guides/guide-text';
+import { GUIDE_LINKS } from './app/guides/guide-links';
 import { PAPERS_SEGMENT, paperPath } from './app/papers/papers';
 import { DESIGN_SEGMENT, designPath } from './app/shared/design-path';
 import { environment } from './environments/environment';
@@ -336,6 +337,14 @@ app.get(translatedPage(ARTISTS_SEGMENT, '(/.*)?'), (req, res, next) => {
   if (!wrongArtistsSegment(language, segment)) return next();
   return res.redirect(301, `/${language}${artistPath(language)}${req.originalUrl.slice(language.length + segment.length + 2)}`);
 });
+
+// Every "Read also" link points to a real guide in its language; a wrong address shows up in the log at start
+for (const [id, languages] of Object.entries(GUIDE_LINKS)) {
+  for (const [language, { slug }] of Object.entries(languages)) {
+    const guide = guideBySlug(slug);
+    if (!guide || guide.id !== id || guideText(guide, language).slug !== slug) console.error(`Read also: no ${language} guide '${slug}' for '${id}'`);
+  }
+}
 
 // The guides: /nl/gids/welk-papier-kiezen and /en/guides/which-paper; another language's word or slug moves to this language's
 app.get(translatedPage(GUIDES_SEGMENT, '(/[^/]*)?/?'), (req, res, next) => {

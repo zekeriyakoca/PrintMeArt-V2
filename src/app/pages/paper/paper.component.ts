@@ -1,3 +1,5 @@
+import { GuideLinksComponent } from '../../components/guide-links/guide-links.component';
+import { READ_ALSO, READ_ALSO_PAPER } from '../../guides/guide-links';
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { takeUntil } from 'rxjs';
@@ -18,7 +20,7 @@ import { designPath } from '../../shared/design-path';
 /** One paper: /nl/papier/hahnemuhle-photo-rag, /en/paper/hahnemuhle-photo-rag */
 @Component({
   selector: 'app-paper',
-  imports: [RouterLink, TranslatePipe, NotFoundComponent],
+  imports: [RouterLink, TranslatePipe, NotFoundComponent, GuideLinksComponent],
   templateUrl: './paper.component.html',
   styleUrl: '../guide/guide.component.scss',
 })
@@ -38,6 +40,7 @@ export class PaperComponent extends BasePageComponent implements OnInit {
     return paper ? paperText(paper, this.language) : null;
   });
   fullName = computed(() => paperName(this.paper()));
+  readAlso = computed(() => READ_ALSO_PAPER[this.paper()?.slug ?? ''] ?? READ_ALSO.papers);
   status = computed(() => statusKey(this.paper()));
   orderable = computed(() => orderable(this.paper()));
   /** Which photo of the gallery is the large one */

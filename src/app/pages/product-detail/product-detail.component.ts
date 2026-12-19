@@ -1,3 +1,5 @@
+import { GuideLinksComponent } from '../../components/guide-links/guide-links.component';
+import { READ_ALSO } from '../../guides/guide-links';
 import { TranslatePipe } from '../../services/i18n/translate.pipe';
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -34,7 +36,7 @@ const ARTIST_GROUP = 'Artist';
 @Component({
   selector: 'app-product-detail',
   standalone: true,
-  imports: [TranslatePipe, RouterLink, ImageGallery1Component, ImageGallery2Component, ProductPurchaseSidebarComponent, AccordionInfoComponent, PolicyComponent, RelatedProductsComponent, NotFoundComponent],
+  imports: [TranslatePipe, RouterLink, ImageGallery1Component, ImageGallery2Component, ProductPurchaseSidebarComponent, AccordionInfoComponent, PolicyComponent, RelatedProductsComponent, NotFoundComponent, GuideLinksComponent],
   // One saved design for the page's two sidebars and its gallery
   providers: [DesignShelf],
   templateUrl: './product-detail.component.html',
@@ -127,6 +129,9 @@ export class ProductDetailComponent extends BasePageComponent implements OnInit 
 
   // The metadata museum decides; attributes are only a fallback. Whole-word matching, so a painter
   // like "Tatebayashi Kagei" never picks up Tate. A museum we have no entry for still shows its name.
+  /** Guides under the product: the Rijksmuseum guide first on a Rijksmuseum work */
+  readAlso = computed(() => (this.museum()?.name === 'Rijksmuseum' ? READ_ALSO.rijksmuseum : READ_ALSO.product));
+
   museum = computed<Museum | null>(() => {
     const matches = (text: string, museum: Museum) =>
       new RegExp(`(^|[^\\p{L}])${museum.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^\\p{L}])`, 'iu').test(text);
