@@ -13,6 +13,8 @@ import { ApiService } from '../../services/api/api.service';
 import { CUSTOM_PRINT_PRODUCT_ID } from '../../papers/papers';
 import { customDesignMemory } from '../../shared/custom-design-memory';
 import { DesignShelf } from '../../shared/design-shelf';
+import { GuideLinksComponent } from '../../components/guide-links/guide-links.component';
+import { READ_ALSO } from '../../guides/guide-links';
 
 @Component({
   selector: 'app-custom-design',
@@ -23,6 +25,7 @@ import { DesignShelf } from '../../shared/design-shelf';
     CustomDesignPreviewComponent,
     CustomDesignCtaComponent,
     CustomDesignHowItWorksComponent,
+    GuideLinksComponent,
     CustomDesignPricesComponent,
   ],
   // One saved design for the page's two sidebars and its gallery
@@ -34,6 +37,7 @@ export class CustomDesignComponent
   extends BasePageComponent
   implements OnDestroy
 {
+  readonly readAlso = READ_ALSO.design;
   private readonly apiService = inject(ApiService);
   private readonly toastService = inject(ToastService);
 

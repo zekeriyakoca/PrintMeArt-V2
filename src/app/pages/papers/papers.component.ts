@@ -1,3 +1,5 @@
+import { GuideLinksComponent } from '../../components/guide-links/guide-links.component';
+import { READ_ALSO } from '../../guides/guide-links';
 import { Component, inject, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { PAPER_PAGES, paperName, paperPath, paperThumb } from '../../papers/papers';
@@ -12,11 +14,12 @@ import { statusKey } from '../paper/paper.component';
 /** /nl/papier, /en/paper: every paper we print on */
 @Component({
   selector: 'app-papers',
-  imports: [RouterLink, TranslatePipe],
+  imports: [RouterLink, TranslatePipe, GuideLinksComponent],
   templateUrl: './papers.component.html',
   styleUrl: '../guide/guide.component.scss',
 })
 export class PapersComponent implements OnInit {
+  readonly readAlso = READ_ALSO.papers;
   private readonly seo = inject(SeoService);
   private readonly i18n = inject(TranslationService);
   readonly language = inject(LanguageService).currentLanguageCode();
