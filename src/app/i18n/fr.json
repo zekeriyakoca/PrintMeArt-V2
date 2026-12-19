@@ -83,7 +83,8 @@
     "yourDesign": "Votre création",
     "guides": "Guides",
     "papers": "Papiers",
-    "whyUs": "Ce qui nous distingue"
+    "whyUs": "Ce qui nous distingue",
+    "withdraw": "Se rétracter d’une commande"
   },
   "user": {
     "profile": "Profil",
@@ -1668,7 +1669,9 @@
     "withdrawalForm4": "Adresse du (des) consommateur(s) :",
     "withdrawalForm5": "Signature du (des) consommateur(s) (uniquement en cas de notification du présent formulaire sur papier) :",
     "withdrawalForm6": "Date :",
-    "withdrawalFormFootnote": "* Rayez la mention inutile."
+    "withdrawalFormFootnote": "* Rayez la mention inutile.",
+    "wwk": "Pas de solution avec nous ? Vous pouvez soumettre votre litige à WebwinkelKeur pour une médiation :",
+    "wwkProcessor": "avis clients : après votre commande, WebwinkelKeur reçoit votre nom, votre e-mail et votre numéro de commande pour vous inviter à laisser un avis. Nos avis sont gérés de manière impartiale par WebwinkelKeur."
   },
   "intro": {
     "Art Prints": "Peintures, aquarelles, dessins et estampes de cinq siècles, tous assez anciens pour appartenir au domaine public et photographiés par les musées qui les conservent. Nous partons du fichier haute résolution du musée, vérifions couleurs et détails, et imprimons chaque œuvre en giclée sur le papier fine art de votre choix, dans notre atelier de Den Bosch. La collection est classée par thème : paysages, marines, villes, portraits, natures mortes, fleurs, animaux et premiers abstraits. L’essentiel provient du Rijksmuseum, de l’Art Institute of Chicago, de la National Gallery of Art de Washington et des Birmingham Museums, et chaque tirage peut être encadré sur commande.",
@@ -1994,5 +1997,23 @@
   "contactPage": {
     "title": "Nous contacter",
     "intro": "Une question sur une commande, un papier ou votre propre photo ? Écrivez-nous, appelez-nous ou utilisez le formulaire. De vraies personnes vous répondent, depuis notre atelier de Den Bosch."
+  },
+  "withdraw": {
+    "title": "Se rétracter de votre commande",
+    "intro": "Vous souhaitez vous rétracter de votre commande (ou d’une partie) ? Remplissez ce formulaire. Aucun compte nécessaire. Vous recevez immédiatement une confirmation par e-mail.",
+    "name": "Nom",
+    "email": "Adresse e-mail",
+    "order": "Numéro de commande",
+    "items": "Quels produits ? (vide = toute la commande)",
+    "reason": "Motif (facultatif)",
+    "next": "Continuer",
+    "confirmTitle": "Vérifiez votre rétractation",
+    "confirm": "Confirmer la rétractation",
+    "back": "Modifier",
+    "done": "Nous avons reçu votre rétractation le {{time}}. Vous recevrez une confirmation par e-mail.",
+    "required": "Indiquez votre nom, votre e-mail et votre numéro de commande.",
+    "error": "L’envoi a échoué. Écrivez-nous à support@printmeart.nl.",
+    "whole": "Toute la commande",
+    "subject": "Rétractation commande {{order}}"
   }
 }

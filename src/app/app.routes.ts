@@ -101,6 +101,11 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/print-process/print-process.component').then((m) => m.PrintProcessComponent),
   },
   {
+    path: 'withdraw',
+    loadComponent: () => import('./pages/withdraw/withdraw.component').then((m) => m.WithdrawComponent),
+    data: { seo: 'legal' },
+  },
+  {
     path: 'legal',
     loadComponent: () => import('./pages/legal/legal.component').then((m) => m.LegalComponent),
     data: { seo: 'legal' },

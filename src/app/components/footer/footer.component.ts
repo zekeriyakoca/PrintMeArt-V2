@@ -42,6 +42,7 @@ export class FooterComponent {
       menus: [
         { href: '/legal#shipping', label: 'footer.shipping' },
         { href: '/legal#returns', label: 'footer.returns' },
+        { href: '/withdraw', label: 'footer.withdraw' },
         { href: '/legal#terms', label: 'footer.terms' },
         { href: '/legal#complaints', label: 'footer.complaints' },
         { href: '/legal#privacy', label: 'footer.privacy' },

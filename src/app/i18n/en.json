@@ -83,7 +83,8 @@
     "yourDesign": "Your design",
     "guides": "Guides",
     "papers": "Papers",
-    "whyUs": "What makes us different"
+    "whyUs": "What makes us different",
+    "withdraw": "Withdraw from an order"
   },
   "user": {
     "profile": "Profile",
@@ -1518,7 +1519,9 @@
     "withdrawalForm4": "Address of consumer(s):",
     "withdrawalForm5": "Signature of consumer(s) (only if this form is notified on paper):",
     "withdrawalForm6": "Date:",
-    "withdrawalFormFootnote": "* Delete as appropriate."
+    "withdrawalFormFootnote": "* Delete as appropriate.",
+    "wwk": "Can't resolve it with us? You can submit your dispute to WebwinkelKeur for mediation:",
+    "wwkProcessor": "customer reviews: after your order WebwinkelKeur receives your name, email address and order number to invite you to leave a review. Our reviews are managed impartially by WebwinkelKeur."
   },
   "intro": {
     "Art Prints": "Paintings, watercolours, drawings and prints from five centuries, all old enough to be in the public domain and photographed by the museums that own them. We start from the museum's own high-resolution file, check colour and detail, and print each work as a giclée on the fine-art paper you choose, in our studio in Den Bosch. The collection is grouped by subject: landscapes, seascapes, cities, portraits, still lifes, flowers, animals and early abstract art. Most of it comes from the Rijksmuseum, the Art Institute of Chicago, the National Gallery of Art in Washington and Birmingham Museums, and every print can be framed to order.",
@@ -1844,5 +1847,23 @@
   "contactPage": {
     "title": "Contact us",
     "intro": "Questions about an order, a paper or your own photo? Email, call or use the form. Real people answer, from our studio in Den Bosch."
+  },
+  "withdraw": {
+    "title": "Withdraw from your order",
+    "intro": "Want to withdraw from your order (or part of it)? Fill in this form. No account needed. You will get a confirmation by email straight away.",
+    "name": "Name",
+    "email": "Email address",
+    "order": "Order number",
+    "items": "Which products? (leave empty = whole order)",
+    "reason": "Reason (optional)",
+    "next": "Continue",
+    "confirmTitle": "Check your withdrawal",
+    "confirm": "Confirm withdrawal",
+    "back": "Edit",
+    "done": "We received your withdrawal on {{time}}. You will get a confirmation by email.",
+    "required": "Please fill in your name, email address and order number.",
+    "error": "Sending failed. Email us at support@printmeart.nl.",
+    "whole": "Whole order",
+    "subject": "Withdrawal order {{order}}"
   }
 }

@@ -83,7 +83,8 @@
     "yourDesign": "Jouw ontwerp",
     "guides": "Gidsen",
     "papers": "Papieren",
-    "whyUs": "Wat ons anders maakt"
+    "whyUs": "Wat ons anders maakt",
+    "withdraw": "Bestelling herroepen"
   },
   "user": {
     "profile": "Profiel",
@@ -1663,7 +1664,9 @@
     "withdrawalForm4": "Adres consument(en):",
     "withdrawalForm5": "Handtekening van consument(en) (alleen wanneer dit formulier op papier wordt ingediend):",
     "withdrawalForm6": "Datum:",
-    "withdrawalFormFootnote": "* Doorhalen wat niet van toepassing is."
+    "withdrawalFormFootnote": "* Doorhalen wat niet van toepassing is.",
+    "wwk": "Kom je er met ons niet uit? Dan kun je je geschil voorleggen aan WebwinkelKeur voor bemiddeling:",
+    "wwkProcessor": "klantbeoordelingen: na je bestelling ontvangt WebwinkelKeur je naam, e-mailadres en bestelnummer om je om een review te vragen. Onze reviews worden onpartijdig beheerd door WebwinkelKeur."
   },
   "intro": {
     "Art Prints": "Schilderijen, aquarellen, tekeningen en prenten uit vijf eeuwen, allemaal oud genoeg om in het publieke domein te vallen en gefotografeerd door de musea die ze bezitten. We beginnen bij het hoge-resolutiebestand van het museum zelf, controleren kleur en detail, en drukken elk werk als giclée op het fine-art papier van jouw keuze, in ons atelier in Den Bosch. De collectie is ingedeeld naar onderwerp: landschappen, zeegezichten, steden, portretten, stillevens, bloemen, dieren en vroege abstracte kunst. Het meeste komt uit het Rijksmuseum, het Art Institute of Chicago, de National Gallery of Art in Washington en Birmingham Museums, en elke print is ingelijst te bestellen.",
@@ -1989,5 +1992,23 @@
   "contactPage": {
     "title": "Contact",
     "intro": "Vragen over een bestelling, een papiersoort of je eigen foto? Mail, bel of gebruik het formulier. Je krijgt antwoord van echte mensen, vanuit onze studio in Den Bosch."
+  },
+  "withdraw": {
+    "title": "Bestelling herroepen",
+    "intro": "Wil je je bestelling (of een deel ervan) herroepen? Vul dit formulier in. Je hebt geen account nodig. Je ontvangt direct een bevestiging per e-mail.",
+    "name": "Naam",
+    "email": "E-mailadres",
+    "order": "Bestelnummer",
+    "items": "Welke producten? (leeg laten = hele bestelling)",
+    "reason": "Reden (niet verplicht)",
+    "next": "Verder",
+    "confirmTitle": "Controleer je herroeping",
+    "confirm": "Herroeping bevestigen",
+    "back": "Wijzigen",
+    "done": "We hebben je herroeping ontvangen op {{time}}. Je krijgt een bevestiging per e-mail.",
+    "required": "Vul je naam, e-mailadres en bestelnummer in.",
+    "error": "Versturen lukte niet. Mail ons via support@printmeart.nl.",
+    "whole": "Hele bestelling",
+    "subject": "Herroeping bestelling {{order}}"
   }
 }

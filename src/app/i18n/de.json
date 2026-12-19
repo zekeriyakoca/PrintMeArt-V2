@@ -83,7 +83,8 @@
     "yourDesign": "Dein Design",
     "guides": "Ratgeber",
     "papers": "Papiere",
-    "whyUs": "Was uns anders macht"
+    "whyUs": "Was uns anders macht",
+    "withdraw": "Bestellung widerrufen"
   },
   "user": {
     "profile": "Profil",
@@ -1668,7 +1669,9 @@
     "withdrawalForm4": "Anschrift des/der Verbraucher(s):",
     "withdrawalForm5": "Unterschrift des/der Verbraucher(s) (nur bei Mitteilung auf Papier):",
     "withdrawalForm6": "Datum:",
-    "withdrawalFormFootnote": "* Unzutreffendes streichen."
+    "withdrawalFormFootnote": "* Unzutreffendes streichen.",
+    "wwk": "Kommen wir nicht zu einer Lösung? Dann kannst du deinen Streitfall WebwinkelKeur zur Schlichtung vorlegen:",
+    "wwkProcessor": "Kundenbewertungen: Nach deiner Bestellung erhält WebwinkelKeur deinen Namen, deine E-Mail-Adresse und Bestellnummer, um dich um eine Bewertung zu bitten. Unsere Bewertungen werden unparteiisch von WebwinkelKeur verwaltet."
   },
   "intro": {
     "Art Prints": "Gemälde, Aquarelle, Zeichnungen und Druckgrafiken aus fünf Jahrhunderten – alle alt genug, um gemeinfrei zu sein, und fotografiert von den Museen, denen sie gehören. Wir starten mit der hochaufgelösten Datei des Museums, prüfen Farbe und Details und drucken jedes Werk als Giclée-Druck auf dem Fine-Art-Papier deiner Wahl, in unserem Atelier in Den Bosch. Die Sammlung ist nach Themen geordnet: Landschaften, Seestücke, Städte, Porträts, Stillleben, Blumen, Tiere und frühe abstrakte Kunst. Das meiste stammt aus dem Rijksmuseum, dem Art Institute of Chicago, der National Gallery of Art in Washington und den Birmingham Museums, und jeder Druck lässt sich auf Wunsch rahmen.",
@@ -1994,5 +1997,23 @@
   "contactPage": {
     "title": "Kontakt",
     "intro": "Fragen zu einer Bestellung, einem Papier oder deinem eigenen Foto? Schreib uns, ruf an oder nutze das Formular. Bei uns antworten echte Menschen, aus unserem Atelier in Den Bosch."
+  },
+  "withdraw": {
+    "title": "Bestellung widerrufen",
+    "intro": "Möchtest du deine Bestellung (oder einen Teil davon) widerrufen? Fülle dieses Formular aus. Du brauchst kein Konto. Du erhältst sofort eine Bestätigung per E-Mail.",
+    "name": "Name",
+    "email": "E-Mail-Adresse",
+    "order": "Bestellnummer",
+    "items": "Welche Produkte? (leer lassen = ganze Bestellung)",
+    "reason": "Grund (freiwillig)",
+    "next": "Weiter",
+    "confirmTitle": "Prüfe deinen Widerruf",
+    "confirm": "Widerruf bestätigen",
+    "back": "Ändern",
+    "done": "Wir haben deinen Widerruf am {{time}} erhalten. Du erhältst eine Bestätigung per E-Mail.",
+    "required": "Bitte gib Name, E-Mail-Adresse und Bestellnummer an.",
+    "error": "Senden fehlgeschlagen. Schreib uns an support@printmeart.nl.",
+    "whole": "Ganze Bestellung",
+    "subject": "Widerruf Bestellung {{order}}"
   }
 }
