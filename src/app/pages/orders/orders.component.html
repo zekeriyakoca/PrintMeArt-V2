@@ -357,13 +357,28 @@
 
 <!-- Cancel Confirmation Modal -->
 @if (showCancelModal()) {
-<div class="fixed inset-0 z-[60] flex items-center justify-center p-4" (click)="!isCancelling() && closeCancelModal()">
+<div class="fixed inset-0 z-[60] flex items-center justify-center p-4" (click)="!isCancelling() && dismissCancelModal()">
   <!-- Backdrop -->
   <div class="absolute inset-0 bg-slate-900/70 backdrop-blur-sm"></div>
 
   <!-- Modal -->
   <div class="relative w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl" role="dialog" aria-modal="true"
     aria-labelledby="cancel-order-title" (click)="$event.stopPropagation()">
+    @if (refunded(); as amount) {
+    <!-- Cancelled: what is on its way back -->
+    <div class="text-center" role="status">
+      <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-green-100">
+        <app-icon iconName="check" class="h-7 w-7 text-green-600"></app-icon>
+      </div>
+      <h3 id="cancel-order-title" class="text-lg font-bold text-slate-900">{{ 'orders.cancelledTitle' | t }}</h3>
+      <p class="mt-2 text-sm text-slate-600">{{ 'orders.refundOnWay' | t: { amount: formatCurrency(amount) } }}</p>
+      <p class="mt-1 text-sm text-slate-500">{{ 'orders.refundTime' | t }}</p>
+      <button type="button" (click)="dismissCancelModal()"
+        class="mt-6 w-full rounded-xl bg-slate-100 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-200 transition-colors">
+        {{ 'room.close' | t }}
+      </button>
+    </div>
+    } @else {
     <div class="mb-6 text-center">
       <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-red-100">
         <app-icon iconName="close" class="h-7 w-7 text-red-600"></app-icon>
@@ -373,6 +388,19 @@
         {{ 'orders.cancelConfirm' | t: { number: selectedOrder()?.orderNumber ?? '' } }}
       </p>
     </div>
+
+    <!-- What comes back -->
+    @if (cancelTerms(); as terms) {
+    @if (terms.refund !== null && (terms.refund > 0 || terms.kept > 0)) {
+    <div class="mb-6 rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-700">
+      <p class="font-semibold text-slate-900">{{ 'orders.refundBack' | t: { amount: formatCurrency(terms.refund) } }}</p>
+      @if (terms.kept > 0) {
+      <p class="mt-1">{{ 'orders.refundKept' | t: { amount: formatCurrency(terms.kept) } }}</p>
+      }
+      <p class="mt-1 text-slate-500">{{ 'orders.refundTime' | t }}</p>
+    </div>
+    }
+    }
 
     <!-- Reason Input -->
     <div class="mb-6">
@@ -405,6 +433,7 @@
         }
       </button>
     </div>
+    }
   </div>
 </div>
 }

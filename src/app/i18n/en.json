@@ -807,6 +807,11 @@
     "tabDelivered": "Delivered",
     "tabCancelled": "Cancelled",
     "cancelledToast": "Order cancelled successfully.",
+    "cancelledTitle": "Order cancelled",
+    "refundBack": "You'll get {{amount}} back.",
+    "refundKept": "We keep the {{amount}} for professional upscaling, because that work has already been done.",
+    "refundOnWay": "Your refund of {{amount}} is on its way.",
+    "refundTime": "A refund usually shows on your statement within 5–10 business days.",
     "range": "{{start}}–{{end}} of {{total}}",
     "cancelling": "Cancelling…",
     "helpChange": "Want to change or cancel this order?",
@@ -815,7 +820,7 @@
       "PendingForPayment": "Awaiting payment",
       "PaymentFailed": "Payment failed",
       "Paid": "Paid",
-      "AwaitingValidation": "Being checked",
+      "AwaitingValidation": "Proof sent – awaiting your approval",
       "StockConfirmed": "Confirmed",
       "Shipped": "Shipped",
       "Delivered": "Delivered",
@@ -1230,6 +1235,10 @@
       "price": {
         "label": "Cost",
         "text": "Free for Your design (your own photos). €4 per print for artworks from our collection."
+      },
+      "cancel": {
+        "label": "Don't love it?",
+        "text": "Cancel while the proof waits for your approval. We only keep the €4 for upscaling, if you chose it."
       }
     },
     "inksTitle": "The 12 cartridges",
@@ -1250,6 +1259,10 @@
       "noReply": {
         "q": "What happens if I don't reply to the proof?",
         "a": "You don't have to do anything. You can reply within 24 hours with changes or your approval. If we hear nothing within 24 hours, we print as shown."
+      },
+      "cancel": {
+        "q": "Can I cancel my order?",
+        "a": "Yes. Until we start on your print you can cancel free of charge and you get the full amount back. Chose the digital proof? Then you can still cancel while it waits for your approval, for example if you don't love it; we only keep the €4 for professional upscaling, if you chose it. Once you approve the proof or printing has started, cancelling is no longer possible. Cancel under My orders in your account, or email support@printmeart.nl with your order number."
       },
       "lifespan": {
         "q": "How long do the prints last?",
@@ -1369,7 +1382,7 @@
       },
       "seeFirst": {
         "q": "Can I see my print before it is printed?",
-        "a": "Yes. You see a preview while you order. You can also choose a digital proof in the cart: we email you how the print will look on the chosen paper, and you can reply within 24 hours with changes or your approval. It is free for your own photos and costs €4 per print for art from our collection."
+        "a": "Yes. You see a preview while you order. You can also choose a digital proof in the cart: we email you how the print will look on the chosen paper, and you can reply within 24 hours with changes or your approval. It is free for your own photos and costs €4 per print for art from our collection. Don't love the proof? You can still cancel then; we only keep the €4 for professional upscaling, if you chose it."
       },
       "certificate": {
         "q": "Do I get a certificate with my print?",
@@ -1440,6 +1453,11 @@
     "customStep1": "Made-to-order prints are made just for you, so they are not covered by the right of withdrawal or the {{days}}-day return. We tell you at checkout, before you pay.",
     "customStep2": "Arrived damaged, printed wrong or just not what you hoped for? Email support@printmeart.nl with your order number and a photo.",
     "customStep3": "Damaged or misprinted: we send you a free reprint or refund you in full. Anything else: we'll look for a solution together.",
+    "cancelTitle": "Cancelling an order",
+    "cancelBefore": "Until we start on your order you can cancel it free of charge. You get the full amount back.",
+    "cancelProof": "Chose the digital proof? While the proof waits for your approval you can still cancel. If you chose professional upscaling (€4), we keep that fee because the work has been done; everything else is refunded.",
+    "cancelAfter": "Once you have approved the proof, or once printing has started, an order can no longer be cancelled. The return rules on this page then apply.",
+    "cancelHow": "Cancel under My orders in your account, or email {{email}} with your order number. The refund goes to the payment method you paid with and usually shows within 5–10 business days.",
     "termsTitle": "Terms of Service",
     "termsTagline": "The legal stuff, kept simple.",
     "general": "General",
@@ -1745,6 +1763,7 @@
     "productName": "Fine art print of your own photo",
     "perks": {
       "proof": "Optional: a free digital proof by email",
+      "cancel": "Free cancellation until we start printing",
       "shipping": "Free shipping in the Netherlands from {{amount}}",
       "pickup": "Or pick it up at our studio in Den Bosch",
       "made": "Every print checked and trimmed by hand in our own studio"
@@ -1765,6 +1784,8 @@
       "filesA": "JPG, PNG, HEIC, TIFF and more, up to 150 MB. A photo straight from your phone or camera works fine; the bigger the original, the larger you can print it.",
       "processQ": "What happens after I order?",
       "processA": "We look at every file ourselves: resolution, colour, crop and white border. A designer checks on a calibrated monitor how your photo will look on the paper. If there is a choice to make, we ask you first; a digital proof by email is optional and free (pick it in the cart). Then we print, let the ink dry, check every print by hand and ship it flat.",
+      "cancelQ": "Can I cancel my order?",
+      "cancelA": "Yes. Until we start on your print you can cancel free of charge and you get the full amount back. Chose the digital proof? Then you can still cancel while it waits for your approval, for example if you don't love it; we only keep the €4 for professional upscaling, if you chose it. Once you approve the proof or printing has started, cancelling is no longer possible. Cancel under My orders in your account, or email support@printmeart.nl with your order number.",
       "paperQ": "Which paper should I choose?",
       "paperA": "Choose Premium Poster or museum paper; which paper within it suits your photo best, our studio picks at the same price. Or you choose yourself. Premium Poster is a real photographic print on Fujifilm paper, with vivid colours and deep blacks, at the best price. Museum paper is a giclée on Hahnemühle paper, printed on a Canon imagePROGRAF PRO-2600 with 12 pigment inks; on cotton paper it is fade-resistant for over 100 years.",
       "deliveryQ": "How fast will it arrive?",

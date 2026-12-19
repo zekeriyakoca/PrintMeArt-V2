@@ -47,10 +47,14 @@ export interface OrderSummary {
   total: number;
   buyerName: string;
   trackingNumber: string;
-  /** Only an unpaid Offer order can be cancelled by the customer */
+  /** A paid order until we start on it, an order whose proof waits for approval, or an unpaid Offer order */
   canCancel: boolean;
   /** An English sentence from the server; never shown */
   cancelReason: string | null;
+  /** What cancelling now pays back; absent on a backend that does not send it yet */
+  refundAmount?: number;
+  /** What we keep for work already done (the image enhancement); 0 when nothing is kept */
+  keptAmount?: number;
   /** The first three lines of the order */
   items?: OrderSummaryItem[];
   /** Paid by hand (bank transfer), not online */
@@ -97,6 +101,8 @@ export interface OrderDto {
   trackingNumber: string;
   canCancel: boolean;
   cancelReason: string | null;
+  refundAmount?: number;
+  keptAmount?: number;
 }
 
 export interface OrdersResponse {
@@ -110,6 +116,13 @@ export interface OrdersResponse {
 export interface CanCancelResponse {
   canCancel: boolean;
   reason?: string;
+  refundAmount?: number;
+  keptAmount?: number;
+}
+
+export interface CancelOrderResponse {
+  /** What went back to the customer */
+  refundedAmount?: number;
 }
 
 export interface CancelOrderRequest {

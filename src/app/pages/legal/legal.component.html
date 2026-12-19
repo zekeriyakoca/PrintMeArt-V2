@@ -215,6 +215,15 @@
           </div>
         </div>
         }
+        <div id="cancellation" class="p-6 rounded-xl bg-slate-50 mt-6 scroll-mt-32">
+          <h3 class="font-semibold text-slate-800 mb-3">{{ 'legal.cancelTitle' | t }}</h3>
+          <ul class="text-sm text-slate-600 space-y-1 list-disc pl-5">
+            <li>{{ 'legal.cancelBefore' | t }}</li>
+            <li>{{ 'legal.cancelProof' | t }}</li>
+            <li>{{ 'legal.cancelAfter' | t }}</li>
+            <li>{{ 'legal.cancelHow' | t: { email: company.email } }}</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>

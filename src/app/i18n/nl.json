@@ -952,6 +952,11 @@
     "tabDelivered": "Bezorgd",
     "tabCancelled": "Geannuleerd",
     "cancelledToast": "Je bestelling is geannuleerd.",
+    "cancelledTitle": "Bestelling geannuleerd",
+    "refundBack": "Je krijgt {{amount}} terug.",
+    "refundKept": "De {{amount}} voor professionele vergroting houden we in, omdat dat werk al gedaan is.",
+    "refundOnWay": "Je terugbetaling van {{amount}} is onderweg.",
+    "refundTime": "Een terugbetaling staat meestal binnen 5–10 werkdagen op je rekening.",
     "range": "{{start}}–{{end}} van {{total}}",
     "cancelling": "Bezig met annuleren…",
     "helpChange": "Wil je deze bestelling wijzigen of annuleren?",
@@ -960,7 +965,7 @@
       "PendingForPayment": "Wacht op betaling",
       "PaymentFailed": "Betaling mislukt",
       "Paid": "Betaald",
-      "AwaitingValidation": "Wordt gecontroleerd",
+      "AwaitingValidation": "Proef verstuurd – wacht op je akkoord",
       "StockConfirmed": "Bevestigd",
       "Shipped": "Verzonden",
       "Delivered": "Bezorgd",
@@ -1375,6 +1380,10 @@
       "price": {
         "label": "Kosten",
         "text": "Gratis bij Jouw ontwerp (je eigen foto's). €4 per print bij kunstwerken uit onze collectie."
+      },
+      "cancel": {
+        "label": "Niet tevreden?",
+        "text": "Annuleer zolang de proef op je akkoord wacht. Alleen de €4 voor vergroting houden we in, als je die hebt gekozen."
       }
     },
     "inksTitle": "De 12 cartridges",
@@ -1395,6 +1404,10 @@
       "noReply": {
         "q": "Wat gebeurt er als ik niet op de proef reageer?",
         "a": "Je hoeft niets te doen. Je kunt binnen 24 uur antwoorden met wijzigingen of je akkoord. Horen we binnen 24 uur niets, dan printen we zoals getoond."
+      },
+      "cancel": {
+        "q": "Kan ik mijn bestelling annuleren?",
+        "a": "Ja. Tot we met je print beginnen, annuleer je gratis en krijg je het volledige bedrag terug. Heb je de digitale proef gekozen? Dan kun je ook nog annuleren zolang de proef op je akkoord wacht, bijvoorbeeld als hij je niet bevalt; alleen de €4 voor professionele vergroting houden we dan in, als je die hebt gekozen. Na je akkoord of zodra het printen is begonnen, kan annuleren niet meer. Annuleren doe je bij Mijn bestellingen in je account, of mail support@printmeart.nl met je bestelnummer."
       },
       "lifespan": {
         "q": "Hoe lang gaan de prints mee?",
@@ -1514,7 +1527,7 @@
       },
       "seeFirst": {
         "q": "Kan ik mijn print zien voordat hij geprint wordt?",
-        "a": "Ja. Tijdens het bestellen zie je een voorbeeld. Je kunt in de winkelmand ook een digitale proef kiezen: we mailen je hoe de print er op het gekozen papier uit gaat zien, en je kunt binnen 24 uur antwoorden met wijzigingen of je akkoord. Voor je eigen foto’s is dat gratis; voor kunst uit onze collectie kost het €4 per print."
+        "a": "Ja. Tijdens het bestellen zie je een voorbeeld. Je kunt in de winkelmand ook een digitale proef kiezen: we mailen je hoe de print er op het gekozen papier uit gaat zien, en je kunt binnen 24 uur antwoorden met wijzigingen of je akkoord. Voor je eigen foto’s is dat gratis; voor kunst uit onze collectie kost het €4 per print. Bevalt de proef niet? Dan kun je nog annuleren; alleen de €4 voor professionele vergroting houden we in, als je die hebt gekozen."
       },
       "certificate": {
         "q": "Krijg ik een certificaat bij mijn print?",
@@ -1585,6 +1598,11 @@
     "customStep1": "Prints op maat worden speciaal voor jou gemaakt. Daarom vallen ze niet onder het herroepingsrecht of de {{days}} dagen retour. Dat zie je bij het afrekenen, voordat je betaalt.",
     "customStep2": "Beschadigd aangekomen, verkeerd gedrukt of toch niet wat je hoopte? Mail support@printmeart.nl met je bestelnummer en een foto.",
     "customStep3": "Beschadigd of verkeerd gedrukt: we sturen je gratis een nieuwe print of betalen het volledige bedrag terug. In andere gevallen zoeken we samen naar een oplossing.",
+    "cancelTitle": "Een bestelling annuleren",
+    "cancelBefore": "Tot we met je bestelling beginnen, annuleer je gratis. Je krijgt het volledige bedrag terug.",
+    "cancelProof": "Heb je de digitale proef gekozen? Zolang de proef op je akkoord wacht, kun je nog annuleren. Heb je professionele vergroting (€4) gekozen, dan houden we dat bedrag in omdat het werk al gedaan is; de rest krijg je terug.",
+    "cancelAfter": "Na je akkoord op de proef, of zodra het printen is begonnen, kan een bestelling niet meer worden geannuleerd. Dan gelden de retourregels op deze pagina.",
+    "cancelHow": "Annuleren doe je bij Mijn bestellingen in je account, of mail {{email}} met je bestelnummer. De terugbetaling gaat naar de betaalmethode waarmee je hebt betaald en is meestal binnen 5–10 werkdagen zichtbaar.",
     "termsTitle": "Algemene voorwaarden",
     "termsTagline": "De juridische kant, eenvoudig gehouden.",
     "general": "Algemeen",
@@ -1890,6 +1908,7 @@
     "productName": "Fine-art print van je eigen foto",
     "perks": {
       "proof": "Optioneel: gratis digitale proef per mail",
+      "cancel": "Gratis annuleren tot we gaan printen",
       "shipping": "Gratis verzending in Nederland vanaf {{amount}}",
       "pickup": "Ophalen in onze studio in Den Bosch kan ook",
       "made": "Elke print met de hand gecontroleerd en bijgesneden in eigen studio"
@@ -1910,6 +1929,8 @@
       "filesA": "JPG, PNG, HEIC, TIFF en meer, tot 150 MB. Een foto rechtstreeks van je telefoon of camera werkt prima; hoe groter het origineel, hoe groter je kunt printen.",
       "processQ": "Wat gebeurt er nadat ik bestel?",
       "processA": "We bekijken elk bestand zelf: resolutie, kleur, uitsnede en witte rand. Een ontwerper beoordeelt op een gekalibreerd scherm hoe je foto er op het papier uit gaat zien. Valt er iets te kiezen, dan overleggen we eerst; een digitale proef per mail is optioneel en gratis (kies hem in de winkelmand). Daarna printen we, laten we de inkt drogen, controleren we elke print met de hand en verzenden we hem vlak.",
+      "cancelQ": "Kan ik mijn bestelling annuleren?",
+      "cancelA": "Ja. Tot we met je print beginnen, annuleer je gratis en krijg je het volledige bedrag terug. Heb je de digitale proef gekozen? Dan kun je ook nog annuleren zolang de proef op je akkoord wacht, bijvoorbeeld als hij je niet bevalt; alleen de €4 voor professionele vergroting houden we dan in, als je die hebt gekozen. Na je akkoord of zodra het printen is begonnen, kan annuleren niet meer. Annuleren doe je bij Mijn bestellingen in je account, of mail support@printmeart.nl met je bestelnummer.",
       "paperQ": "Welk papier kies ik?",
       "paperA": "Kies Premium Poster of museumpapier; welk papier daarbinnen het best bij je foto past, kiest onze studio voor dezelfde prijs. Of je kiest zelf. Premium Poster is een echte fotoafdruk op Fujifilm-papier, met levendige kleuren en diep zwart, voor de beste prijs. Museumpapier is een giclée op Hahnemühle-papier, geprint op een Canon imagePROGRAF PRO-2600 met 12 pigmentinkten; op katoenpapier meer dan 100 jaar lichtecht.",
       "deliveryQ": "Hoe snel heb ik het in huis?",

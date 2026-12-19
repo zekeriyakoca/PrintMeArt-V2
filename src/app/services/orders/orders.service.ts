@@ -4,7 +4,7 @@ import { HttpClient, HttpContext, HttpParams } from '@angular/common/http';
 import { Observable, of } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { SILENT_ERRORS } from '../../interceptors/error.interceptor';
-import { BackendOrderStatus, CanCancelResponse, CancelOrderRequest, OrderDto, OrdersResponse, OrderStatusGroup, STATUS_GROUP_MAP } from '../../models/orders';
+import { BackendOrderStatus, CanCancelResponse, CancelOrderRequest, CancelOrderResponse, OrderDto, OrdersResponse, OrderStatusGroup, STATUS_GROUP_MAP } from '../../models/orders';
 
 /** My orders shows its own translated errors, so the interceptor's toast (the server's English text) stays away */
 const OWN_ERRORS = { context: new HttpContext().set(SILENT_ERRORS, true) };
@@ -78,18 +78,18 @@ export class OrdersService {
     if (!this.isBrowser) {
       return of({ canCancel: false });
     }
-    return this.http.get<CanCancelResponse>(`${this.bffUrl}/bff/v1/ordering/orders/${orderId}/can-cancel`);
+    return this.http.get<CanCancelResponse>(`${this.bffUrl}/bff/v1/ordering/orders/${orderId}/can-cancel`, OWN_ERRORS);
   }
 
   /**
-   * Cancel an order
+   * Cancel an order; the answer says what was refunded (null from a backend that answers without a body)
    */
-  cancelOrder(orderId: number, reason?: string): Observable<void> {
+  cancelOrder(orderId: number, reason?: string): Observable<CancelOrderResponse | null> {
     if (!this.isBrowser) {
-      return of(undefined);
+      return of(null);
     }
     const body: CancelOrderRequest = reason ? { reason } : {};
-    return this.http.post<void>(`${this.bffUrl}/bff/v1/ordering/orders/${orderId}/cancel`, body, OWN_ERRORS);
+    return this.http.post<CancelOrderResponse | null>(`${this.bffUrl}/bff/v1/ordering/orders/${orderId}/cancel`, body, OWN_ERRORS);
   }
 
   /**

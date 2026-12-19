@@ -27,6 +27,22 @@ interface TabConfig {
 /** What the customer can still do about an order they cannot cancel themselves */
 type OrderHelp = 'change' | 'return';
 
+/** What cancelling pays back and what stays with us; `refund` is null when the backend did not say */
+interface CancelTerms {
+  refund: number | null;
+  kept: number;
+}
+
+const NO_TERMS: CancelTerms = { refund: null, kept: 0 };
+
+/** Amounts as the backend sent them, or nothing when a field is missing */
+function cancelTerms(source: { refundAmount?: number; keptAmount?: number }): CancelTerms {
+  return {
+    refund: typeof source.refundAmount === 'number' ? source.refundAmount : null,
+    kept: typeof source.keptAmount === 'number' && source.keptAmount > 0 ? source.keptAmount : 0,
+  };
+}
+
 /** Before it ships we can still change or stop an order by hand; after that it is a return. Cancelled and refunded orders get no help line */
 const ORDER_HELP: Partial<Record<BackendOrderStatus, OrderHelp>> = {
   PendingForPayment: 'change',
@@ -78,6 +94,12 @@ export class OrdersComponent implements OnInit, OnDestroy {
   showCancelModal = signal(false);
   cancelReason = signal('');
   isCancelling = signal(false);
+  /** What the order's row in the list said about cancelling it */
+  private listedTerms: CancelTerms = NO_TERMS;
+  /** What the dialog tells the customer they get back */
+  cancelTerms = signal<CancelTerms>(NO_TERMS);
+  /** Set once a paid order is cancelled: the dialog then shows what is refunded */
+  refunded = signal<number | null>(null);
 
   // Search debounce
   private searchSubject = new Subject<string>();
@@ -86,6 +108,7 @@ export class OrdersComponent implements OnInit, OnDestroy {
   /** The running list and detail requests: a newer one replaces them, so a slow answer never overwrites a later one */
   private listRequest?: Subscription;
   private detailRequest?: Subscription;
+  private termsRequest?: Subscription;
 
   /** Refetches left for an order still waiting for its payment; right after paying, the payment can take a few seconds to land */
   private pendingRefetches = 2;
@@ -145,6 +168,7 @@ export class OrdersComponent implements OnInit, OnDestroy {
     this.searchSubscription?.unsubscribe();
     this.listRequest?.unsubscribe();
     this.detailRequest?.unsubscribe();
+    this.termsRequest?.unsubscribe();
     clearTimeout(this.refetchTimer);
   }
 
@@ -230,6 +254,7 @@ export class OrdersComponent implements OnInit, OnDestroy {
 
   // Order Detail
   viewOrder(order: OrderSummary): void {
+    this.listedTerms = cancelTerms(order);
     // Set a lightweight placeholder so the modal can render immediately.
     this.selectedOrder.set({
       orderId: order.id,
@@ -279,7 +304,7 @@ export class OrdersComponent implements OnInit, OnDestroy {
   /** Escape closes the dialog on top */
   onEscape(): void {
     if (this.showCancelModal()) {
-      if (!this.isCancelling()) this.closeCancelModal();
+      if (!this.isCancelling()) this.dismissCancelModal();
     } else if (this.selectedOrder()) {
       this.closeOrderDetail();
     }
@@ -287,13 +312,34 @@ export class OrdersComponent implements OnInit, OnDestroy {
 
   // Cancel flow
   openCancelModal(): void {
+    const order = this.selectedOrder();
+    if (!order) return;
     this.showCancelModal.set(true);
     this.cancelReason.set('');
+    this.refunded.set(null);
+    // The order itself or its row in the list says what comes back; the server's latest answer replaces it
+    this.cancelTerms.set(order.refundAmount !== undefined ? cancelTerms(order) : this.listedTerms);
+    this.termsRequest?.unsubscribe();
+    this.termsRequest = this.ordersService.canCancelOrder(order.orderId).subscribe({
+      next: (answer) => {
+        if (typeof answer?.refundAmount === 'number') this.cancelTerms.set(cancelTerms(answer));
+      },
+      error: () => undefined,
+    });
   }
 
   closeCancelModal(): void {
+    this.termsRequest?.unsubscribe();
     this.showCancelModal.set(false);
     this.cancelReason.set('');
+  }
+
+  /** Closing the dialog; after a cancellation the order behind it goes too */
+  dismissCancelModal(): void {
+    const done = this.refunded() !== null;
+    this.closeCancelModal();
+    this.refunded.set(null);
+    if (done) this.closeOrderDetail();
   }
 
   confirmCancel(): void {
@@ -301,14 +347,21 @@ export class OrdersComponent implements OnInit, OnDestroy {
     if (!order || this.isCancelling()) return;
 
     this.isCancelling.set(true);
+    this.termsRequest?.unsubscribe();
 
     this.ordersService.cancelOrder(order.orderId, this.cancelReason() || undefined).subscribe({
-      next: () => {
-        this.toastService.success('orders.cancelledToast');
+      next: (answer) => {
         this.isCancelling.set(false);
+        this.loadOrders(); // Refresh the list
+        const refunded = typeof answer?.refundedAmount === 'number' ? answer.refundedAmount : this.cancelTerms().refund;
+        if (refunded && refunded > 0) {
+          // A paid order: the dialog stays to say what is on its way back
+          this.refunded.set(refunded);
+          return;
+        }
+        this.toastService.success('orders.cancelledToast');
         this.closeCancelModal();
         this.closeOrderDetail();
-        this.loadOrders(); // Refresh the list
       },
       error: () => {
         this.toastService.error('errors.cancel');

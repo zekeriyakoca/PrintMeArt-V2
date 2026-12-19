@@ -97,4 +97,6 @@ button[type="button"] {
     background-repeat: no-repeat;
     background-size: 100% 40px, 100% 40px, 100% 14px, 100% 14px;
     background-attachment: local, local, scroll, scroll;
+    // The shorthand above clears the colour: without this the cancel dialog, which scrolls itself, is see-through
+    background-color: white;
 }
