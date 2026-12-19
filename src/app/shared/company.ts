@@ -11,8 +11,8 @@ export const COMPANY = {
   phone: '+31 6 38 22 35 68',
   /** Same number for WhatsApp */
   whatsapp: false,
-  /** Street name only: no house number */
-  street: '',
+  /** Street and house number */
+  street: 'Troelstradreef 92',
   postalCode: '5237 DD',
   city: "'s-Hertogenbosch",
   country: 'NL',
