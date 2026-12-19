@@ -1,6 +1,6 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { GUIDES, guidePath } from '../../guides/guides';
+import { guideIn, GUIDES, guidePath } from '../../guides/guides';
 import { guideText } from '../../guides/guide-text';
 import { LanguageService } from '../../services/i18n/language.service';
 import { languagePaths } from '../../services/i18n/languages';
@@ -20,7 +20,7 @@ export class GuidesComponent implements OnInit {
   private readonly i18n = inject(TranslationService);
   readonly language = inject(LanguageService).currentLanguageCode();
 
-  readonly guides = GUIDES.map((guide, index) => ({
+  readonly guides = GUIDES.filter((guide) => guideIn(guide, this.language)).map((guide, index) => ({
     number: String(index + 1).padStart(2, '0'),
     minutes: guide.minutes,
     text: guideText(guide, this.language),

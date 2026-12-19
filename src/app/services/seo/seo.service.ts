@@ -102,10 +102,10 @@ export class SeoService {
       ['product:price:amount', 'product:price:currency', 'og:availability'].forEach((name) => this.meta.removeTag(`property="${name}"`));
     }
 
-    // Canonical and the same page in every language; x-default is the Dutch page
+    // Canonical and the same page in every language it is written in (a Dutch-only guide names just Dutch); x-default is the Dutch page
     this.replaceHead('link[data-seo]', [
       { rel: 'canonical', href: url },
-      ...AVAILABLE_LANGUAGES.map(({ code }) => ({ rel: 'alternate', hreflang: code, href: this.absoluteUrl(code, pathIn(code)) })),
+      ...AVAILABLE_LANGUAGES.filter(({ code }) => !page.paths || code in page.paths).map(({ code }) => ({ rel: 'alternate', hreflang: code, href: this.absoluteUrl(code, pathIn(code)) })),
       { rel: 'alternate', hreflang: 'x-default', href: this.absoluteUrl(DEFAULT_LANGUAGE, pathIn(DEFAULT_LANGUAGE)) },
     ]);
 

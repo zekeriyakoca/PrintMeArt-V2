@@ -5,7 +5,10 @@ export type GuideBlock =
   | { t: 'h2'; id: string; text: string }
   | { t: 'ul'; items: string[] }
   | { t: 'table'; head: string[]; rows: string[][] }
-  | { t: 'tip'; title: string; html: string };
+  | { t: 'tip'; title: string; html: string }
+  /** Two pictures side by side: the photo as it came in and as we print it */
+  | { t: 'compare'; before: string; after: string; width: number; height: number; alt: string; beforeLabel: string; afterLabel: string; caption?: string }
+  | { t: 'img'; src: string; width: number; height: number; alt: string; caption?: string };
 
 export interface GuideText {
   slug: string;
@@ -23,7 +26,13 @@ export interface Guide {
   updated: string;
   cta: 'design' | 'prints';
   nl: GuideText;
-  en: GuideText;
+  /** Without English the guide is Dutch only: it is left out of the other languages' lists and sitemap */
+  en?: GuideText;
+}
+
+/** Whether the guide is written for this language (Dutch-only guides have no English text) */
+export function guideIn(guide: Guide, language: string): boolean {
+  return language === 'nl' || !!guide.en;
 }
 
 /** The guides have a translated address: /nl/gids/welk-papier, /en/guides/which-paper */
@@ -312,6 +321,125 @@ export const GUIDES: Guide[] = [
           'Avoid damp spots, such as right above a shower or a stove.',
           'Behind glass your print is best protected and easy to keep clean.',
         ] },
+      ],
+    },
+  },
+  // Dutch only: small, compressed and generated images
+  {
+    id: 'whatsapp',
+    minutes: 4,
+    updated: '2026-12-19',
+    cta: 'design',
+    nl: {
+      slug: 'whatsapp-foto-afdrukken',
+      title: 'Een WhatsApp-foto groot afdrukken: zo wordt hij scherp',
+      description: 'Een foto uit WhatsApp groot afdrukken? Dat kan. Wij bouwen het kleine bestand opnieuw op voor print, tot 40 × 50 cm en groter. Bekijk voor en na.',
+      eyebrow: 'Eigen foto',
+      lead: 'De mooiste foto’s staan vaak in een chat. Iemand stuurde hem door, het origineel is nergens meer te vinden, en jij wilt hem groot aan de muur. WhatsApp heeft hem klein gemaakt. Wij maken hem weer groot.',
+      summary: [
+        'WhatsApp verkleint en comprimeert elke foto. Zoom in en het is pap.',
+        'Wij bouwen je foto opnieuw op voor print: wimpers, haar voor haar, een baard in plaats van een vlek.',
+        'Je ziet het resultaat eerst in een gratis digitale proef. Daarna printen we op museumpapier.',
+      ],
+      blocks: [
+        { t: 'h2', id: 'klein', text: 'Waarom een WhatsApp-foto zo klein is' },
+        { t: 'p', html: 'WhatsApp is gemaakt om snel te versturen, niet om te bewaren. Elke foto wordt onderweg verkleind en samengeperst. Op je telefoon zie je daar niets van: het scherm is klein en de foto vult het helemaal. Op papier is dat anders. De foto in ons voorbeeld telt 806 × 1.256 pixels. Op 40 × 50 cm zijn dat ongeveer 50 pixels per inch, een kwart van wat een scherpe print vraagt.' },
+        { t: 'h2', id: 'voor-en-na', text: 'Dezelfde foto, voor en na' },
+        { t: 'p', html: 'Dit is een echte telefoonfoto, zoals hij via WhatsApp binnenkwam: een man aan een terrastafel, een glas thee voor zich. Links het bestand zoals wij het kregen. Rechts de versie die we hebben geprint, op 40 × 50 cm.' },
+        { t: 'compare', before: '/assets/images/guides/whatsapp-before.webp', after: '/assets/images/guides/whatsapp-after.webp', width: 1000, height: 1250, alt: 'WhatsApp-foto van een man aan een terrastafel met een glas thee, voor en na onze bewerking voor een print van 40 × 50 cm', beforeLabel: 'Uit WhatsApp', afterLabel: 'Klaar voor print', caption: 'Van 806 × 1.256 pixels naar een print van 40 × 50 cm.' },
+        { t: 'p', html: 'Van een afstand lijken ze op elkaar. Het verschil zit dichtbij, en een print van een halve meter bekijk je van dichtbij.' },
+        { t: 'h2', id: 'detail', text: 'Zoom in: daar zie je het' },
+        { t: 'compare', before: '/assets/images/guides/whatsapp-detail-before.webp', after: '/assets/images/guides/whatsapp-detail-after.webp', width: 800, height: 800, alt: 'Detail van het gezicht uit de WhatsApp-foto: links vlekkerig en onscherp, rechts met scherpe wimpers, haren en baard', beforeLabel: 'Uit WhatsApp', afterLabel: 'Klaar voor print', caption: 'Hetzelfde stukje van het gezicht, even groot uitvergroot.' },
+        { t: 'p', html: 'Links: blokjes, vlekken, een gezicht zonder tekening. Rechts: <strong>wimpers, haar voor haar</strong>. Een baard, geen vlek. Huid die eruitziet als huid. Dit is geen filter dat alles wat scherper zet. Onze specialisten bouwen je foto opnieuw op voor het formaat dat je kiest, en ze letten op wat een portret een portret maakt: de ogen, het haar, de blik.' },
+        { t: 'h2', id: 'zo-werkt-het', text: 'Jij uploadt. Wij printen.' },
+        { t: 'ul', items: [
+          '<strong>Upload.</strong> Zet je foto op <a href="/nl/eigen-foto-afdrukken">Jouw ontwerp</a>, rechtstreeks vanaf je telefoon. JPG, PNG, HEIC, TIFF en meer, tot 150 MB.',
+          '<strong>Wij verbeteren hem.</strong> Zet <strong>professionele vergroting</strong> aan (€4). De meter laat per formaat zien hoe scherp je print ermee wordt.',
+          '<strong>Je krijgt een voorbeeld.</strong> Kies in de winkelmand de digitale proef: gratis voor je eigen foto’s. Je ziet je foto zoals hij op papier komt, met details van voor en na.',
+          '<strong>Wij printen met zorg.</strong> In onze eigen studio in Den Bosch, en elke print controleren we met de hand.',
+        ] },
+        { t: 'tip', title: 'Heb je het origineel nog?', html: 'Upload dan dat bestand: meer pixels geven ons meer om mee te werken. Vraag de afzender de foto opnieuw te sturen als <strong>document</strong> of in <strong>HD</strong>; dan komt hij onverkleind aan. Is het origineel weg? Upload de foto uit de chat. Daar is dit voor.' },
+        { t: 'h2', id: 'papier', text: 'Jouw foto. Museumpapier.' },
+        { t: 'p', html: 'Een foto die je zo graag wilt hebben, verdient papier dat blijft. Wij printen als giclée op katoenpapier van Hahnemühle, met twaalf pigmentinkten die meer dan honderd jaar kleurvast blijven. Voor een portret raden we Hahnemühle Photo Rag aan: glad, mat en eerlijk voor huidtinten. Wil je het diepste zwart, kies dan FineArt Baryta. Een print van je eigen foto is er vanaf €9,90; alle formaten staan in <a href="/nl/eigen-foto-afdrukken#prices">onze prijzentabel</a> en alle papieren op <a href="/nl/papier">Onze papieren</a>.' },
+        { t: 'p', html: 'Geeft de meter ook bij een foto uit je eigen camerarol een lage score? Lees dan <a href="/nl/gids/foto-te-lage-resolutie-afdrukken">Foto met te lage resolutie afdrukken</a>. Werk je met beelden uit Midjourney of ChatGPT, dan is <a href="/nl/gids/ai-afbeelding-laten-afdrukken">Een AI-afbeelding laten afdrukken</a> voor jou geschreven.' },
+      ],
+    },
+  },
+  {
+    id: 'low-resolution',
+    minutes: 4,
+    updated: '2026-12-19',
+    cta: 'design',
+    nl: {
+      slug: 'foto-te-lage-resolutie-afdrukken',
+      title: 'Foto met te lage resolutie afdrukken? Zo doen wij dat',
+      description: 'Foto met te lage resolutie afdrukken? Wij bouwen hem opnieuw op voor print, scherper en met diepere, schonere kleur. Bekijk voor en na.',
+      eyebrow: 'Eigen foto',
+      lead: 'Je hebt de foto gekozen, het formaat ook, en dan zegt de meter: te weinig pixels. Dat is geen eindpunt. Het is het moment waarop ons werk begint.',
+      summary: [
+        'De meter rekent per formaat uit of je foto genoeg pixels heeft. Hij is eerlijk, en hij is niet het laatste woord.',
+        'Met professionele vergroting (€4) bouwen wij je foto opnieuw op voor het formaat dat jij wilt.',
+        'Je print wordt scherper én mooier van kleur: een grijze lucht wordt weer blauw.',
+      ],
+      blocks: [
+        { t: 'h2', id: 'meter', text: 'Wat de meter je vertelt' },
+        { t: 'p', html: 'Upload je foto op <a href="/nl/eigen-foto-afdrukken">Jouw ontwerp</a> en je ziet bij elk formaat meteen hoe scherp de print wordt. De meter telt de pixels van je bestand en zet ze af tegen de centimeters papier. Hoe groter het formaat, hoe meer pixels het vraagt. Hoeveel precies, staat per formaat in <a href="/nl/gids/foto-formaat-en-resolutie">Hoe groot kun je je foto laten printen?</a>' },
+        { t: 'p', html: 'Een lage score betekent één ding: op dit formaat zijn er minder pixels dan een haarscherpe print nodig heeft. Wat de meter niet weet, is wat wij met je foto kunnen.' },
+        { t: 'h2', id: 'twee-wegen', text: 'Je hebt twee wegen' },
+        { t: 'ul', items: [
+          '<strong>Een kleiner formaat.</strong> Kies een maat waarop de meter groen staat. Snel, en je foto blijft zoals hij is.',
+          '<strong>Professionele vergroting (€4).</strong> Je houdt het formaat dat je in gedachten had. Wij bouwen je foto opnieuw op voor print. Je zet de optie zelf aan, en de meter laat direct zien wat ze oplevert.',
+        ] },
+        { t: 'p', html: 'De meeste mensen kiezen het tweede. Je had dat formaat niet voor niets in je hoofd: het past boven de bank, in de lijst die er al hangt, op die ene muur.' },
+        { t: 'h2', id: 'voorbeeld', text: 'Een voorbeeld: een telefoonfoto op 50 × 40 cm' },
+        { t: 'p', html: 'Een vrouw aan een meer, een kasteel op de achtergrond. Gemaakt met een telefoon: 4.032 × 3.024 pixels. Op 50 × 40 cm komt dat net onder onze norm van 200 pixels per inch uit. En er speelt meer dan pixels: de camera maakte er een vlakke dag van. Grijze lucht. Grijs meer.' },
+        { t: 'compare', before: '/assets/images/guides/castle-before.webp', after: '/assets/images/guides/castle-after.webp', width: 1200, height: 960, alt: 'Telefoonfoto van een vrouw bij een meer met een kasteel, voor en na onze bewerking: links grijze lucht en grijs water, rechts blauwe lucht en turquoise water', beforeLabel: 'Zoals geüpload', afterLabel: 'Klaar voor print', caption: 'Telefoonfoto van 4.032 × 3.024 pixels, geprint op 50 × 40 cm.' },
+        { t: 'p', html: 'Rechts de versie die we hebben geprint. De lucht is blauw. Het meer is turquoise. Het kasteel staat scherp tegen de heuvels, en de kleuren zijn dieper en schoner zonder dat de foto iets anders is geworden. Het is dezelfde dag, zoals je hem onthouden hebt.' },
+        { t: 'h2', id: 'meer-dan-pixels', text: 'Meer dan pixels erbij' },
+        { t: 'p', html: 'Vergroten is bij ons geen knop. Onze specialisten kijken naar je foto zoals een drukker dat doet: wat moet scherp, wat moet zacht blijven, waar zit de kleur die de camera heeft laten liggen. Daarna stemmen we het beeld af op het papier dat je hebt gekozen en snijden we het met de hand bij. Dat laatste zit bij elke print inbegrepen.' },
+        { t: 'tip', title: 'Zie het eerst, beslis daarna', html: 'Kies in de winkelmand de <strong>digitale proef</strong>: gratis voor je eigen foto’s. We mailen je de foto zoals hij op papier komt, met details van voor en na. Je antwoordt met je akkoord of met wat je anders wilt. Hoe dat gaat, lees je in <a href="/nl/gids/van-foto-tot-kunstprint">Van je foto tot kunstprint</a>.' },
+        { t: 'h2', id: 'bestellen', text: 'Zo bestel je' },
+        { t: 'p', html: 'Upload je foto (JPG, PNG, HEIC, TIFF en meer, tot 150 MB), kies je formaat en zet professionele vergroting aan. Wij printen als giclée op katoenpapier van Hahnemühle, met twaalf pigmentinkten, in onze eigen studio in Den Bosch; Premium Poster is een echte fotoafdruk voor een lagere prijs. Een print van 50 × 70 cm kost €39,90 op Premium Poster en €59,90 op museumpapier. Alle papieren vergelijk je op <a href="/nl/papier">Onze papieren</a>.' },
+        { t: 'p', html: 'Komt je foto uit een chat? Dan is hij nog veel kleiner, en ook dat lossen we op: zie <a href="/nl/gids/whatsapp-foto-afdrukken">Een WhatsApp-foto groot afdrukken</a>. Voor beelden uit een generator is er <a href="/nl/gids/ai-afbeelding-laten-afdrukken">Een AI-afbeelding laten afdrukken</a>.' },
+      ],
+    },
+  },
+  {
+    id: 'ai-image',
+    minutes: 4,
+    updated: '2026-12-19',
+    cta: 'design',
+    nl: {
+      slug: 'ai-afbeelding-laten-afdrukken',
+      title: 'Een AI-afbeelding laten afdrukken op museumpapier',
+      description: 'Je AI-afbeelding laten afdrukken? Beelden uit Midjourney, DALL·E of ChatGPT zijn klein. Wij maken ze groot en scherp, als giclée op museumpapier.',
+      eyebrow: 'Eigen ontwerp',
+      lead: 'Je hebt een beeld gemaakt dat klopt. Na twintig pogingen, of na één. Op je scherm is het af. Aan de muur wordt het pas echt, en daar komen wij in beeld.',
+      summary: [
+        'Beelden uit Midjourney, DALL·E en ChatGPT zijn meestal 1.024 tot 2.048 pixels breed: scherp tot ongeveer 13 à 26 cm.',
+        'Met professionele vergroting (€4) maken wij ze klaar voor 50 × 70 cm en groter.',
+        'Geprint als giclée op Hahnemühle-katoen ziet je beeld eruit als een kunstwerk, niet als een schermafdruk.',
+      ],
+      blocks: [
+        { t: 'h2', id: 'pixels', text: 'Hoe groot is een AI-afbeelding?' },
+        { t: 'p', html: 'Generators maken beelden voor het scherm. Midjourney, DALL·E en de beelden uit ChatGPT komen meestal uit op 1.024 tot 2.048 pixels aan de lange kant. Voor een scherpe print rekenen wij met 200 pixels per inch. Dan is 1.024 pixels goed voor 13 cm en 2.048 pixels voor 26 cm. Een ansichtkaart dus, of een A4. Jij wilt groter.' },
+        { t: 'p', html: 'Upload je beeld op <a href="/nl/eigen-foto-afdrukken">Jouw ontwerp</a> en de meter laat per formaat zien waar je staat. De rekensom per formaat vind je in <a href="/nl/gids/foto-formaat-en-resolutie">Hoe groot kun je je foto laten printen?</a>' },
+        { t: 'h2', id: 'groot', text: 'Wij maken hem groot' },
+        { t: 'p', html: 'Zet bij het bestellen <strong>professionele vergroting</strong> aan (€4). Onze specialisten bouwen je beeld opnieuw op voor het formaat dat je kiest: lijnen blijven strak, vlakken blijven egaal, fijne details krijgen tekening. Het karakter van je beeld blijft zoals jij het hebt gemaakt. Wij voegen niets toe aan je idee; wij geven het de pixels die het voor papier nodig heeft.' },
+        { t: 'p', html: 'Hoe ver dat gaat, zie je in onze andere gidsen. Een foto van 806 × 1.256 pixels, kleiner dan de meeste AI-beelden, printten we op 40 × 50 cm: bekijk <a href="/nl/gids/whatsapp-foto-afdrukken">voor en na</a>. En wat er met kleur gebeurt, zie je in <a href="/nl/gids/foto-te-lage-resolutie-afdrukken">Foto met te lage resolutie afdrukken</a>.' },
+        { t: 'tip', title: 'Zo haal je het meeste uit je generator', html: 'Download altijd het volledige bestand, niet de voorvertoning en geen schermafbeelding. Heeft je generator een eigen upscale-stap, gebruik die en upload het grootste bestand als PNG. Kies de verhouding alvast op het formaat dat je wilt: 3:4 voor 30 × 40 cm, 5:7 voor 50 × 70 cm, 2:3 voor 40 × 60 en 60 × 90 cm.' },
+        { t: 'h2', id: 'papier', text: 'Welk papier past bij jouw beeld?' },
+        { t: 'ul', items: [
+          '<strong>Schilderachtig</strong> (olieverf, impressionistisch, penseelstreken): Hahnemühle Museum Etching. De voelbare structuur maakt van een digitaal beeld een doek.',
+          '<strong>Illustratie, aquarel, lijnwerk</strong>: Hahnemühle Photo Rag. Glad, mat katoen dat fijne lijnen en zachte overgangen laat zien.',
+          '<strong>Fotorealistisch, donker, veel contrast</strong>: Hahnemühle FineArt Baryta. Het diepste zwart van al onze papieren.',
+          '<strong>Felle kleuren voor een lagere prijs</strong>: Premium Poster, een echte fotoafdruk.',
+        ] },
+        { t: 'p', html: 'De drie Hahnemühle-papieren kosten hetzelfde. Alle papieren, met hun oppervlak en gewicht, staan op <a href="/nl/papier">Onze papieren</a>; in <a href="/nl/gids/welk-papier-kiezen">Welk papier kies je?</a> lees je hoe je kiest.' },
+        { t: 'h2', id: 'proef', text: 'Eerst zien, dan printen' },
+        { t: 'p', html: 'Op 50 × 70 cm zie je alles: elke lijn, elke overgang, elk detail dat op je scherm te klein was om op te vallen. Kies in de winkelmand de digitale proef, gratis voor je eigen beelden. Je ziet je afbeelding zoals ze op papier komt, met details van voor en na, en je geeft je akkoord of laat weten wat je anders wilt.' },
+        { t: 'h2', id: 'bestellen', text: 'Jij uploadt. Wij printen.' },
+        { t: 'p', html: 'Upload je beeld (PNG, JPG, TIFF en meer, tot 150 MB), kies formaat en papier, en zet professionele vergroting aan. Wij printen als giclée met twaalf pigmentinkten, meer dan honderd jaar kleurvast, in onze eigen studio in Den Bosch. Een print van 30 × 40 cm op museumpapier kost €25,90; 50 × 70 cm kost €59,90. Wat je zelf met een generator hebt gemaakt, print je bij ons voor je eigen muur.' },
       ],
     },
   },
