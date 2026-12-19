@@ -12,7 +12,7 @@ import { productFeedXml, refreshProductFeed } from './feed';
 import { indexedArtists, sitemapXml, wrongArtistsSegment } from './sitemap';
 import { ARTISTS_SEGMENT, artistPath } from './app/shared/artist-path';
 import { CATEGORY_SEGMENT, categoryBySlug, categoryPath } from './app/shared/category-path';
-import { GUIDES_SEGMENT, guidePath } from './app/guides/guides';
+import { guideIn, GUIDES_SEGMENT, guidePath } from './app/guides/guides';
 import { guideBySlug, guideText } from './app/guides/guide-text';
 import { PAPERS_SEGMENT, paperPath } from './app/papers/papers';
 import { DESIGN_SEGMENT, designPath } from './app/shared/design-path';
@@ -342,6 +342,8 @@ app.get(translatedPage(GUIDES_SEGMENT, '(/[^/]*)?/?'), (req, res, next) => {
   const [, language, segment, slug] = req.path.split('/');
   const guide = slug ? guideBySlug(slug) : undefined;
   if (slug && !guide) return next();
+  // A Dutch-only guide lives at /nl alone
+  if (guide && !guideIn(guide, language)) return res.redirect(301, `/nl${guidePath('nl', guide.nl.slug)}`);
   const target = guidePath(language, guide ? guideText(guide, language).slug : undefined);
   if (`/${segment}${slug ? `/${slug}` : ''}` === target) return next();
   return res.redirect(301, `/${language}${target}`);

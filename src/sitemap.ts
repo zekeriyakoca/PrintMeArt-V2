@@ -3,7 +3,7 @@ import { environment } from './environments/environment';
 import { productPath } from './app/shared/product-path';
 import { AVAILABLE_LANGUAGES, DEFAULT_LANGUAGE } from './app/services/i18n/languages';
 import { ARTISTS_SEGMENT, artistPath, MIN_INDEXED_WORKS } from './app/shared/artist-path';
-import { GUIDES, guidePath } from './app/guides/guides';
+import { guideIn, GUIDES, guidePath } from './app/guides/guides';
 import { guideText } from './app/guides/guide-text';
 import { categoryPath } from './app/shared/category-path';
 import { PAPER_PAGES, paperPath } from './app/papers/papers';
@@ -23,7 +23,8 @@ export async function sitemapXml(): Promise<string> {
   const [products, artists] = await Promise.all([fetchProducts(), indexedArtists()]);
   const { categories, listings } = await fetchListings(new Set(artists.keys()));
   // A page's path in each language; the category, artist and paper pages and guides have a translated address
-  type Paths = ((language: string) => string) & { lastmod?: string };
+  // A page written in only some languages (a Dutch-only guide) lists just those
+  type Paths = ((language: string) => string) & { lastmod?: string; languages?: string[] };
   const same = (path: string): Paths => () => path;
   // A product page carries the day it was last saved, so search engines know which pages to fetch again;
   // the other pages show several products or fixed text and have no single date that would be right
@@ -36,21 +37,27 @@ export async function sitemapXml(): Promise<string> {
     (language) => artistPath(language),
     ...[...artists.values()].map((slug) => (language: string) => artistPath(language, slug)),
     (language) => guidePath(language),
-    ...GUIDES.map((guide) => (language: string) => guidePath(language, guideText(guide, language).slug)),
+    ...GUIDES.map((guide): Paths =>
+      Object.assign((language: string) => guidePath(language, guideText(guide, language).slug), {
+        languages: AVAILABLE_LANGUAGES.map(({ code }) => code).filter((code) => guideIn(guide, code)),
+      }),
+    ),
     (language) => paperPath(language),
     (language) => designPath(language),
     ...PAPER_PAGES.map((paper) => (language: string) => paperPath(language, paper.slug)),
   ];
   const url = (language: string, path: string) => escapeXml(`${environment.siteUrl}/${language}${path === '/' ? '' : path}`);
-  const entries = pages.flatMap((path) =>
-    AVAILABLE_LANGUAGES.map(
+  const entries = pages.flatMap((path) => {
+    const languages = AVAILABLE_LANGUAGES.filter(({ code }) => !path.languages || path.languages.includes(code));
+    const fallback = languages.some(({ code }) => code === DEFAULT_LANGUAGE) ? DEFAULT_LANGUAGE : languages[0].code;
+    return languages.map(
       ({ code }) => `  <url>
     <loc>${url(code, path(code))}</loc>
-${path.lastmod ? `    <lastmod>${path.lastmod}</lastmod>\n` : ''}${AVAILABLE_LANGUAGES.map((other) => `    <xhtml:link rel="alternate" hreflang="${other.code}" href="${url(other.code, path(other.code))}"/>`).join('\n')}
-    <xhtml:link rel="alternate" hreflang="x-default" href="${url(DEFAULT_LANGUAGE, path(DEFAULT_LANGUAGE))}"/>
+${path.lastmod ? `    <lastmod>${path.lastmod}</lastmod>\n` : ''}${languages.map((other) => `    <xhtml:link rel="alternate" hreflang="${other.code}" href="${url(other.code, path(other.code))}"/>`).join('\n')}
+    <xhtml:link rel="alternate" hreflang="x-default" href="${url(fallback, path(fallback))}"/>
   </url>`,
-    ),
-  );
+    );
+  });
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">

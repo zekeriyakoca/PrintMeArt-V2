@@ -36,6 +36,21 @@
             </table></div>
           }
           @case ('tip') { <aside class="tip"><b>{{ b.title }}</b><p [innerHTML]="b.html"></p></aside> }
+          @case ('compare') {
+            <figure class="compare">
+              <div class="compare__pair">
+                <div class="compare__side"><img [src]="b.before" [width]="b.width" [height]="b.height" [alt]="b.alt + ' (' + b.beforeLabel + ')'" loading="lazy" decoding="async" /><span class="compare__tag">{{ b.beforeLabel }}</span></div>
+                <div class="compare__side"><img [src]="b.after" [width]="b.width" [height]="b.height" [alt]="b.alt + ' (' + b.afterLabel + ')'" loading="lazy" decoding="async" /><span class="compare__tag compare__tag--after">{{ b.afterLabel }}</span></div>
+              </div>
+              @if (b.caption) {<figcaption [innerHTML]="b.caption"></figcaption>}
+            </figure>
+          }
+          @case ('img') {
+            <figure class="gimg">
+              <img [src]="b.src" [width]="b.width" [height]="b.height" [alt]="b.alt" loading="lazy" decoding="async" />
+              @if (b.caption) {<figcaption [innerHTML]="b.caption"></figcaption>}
+            </figure>
+          }
         }
       }
 

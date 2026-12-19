@@ -1,7 +1,7 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { takeUntil } from 'rxjs';
-import { Guide, GUIDES, guidePath } from '../../guides/guides';
+import { Guide, guideIn, GUIDES, guidePath } from '../../guides/guides';
 import { guideBySlug, guideText } from '../../guides/guide-text';
 import { LanguageService } from '../../services/i18n/language.service';
 import { languagePaths, LOCALES, withoutLanguage } from '../../services/i18n/languages';
@@ -35,7 +35,7 @@ export class GuideComponent extends BasePageComponent implements OnInit {
   });
   toc = computed(() => (this.text()?.blocks ?? []).flatMap((b) => (b.t === 'h2' ? [{ id: b.id, text: b.text }] : [])));
   others = computed(() =>
-    GUIDES.filter((g) => g !== this.guide()).map((g) => ({ text: guideText(g, this.language), minutes: g.minutes, link: this.link(guideText(g, this.language).slug) })),
+    GUIDES.filter((g) => g !== this.guide() && guideIn(g, this.language)).map((g) => ({ text: guideText(g, this.language), minutes: g.minutes, link: this.link(guideText(g, this.language).slug) })),
   );
   updated = computed(() => {
     const guide = this.guide();
@@ -45,7 +45,9 @@ export class GuideComponent extends BasePageComponent implements OnInit {
 
   ngOnInit() {
     this.route.paramMap.pipe(takeUntil(this.ngUnsubscribe)).subscribe((params) => {
-      const guide = guideBySlug(params.get('slug') ?? '') ?? null;
+      // A Dutch-only guide has no page in the other languages (the server sends those to /nl)
+      const found = guideBySlug(params.get('slug') ?? '');
+      const guide = found && guideIn(found, this.language) ? found : null;
       this.guide.set(guide);
       if (guide) this.describeForSearch(guide);
     });
@@ -74,7 +76,7 @@ export class GuideComponent extends BasePageComponent implements OnInit {
       title: text.title,
       description: text.description,
       path,
-      paths: languagePaths((language) => guidePath(language, guideText(guide, language).slug)),
+      paths: Object.fromEntries(Object.entries(languagePaths((language) => guidePath(language, guideText(guide, language).slug))).filter(([language]) => guideIn(guide, language))),
       type: 'article',
       structuredData: [
         {

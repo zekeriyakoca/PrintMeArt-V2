@@ -55,6 +55,15 @@
 .tip{display:block;margin:1.8rem 0;padding:1.3rem 1.5rem;border-left:3px solid var(--pink);background:linear-gradient(90deg,rgba(219,39,119,.06),transparent);border-radius:0 14px 14px 0}
 .tip b{display:block;color:var(--ink);font-weight:600;margin-bottom:.3rem}
 .tip p{font-size:.94rem;line-height:1.75}
+/* pictures in a guide: before and after side by side, or one photo */
+.compare,.gimg{margin:1.8rem 0 2rem}
+.compare__pair{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.compare__side{position:relative;border-radius:14px;overflow:hidden;background:var(--wall)}
+.compare img,.gimg img{display:block;width:100%;height:auto}
+.gimg img{border-radius:14px}
+.compare__tag{position:absolute;left:.6rem;top:.6rem;padding:.25rem .6rem;border-radius:999px;background:rgba(15,23,42,.72);color:#fff;font-size:.7rem;font-weight:600;letter-spacing:.06em}
+.compare__tag--after{background:var(--pink)}
+.compare figcaption,.gimg figcaption{font-size:.82rem;line-height:1.6;color:var(--muted);margin-top:.7rem}
 .cta{margin-top:3.5rem;padding:2.4rem 2.2rem;border-radius:22px;color:#fff;background:radial-gradient(60% 140% at 90% 0%,rgba(219,39,119,.25),transparent 60%),linear-gradient(110deg,#0f172a,#24346a)}
 .cta__k{font-size:.7rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-soft)}
 .prose .cta__h{color:#fff;margin:.6rem 0 1.4rem;font-weight:300;font-size:1.7rem}
