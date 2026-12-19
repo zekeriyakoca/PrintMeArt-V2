@@ -1639,7 +1639,18 @@
     "retentionText": "Bestelldaten bewahren wir 7 Jahre auf (gesetzliche steuerliche Aufbewahrungspflicht). Kontodaten speichern wir, bis du dein Konto löschst. Hochgeladene Bilder löschen wir automatisch innerhalb von 90 Tagen; Bilder, die zu einer Bestellung gehören, bewahren wir auf, bis die Bestellung abgeschlossen ist, und löschen sie danach.",
     "exercise": "Du möchtest deine Rechte ausüben oder hast Fragen? Schreib an support@printmeart.nl – wir antworten innerhalb von 30 Tagen.",
     "processors": "Dienste, die deine Daten verarbeiten",
-    "posthogText": "Statistiken, Sitzungsaufzeichnungen und Heatmaps"
+    "posthogText": "Statistiken, Sitzungsaufzeichnungen und Heatmaps",
+    "withdrawalFormTitle": "Muster-Widerrufsformular",
+    "withdrawalFormIntro": "Eine normale E-Mail genügt auch. Lieber mit diesem Formular? Kopieren, ausfüllen und an {{email}} senden.",
+    "withdrawalFormNote": "(Wenn Sie den Vertrag widerrufen wollen, dann füllen Sie bitte dieses Formular aus und senden Sie es zurück.)",
+    "withdrawalFormTo": "An: {{to}}",
+    "withdrawalForm1": "Hiermit widerrufe(n) ich/wir* den von mir/uns* abgeschlossenen Vertrag über den Kauf der folgenden Waren:",
+    "withdrawalForm2": "Bestellt am* / erhalten am*:",
+    "withdrawalForm3": "Name des/der Verbraucher(s):",
+    "withdrawalForm4": "Anschrift des/der Verbraucher(s):",
+    "withdrawalForm5": "Unterschrift des/der Verbraucher(s) (nur bei Mitteilung auf Papier):",
+    "withdrawalForm6": "Datum:",
+    "withdrawalFormFootnote": "* Unzutreffendes streichen."
   },
   "intro": {
     "Art Prints": "Gemälde, Aquarelle, Zeichnungen und Druckgrafiken aus fünf Jahrhunderten – alle alt genug, um gemeinfrei zu sein, und fotografiert von den Museen, denen sie gehören. Wir starten mit der hochaufgelösten Datei des Museums, prüfen Farbe und Details und drucken jedes Werk als Giclée-Druck auf dem Fine-Art-Papier deiner Wahl, in unserem Atelier in Den Bosch. Die Sammlung ist nach Themen geordnet: Landschaften, Seestücke, Städte, Porträts, Stillleben, Blumen, Tiere und frühe abstrakte Kunst. Das meiste stammt aus dem Rijksmuseum, dem Art Institute of Chicago, der National Gallery of Art in Washington und den Birmingham Museums, und jeder Druck lässt sich auf Wunsch rahmen.",

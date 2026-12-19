@@ -1639,7 +1639,18 @@
     "retentionText": "Nous conservons les données de commande pendant 7 ans (obligation légale à des fins fiscales). Les données de compte sont conservées jusqu’à la suppression de votre compte. Les images que vous envoyez sont supprimées automatiquement sous 90 jours ; les images liées à une commande sont conservées jusqu’à la fin de la commande, puis supprimées.",
     "exercise": "Pour exercer vos droits ou poser une question, écrivez à support@printmeart.nl. Nous répondons sous 30 jours.",
     "processors": "Services qui traitent vos données",
-    "posthogText": "analyse d’audience, enregistrements de session et cartes de chaleur"
+    "posthogText": "analyse d’audience, enregistrements de session et cartes de chaleur",
+    "withdrawalFormTitle": "Formulaire de rétractation",
+    "withdrawalFormIntro": "Un simple e-mail suffit aussi. Vous préférez ce formulaire ? Copiez-le, remplissez-le et envoyez-le à {{email}}.",
+    "withdrawalFormNote": "(Veuillez compléter et renvoyer le présent formulaire uniquement si vous souhaitez vous rétracter du contrat.)",
+    "withdrawalFormTo": "À l’attention de : {{to}}",
+    "withdrawalForm1": "Je/Nous* vous notifie/notifions* par la présente ma/notre* rétractation du contrat portant sur la vente des biens ci-dessous :",
+    "withdrawalForm2": "Commandé le* / reçu le* :",
+    "withdrawalForm3": "Nom du (des) consommateur(s) :",
+    "withdrawalForm4": "Adresse du (des) consommateur(s) :",
+    "withdrawalForm5": "Signature du (des) consommateur(s) (uniquement en cas de notification du présent formulaire sur papier) :",
+    "withdrawalForm6": "Date :",
+    "withdrawalFormFootnote": "* Rayez la mention inutile."
   },
   "intro": {
     "Art Prints": "Peintures, aquarelles, dessins et estampes de cinq siècles, tous assez anciens pour appartenir au domaine public et photographiés par les musées qui les conservent. Nous partons du fichier haute résolution du musée, vérifions couleurs et détails, et imprimons chaque œuvre en giclée sur le papier fine art de votre choix, dans notre atelier de Den Bosch. La collection est classée par thème : paysages, marines, villes, portraits, natures mortes, fleurs, animaux et premiers abstraits. L’essentiel provient du Rijksmuseum, de l’Art Institute of Chicago, de la National Gallery of Art de Washington et des Birmingham Museums, et chaque tirage peut être encadré sur commande.",
