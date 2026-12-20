@@ -31,8 +31,8 @@ export interface SelectedOptionDto {
 
 /**
  * The digital proof a customer can ask for in the cart, before a print is made (the Print Proof option on every
- * variant of the master and the custom product). Spec1 'true' charges it; a print of the customer's own image
- * (Your design) gets it free, which the BFF decides again at checkout.
+ * variant of the master and the custom product). Spec1 'true': asked for. A print of the customer's own image
+ * (Your design) gets it free, which only the BFF decides, for the price.
  */
 export const PRINT_PROOF = { optionId: 12129, optionName: 'Print Proof', price: 4 } as const;
 

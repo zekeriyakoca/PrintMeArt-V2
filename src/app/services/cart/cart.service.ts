@@ -1,6 +1,6 @@
 import { Inject, Injectable, PLATFORM_ID, signal } from '@angular/core';
 import { Observable, switchMap, tap } from 'rxjs';
-import { CartItemDto, PRINT_PROOF, SelectedOptionDto, hasPrintProof, isOwnImage, printProofPrice } from '../../models/cart-item';
+import { CartItemDto, PRINT_PROOF, SelectedOptionDto, hasPrintProof, printProofPrice } from '../../models/cart-item';
 import { environment } from '../../../environments/environment';
 import { HttpClient } from '@angular/common/http';
 import { AnalyticsService } from '../telemetry/analytics.service';
@@ -145,7 +145,7 @@ export class CartService {
       .map((item) => {
         const delta = (requested ? 1 : -1) * printProofPrice(item);
         const selectedOptions = requested
-          ? [...item.selectedOptions, { optionId: PRINT_PROOF.optionId, optionName: PRINT_PROOF.optionName, spec1: isOwnImage(item) ? 'false' : 'true', optionValue: null }]
+          ? [...item.selectedOptions, { optionId: PRINT_PROOF.optionId, optionName: PRINT_PROOF.optionName, spec1: 'true', optionValue: null }]
           : item.selectedOptions.filter((o) => o.optionName !== PRINT_PROOF.optionName);
         return { ...item, selectedOptions, unitPrice: item.unitPrice + delta, noDiscountUnitPrice: item.noDiscountUnitPrice + delta };
       });
