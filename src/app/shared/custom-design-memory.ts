@@ -28,6 +28,9 @@ export interface CartLineMemory {
   quantity: number;
   /** The paper as the order names it */
   paper: string | null;
+  /** The paper's slug ('' or null: our studio picks) and tier, where the line has them */
+  paperSlug?: string | null;
+  paperTier?: string | null;
   enhancement: boolean;
 }
 
@@ -126,13 +129,16 @@ export const customDesignMemory = {
         }
       : null;
 
+    const paperOption = item.selectedOptions.find((o) => !!o.spec3 && o !== option('CustomProductUrl'));
     write({
       upload,
       design,
       line: {
         id: item.id,
         quantity: item.quantity,
-        paper: customization?.paper ?? item.selectedOptions.find((o) => !!o.spec3 && o !== option('CustomProductUrl'))?.spec3 ?? null,
+        paper: customization?.paper ?? paperOption?.spec3 ?? null,
+        paperSlug: customization?.paperSlug !== undefined ? customization.paperSlug : (paperOption?.spec4 ?? null),
+        paperTier: customization?.paperTier ?? null,
         enhancement: customization?.enhancement ?? !!option('Image Enhancement'),
       },
       savedAt: Date.now(),

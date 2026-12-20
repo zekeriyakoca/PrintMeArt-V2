@@ -20,10 +20,11 @@ export interface DesignEdit {
  * Everything a Your design line was made with, in one place: the basket line's (and later the order item's)
  * Customization. The backend never reads it; the page opens the line again from it, and the studio can print from it
  * (the upload and the snapshot stay in the line's CustomProductUrl and PreviewSnapshotUrl options).
- * v2 is v1 with a style in edit.style (which replaces the white border); a line without one is still written as v1.
+ * v2 is v1 with a style in edit.style (which replaces the white border). v3 adds the paper by tier and slug, and is
+ * what every line is written as now (with or without a style); v1 and v2 lines are still read.
  */
 export interface DesignCustomization {
-  v: 1 | 2;
+  v: 1 | 2 | 3;
   kind: 'design';
   /** The print as sold, in cm, before any turn */
   size: { name: string; width: number; height: number };
@@ -32,6 +33,10 @@ export interface DesignCustomization {
   mat: boolean;
   /** The paper as the order names it */
   paper: string;
+  /** v3: the paper's price tier (PAPER_TIERS id) */
+  paperTier?: 'poster' | 'cotton';
+  /** v3: the paper's slug; null when our studio picks the paper in the tier */
+  paperSlug?: string | null;
   enhancement: boolean;
   /** The upload's size in pixels */
   image: { width: number; height: number } | null;
@@ -45,7 +50,7 @@ export function readDesignCustomization(json: string | null | undefined): Design
   if (!json) return null;
   try {
     const value = JSON.parse(json) as DesignCustomization;
-    if ((value?.v !== 1 && value?.v !== 2) || value.kind !== 'design' || !value.edit) return null;
+    if (![1, 2, 3].includes(value?.v) || value.kind !== 'design' || !value.edit) return null;
     // The style is kept as it was written: the editor reads it (readDesignStyle) when it opens on the design, so the
     // styles themselves are only fetched with the editor
     return { ...value, whiteBorder: readWhiteBorder(value.whiteBorder) };
