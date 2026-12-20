@@ -2022,5 +2022,157 @@
     "error": "L’envoi a échoué. Écrivez-nous à support@printmeart.nl.",
     "whole": "Toute la commande",
     "subject": "Rétractation commande {{order}}"
+  },
+  "upscaling": {
+    "name": "Agrandissement professionnel",
+    "footer": "Agrandir une photo",
+    "seoTitle": "Agrandir une photo basse résolution à imprimer",
+    "seoDescription": "Photo en basse résolution à imprimer en grand ? Nous l’agrandissons et restaurons les zones abîmées. Voyez l’avant et l’après. €4 par photo.",
+    "slider": {
+      "before": "Votre photo",
+      "after": "Après agrandissement",
+      "handle": "Faire glisser entre votre photo et la photo agrandie",
+      "valueText": "{{before}} % votre photo, {{after}} % après agrandissement",
+      "examples": "Exemples",
+      "details": "Détails",
+      "note": "Un détail du fichier d’impression, agrandi. Couleur et lumière sont le travail de notre graphiste, inclus dans chaque tirage. Ce sont nos propres photos."
+    },
+    "examples": {
+      "tea": {
+        "name": "Thé au jardin",
+        "caption": "Une petite photo de téléphone de 806 × 1 256 pixels, imprimée en 40 × 50 cm. Soit environ 50 pixels par pouce.",
+        "alt": "Détail d’une photo de téléphone d’un homme qui boit du thé dans un jardin",
+        "details": {
+          "face": "Visage",
+          "hand": "Main",
+          "glass": "Verre",
+          "tree": "Branches"
+        }
+      },
+      "castle": {
+        "name": "Château au bord du lac",
+        "caption": "Une photo de téléphone de 12 mégapixels prise par temps gris, imprimée en 50 × 40 cm : environ 190 pixels par pouce, juste sous les 200 qu’il nous faut.",
+        "alt": "Détail d’une photo de téléphone d’une femme devant un château au bord d’un lac",
+        "details": {
+          "roof": "Toit",
+          "face": "Visage",
+          "tower": "Tourelle",
+          "flowers": "Fleurs"
+        }
+      },
+      "cat": {
+        "name": "Chat à table",
+        "caption": "Une photo de téléphone de 12 mégapixels prise en intérieur le soir, imprimée en 40 × 50 cm : environ 190 pixels par pouce.",
+        "alt": "Détail d’une photo de téléphone d’une femme et d’un chat à table",
+        "details": {
+          "cat": "Chat",
+          "face": "Visage",
+          "fur": "Pelage",
+          "tiles": "Tuiles de jeu"
+        }
+      }
+    },
+    "link": "Voir l’avant et l’après",
+    "modal": {
+      "title": "Agrandissement professionnel",
+      "lead": "Nous rendons votre photo nette au format que vous choisissez. Même une photo petite ou transférée peut ainsi s’afficher en grand au mur.",
+      "points": {
+        "1": "Nous agrandissons votre photo pour le format choisi",
+        "2": "Nous l’affinons avant impression",
+        "3": "Nous restaurons les zones abîmées : rayures, taches, dégâts de compression"
+      },
+      "whenTitle": "Quand en avez-vous besoin ?",
+      "when": "L’indicateur Qualité d’impression vous le montre pour chaque format. Si votre photo passe sous les 200 pixels par pouce au format choisi, l’agrandissement est utile.",
+      "price": "€4 par photo. C’est vous qui l’activez.",
+      "more": "Tout sur l’agrandissement",
+      "close": "Fermer"
+    },
+    "colour": {
+      "eyebrow": "Couleur et lumière",
+      "title": "Nous ajustons couleur et lumière à votre papier",
+      "text": "Notre graphiste a éclairci cette photo prise par temps gris et ajusté ses couleurs au papier du tirage : balance des blancs, contraste, bleus et verts plus soutenus. Cela fait partie de chaque tirage de votre propre photo, pas de l’option à €4.",
+      "before": "Photo du téléphone",
+      "after": "Fichier d’impression",
+      "handle": "Faire glisser entre la photo du téléphone et le fichier d’impression",
+      "valueText": "{{before}} % photo du téléphone, {{after}} % fichier d’impression",
+      "alt": "Photo de téléphone d’une femme devant un château au bord d’un lac, par temps gris",
+      "caption": "La photo entière : le fichier du téléphone à côté du fichier que nous avons imprimé, 50 × 40 cm sur Hahnemühle FineArt Baryta.",
+      "more": "Le reste se trouve dans notre procédé d’impression : un profil couleur par papier, l’épreuve numérique et le contrôle manuel.",
+      "moreLink": "Comment nous préparons et imprimons"
+    },
+    "page": {
+      "eyebrow": "Agrandissement professionnel",
+      "title": "Agrandir une photo pour un tirage net",
+      "lead": "Pas assez de pixels pour le format voulu ? Nous agrandissons et affinons votre photo, et restaurons les zones abîmées. Même une petite photo devient un grand tirage net.",
+      "cta": "Envoyez votre photo",
+      "ctaNote": "€4 par photo · uniquement pour Votre création",
+      "examplesTitle": "Avant et après : trois de nos propres photos, quatre détails chacune",
+      "examplesLead": "Choisissez une photo et un détail, puis faites glisser le curseur. À gauche, la photo du téléphone, agrandie sans retouche. À droite, le même détail dans le fichier que nous avons imprimé.",
+      "whenTitle": "Quand en avez-vous besoin ?",
+      "whenLead": "Plus le format est grand, plus il demande de pixels. Dans ces trois cas, l’agrandissement fait la différence.",
+      "when": {
+        "1": {
+          "title": "L’indicateur vous le signale",
+          "text": "Envoyez votre photo sur Votre création : l’indicateur Qualité d’impression montre la netteté de votre tirage pour chaque format. Si elle est faible, activez l’agrandissement."
+        },
+        "2": {
+          "title": "Votre fichier est petit ou transféré",
+          "text": "Une photo reçue par WhatsApp, une capture d’écran, un fichier ancien ou petit, une image générée par IA : il leur manque souvent des pixels pour un grand format."
+        },
+        "3": {
+          "title": "Vous voulez plus grand que ce que permet le fichier",
+          "text": "Vous aviez un format en tête, pour le mur au-dessus du canapé ou un cadre déjà accroché. Vous le gardez, et nous rendons votre photo nette à cette taille."
+        }
+      },
+      "ppiNote": "Pour un tirage net, il faut au moins 200 pixels par pouce (ppp) au format choisi. L’indicateur signale les formats qui passent en dessous et montre leur netteté avec et sans agrandissement.",
+      "whatTitle": "Ce que nous faisons",
+      "what": {
+        "1": {
+          "title": "Agrandir",
+          "text": "Nous agrandissons votre photo pour le format choisi, afin qu’elle reste nette sur une grande feuille."
+        },
+        "2": {
+          "title": "Affiner",
+          "text": "Après l’agrandissement, nous affinons votre photo avant impression, pour qu’elle soit nette sur le papier au format choisi."
+        },
+        "3": {
+          "title": "Restaurer les zones abîmées",
+          "text": "Nous restaurons rayures, taches et dégâts de compression. Comme pour chaque tirage, un graphiste vérifie ensuite votre fichier, le recadre à la main et ajuste les couleurs à votre papier."
+        }
+      },
+      "whatNote": "Elle reste votre image : mêmes personnes, même lieu, même instant. L’agrandissement la rend plus nette ; couleur et lumière sont une étape à part, ci-dessous. Avec l’épreuve numérique offerte, vous la voyez avant l’impression.",
+      "priceTitle": "€4 par photo, et c’est vous qui choisissez",
+      "priceText": "L’agrandissement professionnel coûte €4 par photo. Il n’existe que pour Votre création, pour vos propres photos, et n’est jamais activé d’office. C’est vous qui l’activez. L’indicateur Qualité d’impression montre la netteté de votre tirage pour chaque format, avec et sans.",
+      "proofTitle": "Voir d’abord, imprimer ensuite",
+      "proofText": "Choisissez l’épreuve numérique dans le panier, offerte pour vos propres photos. Nous vous envoyons par e-mail le rendu du tirage sur le papier choisi, avec des détails avant et après agrandissement. Vous avez 24 heures pour donner votre accord ou demander des modifications ; sans réponse, nous imprimons tel quel.",
+      "proofCancel": "Si vous annulez tant que l’épreuve attend votre accord, nous ne conservons que les €4 de l’agrandissement, ce travail étant déjà réalisé. Tant que nous n’avons pas commencé, l’annulation est gratuite.",
+      "proofLink": "Voir un exemple d’épreuve (PDF)",
+      "faqTitle": "Questions fréquentes sur l’agrandissement de photo",
+      "faq": {
+        "1": {
+          "q": "Ma photo est-elle trop petite pour un grand tirage ?",
+          "a": "Vous le voyez tout de suite. Envoyez votre photo sur Votre création : l’indicateur Qualité d’impression montre la netteté de votre tirage pour chaque format. Pour un tirage net, il faut au moins 200 pixels par pouce au format choisi. Si votre photo est insuffisante, prenez un format plus petit ou activez l’agrandissement professionnel."
+        },
+        "2": {
+          "q": "Combien coûte l’agrandissement d’une photo ?",
+          "a": "L’agrandissement professionnel coûte €4 par photo, en plus du prix de votre tirage. Il n’existe que pour Votre création, pour vos propres photos, et n’est jamais activé d’office. C’est vous qui l’activez."
+        },
+        "3": {
+          "q": "L’agrandissement modifie-t-il ma photo ?",
+          "a": "Ce que montre votre photo reste identique. Nous l’agrandissons, l’affinons et restaurons les zones abîmées, pour un tirage plus net. Avec l’épreuve numérique, vous voyez des détails avant et après et pouvez encore demander des modifications."
+        },
+        "4": {
+          "q": "Puis-je voir le résultat avant l’impression ?",
+          "a": "Oui. Choisissez l’épreuve numérique dans le panier, offerte pour vos propres photos. Nous vous envoyons par e-mail le rendu du tirage sur le papier choisi, avec des détails avant et après. Vous avez 24 heures pour donner votre accord ou demander des modifications ; sans réponse, nous imprimons tel quel."
+        },
+        "5": {
+          "q": "Est-ce que cela marche avec les photos WhatsApp, les captures d’écran et les images IA ?",
+          "a": "Oui, l’agrandissement est fait pour cela. Envoyez toutefois le plus grand fichier dont vous disposez : l’original de votre pellicule, ou le téléchargement complet depuis votre générateur. L’indicateur Qualité d’impression montre ensuite la netteté de votre tirage pour chaque format, avec et sans agrandissement."
+        }
+      },
+      "closeTitle": "Envoyez votre photo et voyez sa netteté",
+      "closeText": "L’indicateur Qualité d’impression vous la montre pour chaque format, avec et sans agrandissement. Nous imprimons en giclée sur papier musée Hahnemühle, dans notre propre atelier à Den Bosch.",
+      "closeCta": "Envoyez votre photo"
+    }
   }
 }

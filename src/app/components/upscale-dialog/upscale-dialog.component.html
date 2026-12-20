@@ -1,0 +1,40 @@
+<div class="fixed inset-0 z-[60] flex items-stretch justify-center bg-slate-900/55 backdrop-blur-sm md:items-center md:p-6" (click)="close()">
+  <div #panel role="dialog" aria-modal="true" aria-labelledby="upscale-dialog-title" (click)="$event.stopPropagation()"
+    class="relative h-full w-full overflow-y-auto overscroll-contain bg-white md:h-auto md:max-h-[calc(100vh-3rem)] md:max-w-[960px] md:rounded-2xl md:shadow-[0_30px_80px_-30px_rgba(15,23,42,0.6)]">
+    <!-- Stays in the corner while the sheet scrolls -->
+    <div class="sticky top-0 z-10 flex h-0 justify-end">
+      <button #closeButton type="button" (click)="close()" [attr.aria-label]="'upscaling.modal.close' | t"
+        class="mr-2 mt-2 grid h-11 w-11 cursor-pointer place-items-center rounded-full border-0 bg-white/90 text-slate-600 shadow-[0_1px_4px_rgba(15,23,42,0.2)] transition-colors hover:text-[#384f8c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#db2877] md:mr-3 md:mt-3">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <div class="grid grid-cols-[minmax(0,1fr)] md:grid-cols-[minmax(0,42fr)_minmax(0,58fr)] md:gap-8 md:p-8">
+      <!-- Examples: first in the page order, so on phones they are on top (edge to edge) and reached first; on the right from tablets up -->
+      <div class="md:order-last">
+        <app-upscale-examples [flush]="true" sizes="(min-width: 960px) 520px, (min-width: 768px) 55vw, 100vw" />
+      </div>
+
+      <!-- Text: below the slider on phones, on the left from tablets up; the page opens in a new tab so the design stays open -->
+      <div class="px-5 pb-8 pt-6 md:p-0 md:pt-2">
+        <h2 id="upscale-dialog-title" class="m-0 text-2xl font-semibold tracking-tight text-slate-900">{{ 'upscaling.modal.title' | t }}</h2>
+        <p class="m-0 mt-3 text-[15px] leading-relaxed text-slate-600">{{ 'upscaling.modal.lead' | t }}</p>
+        <ul class="m-0 mt-5 grid list-none gap-2.5 p-0">
+          @for (point of points; track point) {
+          <li class="flex items-start gap-2.5 text-sm leading-snug text-slate-800">
+            <svg class="mt-px h-[18px] w-[18px] shrink-0 text-[#384f8c]" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5 8 14l7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            {{ 'upscaling.modal.points.' + point | t }}
+          </li>
+          }
+        </ul>
+        <h3 class="m-0 mt-6 text-sm font-semibold text-slate-900">{{ 'upscaling.modal.whenTitle' | t }}</h3>
+        <p class="m-0 mt-1 text-sm leading-relaxed text-slate-600">{{ 'upscaling.modal.when' | t }}</p>
+        <p class="m-0 mt-5 text-sm font-medium text-slate-900">{{ 'upscaling.modal.price' | t }}</p>
+        <a [href]="pageHref" target="_blank" rel="noopener" class="mt-4 inline-flex items-center gap-1 text-sm font-medium text-[#384f8c] underline decoration-[#384f8c]/30 underline-offset-[3px] transition-colors hover:decoration-[#384f8c]">
+          {{ 'upscaling.modal.more' | t }} <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</div>

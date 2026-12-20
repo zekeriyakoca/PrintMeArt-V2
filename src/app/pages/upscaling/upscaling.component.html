@@ -1,0 +1,157 @@
+<div class="guide-page">
+  <!-- Hero: what it is, the way in, and the first example next to it (below on phones) -->
+  <header class="ghero">
+    <div class="wrap">
+      <nav class="crumbs" [attr.aria-label]="'artist.breadcrumb' | t"><a routerLink="/">PrintMeArt</a><span>/</span><b>{{ 'upscaling.name' | t }}</b></nav>
+      <div class="uhero">
+        <div>
+          <p class="eyebrow">{{ 'upscaling.page.eyebrow' | t }}</p>
+          <h1>{{ 'upscaling.page.title' | t }}</h1>
+          <p class="lead">{{ 'upscaling.page.lead' | t }}</p>
+          <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <a [routerLink]="designLink" class="ubtn">{{ 'upscaling.page.cta' | t }} <span aria-hidden="true">→</span></a>
+            <span class="text-sm text-white/70">{{ 'upscaling.page.ctaNote' | t }}</span>
+          </div>
+        </div>
+        <div class="rounded-3xl bg-white p-3 text-slate-900 shadow-[0_40px_80px_-40px_rgba(0,0,0,0.6)] sm:p-4">
+          <app-before-after class="block overflow-hidden rounded-2xl" [before]="hero.before" [after]="hero.after" [width]="width" [height]="height" [eager]="true"
+            sizes="(min-width: 1200px) 560px, (min-width: 900px) 48vw, 100vw"
+            [beforeLabel]="'upscaling.slider.before' | t" [afterLabel]="'upscaling.slider.after' | t" [handleLabel]="'upscaling.slider.handle' | t" [valueText]="'upscaling.slider.valueText' | t" />
+          <p class="uhero-cap text-sm leading-snug text-slate-700">{{ 'upscaling.examples.' + hero.photo + '.caption' | t }}</p>
+          <p class="uhero-note text-xs leading-snug text-slate-500">{{ 'upscaling.slider.note' | t }}</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Three photos, each its own slider -->
+  <section class="usec" aria-labelledby="examples-title">
+    <div class="wrap">
+      <h2 id="examples-title" class="uh2">{{ 'upscaling.page.examplesTitle' | t }}</h2>
+      <p class="ulead">{{ 'upscaling.page.examplesLead' | t }}</p>
+      <ul class="ugrid grid list-none gap-5 lg:grid-cols-3">
+        @for (photo of photos; track photo) {
+        <li class="ucard ucard--flush">
+          <app-upscale-detail-slider [photo]="photo" sizes="(min-width: 1200px) 380px, (min-width: 1024px) 31vw, 100vw" chipsClass="px-5 pt-3" />
+          <p class="ucap ucap--chips">{{ 'upscaling.examples.' + photo + '.caption' | t }}</p>
+        </li>
+        }
+      </ul>
+      <p class="unote text-xs text-slate-500">{{ 'upscaling.slider.note' | t }}</p>
+    </div>
+  </section>
+
+  <!-- When it helps -->
+  <section class="usec usec--wall" aria-labelledby="when-title">
+    <div class="wrap">
+      <h2 id="when-title" class="uh2">{{ 'upscaling.page.whenTitle' | t }}</h2>
+      <p class="ulead">{{ 'upscaling.page.whenLead' | t }}</p>
+      <ul class="ugrid grid list-none gap-4 md:grid-cols-3">
+        @for (key of when; track key) {
+        <li class="ucard">
+          <h3 class="text-lg font-semibold text-slate-900">{{ 'upscaling.page.when.' + key + '.title' | t }}</h3>
+          <p class="utext leading-relaxed text-slate-600">{{ 'upscaling.page.when.' + key + '.text' | t }}</p>
+        </li>
+        }
+      </ul>
+      <p class="tip">{{ 'upscaling.page.ppiNote' | t }}</p>
+    </div>
+  </section>
+
+  <!-- What we do, step by step -->
+  <section class="usec" aria-labelledby="what-title">
+    <div class="wrap">
+      <h2 id="what-title" class="uh2">{{ 'upscaling.page.whatTitle' | t }}</h2>
+      <ol class="ugrid grid list-none gap-4 md:grid-cols-3">
+        @for (key of what; track key; let i = $index) {
+        <li class="ucard">
+          <div class="flex items-start gap-3">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#384f8c]/10 text-sm font-semibold text-[#384f8c]" aria-hidden="true">{{ i + 1 }}</span>
+            <h3 class="ustep-title text-lg font-semibold text-slate-900">{{ 'upscaling.page.what.' + key + '.title' | t }}</h3>
+          </div>
+          <p class="utext leading-relaxed text-slate-600">{{ 'upscaling.page.what.' + key + '.text' | t }}</p>
+        </li>
+        }
+      </ol>
+      <p class="unote text-sm text-slate-500">{{ 'upscaling.page.whatNote' | t }}</p>
+    </div>
+  </section>
+
+  <!-- Colour and light: its own topic, the whole photo as the phone file and as the print file -->
+  <section class="usec usec--wall" aria-labelledby="colour-title">
+    <div class="wrap ucolour">
+      <div>
+        <p class="eyebrow">{{ 'upscaling.colour.eyebrow' | t }}</p>
+        <h2 id="colour-title" class="uh2 ucolour-title">{{ 'upscaling.colour.title' | t }}</h2>
+        <p class="ulead">{{ 'upscaling.colour.text' | t }}</p>
+        <p class="ulead">{{ 'upscaling.colour.more' | t }}</p>
+        <a routerLink="/print-process" class="ucolour-link text-sm font-semibold text-[#384f8c] hover:underline">{{ 'upscaling.colour.moreLink' | t }} <span aria-hidden="true">→</span></a>
+      </div>
+      <figure class="ucard ucard--flush m-0">
+        <app-before-after class="block" [before]="colour.before" [after]="colour.after" ratio="5 / 4" [width]="colourWidth" [height]="colourHeight"
+          sizes="(min-width: 1200px) 680px, (min-width: 768px) 56vw, 100vw"
+          [beforeLabel]="'upscaling.colour.before' | t" [afterLabel]="'upscaling.colour.after' | t" [handleLabel]="'upscaling.colour.handle' | t" [valueText]="'upscaling.colour.valueText' | t" />
+        <figcaption class="ucap">{{ 'upscaling.colour.caption' | t }}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Price and the free digital proof -->
+  <section class="usec" aria-labelledby="price-title">
+    <div class="wrap grid gap-5 md:grid-cols-2">
+      <!-- The price as a big figure on top and the way in at the bottom, so it stands as tall as the proof card next to it -->
+      <div class="ucard flex flex-col">
+        <p class="uprice" aria-hidden="true">€{{ price }}</p>
+        <h2 id="price-title" class="uh2">{{ 'upscaling.page.priceTitle' | t }}</h2>
+        <p class="utext leading-relaxed text-slate-600">{{ 'upscaling.page.priceText' | t }}</p>
+        <a [routerLink]="designLink" class="mt-auto inline-block self-start pt-5 text-sm font-semibold text-[#384f8c] hover:underline">{{ 'upscaling.page.cta' | t }} →</a>
+      </div>
+      <div class="ucard flex flex-col gap-5 sm:flex-row">
+        <img class="block h-auto w-32 shrink-0 self-start rounded-lg border border-slate-200 bg-slate-50 sm:w-36" [src]="proofImage" [attr.srcset]="proofSrcset"
+          sizes="144px" width="960" height="1359" loading="lazy" decoding="async" [alt]="'whyUs.samples.enhancement.alt' | t" />
+        <div>
+          <h3 class="text-xl font-semibold text-slate-900">{{ 'upscaling.page.proofTitle' | t }}</h3>
+          <p class="utext leading-relaxed text-slate-600">{{ 'upscaling.page.proofText' | t }}</p>
+          <p class="utext leading-relaxed text-slate-600">{{ 'upscaling.page.proofCancel' | t }}</p>
+          <a [href]="proofPdf" target="_blank" rel="noopener" class="mt-4 inline-block text-sm font-semibold text-[#384f8c] hover:underline">{{ 'upscaling.page.proofLink' | t }} →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ: the same accordion as why-us -->
+  <section class="usec usec--wall" aria-labelledby="faq-title">
+    <div class="wrap">
+      <h2 id="faq-title" class="uh2 ufaq-title">{{ 'upscaling.page.faqTitle' | t }}</h2>
+      <div class="max-w-3xl divide-y divide-slate-200 border-y border-slate-200">
+        @for (key of faq; track key) {
+        <details class="group py-5">
+          <summary class="flex cursor-pointer list-none select-none items-center justify-between">
+            <span class="pr-6 font-medium text-slate-900">{{ 'upscaling.page.faq.' + key + '.q' | t }}</span>
+            <svg class="h-5 w-5 shrink-0 text-slate-400 transition-transform duration-200 group-open:rotate-45"
+              fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+          </summary>
+          <p class="ufaq-a leading-relaxed text-slate-600">{{ 'upscaling.page.faq.' + key + '.a' | t }}</p>
+        </details>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing band -->
+  <section class="pb-4">
+    <div class="wrap">
+      <div class="cta uband flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+        <div>
+          <h2 class="text-2xl font-light md:text-3xl">{{ 'upscaling.page.closeTitle' | t }}</h2>
+          <p class="utext text-white/75">{{ 'upscaling.page.closeText' | t }}</p>
+        </div>
+        <a [routerLink]="designLink" class="ubtn shrink-0">{{ 'upscaling.page.closeCta' | t }} <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <app-guide-links [ids]="readAlso" />
+</div>

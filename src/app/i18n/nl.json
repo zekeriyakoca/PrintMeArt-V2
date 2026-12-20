@@ -2017,5 +2017,157 @@
     "error": "Versturen lukte niet. Mail ons via support@printmeart.nl.",
     "whole": "Hele bestelling",
     "subject": "Herroeping bestelling {{order}}"
+  },
+  "upscaling": {
+    "name": "Professionele vergroting",
+    "footer": "Foto vergroten",
+    "seoTitle": "Foto vergroten voor print bij lage resolutie",
+    "seoDescription": "Foto met lage resolutie groot afdrukken? Wij vergroten je foto en herstellen beschadigde plekken. Bekijk voor en na. €4 per foto.",
+    "slider": {
+      "before": "Jouw foto",
+      "after": "Na vergroting",
+      "handle": "Schuif tussen je foto en de vergrote foto",
+      "valueText": "{{before}}% jouw foto, {{after}}% na vergroting",
+      "examples": "Voorbeelden",
+      "details": "Details",
+      "note": "Een detail van het printbestand, vergroot. Kleur en licht zijn het werk van onze ontwerper, bij elke print inbegrepen. Dit zijn onze eigen foto’s."
+    },
+    "examples": {
+      "tea": {
+        "name": "Thee in de tuin",
+        "caption": "Een kleine telefoonfoto van 806 × 1.256 pixels, geprint op 40 × 50 cm. Dat is ongeveer 50 pixels per inch.",
+        "alt": "Detail van een telefoonfoto van een man die thee drinkt in een tuin",
+        "details": {
+          "face": "Gezicht",
+          "hand": "Hand",
+          "glass": "Theeglas",
+          "tree": "Takken"
+        }
+      },
+      "castle": {
+        "name": "Kasteel aan het meer",
+        "caption": "Een telefoonfoto van 12 megapixel, gemaakt op een grijze dag en geprint op 50 × 40 cm: ongeveer 190 pixels per inch, net onder de 200 die we willen.",
+        "alt": "Detail van een telefoonfoto van een vrouw bij een kasteel aan een meer",
+        "details": {
+          "roof": "Dak",
+          "face": "Gezicht",
+          "tower": "Torentje",
+          "flowers": "Bloemen"
+        }
+      },
+      "cat": {
+        "name": "Kat aan tafel",
+        "caption": "Een telefoonfoto van 12 megapixel, ’s avonds binnen gemaakt en geprint op 40 × 50 cm: ongeveer 190 pixels per inch.",
+        "alt": "Detail van een telefoonfoto van een vrouw en een kat aan tafel",
+        "details": {
+          "cat": "Kat",
+          "face": "Gezicht",
+          "fur": "Vacht",
+          "tiles": "Speelstenen"
+        }
+      }
+    },
+    "link": "Bekijk voor en na",
+    "modal": {
+      "title": "Professionele vergroting",
+      "lead": "We maken je foto scherp voor het formaat dat je kiest. Zo kan ook een kleine of doorgestuurde foto groot aan de muur.",
+      "points": {
+        "1": "We vergroten je foto voor het gekozen formaat",
+        "2": "We verscherpen hem vóór het printen",
+        "3": "We herstellen beschadigde plekken: krassen, vlekken, compressieschade"
+      },
+      "whenTitle": "Wanneer heb je het nodig?",
+      "when": "De meter Printkwaliteit laat het per formaat zien. Komt je foto op het gekozen formaat onder de 200 pixels per inch, dan helpt vergroting.",
+      "price": "€4 per foto. Je zet het zelf aan.",
+      "more": "Alles over vergroting",
+      "close": "Sluiten"
+    },
+    "colour": {
+      "eyebrow": "Kleur en licht",
+      "title": "We stemmen kleur en licht af op je papier",
+      "text": "Onze ontwerper maakte deze foto van een grijze dag lichter en stemde de kleur af op het papier waarop hij is geprint: witbalans, contrast, voller blauw en groen. Dat hoort bij elke print van je eigen foto, niet bij de optie van €4.",
+      "before": "Telefoonfoto",
+      "after": "Printbestand",
+      "handle": "Schuif tussen de telefoonfoto en het printbestand",
+      "valueText": "{{before}}% telefoonfoto, {{after}}% printbestand",
+      "alt": "Telefoonfoto van een vrouw bij een kasteel aan een meer op een grijze dag",
+      "caption": "De hele foto: het telefoonbestand naast het bestand dat we hebben geprint, 50 × 40 cm op Hahnemühle FineArt Baryta.",
+      "more": "De rest staat in ons printproces: een kleurprofiel per papier, de digitale proef en de handcontrole.",
+      "moreLink": "Zo bereiden we voor en printen we"
+    },
+    "page": {
+      "eyebrow": "Professionele vergroting",
+      "title": "Foto vergroten voor een scherpe print",
+      "lead": "Te weinig pixels voor het formaat dat je wilt? Wij vergroten en verscherpen je foto en herstellen beschadigde plekken. Zo wordt ook een kleine foto groot en scherp.",
+      "cta": "Upload je foto",
+      "ctaNote": "€4 per foto · alleen bij Jouw ontwerp",
+      "examplesTitle": "Voor en na: drie van onze eigen foto’s, elk met vier details",
+      "examplesLead": "Kies een foto en een detail en schuif heen en weer. Links de telefoonfoto, vergroot zonder bewerking. Rechts hetzelfde detail uit het bestand dat we hebben geprint.",
+      "whenTitle": "Wanneer heb je het nodig?",
+      "whenLead": "Hoe groter het formaat, hoe meer pixels het vraagt. In deze drie gevallen maakt vergroting het verschil.",
+      "when": {
+        "1": {
+          "title": "De meter geeft het aan",
+          "text": "Upload je foto op Jouw ontwerp en de meter Printkwaliteit laat per formaat zien hoe scherp je print wordt. Is de score laag, dan zet je vergroting aan."
+        },
+        "2": {
+          "title": "Je bestand is klein of doorgestuurd",
+          "text": "Een foto uit WhatsApp, een schermafbeelding, een oud of klein bestand, een AI-afbeelding: ze hebben vaak te weinig pixels voor een groot formaat."
+        },
+        "3": {
+          "title": "Je wilt groter dan je bestand toelaat",
+          "text": "Je had een formaat in gedachten, voor boven de bank of in de lijst die er al hangt. Je houdt dat formaat en wij maken je foto er scherp voor."
+        }
+      },
+      "ppiNote": "Voor een scherpe print rekenen we met minstens 200 pixels per inch (ppi) op het formaat dat je kiest. De meter geeft aan welke formaten daaronder komen, en hoe scherp ze worden met en zonder vergroting.",
+      "whatTitle": "Wat we doen",
+      "what": {
+        "1": {
+          "title": "Vergroten",
+          "text": "We vergroten je foto voor het formaat dat je hebt gekozen, zodat hij ook op groot papier scherp is."
+        },
+        "2": {
+          "title": "Verscherpen",
+          "text": "Na het vergroten verscherpen we je foto vóór het printen, zodat hij op het gekozen formaat scherp op papier komt."
+        },
+        "3": {
+          "title": "Beschadigde plekken herstellen",
+          "text": "Krassen, vlekken en compressieschade herstellen we. Zoals bij elke print controleert een ontwerper daarna je bestand, snijdt het met de hand bij en stemt de kleur af op je papier."
+        }
+      },
+      "whatNote": "Het blijft jouw beeld: dezelfde mensen, dezelfde plek, hetzelfde moment. Vergroting maakt het scherper; kleur en licht zijn een aparte stap, hieronder. Met de gratis digitale proef zie je het voordat we printen.",
+      "priceTitle": "€4 per foto, en je kiest het zelf",
+      "priceText": "Professionele vergroting kost €4 per foto. Je vindt de optie alleen bij Jouw ontwerp, voor je eigen foto’s. Ze staat nooit vanzelf aan: je zet vergroting zelf aan. De meter Printkwaliteit laat per formaat zien hoe scherp je print wordt, met en zonder.",
+      "proofTitle": "Eerst zien, dan printen",
+      "proofText": "Kies in de winkelmand de digitale proef, gratis voor je eigen foto’s. We mailen je hoe de print er op het gekozen papier uit gaat zien, met details van voor en na de vergroting. Je hebt 24 uur om akkoord te geven of wijzigingen door te geven; horen we niets, dan printen we zoals getoond.",
+      "proofCancel": "Annuleer je terwijl de proef op je akkoord wacht, dan houden we alleen de €4 voor vergroting in, omdat dat werk al gedaan is. Tot we beginnen, annuleer je gratis.",
+      "proofLink": "Bekijk een voorbeeldproef (PDF)",
+      "faqTitle": "Veelgestelde vragen over foto vergroten",
+      "faq": {
+        "1": {
+          "q": "Is mijn foto te klein om groot af te drukken?",
+          "a": "Dat zie je meteen. Upload je foto op Jouw ontwerp en de meter Printkwaliteit laat per formaat zien hoe scherp je print wordt. Voor een scherpe print rekenen we met minstens 200 pixels per inch op het gekozen formaat. Komt je foto daaronder, dan kies je een kleiner formaat of zet je professionele vergroting aan."
+        },
+        "2": {
+          "q": "Wat kost het om een foto te laten vergroten?",
+          "a": "Professionele vergroting kost €4 per foto, boven op de prijs van je print. De optie is er alleen bij Jouw ontwerp, voor je eigen foto’s, en staat nooit vanzelf aan: je zet vergroting zelf aan."
+        },
+        "3": {
+          "q": "Verandert vergroting mijn foto?",
+          "a": "Wat er op je foto staat, blijft hetzelfde. We vergroten en verscherpen hem en herstellen beschadigde plekken, zodat de print scherper wordt. Kies je de digitale proef, dan zie je details van voor en na en kun je nog wijzigingen doorgeven."
+        },
+        "4": {
+          "q": "Kan ik het resultaat zien voordat jullie printen?",
+          "a": "Ja. Kies in de winkelmand de digitale proef, gratis voor je eigen foto’s. We mailen je hoe de print er op het gekozen papier uit gaat zien, met details van voor en na. Je hebt 24 uur om akkoord te geven of wijzigingen door te geven; horen we niets, dan printen we zoals getoond."
+        },
+        "5": {
+          "q": "Werkt het ook bij WhatsApp-foto’s, schermafbeeldingen en AI-afbeeldingen?",
+          "a": "Ja, daar is vergroting voor bedoeld. Upload wel altijd het grootste bestand dat je hebt: het origineel uit je camerarol, of de volledige download uit je generator. De meter Printkwaliteit laat daarna per formaat zien hoe scherp je print wordt, met en zonder vergroting."
+        }
+      },
+      "closeTitle": "Upload je foto en zie hoe scherp hij wordt",
+      "closeText": "De meter Printkwaliteit laat het per formaat zien, met en zonder vergroting. Wij printen als giclée op museumpapier van Hahnemühle, in onze eigen studio in Den Bosch.",
+      "closeCta": "Upload je foto"
+    }
   }
 }

@@ -1872,5 +1872,157 @@
     "error": "Sending failed. Email us at support@printmeart.nl.",
     "whole": "Whole order",
     "subject": "Withdrawal order {{order}}"
+  },
+  "upscaling": {
+    "name": "Professional upscaling",
+    "footer": "Photo upscaling",
+    "seoTitle": "Upscale a low-resolution photo for print",
+    "seoDescription": "Low-resolution photo, large print? We upscale your photo and restore damaged spots. See before and after. €4 per photo.",
+    "slider": {
+      "before": "Your photo",
+      "after": "After upscaling",
+      "handle": "Slide between your photo and the upscaled photo",
+      "valueText": "{{before}} % your photo, {{after}} % after upscaling",
+      "examples": "Examples",
+      "details": "Details",
+      "note": "A detail of the print file, enlarged. Colour and light are our designer's work, part of every print. These are our own photos."
+    },
+    "examples": {
+      "tea": {
+        "name": "Tea in the garden",
+        "caption": "A small phone photo of 806 × 1,256 pixels, printed at 40 × 50 cm. That is about 50 pixels per inch.",
+        "alt": "Detail of a phone photo of a man drinking tea in a garden",
+        "details": {
+          "face": "Face",
+          "hand": "Hand",
+          "glass": "Tea glass",
+          "tree": "Branches"
+        }
+      },
+      "castle": {
+        "name": "Castle by the lake",
+        "caption": "A 12-megapixel phone photo taken on a grey day, printed at 50 × 40 cm: about 190 pixels per inch, just under the 200 we want.",
+        "alt": "Detail of a phone photo of a woman at a castle by a lake",
+        "details": {
+          "roof": "Roof",
+          "face": "Face",
+          "tower": "Turret",
+          "flowers": "Flowers"
+        }
+      },
+      "cat": {
+        "name": "Cat at the table",
+        "caption": "A 12-megapixel phone photo taken indoors in the evening, printed at 40 × 50 cm: about 190 pixels per inch.",
+        "alt": "Detail of a phone photo of a woman and a cat at a table",
+        "details": {
+          "cat": "Cat",
+          "face": "Face",
+          "fur": "Fur",
+          "tiles": "Game tiles"
+        }
+      }
+    },
+    "link": "See before and after",
+    "modal": {
+      "title": "Professional upscaling",
+      "lead": "We make your photo sharp for the size you choose. So a small or forwarded photo can still go large on the wall.",
+      "points": {
+        "1": "We upscale your photo for the size you chose",
+        "2": "We sharpen it before printing",
+        "3": "We restore damaged spots: scratches, marks, compression damage"
+      },
+      "whenTitle": "When do you need it?",
+      "when": "The print quality meter shows it for each size. If your photo falls below 200 pixels per inch at the size you chose, upscaling helps.",
+      "price": "€4 per photo. You switch it on yourself.",
+      "more": "Everything about upscaling",
+      "close": "Close"
+    },
+    "colour": {
+      "eyebrow": "Colour and light",
+      "title": "We tune colour and light to your paper",
+      "text": "Our designer brightened this grey-day photo and tuned its colour for the paper it was printed on: white balance, contrast, fuller blues and greens. It is part of every print of your own photo, not the €4 option.",
+      "before": "Phone photo",
+      "after": "Print file",
+      "handle": "Slide between the phone photo and the print file",
+      "valueText": "{{before}} % phone photo, {{after}} % print file",
+      "alt": "Phone photo of a woman at a lakeside castle on a grey day",
+      "caption": "The whole photo: the phone file next to the file we printed, 50 × 40 cm on Hahnemühle FineArt Baryta.",
+      "more": "The rest is in our print process: a colour profile for each paper, the digital proof and the hand check.",
+      "moreLink": "How we prepare and print"
+    },
+    "page": {
+      "eyebrow": "Professional upscaling",
+      "title": "Photo upscaling for a sharp, large print",
+      "lead": "Too few pixels for the size you want? We upscale and sharpen your photo and restore damaged spots. So a small photo prints large and sharp.",
+      "cta": "Upload your photo",
+      "ctaNote": "€4 per photo · only on Your design",
+      "examplesTitle": "Before and after: three of our own photos, four details each",
+      "examplesLead": "Pick a photo and a detail, then drag the slider. On the left, the phone photo, enlarged without any work. On the right, the same detail from the file we printed.",
+      "whenTitle": "When do you need it?",
+      "whenLead": "The larger the size, the more pixels it asks for. In these three cases upscaling makes the difference.",
+      "when": {
+        "1": {
+          "title": "The meter tells you",
+          "text": "Upload your photo on Your design and the print quality meter shows how sharp your print will be at each size. If the score is low, switch on upscaling."
+        },
+        "2": {
+          "title": "Your file is small or forwarded",
+          "text": "A photo from WhatsApp, a screenshot, an old or small file, an AI image: they often have too few pixels for a large size."
+        },
+        "3": {
+          "title": "You want to go bigger than your file allows",
+          "text": "You had a size in mind, for above the sofa or for a frame you already own. You keep that size and we make your photo sharp for it."
+        }
+      },
+      "ppiNote": "For a sharp print we want at least 200 pixels per inch (ppi) at the size you choose. The meter flags the sizes that fall below that, and shows how sharp they get with and without upscaling.",
+      "whatTitle": "What we do",
+      "what": {
+        "1": {
+          "title": "Upscale",
+          "text": "We upscale your photo for the size you chose, so it stays sharp on a large sheet too."
+        },
+        "2": {
+          "title": "Sharpen",
+          "text": "After upscaling we sharpen your photo before printing, so it looks crisp on paper at the size you chose."
+        },
+        "3": {
+          "title": "Restore damaged spots",
+          "text": "We restore scratches, marks and compression damage. As with every print, a designer then checks your file, crops it by hand and tunes the colour to your paper."
+        }
+      },
+      "whatNote": "It stays your picture: same people, same place, same moment. Upscaling makes it sharper; colour and light are a separate step, below. With the free digital proof you see it before we print.",
+      "priceTitle": "€4 per photo, and you choose it yourself",
+      "priceText": "Professional upscaling costs €4 per photo. You only find it on Your design, for your own photos, and it is never switched on for you. You switch it on yourself. The print quality meter shows how sharp your print will be at each size, with and without it.",
+      "proofTitle": "See it first, then print",
+      "proofText": "Choose the digital proof in the cart, free for your own photos. We email you how the print will look on the chosen paper, with before-and-after details of the upscaling. You have 24 hours to approve or ask for changes; if we hear nothing, we print as shown.",
+      "proofCancel": "If you cancel while the proof waits for your approval, we only keep the €4 for upscaling, because that work has been done. Until we start, cancelling is free.",
+      "proofLink": "See a sample proof (PDF)",
+      "faqTitle": "Questions about photo upscaling",
+      "faq": {
+        "1": {
+          "q": "Is my photo too small for a large print?",
+          "a": "You see it straight away. Upload your photo on Your design and the print quality meter shows how sharp your print will be at each size. For a sharp print we want at least 200 pixels per inch at the size you choose. If your photo falls short, pick a smaller size or switch on professional upscaling."
+        },
+        "2": {
+          "q": "What does it cost to upscale a photo?",
+          "a": "Professional upscaling costs €4 per photo, on top of the price of your print. It is only available on Your design, for your own photos, and it is never switched on for you. You switch it on yourself."
+        },
+        "3": {
+          "q": "Does upscaling change my photo?",
+          "a": "What is in your photo stays the same. We upscale and sharpen it and restore damaged spots, so the print gets sharper. If you choose the digital proof, you see before-and-after details and can still ask for changes."
+        },
+        "4": {
+          "q": "Can I see the result before you print?",
+          "a": "Yes. Choose the digital proof in the cart, free for your own photos. We email you how the print will look on the chosen paper, with before-and-after details. You have 24 hours to approve or ask for changes; if we hear nothing, we print as shown."
+        },
+        "5": {
+          "q": "Does it work on WhatsApp photos, screenshots and AI images?",
+          "a": "Yes, that is what upscaling is for. Do upload the largest file you have: the original from your camera roll, or the full download from your generator. The print quality meter then shows how sharp your print will be at each size, with and without upscaling."
+        }
+      },
+      "closeTitle": "Upload your photo and see how sharp it gets",
+      "closeText": "The print quality meter shows it for each size, with and without upscaling. We print as giclée on Hahnemühle museum paper, in our own studio in Den Bosch.",
+      "closeCta": "Upload your photo"
+    }
   }
 }

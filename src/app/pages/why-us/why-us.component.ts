@@ -6,6 +6,7 @@ import { TranslatePipe } from '../../services/i18n/translate.pipe';
 import { TranslationService } from '../../services/i18n/translation.service';
 import { SeoService } from '../../services/seo/seo.service';
 import { designPath } from '../../shared/design-path';
+import { upscalingPath } from '../../upscaling/upscaling';
 
 /** One difference; its texts are whyUs.points.<key>.title, .text and .link, and it links to where we explain it in full */
 interface Point {
@@ -37,6 +38,7 @@ export class WhyUsComponent {
   private readonly language = inject(LanguageService).currentLanguageCode();
   /** The router adds the language itself */
   readonly designLink = designPath(this.language);
+  readonly upscalingLink = upscalingPath(this.language);
 
   /** The fragments are the print process page's step anchors */
   readonly points: Point[] = [

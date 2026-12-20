@@ -62,7 +62,7 @@ export const GUIDES_DE: Record<string, GuideText> = {
       { t: 'p', html: 'Die meisten Handys machen Fotos mit 12 Megapixeln (4.000 × 3.000 Pixel). Damit druckst du scharf bis etwa 38 × 50 cm, <strong>30 × 40 cm</strong> sind also locker drin. Neuere Handys mit 48-Megapixel-Modus schaffen auch 60 × 90 cm – vorausgesetzt, du nutzt diesen Modus. Achtung: Ein Foto, das du per WhatsApp oder über Social Media bekommen hast, ist oft stark verkleinert. Nimm immer die Originaldatei.' },
       { t: 'tip', title: 'So findest du die Pixelzahl', html: 'Auf dem iPhone wischst du in der Fotos-App auf dem Bild nach oben; bei Android tippst du auf das i-Symbol. Am Computer findest du sie in den Eigenschaften bzw. Informationen der Datei.' },
       { t: 'h2', id: 'too-small', text: 'Ist dein Foto zu klein?' },
-      { t: 'p', html: 'Dann wähle ein kleineres Format oder lass es von uns vergrößern. Mit professionellem Upscaling (4 €) vergrößern und schärfen wir dein Bild vor dem Druck. Du schaltest es selbst ein; die Anzeige zeigt dir, wie scharf dein Druck damit wird.' },
+      { t: 'p', html: 'Dann wähle ein kleineres Format oder lass es von uns vergrößern. Mit <a href="/de/professionelle-hochskalierung">professionellem Upscaling</a> (4 €) vergrößern und schärfen wir dein Bild vor dem Druck. Du schaltest es selbst ein; die Anzeige zeigt dir, wie scharf dein Druck damit wird.' },
       { t: 'h2', id: 'ratio', text: 'Achte auch auf das Seitenverhältnis' },
       { t: 'p', html: 'Ein Handyfoto hat meist das Verhältnis 3:4, ein Format wie 21 × 30 cm ist etwas länglicher. Passt dein Foto nicht genau, schneiden wir es von Hand zu. Würde dabei etwas Wichtiges wegfallen, schicken wir dir den Entwurf vorher zur Freigabe.' },
     ],

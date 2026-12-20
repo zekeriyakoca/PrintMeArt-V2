@@ -1,6 +1,7 @@
 import { Route, Routes, UrlSegment } from '@angular/router';
 import { categoryBySlug } from './shared/category-path';
 import { DESIGN_SEGMENT, designPath } from './shared/design-path';
+import { UPSCALING_SEGMENT, upscalingPath } from './upscaling/upscaling';
 import { HomeComponent } from './pages/home/home.component';
 import { AuthenticationGuard } from './services/authentication/authentication.guard';
 import { languagePaths } from './services/i18n/languages';
@@ -75,6 +76,12 @@ export const routes: Routes = [
     path,
     loadComponent: () => import('./pages/custom-design/custom-design.component').then((m) => m.CustomDesignComponent),
     data: { seo: 'yourDesign', paths: languagePaths(designPath) },
+  })),
+  // Professional upscaling: /nl/professionele-vergroting, /en/professional-upscaling; server.ts moves the other language's word to this language's
+  ...Object.values(UPSCALING_SEGMENT).map((path) => ({
+    path,
+    loadComponent: () => import('./pages/upscaling/upscaling.component').then((m) => m.UpscalingComponent),
+    data: { paths: languagePaths(upscalingPath) },
   })),
   {
     path: 'profile',

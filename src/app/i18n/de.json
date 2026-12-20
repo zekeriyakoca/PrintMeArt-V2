@@ -2022,5 +2022,157 @@
     "error": "Senden fehlgeschlagen. Schreib uns an support@printmeart.nl.",
     "whole": "Ganze Bestellung",
     "subject": "Widerruf Bestellung {{order}}"
+  },
+  "upscaling": {
+    "name": "Professionelle Hochskalierung",
+    "footer": "Foto hochskalieren",
+    "seoTitle": "Foto hochskalieren für den großen Druck",
+    "seoDescription": "Foto mit niedriger Auflösung groß drucken? Wir skalieren dein Foto hoch und restaurieren beschädigte Stellen. Vorher und nachher ansehen. €4 pro Foto.",
+    "slider": {
+      "before": "Dein Foto",
+      "after": "Nach der Hochskalierung",
+      "handle": "Zwischen deinem Foto und dem hochskalierten Foto schieben",
+      "valueText": "{{before}} % dein Foto, {{after}} % nach der Hochskalierung",
+      "examples": "Beispiele",
+      "details": "Details",
+      "note": "Ein Detail der Druckdatei, vergrößert. Farbe und Licht sind die Arbeit unseres Designers, bei jedem Druck inklusive. Das sind unsere eigenen Fotos."
+    },
+    "examples": {
+      "tea": {
+        "name": "Tee im Garten",
+        "caption": "Ein kleines Handyfoto mit 806 × 1.256 Pixeln, gedruckt in 40 × 50 cm. Das sind etwa 50 Pixel pro Zoll.",
+        "alt": "Ausschnitt aus einem Handyfoto eines Mannes, der im Garten Tee trinkt",
+        "details": {
+          "face": "Gesicht",
+          "hand": "Hand",
+          "glass": "Teeglas",
+          "tree": "Zweige"
+        }
+      },
+      "castle": {
+        "name": "Schloss am See",
+        "caption": "Ein Handyfoto mit 12 Megapixeln, aufgenommen an einem grauen Tag, gedruckt in 50 × 40 cm: etwa 190 Pixel pro Zoll, knapp unter den 200, die wir brauchen.",
+        "alt": "Ausschnitt aus einem Handyfoto einer Frau vor einem Schloss am See",
+        "details": {
+          "roof": "Dach",
+          "face": "Gesicht",
+          "tower": "Türmchen",
+          "flowers": "Blumen"
+        }
+      },
+      "cat": {
+        "name": "Katze am Tisch",
+        "caption": "Ein Handyfoto mit 12 Megapixeln, abends in der Wohnung aufgenommen, gedruckt in 40 × 50 cm: etwa 190 Pixel pro Zoll.",
+        "alt": "Ausschnitt aus einem Handyfoto einer Frau und einer Katze am Tisch",
+        "details": {
+          "cat": "Katze",
+          "face": "Gesicht",
+          "fur": "Fell",
+          "tiles": "Spielsteine"
+        }
+      }
+    },
+    "link": "Vorher und nachher ansehen",
+    "modal": {
+      "title": "Professionelle Hochskalierung",
+      "lead": "Wir machen dein Foto scharf für das Format, das du wählst. So kommt auch ein kleines oder weitergeleitetes Foto groß an die Wand.",
+      "points": {
+        "1": "Wir skalieren dein Foto für das gewählte Format hoch",
+        "2": "Wir schärfen es vor dem Druck nach",
+        "3": "Wir restaurieren beschädigte Stellen: Kratzer, Flecken, Kompressionsschäden"
+      },
+      "whenTitle": "Wann brauchst du sie?",
+      "when": "Die Anzeige Druckqualität zeigt es dir für jedes Format. Liegt dein Foto im gewählten Format unter 200 Pixel pro Zoll, hilft die Hochskalierung.",
+      "price": "€4 pro Foto. Du schaltest sie selbst ein.",
+      "more": "Alles zur Hochskalierung",
+      "close": "Schließen"
+    },
+    "colour": {
+      "eyebrow": "Farbe und Licht",
+      "title": "Wir stimmen Farbe und Licht auf dein Papier ab",
+      "text": "Unser Designer hat dieses Foto von einem grauen Tag aufgehellt und die Farbe auf das Papier abgestimmt, auf dem es gedruckt wurde: Weißabgleich, Kontrast, kräftigeres Blau und Grün. Das gehört zu jedem Druck deines eigenen Fotos, nicht zur Option für €4.",
+      "before": "Handyfoto",
+      "after": "Druckdatei",
+      "handle": "Zwischen dem Handyfoto und der Druckdatei schieben",
+      "valueText": "{{before}} % Handyfoto, {{after}} % Druckdatei",
+      "alt": "Handyfoto einer Frau vor einem Schloss am See an einem grauen Tag",
+      "caption": "Das ganze Foto: die Handydatei neben der Datei, die wir gedruckt haben, 50 × 40 cm auf Hahnemühle FineArt Baryta.",
+      "more": "Alles Weitere steht in unserem Druckprozess: ein Farbprofil pro Papier, der digitale Proof und die Handprüfung.",
+      "moreLink": "So bereiten wir vor und drucken"
+    },
+    "page": {
+      "eyebrow": "Professionelle Hochskalierung",
+      "title": "Foto vergrößern für einen scharfen Druck",
+      "lead": "Zu wenige Pixel für dein Wunschformat? Wir skalieren dein Foto hoch, schärfen es nach und restaurieren beschädigte Stellen. So wird auch ein kleines Foto groß und scharf.",
+      "cta": "Lade dein Foto hoch",
+      "ctaNote": "€4 pro Foto · nur bei Dein Design",
+      "examplesTitle": "Vorher und nachher: drei unserer eigenen Fotos mit je vier Details",
+      "examplesLead": "Wähle ein Foto und ein Detail und schieb den Regler hin und her. Links das Handyfoto, unbearbeitet vergrößert. Rechts derselbe Ausschnitt aus der Datei, die wir gedruckt haben.",
+      "whenTitle": "Wann brauchst du sie?",
+      "whenLead": "Je größer das Format, desto mehr Pixel braucht es. In diesen drei Fällen macht die Hochskalierung den Unterschied.",
+      "when": {
+        "1": {
+          "title": "Die Anzeige sagt es dir",
+          "text": "Lade dein Foto bei Dein Design hoch, und die Anzeige Druckqualität zeigt dir für jedes Format, wie scharf dein Druck wird. Ist der Wert niedrig, schaltest du die Hochskalierung ein."
+        },
+        "2": {
+          "title": "Deine Datei ist klein oder weitergeleitet",
+          "text": "Ein Foto aus WhatsApp, ein Screenshot, eine alte oder kleine Datei, ein KI-Bild: Oft reichen die Pixel nicht für ein großes Format."
+        },
+        "3": {
+          "title": "Du willst größer drucken, als die Datei hergibt",
+          "text": "Du hattest ein Format im Kopf, für die Wand über dem Sofa oder den Rahmen, der schon hängt. Du bleibst dabei, und wir machen dein Foto dafür scharf."
+        }
+      },
+      "ppiNote": "Für einen scharfen Druck brauchen wir mindestens 200 Pixel pro Zoll (ppi) in der gewählten Größe. Die Anzeige markiert die Formate, die darunter liegen, und zeigt, wie scharf sie mit und ohne Hochskalierung werden.",
+      "whatTitle": "Was wir tun",
+      "what": {
+        "1": {
+          "title": "Hochskalieren",
+          "text": "Wir skalieren dein Foto für das gewählte Format hoch, damit es auch auf einem großen Bogen scharf bleibt."
+        },
+        "2": {
+          "title": "Nachschärfen",
+          "text": "Nach dem Hochskalieren schärfen wir dein Foto vor dem Druck nach, damit es im gewählten Format scharf aufs Papier kommt."
+        },
+        "3": {
+          "title": "Beschädigte Stellen restaurieren",
+          "text": "Kratzer, Flecken und Kompressionsschäden restaurieren wir. Wie bei jedem Druck prüft ein Designer danach deine Datei, schneidet sie von Hand zu und stimmt die Farbe auf dein Papier ab."
+        }
+      },
+      "whatNote": "Es bleibt dein Bild: dieselben Menschen, derselbe Ort, derselbe Moment. Die Hochskalierung macht es schärfer; Farbe und Licht sind ein eigener Schritt, siehe unten. Mit dem kostenlosen digitalen Proof siehst du es, bevor wir drucken.",
+      "priceTitle": "€4 pro Foto, und du entscheidest selbst",
+      "priceText": "Die professionelle Hochskalierung kostet €4 pro Foto. Es gibt sie nur bei Dein Design, für deine eigenen Fotos, und sie ist nie von selbst eingeschaltet. Du schaltest sie selbst ein. Die Anzeige Druckqualität zeigt dir für jedes Format, wie scharf dein Druck wird, mit und ohne.",
+      "proofTitle": "Erst ansehen, dann drucken",
+      "proofText": "Wähle im Warenkorb den digitalen Proof, kostenlos für deine eigenen Fotos. Wir mailen dir, wie der Druck auf dem gewählten Papier aussehen wird, dazu Details vor und nach der Hochskalierung. Du hast 24 Stunden für deine Freigabe oder Änderungen; hören wir nichts, drucken wir wie gezeigt.",
+      "proofCancel": "Stornierst du, solange der Proof auf deine Freigabe wartet, behalten wir nur die €4 für die Hochskalierung ein, weil diese Arbeit bereits erledigt ist. Bis wir beginnen, stornierst du kostenlos.",
+      "proofLink": "Beispiel-Proof ansehen (PDF)",
+      "faqTitle": "Häufige Fragen zum Vergrößern von Fotos",
+      "faq": {
+        "1": {
+          "q": "Ist mein Foto zu klein für einen großen Druck?",
+          "a": "Das siehst du sofort. Lade dein Foto bei Dein Design hoch, und die Anzeige Druckqualität zeigt dir für jedes Format, wie scharf dein Druck wird. Für einen scharfen Druck brauchen wir mindestens 200 Pixel pro Zoll in der gewählten Größe. Reicht dein Foto nicht, wählst du ein kleineres Format oder schaltest die professionelle Hochskalierung ein."
+        },
+        "2": {
+          "q": "Was kostet es, ein Foto hochskalieren zu lassen?",
+          "a": "Die professionelle Hochskalierung kostet €4 pro Foto, zusätzlich zum Preis deines Drucks. Es gibt sie nur bei Dein Design, für deine eigenen Fotos, und sie ist nie von selbst eingeschaltet. Du schaltest sie selbst ein."
+        },
+        "3": {
+          "q": "Verändert die Hochskalierung mein Foto?",
+          "a": "Was auf deinem Foto zu sehen ist, bleibt gleich. Wir skalieren es hoch, schärfen es nach und restaurieren beschädigte Stellen, damit der Druck schärfer wird. Mit dem digitalen Proof siehst du Details von vorher und nachher und kannst noch Änderungen durchgeben."
+        },
+        "4": {
+          "q": "Kann ich das Ergebnis vor dem Druck sehen?",
+          "a": "Ja. Wähle im Warenkorb den digitalen Proof, kostenlos für deine eigenen Fotos. Wir mailen dir, wie der Druck auf dem gewählten Papier aussehen wird, mit Details von vorher und nachher. Du hast 24 Stunden für deine Freigabe oder Änderungen; hören wir nichts, drucken wir wie gezeigt."
+        },
+        "5": {
+          "q": "Funktioniert das auch bei WhatsApp-Fotos, Screenshots und KI-Bildern?",
+          "a": "Ja, genau dafür ist die Hochskalierung da. Lade aber immer die größte Datei hoch, die du hast: das Original aus deiner Galerie oder den vollständigen Download aus deinem Generator. Die Anzeige Druckqualität zeigt dir dann für jedes Format, wie scharf dein Druck wird, mit und ohne Hochskalierung."
+        }
+      },
+      "closeTitle": "Lade dein Foto hoch und sieh, wie scharf es wird",
+      "closeText": "Die Anzeige Druckqualität zeigt es dir für jedes Format, mit und ohne Hochskalierung. Wir drucken als Giclée auf Museumspapier von Hahnemühle, in unserem eigenen Studio in Den Bosch.",
+      "closeCta": "Lade dein Foto hoch"
+    }
   }
 }

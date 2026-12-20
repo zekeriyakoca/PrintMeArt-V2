@@ -47,6 +47,9 @@
           <h3 class="font-semibold text-slate-900 mb-1">{{ 'whyUs.samples.' + sample.key + '.title' | t }}</h3>
           <p class="text-sm text-slate-600 leading-relaxed mb-4">{{ 'whyUs.samples.' + sample.key + '.text' | t }}</p>
           <a [href]="'/samples/' + sample.pdf" target="_blank" rel="noopener" class="mt-auto self-start text-sm font-semibold text-[#384f8c] hover:underline">{{ 'whyUs.samples.' + sample.key + '.open' | t }} →</a>
+          @if (sample.key === 'enhancement') {
+          <a [routerLink]="upscalingLink" class="mt-2 self-start text-sm font-semibold text-[#384f8c] hover:underline">{{ 'upscaling.link' | t }} →</a>
+          }
         </div>
       </li>
       }

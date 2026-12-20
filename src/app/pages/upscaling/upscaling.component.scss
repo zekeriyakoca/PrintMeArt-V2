@@ -1,0 +1,33 @@
+// The upscaling page on top of the guide styles: a two-column hero and plain sections of cards
+.uhero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:3.5rem;align-items:center}
+.uhero h1{font-size:clamp(2.1rem,4.2vw,3.3rem);margin:1rem 0 1.2rem}
+.ubtn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.5rem;border-radius:999px;background:#fff;color:var(--ink);font-size:.92rem;font-weight:600;transition:background .2s,color .2s}
+.ubtn:hover{background:var(--pink);color:#fff}
+.usec .wrap{padding-top:4rem;padding-bottom:4rem}
+.usec--wall{background:#f8fafc;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.uh2{font-size:clamp(1.5rem,2.6vw,2rem);font-weight:600;letter-spacing:-.025em;line-height:1.2;color:var(--ink)}
+.ulead{max-width:44rem;margin-top:.75rem;font-size:1rem;line-height:1.75;color:var(--body)}
+.ucard{border:1px solid var(--line);border-radius:20px;background:#fff;padding:1.5rem}
+@media(max-width:899px){.uhero{grid-template-columns:minmax(0,1fr);gap:2.2rem}}
+@media(max-width:640px){.usec .wrap{padding-top:2.8rem;padding-bottom:2.8rem}.ucard{padding:1.25rem}}
+.ucard--flush{padding:0;overflow:hidden}
+.cta.uband{margin-top:0}
+.ucap{margin:0;padding:1rem 1.25rem 1.15rem;font-size:.875rem;line-height:1.6;color:var(--body)}
+.uhero-cap{margin-top:.85rem;padding:0 .25rem}
+.uhero-note{margin-top:.3rem;padding:0 .25rem}
+// The guide reset (margin and padding 0 on p, h1-3, ul) is unlayered and beats Tailwind's spacing, so the spacing lives here
+.ugrid{margin:2rem 0 0;padding:0}
+.utext{margin-top:.625rem}
+.unote{margin-top:1.25rem}
+.usec .tip{margin:1.25rem 0 0}
+.uprice{margin-bottom:.75rem;font-size:clamp(2.6rem,5vw,3.4rem);font-weight:300;letter-spacing:-.04em;line-height:1;color:var(--accent)}
+.ufaq-title{margin-bottom:1.75rem}
+.ufaq-a{margin-top:.75rem;padding-right:1.5rem}
+@media(min-width:640px){.ufaq-a{padding-right:3rem}}
+.ustep-title{padding-top:.125rem}
+.ucap--chips{padding-top:.5rem}
+// Colour and light: text ~40 % left, slider ~60 % right; stacked on phones, the slider after the text
+.ucolour{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:3rem;align-items:center}
+.ucolour-title{margin-top:.75rem}
+.ucolour-link{display:inline-block;margin-top:1rem}
+@media(max-width:767px){.ucolour{grid-template-columns:minmax(0,1fr);gap:2rem}}

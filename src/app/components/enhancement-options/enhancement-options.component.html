@@ -20,6 +20,10 @@
   <div class="min-w-0 flex-1">
     <div class="text-sm font-medium text-slate-900">{{ 'enhancement.include' | t }}</div>
     <div class="text-xs text-slate-500">{{ 'enhancement.sharpOn' | t: { size: sizeName() } }}</div>
+    <button #dialogLink type="button" (click)="dialogOpen.set(true)" aria-haspopup="dialog"
+      class="-mx-1 mt-0.5 inline-flex min-h-8 cursor-pointer items-center border-0 bg-transparent px-1 py-1.5 text-left text-xs text-slate-600 underline decoration-slate-300 underline-offset-2 transition-colors hover:text-[#384f8c] hover:decoration-[#384f8c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#384f8c]/45">
+      {{ 'upscaling.link' | t }}
+    </button>
   </div>
 
   <button type="button" role="switch" [attr.aria-checked]="isIncluded()" [attr.aria-label]="('enhancement.include' | t) + ' +€4'" (click)="toggle.emit()"
@@ -30,3 +34,10 @@
       [class]="isIncluded() ? 'translate-x-[20px]' : 'translate-x-0'"></span>
   </button>
 </div>
+
+<!-- Before and after, in its own bundle: loaded the first time the link is clicked -->
+@if (dialogOpen()) {
+  @defer (on immediate) {
+    <app-upscale-dialog (closed)="closeDialog()" />
+  }
+}

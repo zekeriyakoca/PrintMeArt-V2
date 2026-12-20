@@ -17,6 +17,7 @@ import { guideBySlug, guideText } from './app/guides/guide-text';
 import { GUIDE_LINKS } from './app/guides/guide-links';
 import { PAPERS_SEGMENT, paperPath } from './app/papers/papers';
 import { DESIGN_SEGMENT, designPath } from './app/shared/design-path';
+import { UPSCALING_SEGMENT, upscalingPath } from './app/upscaling/upscaling';
 import { environment } from './environments/environment';
 import { INCOMPLETE_RENDER_HEADER } from './app/interceptors/server-request';
 import { allowRender, clientIp, takeRenderSlot } from './render-guard';
@@ -372,6 +373,14 @@ app.get(translatedPage(DESIGN_SEGMENT, '/?'), (req, res, next) => {
   if (DESIGN_SEGMENT[language] === segment) return next();
   const query = req.originalUrl.indexOf('?');
   return res.redirect(301, `/${language}${designPath(language)}${query < 0 ? '' : req.originalUrl.slice(query)}`);
+});
+
+// Professional upscaling: /nl/professionele-vergroting and /en/professional-upscaling, so another language's word moves to the right one
+app.get(translatedPage(UPSCALING_SEGMENT, '/?'), (req, res, next) => {
+  const [, language, segment] = req.path.split('/');
+  if (UPSCALING_SEGMENT[language] === segment) return next();
+  const query = req.originalUrl.indexOf('?');
+  return res.redirect(301, `/${language}${upscalingPath(language)}${query < 0 ? '' : req.originalUrl.slice(query)}`);
 });
 
 // Tracking tags added by ads and search engines; they never change what a page lists
