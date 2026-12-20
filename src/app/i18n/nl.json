@@ -128,7 +128,13 @@
     "continueShoppingLower": "Verder winkelen",
     "emptyText": "Je hebt nog geen kunst aan je winkelmand toegevoegd.",
     "browse": "Bekijk de collectie",
-    "proceed": "Verder naar afrekenen"
+    "proceed": "Verder naar afrekenen",
+    "border": {
+      "title": "Witte rand",
+      "all": "{{cm}} cm rondom",
+      "sides": "{{y}} cm boven/onder · {{x}} cm links/rechts",
+      "image": "Beeld {{w}} × {{h}} cm · print {{pw}} × {{ph}} cm"
+    }
   },
   "cookies": {
     "message": "We gebruiken cookies om je ervaring te verbeteren.",

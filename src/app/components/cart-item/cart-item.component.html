@@ -1,6 +1,6 @@
 <article class="cart-item">
   <div class="item-image cursor-pointer" (click)="goToProduct()">
-    <img [src]="cartItem()?.pictureUrl" [alt]="cartItem()?.productName" />
+    <img [src]="cartItem()?.pictureUrl" [alt]="cartItem()?.productName" (load)="onPictureLoad($event)" />
   </div>
 
   <div class="item-details">
@@ -18,6 +18,29 @@
         <span class="option-tag out-of-stock">{{ 'frames.outOfStock' | t }}</span>
       }
     </div>
+
+    @if (border(); as b) {
+    <!-- The white border: a small drawing of the print to scale, and the edges and the image in cm -->
+    <div class="border-spec">
+      @if (borderSketch(); as s) {
+      <svg class="border-spec__sketch" viewBox="-1 -1 42 42" aria-hidden="true">
+        <rect [attr.x]="(40 - s.w) / 2" [attr.y]="(40 - s.h) / 2" [attr.width]="s.w" [attr.height]="s.h" class="sheet" />
+        <rect [attr.x]="(40 - s.w) / 2 + s.x" [attr.y]="(40 - s.h) / 2 + s.y" [attr.width]="s.iw" [attr.height]="s.ih" class="image" />
+      </svg>
+      }
+      <div class="border-spec__text">
+        <p class="border-spec__title">{{ 'cart.border.title' | t }}</p>
+        <p class="border-spec__edges">
+          @if (b.xCm === b.yCm) {
+          {{ 'cart.border.all' | t: { cm: cm(b.xCm) } }}
+          } @else {
+          {{ 'cart.border.sides' | t: { y: cm(b.yCm), x: cm(b.xCm) } }}
+          }
+        </p>
+        <p class="border-spec__image">{{ 'cart.border.image' | t: { w: cm(b.image.w), h: cm(b.image.h), pw: cm(b.print.w), ph: cm(b.print.h) } }}</p>
+      </div>
+    </div>
+    }
 
     <div class="item-actions">
       <div class="quantity-control">

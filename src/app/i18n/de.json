@@ -128,7 +128,13 @@
     "continueShoppingLower": "Weiter einkaufen",
     "emptyText": "Du hast noch keine Kunst in deinen Warenkorb gelegt.",
     "browse": "Kollektion entdecken",
-    "proceed": "Weiter zur Kasse"
+    "proceed": "Weiter zur Kasse",
+    "border": {
+      "title": "Weißer Rand",
+      "all": "{{cm}} cm rundum",
+      "sides": "{{y}} cm oben/unten · {{x}} cm links/rechts",
+      "image": "Bild {{w}} × {{h}} cm · Druck {{pw}} × {{ph}} cm"
+    }
   },
   "cookies": {
     "message": "Wir verwenden Cookies, um dein Erlebnis zu verbessern.",

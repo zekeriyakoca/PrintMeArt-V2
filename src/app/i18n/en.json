@@ -128,7 +128,13 @@
     "continueShoppingLower": "Continue shopping",
     "emptyText": "Looks like you haven't added any art to your collection yet.",
     "browse": "Browse Collection",
-    "proceed": "Proceed to Checkout"
+    "proceed": "Proceed to Checkout",
+    "border": {
+      "title": "White border",
+      "all": "{{cm}} cm all round",
+      "sides": "{{y}} cm top/bottom · {{x}} cm left/right",
+      "image": "Image {{w}} × {{h}} cm · print {{pw}} × {{ph}} cm"
+    }
   },
   "cookies": {
     "message": "We use cookies to improve your experience.",
