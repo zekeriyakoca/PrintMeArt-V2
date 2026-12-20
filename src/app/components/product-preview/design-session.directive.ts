@@ -93,7 +93,7 @@ export class DesignSessionDirective {
   /** A mat comes with a chosen frame only */
   showsMat = computed(() => this.hasFrame() && this.isMatIncluded());
 
-  /** The print always shows framed (a rolled-up print in the frame we sell); the saved design is what is shown */
+  /** In the editor the print shows framed (a rolled-up print in the frame we sell); what leaves it is framed only when a frame is bought */
   frameMaskUrl = computed(() => {
     const size = this.effectiveSize();
     return frameMaskFor(this.shownFrame(), size.val1, size.val2, this.showsMat());
@@ -500,21 +500,26 @@ export class DesignSessionDirective {
     return imgW > imgH !== size.val1 > size.val2;
   });
 
-  /** The design as it shows now (or would show, with the editor closed), rendered from the same geometry as the screen */
+  /**
+   * The design as it goes out of the editor: to the page, the saved design and the cart. In its frame only when a frame
+   * is bought; a print without one is the bare sheet (the editor alone shows it framed, to see how it could hang)
+   */
   private async renderDesign(): Promise<File> {
     // The design as it is at this moment, whatever changes while the canvas and the styles are fetched
-    const [print, layout, imageUrl, frameMask] = [this.print(), this.layout(), this.imageUrl(), this.frameMaskUrl()];
+    const framed = this.hasFrame();
+    const [layout, imageUrl] = [this.layout(), this.imageUrl()];
+    const print = framed ? this.print() : { ...this.print(), framed: false, mat: false, frameOverlap: undefined };
+    const frameMask = framed ? this.frameMaskUrl() : null;
     const [{ DESIGN_WIDTH_PX, composeDesign, designToFile, fitArtwork, loadArtwork, loadCorsImage, loadSheetTexture }, { loadStyleFonts }] = await Promise.all([
       import('../../shared/design-composer'),
       import('../../shared/design-styles'),
     ]);
     const [image, frame, sheet] = await Promise.all([
       loadArtwork(imageUrl),
-      loadCorsImage(frameMask),
+      frameMask ? loadCorsImage(frameMask) : Promise.resolve(undefined),
       loadSheetTexture(),
       loadStyleFonts(layout.style?.id),
     ]);
-    // Always in its frame (a rolled-up print in the frame we sell), as the In frame view shows it, also when saved from the Paper view
     const parts = { image, frame, sheet: sheet ?? undefined, width: print.width, height: print.height, matIncluded: print.mat, frameOverlap: print.frameOverlap };
     return designToFile(composeDesign(DESIGN_WIDTH_PX, await fitArtwork(DESIGN_WIDTH_PX, parts, layout), layout));
   }
