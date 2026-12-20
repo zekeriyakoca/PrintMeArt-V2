@@ -19,12 +19,8 @@ export const MAT_COLOR = '#efe9df';
 export const SHEET_IN_FRAME_URL = 'https://genstorageaccount3116.blob.core.windows.net/printme-images/mat-ivory-tile.webp';
 export const SHEET_TILE_CM = 10;
 
-/**
- * Around a print saved without a frame: a cool grey surface, lighter in the middle, the sheet lying on it with a soft
- * shadow, so it reads as paper on a table and never as a mat around the print
- */
-const BACKDROP_LIGHT = '#eef1f5';
-const BACKDROP_DARK = '#d5dbe3';
+/** Around a print saved without a frame, so the paper's edge and a white border stand out from a white page */
+const BACKDROP_COLOR = '#f1f5f9';
 /** Width of that backdrop, the same on every side, as a share of the sheet's longer side */
 const BACKDROP_RATIO = 0.08;
 
@@ -176,20 +172,8 @@ function onBackdrop(sheet: HTMLCanvasElement): HTMLCanvasElement {
   canvas.width = sheet.width + 2 * pad;
   canvas.height = sheet.height + 2 * pad;
   const ctx = canvas.getContext('2d')!;
-  const { width: w, height: h } = canvas;
-  const surface = ctx.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, Math.hypot(w, h) / 2);
-  surface.addColorStop(0, BACKDROP_LIGHT);
-  surface.addColorStop(1, BACKDROP_DARK);
-  ctx.fillStyle = surface;
-  ctx.fillRect(0, 0, w, h);
-  // The sheet's shadow on the surface: soft and a little below, as from a light above
-  ctx.save();
-  ctx.shadowColor = 'rgba(15, 23, 42, 0.22)';
-  ctx.shadowBlur = pad * 0.45;
-  ctx.shadowOffsetY = pad * 0.12;
-  ctx.fillStyle = PAPER_COLOR;
-  ctx.fillRect(pad, pad, sheet.width, sheet.height);
-  ctx.restore();
+  ctx.fillStyle = BACKDROP_COLOR;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.drawImage(sheet, pad, pad);
   return canvas;
 }
