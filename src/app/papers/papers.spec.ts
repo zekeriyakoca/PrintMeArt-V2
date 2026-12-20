@@ -1,5 +1,5 @@
 import nl from '../i18n/nl.json';
-import { defaultPaperChoice, PAPER_PAGES, PAPER_TIERS, paperBySlug, paperChoiceName, paperName, papersOfTier } from './papers';
+import { defaultPaperChoice, PAPER_PAGES, PAPER_TIERS, paperBySlug, paperChoiceFromSaved, paperChoiceName, paperName, papersOfTier } from './papers';
 
 describe('papers', () => {
   const tier = (id: string) => PAPER_TIERS.find((t) => t.id === id)!;
@@ -49,5 +49,13 @@ describe('papers', () => {
       expect(t.studioChoiceName.startsWith("Studio's choice: ")).toBeTrue();
       expect(names[t.studioChoiceName]).toBe(`Keuze van de studio: ${t.studioChoiceName.slice("Studio's choice: ".length)}`);
     }
+  });
+
+  it('brings a saved paper back by slug, a studio pick by tier, and older lines by name', () => {
+    expect(paperChoiceFromSaved({ slug: 'hahnemuhle-photo-rag', tier: 'cotton', name: 'Renamed Paper' })).toEqual({ tier: tier('cotton'), paper: paperBySlug('hahnemuhle-photo-rag')! });
+    expect(paperChoiceFromSaved({ slug: null, tier: 'poster', name: 'whatever' })).toEqual({ tier: tier('poster'), paper: null });
+    expect(paperChoiceFromSaved({ slug: '', name: 'Premium Poster' })).toEqual({ tier: tier('poster'), paper: paperBySlug('premium-poster')! });
+    expect(paperChoiceFromSaved({ name: "Studio's choice: Fine Art (Hahnemühle)" })).toEqual({ tier: tier('cotton'), paper: null });
+    expect(paperChoiceFromSaved({ slug: 'gone', name: 'Unknown' })).toBeNull();
   });
 });

@@ -1,7 +1,7 @@
 import { TranslatePipe } from '../../services/i18n/translate.pipe';
 import { SizeOption } from './../../models/size-option';
 import { afterNextRender, Component, computed, DestroyRef, effect, ElementRef, inject, input, model, output, signal, untracked, viewChild, linkedSignal } from '@angular/core';
-import { ProductDto, ProductMetadata } from '../../models/product';
+import { OptionGroupDto, ProductDto, ProductMetadata } from '../../models/product';
 import { ApiService } from '../../services/api/api.service';
 import { CartService } from '../../services/cart/cart.service';
 import { BasePageComponent } from '../../pages/basePageComponent';
@@ -16,7 +16,7 @@ import { PaperOptionsComponent } from '../paper-options/paper-options.component'
 import { SizeOptionsComponent } from '../size-options/size-options.component';
 import { FramedSizeNames, isMatIncludedWithFrame, MoreSizeOptions, isFrameOutOfStock, SHOW_NEW_STYLE_STAMP, SizeOptions } from '../../shared/constants';
 import { NewStampComponent } from '../shared/new-stamp/new-stamp.component';
-import { CUSTOM_PRINT_PRODUCT_ID, PAPER_TIERS, PaperChoice, PaperTier, defaultPaperChoice, paperChoiceFromName, paperChoiceName, paperName } from '../../papers/papers';
+import { CUSTOM_PRINT_PRODUCT_ID, PAPER_TIERS, PaperChoice, PaperTier, defaultPaperChoice, paperChoiceFromSaved, paperChoiceName, paperName } from '../../papers/papers';
 import { TranslationService } from '../../services/i18n/translation.service';
 import { productName } from '../../shared/product-name';
 import { PpiBarComponent } from '../ppi-bar/ppi-bar.component';
@@ -420,7 +420,7 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
     // Opened from a cart line: its paper, enhancement and quantity come back, and add to cart updates that line
     const line = memory.line;
     if (line) {
-      const paper = line.paper ? paperChoiceFromName(line.paper) : null;
+      const paper = paperChoiceFromSaved({ slug: line.paperSlug, tier: line.paperTier, name: line.paper });
       if (paper) {
         this.paperChoice.set(paper);
         // The price goes by the paper option, not the name: it follows the tier the line had, or a Fine Art line is priced as a poster
@@ -577,6 +577,8 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
   private priceRequest = 0;
   quantity = signal<number>(1);
   isFrameSelected = signal(false);
+  /** A passe-partout goes on the line only in a frame: one left on from a frame does not stay on a rolled-up print */
+  private matChosen = computed(() => this.isFrameSelected() && this.isMatIncluded());
 
   /** A size and a frame are chosen: enough to price, also on the custom design page before an upload */
   canPrice = computed(() => {
@@ -664,7 +666,7 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
       const option = paperGroup.options.find((o) => o.value === tier.grade);
       if (tier === chosen || !option) continue;
       const options = selectedOptions.map((o) =>
-        o.optionId === paperGroup.selectedOptionId ? { ...o, optionId: option.id, optionName: tier.studioChoiceName, spec3: tier.studioChoiceName } : o,
+        o.optionId === paperGroup.selectedOptionId ? { ...o, optionId: option.id, optionName: tier.studioChoiceName, spec3: tier.studioChoiceName, spec4: '' } : o,
       );
       this.apiService.calculatePrice(this.product().id.toString(), options).subscribe({
         next: (response) => {
@@ -751,13 +753,15 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
     const size = this.selectedSize() ?? SizeOptions[0];
     const metadata = this.customImageMetadata();
     const customization: DesignCustomization = {
-      v: edit.style ? 2 : 1,
+      v: 3,
       kind: 'design',
       size: { name: size.name, width: size.val1, height: size.val2 },
       // The frame option as chosen, rolled-up included
       frame: this.getSelectedOptionName(this.product().optionGroups.find((g) => g.name.toLowerCase() === 'frame')?.selectedOptionId),
-      mat: this.isMatIncluded(),
+      mat: this.matChosen(),
       paper: paperChoiceName(this.paperChoice()),
+      paperTier: this.paperChoice().tier.id,
+      paperSlug: this.paperChoice().paper?.slug ?? null,
       enhancement: this.isEnhancementIncluded(),
       image: metadata ? { width: Number(metadata.OriginalImageWidth), height: Number(metadata.OriginalImageHeight) } : null,
       whiteBorder: this.whiteBorder(),
@@ -791,25 +795,34 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
     const size = this.selectedSize() ?? SizeOptions[0];
     // The paper travels as the option's name: a paper by name, or that the studio picks one in the tier
     const paper = paperChoiceName(this.paperChoice());
+    const isPaper = (group: OptionGroupDto) => group.name.toLowerCase().startsWith('paper');
+    // Always paper first, then frame, whatever order the product's groups come in, so every line reads the same
+    const rank = (group: OptionGroupDto) => (isPaper(group) ? 0 : group.name.toLowerCase() === 'frame' ? 1 : 2);
 
     const selectedOptions = this.product()
-      .optionGroups.filter((x) => x.selectedOptionId ?? 0 > 0)
+      .optionGroups.filter((x) => (x.selectedOptionId ?? 0) > 0)
+      .sort((a, b) => rank(a) - rank(b))
       .map((group) => {
-        const isPaper = group.name.toLowerCase().startsWith('paper');
+        const paperRow = isPaper(group);
         return {
           optionId: group.selectedOptionId!,
-          optionName: isPaper ? paper : group.options.find((option) => option.id === group.selectedOptionId)?.value,
+          optionName: paperRow ? paper : group.options.find((option) => option.id === group.selectedOptionId)?.value,
           spec1: size.val1.toString(),
           spec2: size.val2.toString(),
-          spec3: isPaper ? paper : undefined,
+          spec3: paperRow ? paper : undefined,
+          // The paper itself by its slug (empty: our studio picks it), so a renamed paper is still found
+          spec4: paperRow ? (this.paperChoice().paper?.slug ?? '') : undefined,
         } as SelectedOptionDto;
       });
 
-    selectedOptions.push({
-      optionId: this.product().optionGroups.find((group) => group.name.toLowerCase() === 'including mat')?.options[0].id || 0,
-      optionName: this.isMatIncluded() ? 'Include Mat' : 'No Mat',
-      spec1: this.isMatIncluded() ? 'true' : 'false',
-    } as SelectedOptionDto);
+    // The passe-partout only when there is one: no row at all without it
+    if (this.matChosen()) {
+      selectedOptions.push({
+        optionId: this.product().optionGroups.find((group) => group.name.toLowerCase() === 'including mat')?.options[0].id || 0,
+        optionName: 'Include Mat',
+        spec1: 'true',
+      } as SelectedOptionDto);
+    }
 
     selectedOptions.push({
       optionId: this.product().optionGroups.find((group) => group.name.toLowerCase() === 'size')?.options[0].id || 0,

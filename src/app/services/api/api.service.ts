@@ -70,9 +70,8 @@ export class ApiService {
     const group = (name: string) => product.optionGroups.find((g) => g.name.toLowerCase().startsWith(name));
     const paper = group('paper');
     const frame = group('frame')?.options.find((o) => o.value === 'Rolled-up');
-    const mat = group('including mat')?.options[0];
     const size = group('size')?.options[0];
-    if (!paper || !frame || !mat || !size) return of([]);
+    if (!paper || !frame || !size) return of([]);
     const tierOf = (id: PaperTier['id']) => PAPER_TIERS.find((tier) => tier.id === id)!;
     const item = (s: { name: string; val1: number; val2: number }, tier: PaperTier) => {
       const option = paper.options.find((o) => o.value === tier.grade) ?? paper.options[0];
@@ -84,7 +83,6 @@ export class ApiService {
         selectedOptions: [
           { optionId: option.id, optionName: paperName, ...specs, spec3: paperName },
           { optionId: frame.id, optionName: frame.value, ...specs },
-          { optionId: mat.id, optionName: 'No Mat', spec1: 'false' },
           { optionId: size.id, optionName: s.name, ...specs },
         ],
       };

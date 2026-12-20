@@ -148,6 +148,22 @@ export function paperChoiceName(choice: PaperChoice): string {
   return choice.paper ? paperName(choice.paper) : choice.tier.studioChoiceName;
 }
 
+/**
+ * The choice back from a saved line: by the paper's slug and tier where the line has them (a slug survives a renamed
+ * paper; an empty slug with a tier is our studio's pick in it), else by the name as the order says it
+ */
+export function paperChoiceFromSaved(saved: { slug?: string | null; tier?: string | null; name?: string | null }): PaperChoice | null {
+  if (saved.slug) {
+    const paper = paperBySlug(saved.slug);
+    const tier = paper && PAPER_TIERS.find((t) => t.id === paper.price);
+    if (paper && tier) return { tier, paper };
+  } else if (saved.tier) {
+    const tier = PAPER_TIERS.find((t) => t.id === saved.tier);
+    if (tier) return { tier, paper: null };
+  }
+  return saved.name ? paperChoiceFromName(saved.name) : null;
+}
+
 /** The choice back from what the order says; null for a name no paper or tier has (any more) */
 export function paperChoiceFromName(name: string): PaperChoice | null {
   const tier = PAPER_TIERS.find((t) => t.studioChoiceName === name);
