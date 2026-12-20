@@ -1,0 +1,19 @@
+// The before/after slider: the clip and the handle follow --pos, set from the component
+:host{display:block;font-family:'Poppins',sans-serif}
+.ba{--pos:50%;position:relative;width:100%;overflow:hidden;border-radius:inherit;background:#f1f5f9;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.ba__layer{position:absolute;inset:0;display:block}
+.ba__layer img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba__layer--before{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+
+// Small chips naming each side; one fades once its side is nearly gone
+.ba__chip{position:absolute;bottom:.75rem;padding:.3rem .65rem;border-radius:999px;font-size:.7rem;font-weight:600;letter-spacing:.04em;line-height:1.2;color:#fff;pointer-events:none;transition:opacity .2s}
+.ba__chip--before{left:.75rem;background:rgba(15,23,42,.72)}
+.ba__chip--after{right:.75rem;background:#384f8c}
+.ba__chip--gone{opacity:0}
+
+// A 44 px wide strip around the hairline, so the handle is easy to hit
+.ba__handle{position:absolute;top:0;bottom:0;left:var(--pos);width:44px;transform:translateX(-50%);display:flex;justify-content:center;outline:none}
+.ba__line{position:absolute;top:0;bottom:0;left:50%;width:2px;transform:translateX(-50%);background:#fff;box-shadow:0 0 0 1px rgba(15,23,42,.12),0 0 8px rgba(15,23,42,.25)}
+.ba__knob{position:absolute;top:50%;left:50%;display:grid;place-items:center;width:40px;height:40px;transform:translate(-50%,-50%);border-radius:50%;background:#fff;color:#384f8c;box-shadow:0 2px 10px rgba(15,23,42,.3);transition:box-shadow .2s}
+.ba__handle:focus-visible .ba__knob{box-shadow:0 0 0 3px #fff,0 0 0 5px #db2877,0 2px 10px rgba(15,23,42,.3)}
+@media(max-width:640px){.ba__chip{bottom:.5rem}.ba__chip--before{left:.5rem}.ba__chip--after{right:.5rem}}

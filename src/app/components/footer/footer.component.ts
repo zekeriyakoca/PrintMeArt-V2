@@ -4,6 +4,7 @@ import { TranslatePipe } from '../../services/i18n/translate.pipe';
 import { Component, inject } from '@angular/core';
 import { guidePath } from '../../guides/guides';
 import { paperPath } from '../../papers/papers';
+import { upscalingPath } from '../../upscaling/upscaling';
 import { LanguageService } from '../../services/i18n/language.service';
 
 import { IconComponent } from '../shared/icon/icon.component';
@@ -34,6 +35,7 @@ export class FooterComponent {
         { href: '/why-us', label: 'footer.whyUs' },
         { href: guidePath(inject(LanguageService).currentLanguageCode()), label: 'footer.guides' },
         { href: paperPath(inject(LanguageService).currentLanguageCode()), label: 'footer.papers' },
+        { href: upscalingPath(inject(LanguageService).currentLanguageCode()), label: 'upscaling.footer' },
       ],
     },
     {

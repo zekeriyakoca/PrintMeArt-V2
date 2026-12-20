@@ -4,6 +4,7 @@ import { ApiService, PriceTableRow } from '../../services/api/api.service';
 import { Bootstrap } from '../../services/bootstrap/bootstrap';
 import { TranslatePipe } from '../../services/i18n/translate.pipe';
 import { TranslationService } from '../../services/i18n/translation.service';
+import { upscalingPath } from '../../upscaling/upscaling';
 import { LanguageService } from '../../services/i18n/language.service';
 import { languagePaths } from '../../services/i18n/languages';
 import { SeoService } from '../../services/seo/seo.service';
@@ -34,6 +35,7 @@ export class CustomDesignPricesComponent {
 
   /** The router adds the language itself */
   readonly papersLink = paperPath(this.language);
+  readonly upscalingLink = upscalingPath(this.language);
 
   product = input.required<ProductDto>();
   rows = signal<PriceTableRow[]>([]);

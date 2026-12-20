@@ -52,7 +52,7 @@
         <span class="grid h-10 w-10 flex-none place-items-center rounded-full bg-white text-[#384f8c] ring-1 ring-slate-200 shadow-[0_1px_2px_rgba(15,23,42,0.06)]" aria-hidden="true">
           <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15"/></svg>
         </span>
-        <span class="pt-2.5 sm:pt-0">{{ 'designPrices.noteEnhancement' | t }}</span>
+        <a [routerLink]="upscalingLink" class="pt-2.5 underline decoration-slate-300 underline-offset-[3px] transition-colors hover:text-[#384f8c] hover:decoration-[#384f8c] sm:pt-0">{{ 'designPrices.noteEnhancement' | t }}</a>
       </li>
     </ul>
     <p class="mt-4 text-center text-[13px] sm:text-sm">

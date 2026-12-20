@@ -42,6 +42,7 @@ export const GUIDE_LINKS: Record<string, Record<string, { slug: string; title: s
 /** Which guides each kind of page points to, most useful first */
 export const READ_ALSO = {
   design: ['whatsapp', 'low-resolution', 'ai-image', 'size', 'black-white', 'process'],
+  upscaling: ['low-resolution', 'size', 'whatsapp', 'ai-image', 'process'],
   papers: ['rag-or-baryta', 'black-white', 'giclee-price', 'lifespan', 'paper', 'giclee'],
   product: ['giclee-price', 'lifespan', 'giclee', 'paper'],
   rijksmuseum: ['rijksmuseum', 'giclee-price', 'lifespan', 'paper'],

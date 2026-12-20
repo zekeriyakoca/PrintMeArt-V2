@@ -8,6 +8,7 @@ import { guideText } from './app/guides/guide-text';
 import { categoryPath } from './app/shared/category-path';
 import { PAPER_PAGES, paperPath } from './app/papers/papers';
 import { designPath } from './app/shared/design-path';
+import { upscalingPath } from './app/upscaling/upscaling';
 
 const STATIC_PAGES = ['/', '/collections', '/products', '/about', '/contact', '/frames', '/how-we-work', '/print-process', '/why-us', '/legal', '/licensing'];
 const CACHE_MS = 60 * 60 * 1000;
@@ -44,6 +45,7 @@ export async function sitemapXml(): Promise<string> {
     ),
     (language) => paperPath(language),
     (language) => designPath(language),
+    (language) => upscalingPath(language),
     ...PAPER_PAGES.map((paper) => (language: string) => paperPath(language, paper.slug)),
   ];
   const url = (language: string, path: string) => escapeXml(`${environment.siteUrl}/${language}${path === '/' ? '' : path}`);

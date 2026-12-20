@@ -1,0 +1,33 @@
+<div #box class="ba" [style.aspect-ratio]="ratio()" [style.--pos]="positionCss()"
+  (pointerdown)="onPointerDown($event)" (pointermove)="onPointerMove($event)" (pointerup)="onPointerUp($event)" (pointercancel)="onPointerCancel()">
+  <!-- After underneath, the whole width -->
+  <picture class="ba__layer">
+    <source type="image/avif" [attr.srcset]="after().avif" [attr.sizes]="sizes()" />
+    <source type="image/webp" [attr.srcset]="after().webp" [attr.sizes]="sizes()" />
+    <img [src]="after().src" [alt]="after().alt" [attr.width]="width()" [attr.height]="height()" draggable="false" decoding="async"
+      [attr.loading]="eager() ? 'eager' : 'lazy'" [attr.fetchpriority]="eager() ? 'high' : null" />
+  </picture>
+  <!-- Before on top, cut off at the handle -->
+  <picture class="ba__layer ba__layer--before">
+    <source type="image/avif" [attr.srcset]="before().avif" [attr.sizes]="sizes()" />
+    <source type="image/webp" [attr.srcset]="before().webp" [attr.sizes]="sizes()" />
+    <img [src]="before().src" [alt]="before().alt" [attr.width]="width()" [attr.height]="height()" draggable="false" decoding="async"
+      [attr.loading]="eager() ? 'eager' : 'lazy'" [attr.fetchpriority]="eager() ? 'high' : null" />
+  </picture>
+
+  @if (beforeLabel()) {
+  <span class="ba__chip ba__chip--before" [class.ba__chip--gone]="!showBeforeLabel()" aria-hidden="true">{{ beforeLabel() }}</span>
+  }
+  @if (afterLabel()) {
+  <span class="ba__chip ba__chip--after" [class.ba__chip--gone]="!showAfterLabel()" aria-hidden="true">{{ afterLabel() }}</span>
+  }
+
+  <div #handle class="ba__handle" role="slider" tabindex="0" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100"
+    [attr.aria-valuenow]="valueNow()" [attr.aria-valuetext]="positionText()" [attr.aria-label]="handleLabel() || null"
+    (keydown)="onKeyDown($event)">
+    <span class="ba__line" aria-hidden="true"></span>
+    <span class="ba__knob" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="20" height="20"><path d="M9.5 7 4.5 12l5 5M14.5 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+  </div>
+</div>
