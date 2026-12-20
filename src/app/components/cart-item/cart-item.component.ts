@@ -1,7 +1,7 @@
 import { openCartDesign } from '../../shared/open-cart-design';
 import { LanguageService } from '../../services/i18n/language.service';
 import { TranslatePipe } from '../../services/i18n/translate.pipe';
-import { Component, inject, input, model, output } from '@angular/core';
+import { Component, computed, inject, input, model, output, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import {
   CartItemDto,
@@ -15,6 +15,7 @@ import { CartService } from '../../services/cart/cart.service';
 import { IconComponent } from '../shared/icon/icon.component';
 import { CurrencyPipe } from '@angular/common';
 import { isFrameOutOfStock } from '../../shared/constants';
+import { lineBorder } from '../../shared/line-border';
 
 @Component({
   selector: 'app-cart-item',
@@ -33,6 +34,32 @@ export class CartItemComponent {
   private readonly language = inject(LanguageService);
 
   constructor(private cartService: CartService) {}
+
+  /** The picture is wider than tall: how a catalog print hangs, when the line itself does not say */
+  private readonly pictureLandscape = signal(false);
+  onPictureLoad(event: Event) {
+    const img = event.target as HTMLImageElement;
+    this.pictureLandscape.set(img.naturalWidth > img.naturalHeight);
+  }
+
+  /** The white border the print gets, with the print and the image inside it */
+  border = computed(() => lineBorder(this.cartItem(), this.pictureLandscape()));
+
+  /** A drawing of the print to scale, at most 40 by 40: the sheet and the image on it */
+  borderSketch = computed(() => {
+    const b = this.border();
+    if (!b) return null;
+    const k = 40 / Math.max(b.print.w, b.print.h);
+    // To scale, but a thin edge still shows: never under 1.5 of the 40
+    const x = b.xCm > 0 ? Math.max(1.5, b.xCm * k) : 0;
+    const y = b.yCm > 0 ? Math.max(1.5, b.yCm * k) : 0;
+    return { w: b.print.w * k, h: b.print.h * k, x, y, iw: b.print.w * k - 2 * x, ih: b.print.h * k - 2 * y };
+  });
+
+  /** cm the way the language writes it: 1,25 in Dutch, 1.25 in English */
+  cm(value: number): string {
+    return new Intl.NumberFormat(this.language.currentLanguageCode(), { maximumFractionDigits: 2 }).format(value);
+  }
 
   /** Get displayable options (filters out internal options like CustomProductUrl; the print proof has its own switch) */
   get displayOptions(): SelectedOptionDto[] {

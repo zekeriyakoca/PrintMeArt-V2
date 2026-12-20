@@ -128,7 +128,13 @@
     "continueShoppingLower": "Continuer mes achats",
     "emptyText": "Vous n’avez encore ajouté aucune œuvre à votre panier.",
     "browse": "Découvrir la collection",
-    "proceed": "Passer commande"
+    "proceed": "Passer commande",
+    "border": {
+      "title": "Marge blanche",
+      "all": "{{cm}} cm tout autour",
+      "sides": "{{y}} cm haut/bas · {{x}} cm gauche/droite",
+      "image": "Image {{w}} × {{h}} cm · tirage {{pw}} × {{ph}} cm"
+    }
   },
   "cookies": {
     "message": "Nous utilisons des cookies pour améliorer votre expérience.",
