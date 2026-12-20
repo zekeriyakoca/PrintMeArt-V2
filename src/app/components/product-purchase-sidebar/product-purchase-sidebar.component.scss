@@ -378,12 +378,18 @@
   }
 }
 
-// Desktop: equal halves while both labels fit, otherwise one per line
+// Desktop: always side by side, also with the two long labels (Edit design, Update cart) in Your design's narrower
+// column: each takes its label's width plus an equal share of the rest, with a little less padding
 @media (min-width: 1024px) {
+  .action-buttons {
+    flex-wrap: nowrap;
+  }
+
   .preview-btn,
   .add-to-cart-btn {
-    flex: 1 1 0;
-    min-width: max-content;
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-inline: 0.85rem;
   }
 }
 
