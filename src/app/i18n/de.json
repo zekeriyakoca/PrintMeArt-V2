@@ -112,7 +112,7 @@
     "empty": "Dein Warenkorb ist leer",
     "continueShopping": "Weiter einkaufen",
     "subtotal": "Zwischensumme",
-    "shippingAtCheckout": "Versand und MwSt. werden an der Kasse berechnet",
+    "shippingAtCheckout": "Preise inkl. MwSt. Die Versandkosten siehst du an der Kasse",
     "checkout": "Zur Kasse",
     "viewFull": "Warenkorb ansehen",
     "oneItem": "{{count}} Artikel",

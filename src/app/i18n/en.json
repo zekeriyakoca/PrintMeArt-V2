@@ -112,7 +112,7 @@
     "empty": "Your bag is empty",
     "continueShopping": "Continue Shopping",
     "subtotal": "Subtotal",
-    "shippingAtCheckout": "Shipping and taxes calculated at checkout",
+    "shippingAtCheckout": "Prices include VAT. Shipping is shown at checkout",
     "checkout": "Checkout",
     "viewFull": "View Full Cart",
     "oneItem": "{{count}} item",

@@ -112,7 +112,7 @@
     "empty": "Votre panier est vide",
     "continueShopping": "Continuer mes achats",
     "subtotal": "Sous-total",
-    "shippingAtCheckout": "Livraison et taxes calculées au paiement",
+    "shippingAtCheckout": "Prix TTC. Les frais de livraison s'affichent au paiement",
     "checkout": "Commander",
     "viewFull": "Voir le panier",
     "oneItem": "{{count}} article",
