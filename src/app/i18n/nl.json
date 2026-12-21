@@ -112,7 +112,7 @@
     "empty": "Je winkelmand is leeg",
     "continueShopping": "Verder winkelen",
     "subtotal": "Subtotaal",
-    "shippingAtCheckout": "Verzending en btw worden bij het afrekenen berekend",
+    "shippingAtCheckout": "Prijzen zijn inclusief btw. Verzendkosten zie je bij het afrekenen",
     "checkout": "Afrekenen",
     "viewFull": "Bekijk winkelmand",
     "oneItem": "{{count}} artikel",
