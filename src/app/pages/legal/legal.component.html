@@ -170,6 +170,16 @@
           <p class="text-amber-700 text-sm">{{ 'legal.extendedText' | t: { days: info.returnDays } }}</p>
         </div>
         }
+        @if (shippingInfo(); as info) {
+        <div id="legal-terms" class="p-6 rounded-xl bg-slate-50 mb-6 scroll-mt-32">
+          <h3 class="font-semibold text-slate-800 mb-3">{{ 'legal.legalTermsTitle' | t }}</h3>
+          <ul class="text-sm text-slate-600 space-y-1 list-disc pl-5">
+            <li>{{ 'legal.term1' | t: { days: info.returnDays } }}</li>
+            <li>{{ 'legal.term2' | t }}</li>
+            <li>{{ 'legal.term3' | t }}</li>
+          </ul>
+        </div>
+        }
         <p class="text-sm text-slate-500 mb-6">{{ 'legal.condition' | t }}</p>
         <div id="withdrawal-form" class="p-6 rounded-xl bg-slate-50 mb-6 scroll-mt-32">
           <h3 class="font-semibold text-slate-800 mb-2">{{ 'legal.withdrawalFormTitle' | t }}</h3>
@@ -255,6 +265,15 @@
         <div class="p-6 rounded-xl bg-slate-50">
           <h3 class="font-semibold text-slate-800 mb-3">{{ 'legal.orders' | t }}</h3>
           <p class="text-slate-600 text-sm leading-relaxed">{{ 'legal.ordersText' | t }}</p>
+        </div>
+        <div id="herroepingsrecht" class="p-6 rounded-xl bg-slate-50 scroll-mt-32">
+          <h3 class="font-semibold text-slate-800 mb-3">{{ 'legal.withdrawalTitle' | t }}</h3>
+          <div class="space-y-3 text-slate-600 text-sm leading-relaxed">
+            <p>{{ 'legal.withdrawal1' | t }}</p>
+            <p>{{ 'legal.withdrawal2' | t: { email: company.email } }}</p>
+            <p>{{ 'legal.withdrawal3' | t }}</p>
+            <p>{{ 'legal.withdrawal4' | t }}</p>
+          </div>
         </div>
         <div class="p-6 rounded-xl bg-slate-50">
           <h3 class="font-semibold text-slate-800 mb-3">{{ 'legal.ip' | t }}</h3>
