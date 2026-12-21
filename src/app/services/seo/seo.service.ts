@@ -146,6 +146,7 @@ export class SeoService {
       '@type': 'OnlineStore',
       '@id': `${environment.siteUrl}/#organization`,
       name: SITE_NAME,
+      alternateName: COMPANY.alternateNames,
       legalName: COMPANY.legalName,
       vatID: COMPANY.vatId,
       identifier: { '@type': 'PropertyValue', propertyID: 'KvK', value: COMPANY.kvk },
@@ -162,7 +163,7 @@ export class SeoService {
         addressCountry: COMPANY.country,
       },
       areaServed: ['NL', 'EU'],
-      ...(COMPANY.profiles.length && { sameAs: COMPANY.profiles }),
+      sameAs: [...COMPANY.profiles, ...COMPANY.searchOnlyProfiles],
       contactPoint: {
         '@type': 'ContactPoint',
         contactType: 'customer service',
@@ -187,6 +188,7 @@ export class SeoService {
     return {
       '@type': 'WebSite',
       name: SITE_NAME,
+      alternateName: COMPANY.alternateNames,
       url: this.absoluteUrl(this.language, '/'),
       inLanguage: this.language,
       potentialAction: {

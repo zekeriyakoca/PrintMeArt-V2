@@ -18,6 +18,10 @@ export const COMPANY = {
   country: 'NL',
   /** Instagram, Pinterest, Facebook… profiles that belong to PrintMeArt */
   profiles: ['https://www.instagram.com/printmeart_nl/'] as string[],
+  /** Profiles that belong to PrintMeArt but are only told to search engines, not linked on the site */
+  searchOnlyProfiles: ['https://www.pinterest.com/printmeart_nl/'] as string[],
+  /** Other ways people write the name, so search engines read "printmeart" as this brand */
+  alternateNames: ['PrintMe Art', 'Print Me Art'],
 };
 
 /** '+31 6 12 34 56 78' → '+31612345678', for tel: and WhatsApp links */
