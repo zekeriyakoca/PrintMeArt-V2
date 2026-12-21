@@ -30,7 +30,7 @@ export class SectionHeroPlainComponent {
     {
       title: 'home.cardMuseum',
       image:
-        'https://ecombone.blob.core.windows.net/ecomm-processed-images/localhost/1764/1764-small.jpeg',
+        '/assets/images/home-card-museum.webp',
       link: categoryLink(inject(LanguageService).currentLanguageCode(), 'Art Prints'),
     },
     {
