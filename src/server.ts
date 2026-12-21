@@ -46,7 +46,8 @@ app.use((_req, res, next) => {
   next();
 });
 
-// Built files; the hashed bundles and the fonts never change, everything else is re-checked daily
+// Built files; the hashed bundles and the fonts never change, site images are kept 30 days
+// (give a replaced image a new file name), everything else is re-checked daily
 app.use(
   express.static(browserDistFolder, {
     index: false,
@@ -54,6 +55,7 @@ app.use(
     maxAge: '1d',
     setHeaders: (res, path) => {
       if (/-[A-Z0-9]{8}\.(js|css)$|\/fonts\//.test(path)) res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+      else if (/\/assets\/images\//.test(path)) res.setHeader('Cache-Control', 'public, max-age=2592000');
     },
   }),
 );
