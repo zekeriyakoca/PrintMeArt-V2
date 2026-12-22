@@ -20,6 +20,8 @@ export const COMPANY = {
   profiles: ['https://www.instagram.com/printmeart_nl/'] as string[],
   /** Profiles that belong to PrintMeArt but are only told to search engines, not linked on the site */
   searchOnlyProfiles: ['https://www.pinterest.com/printmeart_nl/'] as string[],
+  /** Our member page at the WebwinkelKeur trust mark: approval and customer reviews */
+  trustMarkUrl: 'https://www.webwinkelkeur.nl/webshop/PrintMe-Art_1227078',
   /** Other ways people write the name, so search engines read "printmeart" as this brand */
   alternateNames: ['PrintMe Art', 'Print Me Art'],
 };
