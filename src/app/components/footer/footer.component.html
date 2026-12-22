@@ -35,6 +35,10 @@
         </a>
         }
       </address>
+      <a class="group mt-5 flex w-fit items-center gap-2.5 text-sm text-neutral-600 hover:text-black transition-colors" [href]="company.trustMarkUrl" target="_blank" rel="noopener">
+        <img src="/assets/images/webwinkelkeur.svg" alt="WebwinkelKeur" class="h-8 w-auto" loading="lazy" />
+        <span>{{ 'footer.trustMark' | t }}</span>
+      </a>
     </div>
     @for (menu of widgetMenus; track menu.id) {
     <div class="text-sm">
