@@ -37,20 +37,21 @@ export const GUIDE_LINKS: Record<string, Record<string, { slug: string; title: s
   lifespan: { nl: { slug: 'hoe-lang-blijft-een-giclee-mooi', title: 'Hoe lang blijft een giclée mooi?' } },
   'black-white': { nl: { slug: 'zwart-wit-foto-afdrukken-welk-papier', title: 'Zwart-witfoto afdrukken: welk papier?' } },
   'rag-or-baryta': { nl: { slug: 'photo-rag-of-baryta', title: 'Photo Rag of Baryta?' } },
+  'fine-art-print': { nl: { slug: 'fine-art-print-laten-maken', title: 'Fine art print laten maken' } },
 };
 
 /** Which guides each kind of page points to, most useful first */
 export const READ_ALSO = {
-  design: ['whatsapp', 'low-resolution', 'ai-image', 'size', 'black-white', 'process'],
+  design: ['fine-art-print', 'whatsapp', 'low-resolution', 'ai-image', 'size', 'black-white', 'process'],
   upscaling: ['low-resolution', 'size', 'whatsapp', 'ai-image', 'process'],
-  papers: ['rag-or-baryta', 'black-white', 'giclee-price', 'lifespan', 'paper', 'giclee'],
+  papers: ['fine-art-print', 'rag-or-baryta', 'black-white', 'giclee-price', 'lifespan', 'paper', 'giclee'],
   product: ['giclee-price', 'lifespan', 'giclee', 'paper'],
   rijksmuseum: ['rijksmuseum', 'giclee-price', 'lifespan', 'paper'],
 };
 
 /** Per paper page: the guides about that paper first */
 export const READ_ALSO_PAPER: Record<string, string[]> = {
-  'hahnemuhle-photo-rag': ['rag-or-baryta', 'lifespan', 'giclee-price', 'paper'],
+  'hahnemuhle-photo-rag': ['rag-or-baryta', 'fine-art-print', 'lifespan', 'giclee-price', 'paper'],
   'hahnemuhle-fineart-baryta': ['rag-or-baryta', 'black-white', 'lifespan', 'giclee-price'],
   'canson-baryta-photographique': ['black-white', 'rag-or-baryta', 'lifespan', 'giclee-price'],
   'hahnemuhle-museum-etching': ['rijksmuseum', 'lifespan', 'giclee-price', 'paper'],

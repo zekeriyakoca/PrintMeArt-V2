@@ -113,6 +113,18 @@ One page per paper, with properties, what it suits and (for papers on sale) the 
 - [From your photo to an art print: how we make it](https://printmeart.nl/en/guides/from-photo-to-art-print): file check, hand cropping, approval, printing, quality check, packing
 - Dutch versions: https://printmeart.nl/nl/gids, German: https://printmeart.nl/de/ratgeber, French: https://printmeart.nl/fr/guides
 
+Guides written in Dutch only (https://printmeart.nl/nl/gids):
+
+- [Fine art print laten maken van je eigen foto](https://printmeart.nl/nl/gids/fine-art-print-laten-maken): having a fine art (giclée) print made from your own photo or artwork: papers, steps, price per size
+- [Een WhatsApp-foto groot afdrukken](https://printmeart.nl/nl/gids/whatsapp-foto-afdrukken): printing a small photo from a chat at 40 × 50 cm and larger, with before and after
+- [Foto met te lage resolutie afdrukken](https://printmeart.nl/nl/gids/foto-te-lage-resolutie-afdrukken): what to do when a photo has too few pixels for the size; professional upscaling €4
+- [Een AI-afbeelding laten afdrukken op museumpapier](https://printmeart.nl/nl/gids/ai-afbeelding-laten-afdrukken): printing images from Midjourney, DALL·E or ChatGPT
+- [Rijksmuseum-schilderij downloaden en laten afdrukken](https://printmeart.nl/nl/gids/rijksmuseum-schilderij-afdrukken): downloading a public-domain painting from the Rijksmuseum and having it printed
+- [Wat kost een giclée print?](https://printmeart.nl/nl/gids/wat-kost-een-giclee-print): prices per size and what is included
+- [Hoe lang blijft een giclée mooi?](https://printmeart.nl/nl/gids/hoe-lang-blijft-een-giclee-mooi): lifespan of more than 100 years, hanging and care
+- [Zwart-witfoto afdrukken: welk papier kies je?](https://printmeart.nl/nl/gids/zwart-wit-foto-afdrukken-welk-papier): paper choice for black-and-white photos
+- [Photo Rag of Baryta: welk Hahnemühle-papier kies je?](https://printmeart.nl/nl/gids/photo-rag-of-baryta): matte cotton versus glossy baryta, same price
+
 ## Policies
 
 - [Shipping, returns, terms and privacy](https://printmeart.nl/en/legal): current shipping costs per region, delivery times, the return period and how to start a return
