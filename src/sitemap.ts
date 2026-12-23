@@ -40,6 +40,8 @@ export async function sitemapXml(): Promise<string> {
     (language) => guidePath(language),
     ...GUIDES.map((guide): Paths =>
       Object.assign((language: string) => guidePath(language, guideText(guide, language).slug), {
+        // The day the guide was written or last revised, so a new guide is fetched soon
+        lastmod: lastmod(guide.updated),
         languages: AVAILABLE_LANGUAGES.map(({ code }) => code).filter((code) => guideIn(guide, code)),
       }),
     ),

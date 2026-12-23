@@ -314,6 +314,15 @@ app.post('/internal/page-cache/flush', (req, res) => {
   return void res.type('text/plain').send(`Flushed ${before - pageCache.size} of ${before} pages\n`);
 });
 
+// One address per page: /nl/ and /nl/products/ move to the address without the closing slash, which is the one the
+// canonical link and the sitemap name. Only under a language, so a path such as //example.com/ is never a target.
+app.use((req, res, next) => {
+  if ((req.method !== 'GET' && req.method !== 'HEAD') || !/^\/[a-z]{2}(\/.*)?\/$/.test(req.path)) return next();
+  if (!isLanguage(req.path.split('/')[1])) return next();
+  const query = req.originalUrl.indexOf('?');
+  return res.redirect(301, req.path.replace(/\/+$/, '') + (query < 0 ? '' : req.originalUrl.slice(query)));
+});
+
 // Every page lives under its language (/nl, /en, /de, /fr), and the language of the last page opened is remembered.
 // An address without one goes to that language; the first time to German or French when the browser asks for it
 // before Dutch, else Dutch (crawlers send no Accept-Language and get Dutch).

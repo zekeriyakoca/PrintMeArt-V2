@@ -464,13 +464,39 @@ export class ProductListComponent extends BasePageComponent implements OnInit, A
     const name = this.named() ?? this.selectedFilterOptions().searchTerm;
     const shown = name ? this.i18n.t('name.' + name) : undefined;
     const description = this.namedText() ?? (shown ? this.i18n.t('seo.catalog.namedDescription', { name: shown }) : this.i18n.t('seo.catalog.description'));
+    const filters = this.selectedFilterOptions();
+    // A list narrowed twice (a museum within a category), by an option or by a tag repeats the title and heading of
+    // a page that has its own address; search engines follow its links but do not list it
+    const narrowedTwice = (!!filters.categoryName && !!filters.attributeName) || !!filters.optionName || filters.tags !== undefined;
     this.seo.setPage({
       title: shown ? this.i18n.t('seo.catalog.namedTitle', { name: shown }) : this.i18n.t('seo.catalog.title'),
       description: summary(description),
-      structuredData: this.named() ? [{ '@type': 'CollectionPage', name: shown, description, numberOfItems: this.products().count }] : [],
+      structuredData: this.named()
+        ? [{ '@type': 'CollectionPage', name: shown, description, numberOfItems: this.products().count }, ...(narrowedTwice ? [] : [this.breadcrumbs(shown!)])]
+        : [],
       // A list without prints (an old or mistyped filter) is not worth a place in search results
-      noindex: !this.products().count,
+      noindex: !this.products().count || narrowedTwice,
     });
+  }
+
+  /** Home › All art prints › this museum or collection; a category, with its own address, sits directly under home */
+  private breadcrumbs(name: string, categoryPath?: string): object {
+    const language = this.i18n.language;
+    const steps: { name: string; path?: string }[] = [
+      { name: 'PrintMeArt', path: '/' },
+      categoryPath ? { name, path: categoryPath } : { name: this.i18n.t('seo.catalog.title'), path: '/products' },
+      ...(categoryPath ? [] : [{ name }]),
+    ];
+    return {
+      '@type': 'BreadcrumbList',
+      itemListElement: steps.map((step, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: step.name,
+        // The last step of a filtered list is the page itself and needs no address
+        ...(step.path ? { item: this.seo.absoluteUrl(language, step.path) } : {}),
+      })),
+    };
   }
 
   /** A category's own page: a title and description of its own, and the same page in the other language */
@@ -490,6 +516,7 @@ export class ProductListComponent extends BasePageComponent implements OnInit, A
       noindex: !this.products().count,
       structuredData: [
         { '@type': 'CollectionPage', name: shown, description: this.namedText() ?? description, numberOfItems: this.products().count, inLanguage: this.i18n.language },
+        this.breadcrumbs(shown, categoryPath(this.i18n.language, name)!),
       ],
     });
   }

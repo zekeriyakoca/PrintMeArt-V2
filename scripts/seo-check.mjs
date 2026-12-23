@@ -40,6 +40,10 @@ const REDIRECTS = [
   ['/nl/category/landscape', '/nl/categorie/landschap'],
   ['/nl/your-design', '/nl/eigen-foto-afdrukken'],
   ['/en/categorie/landschap', '/en/category/landscape'],
+  // A closing slash is a second address for the same page
+  ['/nl/', '/nl'],
+  ['/de/products/', '/de/products'],
+  ['/nl/eigen-foto-afdrukken/?utm_source=newsletter', '/nl/eigen-foto-afdrukken?utm_source=newsletter'],
 ];
 
 /** Mail pictures through /media: only the allowed folders answer, and nothing else falls through to the shop */
