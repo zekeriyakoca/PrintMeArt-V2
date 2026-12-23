@@ -1,5 +1,29 @@
 <!-- Phones: heading, then the uploader, then the how-it-works steps (order), so the upload button is on the first screen -->
 <div class="contained-page lg:mt-10 max-sm:flex max-sm:flex-col">
+  <!-- Visitors from an ad (?lp=ad): the first screen continues the ad, with the same before/after photo, the from price and
+       one button that opens the file picker at once. Everyone else gets the page as it was. Gone once a photo is on the page. -->
+  @if (adLanding && !imageUrl()) {
+  <section class="max-sm:order-first mx-auto w-full max-w-md px-4 pt-4 sm:pt-8 text-center">
+    <div class="relative overflow-hidden rounded-xl bg-slate-100">
+      <img src="/assets/images/upload/before-after-castle-1600.webp"
+        srcset="/assets/images/upload/before-after-castle-800.webp 800w, /assets/images/upload/before-after-castle-1600.webp 1600w"
+        sizes="(min-width: 448px) 416px, 92vw" width="1600" height="1066" fetchpriority="high" decoding="async"
+        [alt]="'adHero.alt' | t" class="block w-full h-auto" />
+      <span class="absolute bottom-2 left-2 rounded-md bg-slate-900/70 px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white">{{ 'adHero.original' | t }}</span>
+      <span class="absolute bottom-2 right-2 rounded-md bg-white/90 px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-900">{{ 'adHero.print' | t }}</span>
+    </div>
+    <p class="mt-4 text-2xl font-bold text-slate-900">{{ 'adHero.title' | t }}</p>
+    @if (fromPrice(); as price) {
+    <p class="mt-1 text-slate-600"><span class="lowercase">{{ 'product.from' | t }}</span> <span class="text-xl font-bold text-slate-900">{{ price }}</span> <span class="text-sm lowercase">· {{ 'product.taxIncluded' | t }}</span></p>
+    }
+    <label for="file-upload" (click)="onAdHeroUpload()"
+      class="mt-4 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#384f8c] px-5 py-3.5 text-base font-semibold text-white shadow-md hover:bg-[#384f8cd9] transition-colors">
+      <app-icon iconName="photo" class="w-5 h-5"></app-icon>
+      {{ 'adHero.cta' | t }}
+    </label>
+    <p class="mt-3 text-sm text-slate-500">{{ 'adHero.note' | t }}</p>
+  </section>
+  }
   <app-custom-design-how-it-works />
 
   <!-- Main Designer Section -->

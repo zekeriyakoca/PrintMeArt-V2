@@ -696,6 +696,14 @@
     "removeYes": "Yes",
     "removeNo": "No"
   },
+  "adHero": {
+    "title": "Your photo as a work of art",
+    "cta": "Upload your photo",
+    "note": "We do the rest: a designer checks your file and tunes the colour to your paper.",
+    "original": "Original",
+    "print": "Our print file",
+    "alt": "The same phone photo, the original on the left and our print file on the right"
+  },
   "howCustom": {
     "eyebrow": "Your photo, printed as a work of art",
     "title": "A true photo print on Fujifilm paper, or fine art on Hahnemühle cotton. We check every file ourselves before it's printed.",

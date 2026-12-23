@@ -15,6 +15,11 @@ import { customDesignMemory } from '../../shared/custom-design-memory';
 import { DesignShelf } from '../../shared/design-shelf';
 import { GuideLinksComponent } from '../../components/guide-links/guide-links.component';
 import { READ_ALSO } from '../../guides/guide-links';
+import { ActivatedRoute } from '@angular/router';
+import { TranslatePipe } from '../../services/i18n/translate.pipe';
+import { IconComponent } from '../../components/shared/icon/icon.component';
+import { LanguageService } from '../../services/i18n/language.service';
+import { AnalyticsService } from '../../services/telemetry/analytics.service';
 
 @Component({
   selector: 'app-custom-design',
@@ -27,6 +32,8 @@ import { READ_ALSO } from '../../guides/guide-links';
     CustomDesignHowItWorksComponent,
     GuideLinksComponent,
     CustomDesignPricesComponent,
+    TranslatePipe,
+    IconComponent,
   ],
   // One saved design for the page's two sidebars and its gallery
   providers: [DesignShelf],
@@ -40,6 +47,11 @@ export class CustomDesignComponent
   readonly readAlso = READ_ALSO.design;
   private readonly apiService = inject(ApiService);
   private readonly toastService = inject(ToastService);
+  private readonly analytics = inject(AnalyticsService);
+  private readonly language = inject(LanguageService).currentLanguageCode();
+
+  /** Opened from an ad (the ad's link carries ?lp=ad): the first screen continues the ad. Part of the address, so the server keeps this version apart */
+  readonly adLanding = inject(ActivatedRoute).snapshot.queryParamMap.get('lp') === 'ad';
 
   // State
   isMatIncluded = signal(false);
@@ -65,6 +77,14 @@ export class CustomDesignComponent
         ? frame.mask
         : frame.maskWithoutMat
       : null;
+  });
+
+  /** The from price as the ad writes it: €9,90 in Dutch, German and French, €9.90 in English; empty until the product is known */
+  fromPrice = computed(() => {
+    const price = this.customProduct().cheapestPrice;
+    if (!(price > 0)) return '';
+    const text = price.toFixed(2);
+    return `€${this.language === 'en' ? text : text.replace('.', ',')}`;
   });
 
   /** The page shows the automatic render, not a design the customer saved */
@@ -102,7 +122,8 @@ export class CustomDesignComponent
 
   /** Phones: the intro above is not needed to start, so the page glides down to the upload area on its own, slowly */
   private readonly glideToUpload = afterNextRender(() => {
-    if (window.innerWidth >= 768 || window.scrollY > 10 || location.hash) return;
+    // From an ad the first screen already holds the upload button
+    if (this.adLanding || window.innerWidth >= 768 || window.scrollY > 10 || location.hash) return;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let cancelled = false;
     // The customer's own touch or scroll always wins
@@ -130,6 +151,11 @@ export class CustomDesignComponent
       requestAnimationFrame(step);
     }, 700);
   });
+
+  /** The ad visitor taps the big button; the label opens the file picker itself */
+  onAdHeroUpload(): void {
+    this.analytics.track('ad_hero_upload_click', {}, { ga4: false, posthog: true });
+  }
 
   onImageUrlSelected(url: string | null): void {
     // A new photo: the one remembered from before goes
