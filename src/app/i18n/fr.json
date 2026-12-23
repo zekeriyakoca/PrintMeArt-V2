@@ -846,6 +846,14 @@
     "removeYes": "Oui",
     "removeNo": "Non"
   },
+  "adHero": {
+    "title": "Votre photo comme une œuvre d’art",
+    "cta": "Envoyez votre photo",
+    "note": "Nous faisons le reste : un graphiste vérifie votre fichier et ajuste les couleurs à votre papier.",
+    "original": "Original",
+    "print": "Notre fichier d’impression",
+    "alt": "La même photo de téléphone, l’original à gauche et notre fichier d’impression à droite"
+  },
   "howCustom": {
     "eyebrow": "Votre photo, imprimée comme une œuvre d’art",
     "title": "Un vrai tirage photo sur papier Fujifilm, ou un tirage fine art sur coton Hahnemühle. Nous vérifions nous-mêmes chaque fichier avant impression.",

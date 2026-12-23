@@ -846,6 +846,14 @@
     "removeYes": "Ja",
     "removeNo": "Nein"
   },
+  "adHero": {
+    "title": "Dein Foto als Kunstwerk",
+    "cta": "Foto hochladen",
+    "note": "Den Rest machen wir: Ein Designer prüft deine Datei und stimmt die Farbe auf dein Papier ab.",
+    "original": "Original",
+    "print": "Unsere Druckdatei",
+    "alt": "Dasselbe Handyfoto, links das Original und rechts unsere Druckdatei"
+  },
   "howCustom": {
     "eyebrow": "Dein Foto, gedruckt als Kunstwerk",
     "title": "Ein echter Fotoabzug auf Fujifilm-Papier oder Fine Art auf Hahnemühle-Baumwolle. Jede Datei prüfen wir selbst, bevor sie gedruckt wird.",

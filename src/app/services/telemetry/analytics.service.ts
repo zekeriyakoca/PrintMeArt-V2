@@ -101,6 +101,8 @@ const META_EVENTS: Record<string, string> = {
   begin_checkout: 'InitiateCheckout',
   add_payment_info: 'AddPaymentInfo',
   purchase: 'Purchase',
+  // A photo uploaded on Your design: the step ads for the own-photo print are optimised on
+  custom_upload_success: 'CustomizeProduct',
 };
 
 @Injectable({
@@ -531,6 +533,11 @@ export class AnalyticsService {
     }
     if (event === 'Search') {
       window.fbq('track', 'Search', { search_string: properties['search_term'] });
+      return;
+    }
+    // Only the fact of the upload: the photo's address never goes to Meta
+    if (event === 'CustomizeProduct') {
+      window.fbq('track', 'CustomizeProduct', { content_name: 'own photo upload' });
       return;
     }
 

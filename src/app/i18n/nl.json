@@ -841,6 +841,14 @@
     "removeYes": "Ja",
     "removeNo": "Nee"
   },
+  "adHero": {
+    "title": "Jouw foto als kunstwerk",
+    "cta": "Upload je foto",
+    "note": "Wij doen de rest: een ontwerper controleert je bestand en stemt de kleur af op je papier.",
+    "original": "Origineel",
+    "print": "Ons printbestand",
+    "alt": "Dezelfde telefoonfoto, links het origineel en rechts ons printbestand"
+  },
   "howCustom": {
     "eyebrow": "Jouw foto, gedrukt als kunstwerk",
     "title": "Echte fotoafdruk op Fujifilm-papier of fine art op Hahnemühle-katoen. Elk bestand bekijken we zelf voordat het wordt geprint.",
