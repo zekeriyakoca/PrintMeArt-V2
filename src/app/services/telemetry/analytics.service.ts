@@ -93,6 +93,8 @@ const TRACKED_ORDERS_KEY = 'pma_tracked_orders';
 // can drop sessionStorage on the way back from Stripe, which split one checkout into two visits.
 const VISIT_SESSION_KEY = 'pma_visit_session';
 const VISIT_IDLE_TIMEOUT_MS = 30 * 60 * 1000;
+// PostHog's default of 30 idle minutes split one shopper's day into several sessions; 10 hours is the most it accepts
+const POSTHOG_SESSION_IDLE_SECONDS = 10 * 60 * 60;
 // Our events that Meta has a standard event for; the rest stay out of the pixel
 const META_EVENTS: Record<string, string> = {
   view_item: 'ViewContent',
@@ -604,6 +606,7 @@ export class AnalyticsService {
       // Uncaught errors and failed promises go to Error tracking; Angular's own errors come in through AppErrorHandler
       capture_exceptions: true,
       persistence: 'localStorage+cookie',
+      session_idle_timeout_seconds: POSTHOG_SESSION_IDLE_SECONDS,
       loaded: (client) => {
         if (this.config.tenant) {
           client.register({ tenant: this.config.tenant });
