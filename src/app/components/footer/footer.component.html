@@ -24,15 +24,15 @@
           <span class="whitespace-nowrap">{{ company.phone }}</span>
         </a>
         }
-        @for (profile of company.profiles; track profile) {
-        <a class="group flex w-fit items-center gap-2.5 py-0.5 hover:text-black transition-colors" [href]="profile" target="_blank" rel="noopener me">
-          <svg class="w-4 h-4 shrink-0 text-slate-400 transition-colors group-hover:text-slate-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
-            <circle cx="12" cy="12" r="3.8" />
-            <path d="M17 7h.01" />
-          </svg>
-          <span>Instagram</span>
-        </a>
+        @if (company.profiles.length) {
+        <!-- 40 px touch targets (36 px in the narrow desktop column); the negative margins line the icons up with the ones above -->
+        <div class="-mt-1 -mb-2.5 -ml-2.5 flex lg:-mb-2 lg:-ml-2">
+          @for (profile of company.profiles; track profile.url) {
+          <a class="flex w-10 h-10 items-center justify-center rounded-full text-slate-500 transition-colors hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 lg:w-9 lg:h-9" [href]="profile.url" [attr.aria-label]="profile.name" [title]="profile.name" target="_blank" rel="noopener me">
+            <app-icon class="w-5 h-5" [iconName]="profile.name.toLowerCase()" aria-hidden="true"></app-icon>
+          </a>
+          }
+        </div>
         }
       </address>
       <a class="group mt-5 flex w-fit items-center gap-2.5 text-sm text-neutral-600 hover:text-black transition-colors" [href]="company.trustMarkUrl" target="_blank" rel="noopener">

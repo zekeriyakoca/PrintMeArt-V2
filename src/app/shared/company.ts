@@ -16,14 +16,16 @@ export const COMPANY = {
   postalCode: '5237 DD',
   city: "'s-Hertogenbosch",
   country: 'NL',
-  /** Instagram, Pinterest, Facebook… profiles that belong to PrintMeArt */
-  profiles: ['https://www.instagram.com/printmeart_nl/'] as string[],
-  /** Profiles that belong to PrintMeArt but are only told to search engines, not linked on the site */
-  searchOnlyProfiles: [
-    'https://www.pinterest.com/printmeart_nl/',
-    'https://www.youtube.com/@printmeart_nl',
-    'https://www.linkedin.com/company/printmeart',
-  ] as string[],
+  /**
+   * Profiles that belong to PrintMeArt, in the order they are shown: icons in the footer, named links on
+   * the contact page, and told to search engines. The name in lower case is also the icon name in app-icon.
+   */
+  profiles: [
+    { name: 'Instagram', url: 'https://www.instagram.com/printmeart_nl/' },
+    { name: 'Pinterest', url: 'https://www.pinterest.com/printmeart_nl/' },
+    { name: 'YouTube', url: 'https://www.youtube.com/@printmeart_nl' },
+    { name: 'LinkedIn', url: 'https://www.linkedin.com/company/printmeart' },
+  ] as { name: string; url: string }[],
   /** Our member page at the WebwinkelKeur trust mark: approval and customer reviews */
   trustMarkUrl: 'https://www.webwinkelkeur.nl/webshop/PrintMe-Art_1227078',
   /** Other ways people write the name, so search engines read "printmeart" as this brand */

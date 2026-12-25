@@ -1,11 +1,12 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TranslatePipe } from '../../services/i18n/translate.pipe';
+import { IconComponent } from '../shared/icon/icon.component';
 import { ADDRESS_LINE, COMPANY, PHONE_DIGITS, WHATSAPP_URL } from '../../shared/company';
 
 /** Email, phone, studio address and company numbers: how to reach us without the form */
 @Component({
   selector: 'app-contact-details',
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, IconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <dl class="grid gap-4 sm:gap-5 sm:grid-cols-2 text-left">
@@ -77,16 +78,14 @@ import { ADDRESS_LINE, COMPANY, PHONE_DIGITS, WHATSAPP_URL } from '../../shared/
             <span><span class="text-slate-400">KvK</span><span class="ml-1.5 tabular-nums">{{ company.kvk }}</span></span>
             <span><span class="text-slate-400">{{ 'footer.vat' | t }}</span><span class="ml-1.5 tabular-nums">{{ company.vatId }}</span></span>
           </dd>
-          @for (profile of company.profiles; track profile) {
-          <dd class="mt-3">
-            <a class="inline-flex items-center gap-1.5 text-sm font-medium text-cyan-700 transition-colors hover:text-cyan-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 rounded-sm" [href]="profile" target="_blank" rel="noopener me">
-              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
-                <circle cx="12" cy="12" r="3.8" />
-                <path d="M17 7h.01" />
-              </svg>
-              {{ profileName(profile) }}
+          @if (company.profiles.length) {
+          <dd class="mt-3 flex flex-wrap gap-x-4 gap-y-1">
+            @for (profile of company.profiles; track profile.url) {
+            <a class="inline-flex items-center gap-1.5 py-1 text-sm font-medium text-cyan-700 transition-colors hover:text-cyan-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 rounded-sm" [href]="profile.url" target="_blank" rel="noopener me">
+              <app-icon class="w-4 h-4" [iconName]="profile.name.toLowerCase()" aria-hidden="true"></app-icon>
+              {{ profile.name }}
             </a>
+            }
           </dd>
           }
         </div>
@@ -99,11 +98,4 @@ export class ContactDetailsComponent {
   readonly phoneDigits = PHONE_DIGITS;
   readonly whatsappUrl = WHATSAPP_URL;
   readonly address = ADDRESS_LINE;
-
-  /** 'https://www.instagram.com/printmeart_nl/' → 'Instagram @printmeart_nl' */
-  profileName(url: string): string {
-    const { hostname, pathname } = new URL(url);
-    const site = hostname.replace(/^www\./, '').split('.')[0];
-    return `${site.charAt(0).toUpperCase()}${site.slice(1)} @${pathname.replace(/\//g, '')}`;
-  }
 }
