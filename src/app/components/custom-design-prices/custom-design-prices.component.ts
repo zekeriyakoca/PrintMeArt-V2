@@ -4,6 +4,8 @@ import { ApiService, PriceTableRow } from '../../services/api/api.service';
 import { Bootstrap } from '../../services/bootstrap/bootstrap';
 import { TranslatePipe } from '../../services/i18n/translate.pipe';
 import { TranslationService } from '../../services/i18n/translation.service';
+import { GUIDE_LINKS } from '../../guides/guide-links';
+import { guidePath } from '../../guides/guides';
 import { testPrintPath } from '../../shared/test-print-path';
 import { upscalingPath } from '../../upscaling/upscaling';
 import { LanguageService } from '../../services/i18n/language.service';
@@ -71,11 +73,16 @@ export class CustomDesignPricesComponent {
       ? ` ${this.i18n.t(zone.freeShippingFrom != null ? 'designPrices.faq.deliveryCostFree' : 'designPrices.faq.deliveryCost', { rate: euro(zone.rate), free: zone.freeShippingFrom != null ? this.euro(zone.freeShippingFrom, 0) : '' })}`
       : '';
     const extra: Record<string, string> = { cost: costMid, delivery: deliveryCost };
+    const pickupGuide = GUIDE_LINKS['den-bosch'][this.language];
+    const links: Record<string, { path: string; text: string } | undefined> = {
+      testPrint: { path: testPrintPath(this.language), text: this.i18n.t('testPrint.title') },
+      pickup: pickupGuide && { path: guidePath(this.language, pickupGuide.slug), text: pickupGuide.title },
+    };
     return keys.map((key) => ({
       q: this.i18n.t(`designPrices.faq.${key}Q`, params),
       a: this.i18n.t(`designPrices.faq.${key}A`, params) + (extra[key] ?? ''),
       // The answer's own page, under it
-      link: key === 'testPrint' ? { path: testPrintPath(this.language), text: this.i18n.t('testPrint.title') } : undefined,
+      link: links[key],
     }));
   });
 

@@ -38,6 +38,7 @@ export const GUIDE_LINKS: Record<string, Record<string, { slug: string; title: s
   'black-white': { nl: { slug: 'zwart-wit-foto-afdrukken-welk-papier', title: 'Zwart-witfoto afdrukken: welk papier?' } },
   'rag-or-baryta': { nl: { slug: 'photo-rag-of-baryta', title: 'Photo Rag of Baryta?' } },
   'fine-art-print': { nl: { slug: 'fine-art-print-laten-maken', title: 'Fine art print laten maken' } },
+  'den-bosch': { nl: { slug: 'foto-afdrukken-den-bosch', title: 'Foto of kunstwerk laten afdrukken in Den Bosch' } },
 };
 
 /** Which guides each kind of page points to, most useful first */
