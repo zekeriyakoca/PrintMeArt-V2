@@ -163,7 +163,7 @@ export class SeoService {
         addressCountry: COMPANY.country,
       },
       areaServed: ['NL', 'EU'],
-      sameAs: [...COMPANY.profiles, ...COMPANY.searchOnlyProfiles],
+      sameAs: COMPANY.profiles.map(({ url }) => url),
       contactPoint: {
         '@type': 'ContactPoint',
         contactType: 'customer service',
