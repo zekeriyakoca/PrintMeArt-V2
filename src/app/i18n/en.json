@@ -1183,7 +1183,7 @@
       },
       "maxSize": {
         "label": "Maximum size",
-        "value": "Up to 60 × 90 cm, printed in-house"
+        "value": "Printed in-house up to 60 × 90 cm. Available up to 80 × 120 cm."
       },
       "where": {
         "label": "Where",
@@ -1569,7 +1569,7 @@
     "organization": "PrintMe Art is a family studio in 's-Hertogenbosch. We print your own photo or artwork, and museum paintings, on Hahnemühle and Canson fine art and photo papers, up to 80 × 120 cm. Every file is checked by hand.",
     "home": {
       "title": "Museum-quality art prints — priced fairly",
-      "description": "Museum-quality prints of famous public-domain paintings on fine-art or photo paper, optionally in a natural oak frame. Printed by hand in our family studio in Den Bosch."
+      "description": "Museum-quality prints of famous paintings, or of your own photo, on Hahnemühle and Canson papers. Made by hand in our family studio in Den Bosch."
     },
     "collections": {
       "title": "Art collections — Dutch masters, museums and more",

@@ -1333,7 +1333,7 @@
       },
       "maxSize": {
         "label": "Format maximal",
-        "value": "Jusqu’à 60 × 90 cm, imprimé dans notre atelier"
+        "value": "Imprimé dans notre atelier jusqu’à 60 × 90 cm. Disponible jusqu’à 80 × 120 cm."
       },
       "where": {
         "label": "Où",
@@ -1719,7 +1719,7 @@
     "organization": "PrintMe Art est un atelier familial à 's-Hertogenbosch. Nous imprimons votre photo ou votre œuvre, et des tableaux de musées, sur des papiers fine art et photo Hahnemühle et Canson, jusqu’à 80 × 120 cm. Chaque fichier est vérifié à la main.",
     "home": {
       "title": "Reproductions d’art qualité musée, à prix juste",
-      "description": "Tirages d’art qualité musée de tableaux célèbres du domaine public, sur papier fine art ou photo, avec cadre en chêne en option. Imprimés dans notre atelier familial."
+      "description": "Tirages d’art qualité musée de tableaux célèbres ou de votre propre photo, sur papiers Hahnemühle et Canson. Réalisés à la main dans notre atelier familial à Den Bosch."
     },
     "collections": {
       "title": "Collections d’art : maîtres hollandais, musées…",
