@@ -31,10 +31,26 @@ export interface StorefrontProduct {
   image: StorefrontImage;
 }
 
-async function json<T>(url: string, init?: RequestInit): Promise<T> {
+/**
+ * One call to the catalog, tried again when the connection drops (not on an HTTP error). Safe for every call here: they
+ * read, or set a product's whole image list.
+ */
+async function json<T>(url: string, init?: RequestInit, tries = 4): Promise<T> {
+  for (let i = 1; ; i++) {
+    try {
+      return await jsonOnce<T>(url, init);
+    } catch (error) {
+      // fetch reports a dropped connection as a TypeError, also halfway through the body
+      if (!(error instanceof TypeError) || i >= tries) throw error;
+      await new Promise((resolve) => setTimeout(resolve, 1000 * i));
+    }
+  }
+}
+
+async function jsonOnce<T>(url: string, init?: RequestInit): Promise<T> {
   const response = await fetch(url, { ...init, headers: { Origin: SITE, 'Content-Type': 'application/json', ...init?.headers } });
   if (!response.ok) throw new Error(`${init?.method ?? 'GET'} ${url}: ${response.status} ${(await response.text()).slice(0, 300)}`);
-  return response.status === 204 || !response.headers.get('content-type')?.includes('json') ? (undefined as T) : response.json();
+  return response.status === 204 || !response.headers.get('content-type')?.includes('json') ? (undefined as T) : await response.json();
 }
 
 /** Every product the shop shows, in its own order */
