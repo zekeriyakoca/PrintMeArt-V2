@@ -406,6 +406,11 @@ export class AnalyticsService {
     this.track(name, props, { ga4: false, posthog: true });
   }
 
+  /** The form on /nl/proefdruk was sent; the photo's upload there is not a 'custom_upload_…' event, which ads count as a step towards an order */
+  trackTestPrintRequested(testPrint: boolean, paperSamples: boolean): void {
+    this.track('test_print_requested', { test_print: testPrint, paper_samples: paperSamples }, { ga4: false, posthog: true });
+  }
+
   /** Preview & Design opened, or refused on a phone (it needs a larger screen) */
   trackDesignPreview(name: 'design_preview_opened' | 'room_view_opened', productId: number, props: AnalyticsProperties = {}): void {
     this.track(name, { product_id: productId, ...props }, { ga4: false, posthog: true });

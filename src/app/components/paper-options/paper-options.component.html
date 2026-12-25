@@ -145,6 +145,13 @@
   </div>
 
   <a [routerLink]="papersLink" target="_blank" rel="noopener" class="self-start text-xs font-medium text-[#384f8c] hover:text-[#167a92] hover:underline">{{ 'papers.viewAll' | t }}</a>
+  @if (offerTestPrint()) {
+    <!-- In a new tab, so the choices made here stay -->
+    <p class="text-xs leading-5 text-slate-600">
+      {{ 'papers.notSure' | t }}
+      <a [routerLink]="testPrintLink" target="_blank" rel="noopener" class="font-medium text-[#384f8c] underline decoration-[#384f8c]/30 underline-offset-2 hover:text-[#167a92]">{{ 'papers.askTestPrint' | t }}</a>
+    </p>
+  }
 </div>
 
 <!-- The title of a step, with its number -->

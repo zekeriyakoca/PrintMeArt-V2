@@ -6,6 +6,7 @@ import { PAPER_TIERS, PaperPage, PaperChoice, PaperText, PaperTier, paperName, p
 import { paperText } from '../../papers/paper-text';
 import { LanguageService } from '../../services/i18n/language.service';
 import { TranslatePipe } from '../../services/i18n/translate.pipe';
+import { testPrintPath } from '../../shared/test-print-path';
 
 /** A paper as its row and its detail card show it */
 interface PaperRow {
@@ -33,6 +34,8 @@ export class PaperOptionsComponent {
   choice = model.required<PaperChoice>();
   /** What the current size, frame and mat cost on each tier; a tier without one shows no price */
   prices = input<Partial<Record<PaperTier['id'], number>>>({});
+  /** Your design: offers a test print or paper samples to who cannot choose yet */
+  offerTestPrint = input(false);
   /** The backend option of the chosen tier */
   optionSelected = output<number>();
 
@@ -50,6 +53,7 @@ export class PaperOptionsComponent {
   pile = computed(() => [...this.papers()].reverse());
   /** All papers side by side, for those who want to compare */
   readonly papersLink = paperPath(this.language);
+  readonly testPrintLink = testPrintPath(this.language);
 
   /** The middle of the chosen tier's card, as a share of the width: where the dropdown lights up */
   tierAt = computed(() => {

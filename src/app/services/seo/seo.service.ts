@@ -171,7 +171,7 @@ export class SeoService {
         ...(PHONE_DIGITS && { telephone: PHONE_DIGITS }),
         availableLanguage: AVAILABLE_LANGUAGES.map(({ code }) => code),
       },
-      description: this.i18n.t('seo.home.description'),
+      description: this.i18n.t('seo.organization'),
     };
   }
 

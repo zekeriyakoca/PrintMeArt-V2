@@ -1,6 +1,7 @@
 import { Route, Routes, UrlSegment } from '@angular/router';
 import { categoryBySlug } from './shared/category-path';
 import { DESIGN_SEGMENT, designPath } from './shared/design-path';
+import { TEST_PRINT_SEGMENT } from './shared/test-print-path';
 import { UPSCALING_SEGMENT, upscalingPath } from './upscaling/upscaling';
 import { HomeComponent } from './pages/home/home.component';
 import { AuthenticationGuard } from './services/authentication/authentication.guard';
@@ -82,6 +83,11 @@ export const routes: Routes = [
     path,
     loadComponent: () => import('./pages/upscaling/upscaling.component').then((m) => m.UpscalingComponent),
     data: { paths: languagePaths(upscalingPath) },
+  })),
+  // Ask for a test print or paper samples: /nl/proefdruk, /en/test-print; server.ts moves the other language's word to this language's
+  ...Object.values(TEST_PRINT_SEGMENT).map((path) => ({
+    path,
+    loadComponent: () => import('./pages/test-print/test-print.component').then((m) => m.TestPrintComponent),
   })),
   {
     path: 'profile',

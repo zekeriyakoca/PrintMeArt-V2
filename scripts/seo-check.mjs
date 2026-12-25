@@ -20,6 +20,7 @@ const FIXED_PAGES = {
   collections: '/nl/collections',
   'your-design': '/nl/eigen-foto-afdrukken',
   guides: '/nl/gids',
+  'test-print': '/nl/proefdruk',
   about: '/nl/about',
 };
 /** One page of each kind whose addresses depend on the catalog, taken from the sitemap */
@@ -39,6 +40,7 @@ const REDIRECTS = [
   ['/nl/products?categoryName=Landscape&utm_source=newsletter', '/nl/categorie/landschap?utm_source=newsletter'],
   ['/nl/category/landscape', '/nl/categorie/landschap'],
   ['/nl/your-design', '/nl/eigen-foto-afdrukken'],
+  ['/en/proefdruk', '/en/test-print'],
   ['/en/categorie/landschap', '/en/category/landscape'],
   // A closing slash is a second address for the same page
   ['/nl/', '/nl'],

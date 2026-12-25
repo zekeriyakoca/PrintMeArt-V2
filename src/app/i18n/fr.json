@@ -168,7 +168,6 @@
     "colourTuned": "Couleurs ajustées à votre papier",
     "croppedByHand": "et recadré à la main.",
     "included": "Inclus.",
-    "fairValue": "Prix juste, qualité premium",
     "returns": "Retours sous {{days}} jours",
     "customReturns": "Politique de retour des tirages sur mesure",
     "previewDesign": "Aperçu & création",
@@ -269,7 +268,9 @@
     "studioChoose": "Laisser l’atelier choisir",
     "choose": "Choisir {{paper}}",
     "idealFor": "Idéal pour",
-    "moreAbout": "En savoir plus sur {{paper}}"
+    "moreAbout": "En savoir plus sur {{paper}}",
+    "notSure": "Vous hésitez encore ?",
+    "askTestPrint": "Demandez un tirage d’essai ou des échantillons"
   },
   "ppi": {
     "selectSize": "Choisir le format",
@@ -1291,8 +1292,8 @@
     "faqMatte": "Quel papier pour la photographie ?",
     "faqMatteA": "Pour des photos exigeantes en couleurs, choisissez Hahnemühle Photo Rag : un coton lisse au détail fin. Premium Poster est un véritable tirage photo aux couleurs vives et aux noirs profonds, au meilleur prix.",
     "faqShippingA": "Les commandes sont livrées sous {{days}} jours. Nous utilisons toujours un envoi suivi, pour que vous sachiez quand l’attendre.",
-    "faqReviews": "Pourquoi n’y a-t-il pas encore d’avis ?",
-    "faqReviewsA": "Notre boutique en ligne est récente. Nous préparons une page d’avis clients. En attendant, nous contrôlons chaque tirage à la main avant qu’il quitte l’atelier, et vous pouvez choisir une épreuve numérique dans le panier pour voir votre tirage d’abord. Si votre tirage arrive abîmé ou mal imprimé, écrivez à support@printmeart.nl avec votre numéro de commande et une photo, et nous arrangerons cela.",
+    "faqReviews": "Où lire les avis de vos clients ?",
+    "faqReviewsA": "Sur notre page WebwinkelKeur, un label de confiance indépendant qui invite les clients à laisser un avis après leur commande. Nous contrôlons chaque tirage à la main avant qu’il quitte l’atelier, et vous pouvez choisir une épreuve numérique dans le panier pour voir votre tirage d’abord. Si votre tirage arrive abîmé ou mal imprimé, écrivez à support@printmeart.nl avec votre numéro de commande et une photo, et nous arrangerons cela.",
     "ready": "Prêt à commencer ?",
     "readyText": "Découvrez nos tirages ou envoyez votre propre création.",
     "shop": "Voir les œuvres",
@@ -1715,6 +1716,7 @@
     "Japanese Masters": "Les estampes japonaises ont transformé l’art européen : Van Gogh les collectionnait par centaines et a copié à l’huile les pruniers d’Hiroshige. Ce groupe réunit les maîtres japonais que nous imprimons, à commencer par les Trente-six vues du mont Fuji de Katsushika Hokusai, de La Grande Vague de Kanagawa au Fuji vu de Kanaya sur le Tōkaidō, et les Cent vues célèbres d’Edo d’Utagawa Hiroshige, avec le feu d’artifice de Ryōgoku et le jardin de pruniers de Kameido. Kitagawa Utamaro ajoute une beauté au peigne d’écaille, Ohara Koson des hérons, des corbeaux et des poissons rouges du début du XXe siècle, et la Lune à Magome (1930) de Kawase Hasui prolonge la tradition à l’ère shin-hanga. Des peintures plus anciennes de Yosa Buson et Tsubaki Chinzan montrent le versant lettré de la peinture japonaise."
   },
   "seo": {
+    "organization": "PrintMe Art est un atelier familial à 's-Hertogenbosch. Nous imprimons votre photo ou votre œuvre, et des tableaux de musées, sur des papiers fine art et photo Hahnemühle et Canson, jusqu’à 80 × 120 cm. Chaque fichier est vérifié à la main.",
     "home": {
       "title": "Reproductions d’art qualité musée, à prix juste",
       "description": "Tirages d’art qualité musée de tableaux célèbres du domaine public, sur papier fine art ou photo, avec cadre en chêne en option. Imprimés dans notre atelier familial."
@@ -1748,7 +1750,7 @@
     },
     "yourDesign": {
       "title": "Imprimer sa photo en haute qualité : tirage photo ou fine art",
-      "description": "Faites imprimer votre photo dans notre atelier aux Pays-Bas : tirage photo sur papier Fujifilm ou giclée 12 encres sur papier musée Hahnemühle. Photo vérifiée à la main, prix fixe par format."
+      "description": "Faites imprimer votre photo dans notre atelier aux Pays-Bas : tirage photo (Premium Poster) ou giclée 12 encres sur papier musée Hahnemühle. Photo vérifiée à la main, prix fixe par format."
     },
     "howWeWork": {
       "title": "Notre méthode : papier fine art et impression",
@@ -1923,7 +1925,9 @@
     "soonText": "{{paper}} sera bientôt disponible dans la boutique. Vous voulez déjà un tirage dessus ? Écrivez à support@printmeart.nl et nous verrons ce qui est possible.",
     "ctaTitle": "Envoyez votre photo et choisissez {{paper}} comme papier.",
     "ctaSoonTitle": "Envoyez votre photo et choisissez parmi les papiers disponibles.",
-    "more": "Autres papiers"
+    "more": "Autres papiers",
+    "feelFirst": "Envie de les toucher d’abord ?",
+    "askSamples": "Demandez des échantillons"
   },
   "designPrices": {
     "eyebrow": "Prix",
@@ -1949,7 +1953,7 @@
     "faqTitle": "Avant de commander",
     "faq": {
       "costQ": "Combien coûte l’impression de ma photo ?",
-      "costA": "À partir de {{from}} en 13 × 18 cm sur Premium Poster, ou {{cottonFrom}} sur papier musée. Le plus grand format, {{largest}} cm sur papier musée, coûte {{largestPrice}}. Chaque prix inclut la TVA, la vérification de votre fichier et le recadrage à la main.",
+      "costA": "À partir de {{from}} en 13 × 18 cm sur Premium Poster, ou {{cottonFrom}} sur papier musée. Le plus grand format standard, {{largest}} cm sur papier musée, coûte {{largestPrice}}. Chaque prix inclut la TVA, la vérification de votre fichier et le recadrage à la main.",
       "costMid": "Un tirage en {{mid}} cm coûte {{midPoster}} sur Premium Poster et {{midCotton}} sur Hahnemühle Photo Rag.",
       "printReadyQ": "Faut-il un fichier prêt à imprimer ?",
       "printReadyA": "Non. Envoyez votre photo telle quelle : nous vérifions la résolution, la recadrons à la main et ajustons les couleurs à votre papier. S’il y a un choix à faire, nous vous demandons d’abord.",
@@ -1957,6 +1961,8 @@
       "pickupA": "Oui. Nous imprimons dans notre propre atelier à Den Bosch et vous pouvez y retirer votre commande, sans frais de livraison. Écrivez à support@printmeart.nl avant ou après votre commande pour convenir d’un horaire.",
       "resolutionQ": "Quelle netteté faut-il pour ma photo ?",
       "resolutionA": "Pour un tirage net, il faut au moins 200 pixels par pouce au format choisi. Dès l’envoi, vous voyez la netteté de votre tirage. Si votre image est insuffisante, vous pouvez activer l’agrandissement professionnel (€4) : nous agrandissons et affinons votre image avant impression.",
+      "testPrintQ": "Puis-je voir ma photo sur papier avant de commander ?",
+      "testPrintA": "Oui. Si vous préparez un grand tirage ou une série, demandez-nous un tirage d’essai de votre photo en 13 × 18 cm, des échantillons de nos papiers Hahnemühle et Canson, ou les deux. Dites-nous ce que vous avez en tête et nous vous répondrons par e-mail.",
       "filesQ": "Quels fichiers puis-je envoyer ?",
       "filesA": "JPG, PNG, HEIC, TIFF et autres, jusqu’à 150 Mo. Une photo directement issue de votre téléphone ou appareil photo convient très bien ; plus l’original est grand, plus vous pouvez l’imprimer en grand.",
       "processQ": "Que se passe-t-il après ma commande ?",
@@ -2192,5 +2198,85 @@
       "closeText": "L’indicateur Qualité d’impression vous la montre pour chaque format, avec et sans agrandissement. Nous imprimons en giclée sur papier musée Hahnemühle, dans notre propre atelier à Den Bosch.",
       "closeCta": "Envoyez votre photo"
     }
+  },
+  "testPrint": {
+    "seoTitle": "Tirage d’essai et échantillons de papier sur demande",
+    "seoDescription": "Un grand tirage ou une série en projet ? Demandez un tirage d’essai de votre photo en 13 × 18 cm ou des échantillons de nos papiers Hahnemühle et Canson.",
+    "eyebrow": "Tirage d’essai et échantillons de papier",
+    "title": "Voyez-le d’abord sur papier",
+    "lead": "Un écran ne montre pas le papier. Avant un grand tirage ou une série, demandez-nous un tirage d’essai de votre photo, des échantillons de nos papiers, ou les deux.",
+    "who": "Pour les photographes, les artistes et tous ceux qui préparent un grand tirage ou une série. Vous avez autre chose en tête ? N’hésitez pas à nous écrire.",
+    "print": {
+      "tag": "Votre photo",
+      "name": "Tirage d’essai",
+      "text": "Votre photo en 13 × 18 cm",
+      "yours": "Votre tirage d’essai",
+      "why": "Pour juger la couleur et le papier à la lumière du jour"
+    },
+    "samples": {
+      "tag": "Nos papiers",
+      "name": "Échantillons",
+      "text": "Hahnemühle et Canson, dans une enveloppe",
+      "why": "Pour comparer la surface, le blanc et le grammage"
+    },
+    "kindTitle": "Que souhaitez-vous voir ?",
+    "kindHint": "Choisissez l’un, l’autre ou les deux.",
+    "choose": "Choisir",
+    "chosen": "Choisi",
+    "photoTitle": "Votre photo",
+    "photoReady": "Votre photo est envoyée",
+    "photoChange": "Modifier",
+    "yourPhotoAlt": "Votre photo en tirage d’essai",
+    "exampleAlt": "Exemple de tirage d’essai : un lac avec une petite tour et des montagnes",
+    "planTitle": "Que souhaitez-vous imprimer ?",
+    "planHint": "Le format ou la série que vous avez en tête.",
+    "planPlaceholder": "80 x 120 cm, ou une série de 10",
+    "detailsTitle": "Vos coordonnées",
+    "send": "Envoyer la demande",
+    "sendNote": "Nous lisons chaque demande nous-mêmes et répondons par e-mail.",
+    "errors": {
+      "kind": "Choisissez un tirage d’essai, des échantillons ou les deux.",
+      "photo": "Ajoutez la photo que vous souhaitez voir sur papier.",
+      "plan": "Dites-nous en quelques mots ce que vous souhaitez imprimer.",
+      "name": "Indiquez votre nom.",
+      "email": "Indiquez une adresse e-mail à laquelle répondre."
+    },
+    "request": {
+      "print": "Tirage d’essai (13 × 18 cm)",
+      "samples": "Échantillons de papier",
+      "both": "Tirage d’essai (13 × 18 cm) et échantillons de papier"
+    },
+    "sent": {
+      "title": "Demande envoyée",
+      "text": "Merci, {{name}}. Nous vous répondrons par e-mail.",
+      "request": "Votre demande",
+      "replyTo": "Nous répondons à",
+      "again": "Envoyer une autre demande"
+    },
+    "how": {
+      "title": "Comment ça marche",
+      "1": {
+        "title": "Envoyez votre demande",
+        "text": "Dites-nous ce que vous souhaitez imprimer. Pour un tirage d’essai, ajoutez votre photo."
+      },
+      "2": {
+        "title": "Nous répondons par e-mail",
+        "text": "Nous lisons chaque demande nous-mêmes et vous disons ce que nous pouvons vous envoyer."
+      },
+      "3": {
+        "title": "Jugez à la lumière du jour",
+        "text": "Le papier en main montre ce qu’un écran ne peut pas : la couleur, la surface et le grammage."
+      }
+    },
+    "faq": {
+      "title": "Bon à savoir",
+      "whatQ": "Qu’est-ce qu’un tirage d’essai ?",
+      "whatA": "Une de vos photos, imprimée en 13 × 18 cm, pour juger la couleur et le papier avant de commander un grand tirage ou une série.",
+      "papersQ": "Quels papiers trouve-t-on dans les échantillons ?",
+      "papersA": "Nos papiers Hahnemühle et Canson, réunis dans une enveloppe, pour comparer la surface, le blanc et le grammage côte à côte.",
+      "everyQ": "Envoyez-vous quelque chose à chaque demande ?",
+      "everyA": "Nous étudions chaque demande et répondons par e-mail. Indiquez-nous le format ou la série que vous avez en tête : cela nous aide."
+    },
+    "ready": "Prêt à vous lancer ? Créez votre tirage"
   }
 }
