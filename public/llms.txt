@@ -1,8 +1,8 @@
 # PrintMeArt
 
-> PrintMeArt is a family-run print studio in 's-Hertogenbosch (Den Bosch), the Netherlands. We sell museum-quality prints of public-domain masterpieces — Van Gogh, Monet, Winslow Homer, Turner, Avercamp, the Dutch Golden Age and more — as giclée prints on fine-art cotton paper or as a Premium Poster photographic print, in many sizes and with an optional white passe-partout. Customers can also upload their own photo or artwork to have it printed.
+> PrintMeArt is a family-run print studio in 's-Hertogenbosch (Den Bosch), the Netherlands. We print your own photo or artwork, and museum paintings (Van Gogh, Monet, Winslow Homer, Turner, Avercamp, the Dutch Golden Age and more), on Hahnemühle and Canson fine art and photo papers, up to 80 × 120 cm, with an optional white passe-partout. Every file is checked by hand.
 
-The shop is available in Dutch (default), English, German and French: every page exists under https://printmeart.nl/nl/, https://printmeart.nl/en/, https://printmeart.nl/de/ and https://printmeart.nl/fr/. Pages with a translated address: artists (nl/kunstenaars, en/artists, de/kuenstler, fr/artistes), categories (nl/categorie, en/category, de/kategorie, fr/categorie), guides (nl/gids, en/guides, de/ratgeber, fr/guides), papers (nl/papier, en/paper, de/papier, fr/papier) and printing your own photo (nl/eigen-foto-afdrukken, en/your-design, de/eigenes-foto-drucken, fr/imprimer-votre-photo). German: https://printmeart.nl/de, French: https://printmeart.nl/fr. Prices include Dutch VAT (btw). We ship within the Netherlands and the EU.
+The shop is available in Dutch (default), English, German and French: every page exists under https://printmeart.nl/nl/, https://printmeart.nl/en/, https://printmeart.nl/de/ and https://printmeart.nl/fr/. Pages with a translated address: artists (nl/kunstenaars, en/artists, de/kuenstler, fr/artistes), categories (nl/categorie, en/category, de/kategorie, fr/categorie), guides (nl/gids, en/guides, de/ratgeber, fr/guides), papers (nl/papier, en/paper, de/papier, fr/papier), printing your own photo (nl/eigen-foto-afdrukken, en/your-design, de/eigenes-foto-drucken, fr/imprimer-votre-photo) and test prints and paper samples (nl/proefdruk, en/test-print, de/probedruck, fr/tirage-essai). German: https://printmeart.nl/de, French: https://printmeart.nl/fr. Prices include Dutch VAT (btw). We ship within the Netherlands and the EU.
 
 ## Contact and company
 
@@ -19,7 +19,8 @@ The shop is available in Dutch (default), English, German and French: every page
 - [All art prints](https://printmeart.nl/en/products): the full catalog, filterable by category, artist and museum
 - [Artists A–Z](https://printmeart.nl/en/artists): one page per artist with a short biography, key facts, every work we print (year, technique, museum, price) and where the originals hang. Dutch: https://printmeart.nl/nl/kunstenaars
 - [Collections](https://printmeart.nl/en/collections): curated collections — museum highlights (Rijksmuseum, The Met, Art Institute of Chicago, …), famous painters, styles and periods, scenes
-- [Your design](https://printmeart.nl/en/your-design): print your own photo or artwork (Dutch: eigen foto laten printen) — giclée on Hahnemühle museum paper or Premium Poster on Fujifilm photo paper, fixed price per size (table below); our studio picks the paper that suits the photo unless the customer chooses one. Dutch: https://printmeart.nl/nl/eigen-foto-afdrukken
+- [Your design](https://printmeart.nl/en/your-design): print your own photo or artwork (Dutch: eigen foto laten printen) — giclée on Hahnemühle museum paper or Premium Poster, a photographic print, fixed price per size (table below); our studio picks the paper that suits the photo unless the customer chooses one. Dutch: https://printmeart.nl/nl/eigen-foto-afdrukken
+- [Test print and paper samples](https://printmeart.nl/en/test-print): Test prints and paper samples are available on request, before you order a large print or a series. A test print is one of your own photos at 13 × 18 cm; the paper samples are our Hahnemühle and Canson papers in one envelope. Ask with the form on the page and we reply by e-mail. Dutch: https://printmeart.nl/nl/proefdruk
 - [Frames](https://printmeart.nl/en/frames): our Natural Oak frame (temporarily unavailable)
 
 Every product page tells the story of the artwork and its artist, and names the museum and credit line it comes from.
@@ -69,6 +70,8 @@ Prices on https://printmeart.nl/en/your-design (December 2026), including Dutch 
 | 40 × 60 | €29.90 | €43.90 |
 | 50 × 70 | €39.90 | €59.90 |
 | 60 × 90 | €56.90 | €87.90 |
+| 70 × 100 | €71.90 | €111.90 |
+| 80 × 120 | €95.90 | €149.90 |
 
 ## How it works
 
@@ -90,7 +93,7 @@ Prices on https://printmeart.nl/en/your-design (December 2026), including Dutch 
 
 ## About the shop
 
-PrintMeArt is a small family studio, and its online shop is new. A customer reviews page is being set up and is not live yet. Returns: 30 days on prints from our collection (longer than the 14-day legal minimum). Custom prints of your own photo are made to order and cannot be returned, but a print that arrives damaged or printed wrong is put right: email support@printmeart.nl with the order number and a photo. Legal warranty (wettelijke garantie) applies to every order.
+PrintMeArt is a family studio in 's-Hertogenbosch. Customer reviews: [WebwinkelKeur](https://www.webwinkelkeur.nl/webshop/PrintMe-Art_1227078), an independent trust mark that invites customers to leave a review after their order. Returns: 30 days on prints from our collection (longer than the 14-day legal minimum). Custom prints of your own photo are made to order and cannot be returned, but a print that arrives damaged or printed wrong is put right: email support@printmeart.nl with the order number and a photo. Legal warranty (wettelijke garantie) applies to every order.
 
 ## Papers
 

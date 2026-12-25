@@ -168,7 +168,6 @@
     "colourTuned": "Colour-tuned to your paper",
     "croppedByHand": "and cropped by hand.",
     "included": "Included.",
-    "fairValue": "Fair value, premium quality",
     "returns": "{{days}}-day returns",
     "customReturns": "Return policy for made-to-order prints",
     "previewDesign": "Preview & Design",
@@ -269,7 +268,9 @@
     "studioChoose": "Let the studio choose",
     "choose": "Choose {{paper}}",
     "idealFor": "Ideal for",
-    "moreAbout": "More about {{paper}}"
+    "moreAbout": "More about {{paper}}",
+    "notSure": "Not sure yet?",
+    "askTestPrint": "Ask for a test print or paper samples"
   },
   "ppi": {
     "selectSize": "Select size",
@@ -1141,8 +1142,8 @@
     "faqMatte": "Which paper for photography?",
     "faqMatteA": "For colour-critical photos, choose Hahnemühle Photo Rag: smooth cotton with fine detail. Premium Poster is a real photographic print with vivid colours and deep blacks, at the best price.",
     "faqShippingA": "Orders are delivered within {{days}} days. We always use tracked shipping so you know when to expect it.",
-    "faqReviews": "Why are there no reviews yet?",
-    "faqReviewsA": "Our online shop is new. We are working on a page with customer reviews. Until then, we check every print by hand before it leaves the studio, and you can choose a digital proof in the cart to see your print first. If your print arrives damaged or printed wrong, email support@printmeart.nl with your order number and a photo and we will put it right.",
+    "faqReviews": "Where can I read customer reviews?",
+    "faqReviewsA": "On our page at WebwinkelKeur, an independent trust mark that invites customers to leave a review after their order. We check every print by hand before it leaves the studio, and you can choose a digital proof in the cart to see your print first. If your print arrives damaged or printed wrong, email support@printmeart.nl with your order number and a photo and we will put it right.",
     "ready": "Ready to start?",
     "readyText": "Shop our prints or upload your own design.",
     "shop": "Shop Artwork",
@@ -1565,6 +1566,7 @@
     "Japanese Masters": "Japanese prints changed European art: Van Gogh collected them by the hundred and copied Hiroshige's plum trees in oil. This group gathers the Japanese masters we print, starting with Katsushika Hokusai's Thirty-six Views of Mount Fuji, from The Great Wave off Kanagawa to Fuji seen from Kanaya on the Tōkaidō, and Utagawa Hiroshige's One Hundred Famous Views of Edo, with fireworks at Ryōgoku and the plum garden at Kameido. Kitagawa Utamaro adds a beauty with a tortoise-shell comb, Ohara Koson herons, crows and goldfish from the early 20th century, and Kawase Hasui's Moon at Magome (1930) carries the tradition into the shin-hanga era. Older paintings by Yosa Buson and Tsubaki Chinzan show the scholarly side of Japanese painting."
   },
   "seo": {
+    "organization": "PrintMe Art is a family studio in 's-Hertogenbosch. We print your own photo or artwork, and museum paintings, on Hahnemühle and Canson fine art and photo papers, up to 80 × 120 cm. Every file is checked by hand.",
     "home": {
       "title": "Museum-quality art prints — priced fairly",
       "description": "Museum-quality prints of famous public-domain paintings on fine-art or photo paper, optionally in a natural oak frame. Printed by hand in our family studio in Den Bosch."
@@ -1598,7 +1600,7 @@
     },
     "yourDesign": {
       "title": "Print your own photo in high quality – photo print or museum paper",
-      "description": "Have your own photo printed in our studio in Den Bosch, the Netherlands: photographic print on Fujifilm paper or 12-ink pigment giclée on Hahnemühle museum paper. Every photo checked by hand, one fixed price per size."
+      "description": "Have your own photo printed in our studio in Den Bosch, the Netherlands: Premium Poster photo print or 12-ink pigment giclée on Hahnemühle museum paper. Every photo checked by hand, one fixed price per size."
     },
     "howWeWork": {
       "title": "How we work — fine-art paper and our print process",
@@ -1773,7 +1775,9 @@
     "soonText": "{{paper}} will be available in the shop soon. Want a print on it already? Email support@printmeart.nl and we will see what is possible.",
     "ctaTitle": "Upload your photo and choose {{paper}} as the paper.",
     "ctaSoonTitle": "Upload your photo and choose from the papers that are available now.",
-    "more": "Other papers"
+    "more": "Other papers",
+    "feelFirst": "Rather feel them first?",
+    "askSamples": "Ask for paper samples"
   },
   "designPrices": {
     "eyebrow": "Prices",
@@ -1799,7 +1803,7 @@
     "faqTitle": "Before you order",
     "faq": {
       "costQ": "What does it cost to print my own photo?",
-      "costA": "From {{from}} for 13 × 18 cm on Premium Poster, or {{cottonFrom}} on museum paper. The largest size, {{largest}} cm on museum paper, is {{largestPrice}}. Every price includes VAT, checking your file and cropping it by hand.",
+      "costA": "From {{from}} for 13 × 18 cm on Premium Poster, or {{cottonFrom}} on museum paper. The largest standard size, {{largest}} cm on museum paper, is {{largestPrice}}. Every price includes VAT, checking your file and cropping it by hand.",
       "costMid": "A {{mid}} cm print costs {{midPoster}} on Premium Poster and {{midCotton}} on Hahnemühle Photo Rag.",
       "printReadyQ": "Do I need a print-ready file?",
       "printReadyA": "No. Upload your photo as it is: we check the resolution, crop it by hand and tune the colour to your paper. If there is a choice to make, we ask you first.",
@@ -1807,6 +1811,8 @@
       "pickupA": "Yes. We print in our own studio in Den Bosch and you can collect your order there, with no shipping costs. Email support@printmeart.nl before or after ordering and we will agree on a time.",
       "resolutionQ": "How sharp does my photo need to be?",
       "resolutionA": "For a sharp print we want at least 200 pixels per inch at the size you choose. When you upload, you see straight away how sharp your print will be. If your image falls short, you can switch on professional upscaling (€4): we enlarge and sharpen your image before printing.",
+      "testPrintQ": "Can I see my photo on paper before I order?",
+      "testPrintA": "Yes. If you are planning a large print or a series, ask us for a test print of your own photo at 13 × 18 cm, for samples of our Hahnemühle and Canson papers, or for both. Tell us what you have in mind and we'll reply by e-mail.",
       "filesQ": "Which files can I upload?",
       "filesA": "JPG, PNG, HEIC, TIFF and more, up to 150 MB. A photo straight from your phone or camera works fine; the bigger the original, the larger you can print it.",
       "processQ": "What happens after I order?",
@@ -2042,5 +2048,85 @@
       "closeText": "The print quality meter shows it for each size, with and without upscaling. We print as giclée on Hahnemühle museum paper, in our own studio in Den Bosch.",
       "closeCta": "Upload your photo"
     }
+  },
+  "testPrint": {
+    "seoTitle": "Test print and paper samples on request",
+    "seoDescription": "Planning a large print or a series? Ask our studio for a test print of your own photo at 13 × 18 cm, or for samples of our Hahnemühle and Canson papers.",
+    "eyebrow": "Test print and paper samples",
+    "title": "See it on paper first",
+    "lead": "A screen cannot show paper. Before a large print or a series, ask us for a test print of your own photo, for samples of our papers, or for both.",
+    "who": "For photographers, artists and anyone planning a large print or a series. Something else in mind? You are welcome to ask too.",
+    "print": {
+      "tag": "Your photo",
+      "name": "Test print",
+      "text": "Your own photo at 13 × 18 cm",
+      "yours": "Your test print",
+      "why": "To judge colour and paper by daylight"
+    },
+    "samples": {
+      "tag": "Our papers",
+      "name": "Paper samples",
+      "text": "Hahnemühle and Canson, in one envelope",
+      "why": "To compare surface, white and weight"
+    },
+    "kindTitle": "What would you like to see?",
+    "kindHint": "Choose one or both.",
+    "choose": "Choose",
+    "chosen": "Chosen",
+    "photoTitle": "Your photo",
+    "photoReady": "Your photo is uploaded",
+    "photoChange": "Change",
+    "yourPhotoAlt": "Your photo as a test print",
+    "exampleAlt": "Example of a test print: a lake with a small tower and mountains",
+    "planTitle": "What would you like to print?",
+    "planHint": "The size or the series you have in mind.",
+    "planPlaceholder": "80 x 120 cm, or a series of 10",
+    "detailsTitle": "Your details",
+    "send": "Send request",
+    "sendNote": "We read every request ourselves. We'll reply by e-mail.",
+    "errors": {
+      "kind": "Choose a test print, paper samples, or both.",
+      "photo": "Add the photo you would like us to print.",
+      "plan": "Tell us in a few words what you would like to print.",
+      "name": "Fill in your name.",
+      "email": "Fill in an e-mail address we can reply to."
+    },
+    "request": {
+      "print": "Test print (13 × 18 cm)",
+      "samples": "Paper samples",
+      "both": "Test print (13 × 18 cm) and paper samples"
+    },
+    "sent": {
+      "title": "Request sent",
+      "text": "Thank you, {{name}}. We'll reply by e-mail.",
+      "request": "Your request",
+      "replyTo": "We reply to",
+      "again": "Send another request"
+    },
+    "how": {
+      "title": "How it works",
+      "1": {
+        "title": "Send your request",
+        "text": "Tell us what you plan to print. For a test print, add your photo."
+      },
+      "2": {
+        "title": "We reply by e-mail",
+        "text": "We read every request ourselves and tell you what we can send you."
+      },
+      "3": {
+        "title": "Judge it by daylight",
+        "text": "Paper in your hands shows what a screen cannot: colour, surface and weight."
+      }
+    },
+    "faq": {
+      "title": "Good to know",
+      "whatQ": "What is a test print?",
+      "whatA": "One of your own photos, printed at 13 × 18 cm, so you can judge colour and paper before you order a large print or a series.",
+      "papersQ": "Which papers are in the samples?",
+      "papersA": "Our Hahnemühle and Canson papers, together in one envelope, so you can compare surface, white and weight side by side.",
+      "everyQ": "Do you send one for every request?",
+      "everyA": "We look at each request and reply by e-mail. It helps to tell us the size or the series you have in mind."
+    },
+    "ready": "Ready without a test? Make your print"
   }
 }

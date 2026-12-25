@@ -168,7 +168,6 @@
     "colourTuned": "Kleur afgestemd op je papier",
     "croppedByHand": "en met de hand bijgesneden.",
     "included": "Inbegrepen.",
-    "fairValue": "Eerlijke prijs, topkwaliteit",
     "returns": "{{days}} dagen retour",
     "customReturns": "Retourbeleid voor prints op maat",
     "previewDesign": "Voorbeeld",
@@ -269,7 +268,9 @@
     "studioChoose": "Laat de studio kiezen",
     "choose": "Kies {{paper}}",
     "idealFor": "Ideaal voor",
-    "moreAbout": "Meer over {{paper}}"
+    "moreAbout": "Meer over {{paper}}",
+    "notSure": "Twijfel je nog?",
+    "askTestPrint": "Vraag een proefdruk of papierstalen aan"
   },
   "ppi": {
     "selectSize": "Kies een formaat",
@@ -1286,8 +1287,8 @@
     "faqMatte": "Welk papier voor fotografie?",
     "faqMatteA": "Voor foto’s waarbij kleur echt telt, kies je Hahnemühle Photo Rag: glad katoenpapier met fijn detail. Premium Poster is een echte fotoafdruk met levendige kleuren en diep zwart, voor de beste prijs.",
     "faqShippingA": "Bestellingen worden binnen {{days}} dagen bezorgd. We verzenden altijd met track-and-trace, zodat je weet wanneer je hem kunt verwachten.",
-    "faqReviews": "Waarom staan er nog geen reviews?",
-    "faqReviewsA": "Onze webshop is nieuw. We werken aan een pagina met reviews van klanten. Tot die tijd controleren we elke print met de hand voordat hij de deur uitgaat, en kun je in de winkelmand een digitale proef kiezen om je print eerst te zien. Komt je print beschadigd aan of is hij verkeerd geprint, mail dan support@printmeart.nl met je ordernummer en een foto, dan lossen we het op.",
+    "faqReviews": "Waar kan ik reviews van klanten lezen?",
+    "faqReviewsA": "Op onze pagina bij WebwinkelKeur, een onafhankelijk keurmerk dat klanten na hun bestelling uitnodigt om een review te schrijven. We controleren elke print met de hand voordat hij de deur uitgaat, en kun je in de winkelmand een digitale proef kiezen om je print eerst te zien. Komt je print beschadigd aan of is hij verkeerd geprint, mail dan support@printmeart.nl met je ordernummer en een foto, dan lossen we het op.",
     "ready": "Klaar om te beginnen?",
     "readyText": "Shop onze prints of upload je eigen ontwerp.",
     "shop": "Shop kunst",
@@ -1710,6 +1711,7 @@
     "Japanese Masters": "Japanse prenten veranderden de Europese kunst: Van Gogh verzamelde ze bij honderden en schilderde Hiroshige's pruimenbomen na in olieverf. Deze groep brengt de Japanse meesters samen die wij drukken, te beginnen met Katsushika Hokusai's Zesendertig gezichten op de berg Fuji, van De grote golf bij Kanagawa tot de Fuji gezien vanaf Kanaya aan de Tōkaidō, en Utagawa Hiroshige's Honderd beroemde gezichten op Edo, met vuurwerk bij Ryōgoku en de pruimentuin van Kameido. Kitagawa Utamaro voegt een schoonheid met een schildpadkam toe, Ohara Koson reigers, kraaien en goudvissen uit het begin van de 20e eeuw, en Kawase Hasui's Maan boven Magome (1930) brengt de traditie tot in de shin-hanga. Oudere schilderingen van Yosa Buson en Tsubaki Chinzan tonen de geleerde kant van de Japanse schilderkunst."
   },
   "seo": {
+    "organization": "PrintMe Art is een familiestudio in 's-Hertogenbosch. We printen je eigen foto of kunstwerk, en schilderijen uit musea, op fine-art- en fotopapier van Hahnemühle en Canson, tot 80 × 120 cm. Elk bestand controleren we met de hand.",
     "home": {
       "title": "Kunstprints van museumkwaliteit — eerlijk geprijsd",
       "description": "Prints van museumkwaliteit van beroemde schilderijen uit het publieke domein, op fine-art of fotopapier, desgewenst in een eiken lijst. Met de hand gemaakt in onze familiestudio in Den Bosch."
@@ -1749,7 +1751,7 @@
     },
     "yourDesign": {
       "title": "Eigen foto laten printen: fine art print of fotoafdruk",
-      "description": "Laat je eigen foto printen in onze studio in Den Bosch: fotoafdruk op Fujifilm-papier of giclée met 12 pigmentinkten op Hahnemühle-museumpapier. Elke foto met de hand gecontroleerd, vaste prijs per formaat."
+      "description": "Laat je eigen foto printen in onze studio in Den Bosch: fotoafdruk (Premium Poster) of giclée met 12 pigmentinkten op Hahnemühle-museumpapier. Elke foto met de hand gecontroleerd, vaste prijs per formaat."
     },
     "howWeWork": {
       "title": "Hoe wij werken — fine-art papier en ons printproces",
@@ -1924,7 +1926,9 @@
     "soonText": "{{paper}} is binnenkort te bestellen in de webshop. Wil je er nu al op laten printen? Mail naar support@printmeart.nl, dan kijken we wat er kan.",
     "ctaTitle": "Upload je foto en kies {{paper}} als papier.",
     "ctaSoonTitle": "Upload je foto en kies uit de papieren die nu al te bestellen zijn.",
-    "more": "Andere papieren"
+    "more": "Andere papieren",
+    "feelFirst": "Liever eerst voelen?",
+    "askSamples": "Vraag papierstalen aan"
   },
   "designPrices": {
     "eyebrow": "Prijzen",
@@ -1950,7 +1954,7 @@
     "faqTitle": "Voordat je bestelt",
     "faq": {
       "costQ": "Wat kost het om mijn eigen foto te laten printen?",
-      "costA": "Vanaf {{from}} voor 13 × 18 cm op Premium Poster, of {{cottonFrom}} op museumpapier. Het grootste formaat, {{largest}} cm op museumpapier, kost {{largestPrice}}. Elke prijs is inclusief btw, de controle van je bestand en het bijsnijden met de hand.",
+      "costA": "Vanaf {{from}} voor 13 × 18 cm op Premium Poster, of {{cottonFrom}} op museumpapier. Het grootste standaardformaat, {{largest}} cm op museumpapier, kost {{largestPrice}}. Elke prijs is inclusief btw, de controle van je bestand en het bijsnijden met de hand.",
       "costMid": "Een print van {{mid}} cm kost {{midPoster}} op Premium Poster en {{midCotton}} op Hahnemühle Photo Rag.",
       "printReadyQ": "Moet ik mijn bestand drukklaar maken?",
       "printReadyA": "Nee. Upload je foto zoals hij is: wij controleren de resolutie, snijden met de hand bij en stemmen de kleur af op je papier. Valt er iets te kiezen, dan overleggen we eerst.",
@@ -1958,6 +1962,8 @@
       "pickupA": "Ja. We printen in onze eigen studio in Den Bosch en je kunt je bestelling daar ophalen, zonder verzendkosten. Mail voor of na je bestelling naar support@printmeart.nl, dan spreken we een moment af.",
       "resolutionQ": "Hoe scherp moet mijn foto zijn?",
       "resolutionA": "Voor een scherpe print willen we minstens 200 pixels per inch op het formaat dat je kiest. Bij het uploaden zie je meteen hoe scherp je print wordt. Is je afbeelding te klein, dan kun je professionele vergroting aanzetten (€4): we vergroten en verscherpen je afbeelding vóór het printen.",
+      "testPrintQ": "Kan ik mijn foto op papier zien voordat ik bestel?",
+      "testPrintA": "Ja. Heb je plannen voor een grote print of een serie, vraag dan een proefdruk van je eigen foto op 13 × 18 cm aan, stalen van onze Hahnemühle- en Canson-papieren, of allebei. Vertel wat je in gedachten hebt en we antwoorden per e-mail.",
       "filesQ": "Welke bestanden kan ik uploaden?",
       "filesA": "JPG, PNG, HEIC, TIFF en meer, tot 150 MB. Een foto rechtstreeks van je telefoon of camera werkt prima; hoe groter het origineel, hoe groter je kunt printen.",
       "processQ": "Wat gebeurt er nadat ik bestel?",
@@ -2193,5 +2199,85 @@
       "closeText": "De meter Printkwaliteit laat het per formaat zien, met en zonder vergroting. Wij printen als giclée op museumpapier van Hahnemühle, in onze eigen studio in Den Bosch.",
       "closeCta": "Upload je foto"
     }
+  },
+  "testPrint": {
+    "seoTitle": "Proefdruk en papierstalen aanvragen",
+    "seoDescription": "Een grote print of een serie in gedachten? Vraag een proefdruk van je eigen foto op 13 × 18 cm aan, of stalen van onze Hahnemühle- en Canson-papieren.",
+    "eyebrow": "Proefdruk en papierstalen",
+    "title": "Bekijk het eerst op papier",
+    "lead": "Op een scherm zie je geen papier. Vraag vóór een grote print of een serie een proefdruk van je eigen foto aan, stalen van onze papieren, of allebei.",
+    "who": "Voor fotografen, kunstenaars en iedereen met plannen voor een grote print of een serie. Iets anders in gedachten? Vraag het ons gerust.",
+    "print": {
+      "tag": "Jouw foto",
+      "name": "Proefdruk",
+      "text": "Je eigen foto op 13 × 18 cm",
+      "yours": "Jouw proefdruk",
+      "why": "Om kleur en papier bij daglicht te beoordelen"
+    },
+    "samples": {
+      "tag": "Onze papieren",
+      "name": "Papierstalen",
+      "text": "Hahnemühle en Canson, in één envelop",
+      "why": "Om oppervlak, witheid en gewicht te vergelijken"
+    },
+    "kindTitle": "Wat wil je zien?",
+    "kindHint": "Kies er één of allebei.",
+    "choose": "Kies",
+    "chosen": "Gekozen",
+    "photoTitle": "Je foto",
+    "photoReady": "Je foto is geüpload",
+    "photoChange": "Wijzigen",
+    "yourPhotoAlt": "Jouw foto als proefdruk",
+    "exampleAlt": "Voorbeeld van een proefdruk: een meer met een torentje en bergen",
+    "planTitle": "Wat wil je laten afdrukken?",
+    "planHint": "Het formaat of de serie die je in gedachten hebt.",
+    "planPlaceholder": "80 x 120 cm, of een serie van 10",
+    "detailsTitle": "Je gegevens",
+    "send": "Aanvraag versturen",
+    "sendNote": "We lezen elke aanvraag zelf en antwoorden per e-mail.",
+    "errors": {
+      "kind": "Kies een proefdruk, papierstalen of allebei.",
+      "photo": "Voeg de foto toe die je op papier wilt zien.",
+      "plan": "Vertel in een paar woorden wat je wilt laten afdrukken.",
+      "name": "Vul je naam in.",
+      "email": "Vul een e-mailadres in waarop we kunnen antwoorden."
+    },
+    "request": {
+      "print": "Proefdruk (13 × 18 cm)",
+      "samples": "Papierstalen",
+      "both": "Proefdruk (13 × 18 cm) en papierstalen"
+    },
+    "sent": {
+      "title": "Aanvraag verstuurd",
+      "text": "Bedankt, {{name}}. We antwoorden per e-mail.",
+      "request": "Je aanvraag",
+      "replyTo": "We antwoorden op",
+      "again": "Nog een aanvraag versturen"
+    },
+    "how": {
+      "title": "Zo werkt het",
+      "1": {
+        "title": "Stuur je aanvraag",
+        "text": "Vertel wat je wilt laten afdrukken. Voeg voor een proefdruk je foto toe."
+      },
+      "2": {
+        "title": "Wij antwoorden per e-mail",
+        "text": "We lezen elke aanvraag zelf en laten je weten wat we kunnen opsturen."
+      },
+      "3": {
+        "title": "Beoordeel het bij daglicht",
+        "text": "Met papier in je handen zie en voel je wat een scherm niet kan laten zien: kleur, oppervlak en gewicht."
+      }
+    },
+    "faq": {
+      "title": "Goed om te weten",
+      "whatQ": "Wat is een proefdruk?",
+      "whatA": "Een van je eigen foto’s, geprint op 13 × 18 cm. Zo beoordeel je kleur en papier voordat je een grote print of een serie bestelt.",
+      "papersQ": "Welke papieren zitten er bij de stalen?",
+      "papersA": "Onze Hahnemühle- en Canson-papieren, samen in één envelop. Zo leg je oppervlak, witheid en gewicht naast elkaar.",
+      "everyQ": "Sturen jullie bij elke aanvraag iets op?",
+      "everyA": "We bekijken elke aanvraag en antwoorden per e-mail. Het helpt als je het formaat of de serie noemt die je in gedachten hebt."
+    },
+    "ready": "Liever meteen beginnen? Maak je print"
   }
 }

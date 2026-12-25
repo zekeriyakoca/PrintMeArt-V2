@@ -4,6 +4,7 @@ import { ApiService, PriceTableRow } from '../../services/api/api.service';
 import { Bootstrap } from '../../services/bootstrap/bootstrap';
 import { TranslatePipe } from '../../services/i18n/translate.pipe';
 import { TranslationService } from '../../services/i18n/translation.service';
+import { testPrintPath } from '../../shared/test-print-path';
 import { upscalingPath } from '../../upscaling/upscaling';
 import { LanguageService } from '../../services/i18n/language.service';
 import { languagePaths } from '../../services/i18n/languages';
@@ -57,7 +58,7 @@ export class CustomDesignPricesComponent {
     const last = rows[rows.length - 1];
     const days = this.bootstrap.shippingInfo()?.deliveryDays;
     const params = { from: euro(rows[0].poster), cottonFrom: euro(rows[0].cotton), largest: last.size.replace('x', ' × '), largestPrice: euro(last.cotton), days: days ?? '' };
-    const keys = ['cost', 'printReady', 'quality', 'resolution', 'files', 'process', 'cancel', 'paper', ...(days ? ['delivery'] : []), 'pickup', 'damaged', 'privacy'];
+    const keys = ['cost', 'printReady', 'quality', 'resolution', 'testPrint', 'files', 'process', 'cancel', 'paper', ...(days ? ['delivery'] : []), 'pickup', 'damaged', 'privacy'];
     const mid = rows.find((row) => row.size === MID_SIZE);
     const costMid = mid
       ? ` ${this.i18n.t('designPrices.faq.costMid', { mid: mid.size.replace('x', ' × '), midPoster: euro(mid.poster), midCotton: euro(mid.cotton) })}`
@@ -71,6 +72,8 @@ export class CustomDesignPricesComponent {
     return keys.map((key) => ({
       q: this.i18n.t(`designPrices.faq.${key}Q`, params),
       a: this.i18n.t(`designPrices.faq.${key}A`, params) + (extra[key] ?? ''),
+      // The answer's own page, under it
+      link: key === 'testPrint' ? { path: testPrintPath(this.language), text: this.i18n.t('testPrint.title') } : undefined,
     }));
   });
 

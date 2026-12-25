@@ -168,7 +168,6 @@
     "colourTuned": "Farben auf dein Papier abgestimmt",
     "croppedByHand": "und von Hand zugeschnitten.",
     "included": "Inklusive.",
-    "fairValue": "Fairer Preis, Top-Qualität",
     "returns": "{{days}} Tage Rückgabe",
     "customReturns": "Rückgaberegeln für Drucke auf Bestellung",
     "previewDesign": "Vorschau",
@@ -269,7 +268,9 @@
     "studioChoose": "Studio wählen lassen",
     "choose": "{{paper}} wählen",
     "idealFor": "Ideal für",
-    "moreAbout": "Mehr über {{paper}}"
+    "moreAbout": "Mehr über {{paper}}",
+    "notSure": "Noch unsicher?",
+    "askTestPrint": "Probedruck oder Papiermuster anfragen"
   },
   "ppi": {
     "selectSize": "Format wählen",
@@ -1291,8 +1292,8 @@
     "faqMatte": "Welches Papier für Fotografie?",
     "faqMatteA": "Für Fotos, bei denen Farbe wirklich zählt, wähle Hahnemühle Photo Rag: glattes Baumwollpapier mit feinem Detail. Premium Poster ist ein echter Fotoabzug mit lebendigen Farben und tiefem Schwarz, zum besten Preis.",
     "faqShippingA": "Bestellungen werden innerhalb von {{days}} Tagen geliefert. Wir versenden immer mit Sendungsverfolgung, damit du weißt, wann dein Paket ankommt.",
-    "faqReviews": "Warum gibt es noch keine Bewertungen?",
-    "faqReviewsA": "Unser Onlineshop ist neu. Wir arbeiten an einer Seite mit Kundenbewertungen. Bis dahin prüfen wir jeden Druck von Hand, bevor er das Studio verlässt, und du kannst im Warenkorb einen digitalen Proof wählen, um deinen Druck vorab zu sehen. Kommt dein Druck beschädigt an oder ist er falsch gedruckt, schreib an support@printmeart.nl mit deiner Bestellnummer und einem Foto, dann bringen wir das in Ordnung.",
+    "faqReviews": "Wo kann ich Kundenbewertungen lesen?",
+    "faqReviewsA": "Auf unserer Seite bei WebwinkelKeur, einem unabhängigen Gütesiegel, das Kunden nach ihrer Bestellung zu einer Bewertung einlädt. Wir prüfen jeden Druck von Hand, bevor er das Studio verlässt, und du kannst im Warenkorb einen digitalen Proof wählen, um deinen Druck vorab zu sehen. Kommt dein Druck beschädigt an oder ist er falsch gedruckt, schreib an support@printmeart.nl mit deiner Bestellnummer und einem Foto, dann bringen wir das in Ordnung.",
     "ready": "Bereit loszulegen?",
     "readyText": "Entdecke unsere Kunstdrucke oder lade dein eigenes Design hoch.",
     "shop": "Kunst entdecken",
@@ -1715,6 +1716,7 @@
     "Japanese Masters": "Japanische Farbholzschnitte veränderten die europäische Kunst: Van Gogh sammelte sie zu Hunderten und kopierte Hiroshiges Pflaumenbäume in Öl. Diese Gruppe versammelt die japanischen Meister, die wir drucken, angefangen mit Katsushika Hokusais „Sechsunddreißig Ansichten des Berges Fuji“, von „Die große Welle vor Kanagawa“ bis zum Fuji von Kanaya an der Tōkaidō, und Utagawa Hiroshiges „Hundert berühmte Ansichten von Edo“ mit dem Feuerwerk in Ryōgoku und dem Pflaumengarten in Kameido. Kitagawa Utamaro steuert eine Schönheit mit Schildpattkamm bei, Ohara Koson Reiher, Krähen und Goldfische aus dem frühen 20. Jahrhundert, und Kawase Hasuis „Mond über Magome“ (1930) trägt die Tradition in die Shin-hanga-Zeit. Ältere Gemälde von Yosa Buson und Tsubaki Chinzan zeigen die gelehrte Seite der japanischen Malerei."
   },
   "seo": {
+    "organization": "PrintMe Art ist ein Familienstudio in 's-Hertogenbosch. Wir drucken dein eigenes Foto oder Kunstwerk und Gemälde aus Museen auf Fine-Art- und Fotopapier von Hahnemühle und Canson, bis 80 × 120 cm. Jede Datei prüfen wir von Hand.",
     "home": {
       "title": "Kunstdrucke in Museumsqualität – fair im Preis",
       "description": "Kunstdrucke berühmter gemeinfreier Gemälde in Museumsqualität, auf Fine-Art- oder Fotopapier, auf Wunsch im Eichenrahmen. Handgefertigt in unserem Familienstudio in Den Bosch."
@@ -1748,7 +1750,7 @@
     },
     "yourDesign": {
       "title": "Eigenes Foto drucken lassen – Fotoabzug oder Fine-Art-Papier",
-      "description": "Foto auf Fine-Art-Papier drucken: Fotoabzug auf Fujifilm oder Giclée mit 12 Pigmenttinten auf Hahnemühle. Jedes Foto von Hand geprüft, Festpreis pro Format."
+      "description": "Foto auf Fine-Art-Papier drucken: Fotoabzug (Premium Poster) oder Giclée mit 12 Pigmenttinten auf Hahnemühle. Jedes Foto von Hand geprüft, Festpreis pro Format."
     },
     "howWeWork": {
       "title": "So arbeiten wir – Fine-Art-Papier und unser Druckprozess",
@@ -1923,7 +1925,9 @@
     "soonText": "{{paper}} gibt es bald im Shop. Du möchtest schon jetzt einen Druck darauf? Schreib an support@printmeart.nl, und wir schauen, was möglich ist.",
     "ctaTitle": "Lade dein Foto hoch und wähle {{paper}} als Papier.",
     "ctaSoonTitle": "Lade dein Foto hoch und wähle aus den Papieren, die jetzt erhältlich sind.",
-    "more": "Weitere Papiere"
+    "more": "Weitere Papiere",
+    "feelFirst": "Lieber erst anfassen?",
+    "askSamples": "Papiermuster anfragen"
   },
   "designPrices": {
     "eyebrow": "Preise",
@@ -1949,7 +1953,7 @@
     "faqTitle": "Bevor du bestellst",
     "faq": {
       "costQ": "Was kostet es, mein eigenes Foto drucken zu lassen?",
-      "costA": "Ab {{from}} für 13 × 18 cm auf Premium Poster oder {{cottonFrom}} auf Museumspapier. Die größte Größe, {{largest}} cm auf Museumspapier, kostet {{largestPrice}}. Jeder Preis enthält MwSt., die Prüfung deiner Datei und den Zuschnitt von Hand.",
+      "costA": "Ab {{from}} für 13 × 18 cm auf Premium Poster oder {{cottonFrom}} auf Museumspapier. Die größte Standardgröße, {{largest}} cm auf Museumspapier, kostet {{largestPrice}}. Jeder Preis enthält MwSt., die Prüfung deiner Datei und den Zuschnitt von Hand.",
       "costMid": "Ein Druck in {{mid}} cm kostet {{midPoster}} auf Premium Poster und {{midCotton}} auf Hahnemühle Photo Rag.",
       "printReadyQ": "Brauche ich eine druckfertige Datei?",
       "printReadyA": "Nein. Lade dein Foto einfach so hoch, wie es ist: Wir prüfen die Auflösung, schneiden es von Hand zu und stimmen die Farben auf dein Papier ab. Gibt es etwas zu entscheiden, fragen wir dich vorher.",
@@ -1957,6 +1961,8 @@
       "pickupA": "Ja. Wir drucken in unserem eigenen Atelier in Den Bosch, und du kannst deine Bestellung dort ohne Versandkosten abholen. Schreib vor oder nach der Bestellung an support@printmeart.nl, dann vereinbaren wir einen Termin.",
       "resolutionQ": "Wie scharf muss mein Foto sein?",
       "resolutionA": "Für einen scharfen Druck brauchen wir mindestens 200 Pixel pro Zoll in der gewählten Größe. Beim Hochladen siehst du sofort, wie scharf dein Druck wird. Reicht dein Bild nicht aus, kannst du die professionelle Hochskalierung (€4) dazubuchen: Wir vergrößern und schärfen dein Bild vor dem Druck.",
+      "testPrintQ": "Kann ich mein Foto auf Papier sehen, bevor ich bestelle?",
+      "testPrintA": "Ja. Wenn du einen großen Druck oder eine Serie planst, frag uns nach einem Probedruck deines eigenen Fotos in 13 × 18 cm, nach Mustern unserer Papiere von Hahnemühle und Canson oder nach beidem. Sag uns, was du vorhast, und wir antworten per E-Mail.",
       "filesQ": "Welche Dateien kann ich hochladen?",
       "filesA": "JPG, PNG, HEIC, TIFF und mehr, bis 150 MB. Ein Foto direkt vom Handy oder von der Kamera funktioniert bestens; je größer das Original, desto größer kannst du drucken.",
       "processQ": "Was passiert nach meiner Bestellung?",
@@ -2192,5 +2198,85 @@
       "closeText": "Die Anzeige Druckqualität zeigt es dir für jedes Format, mit und ohne Hochskalierung. Wir drucken als Giclée auf Museumspapier von Hahnemühle, in unserem eigenen Studio in Den Bosch.",
       "closeCta": "Lade dein Foto hoch"
     }
+  },
+  "testPrint": {
+    "seoTitle": "Probedruck und Papiermuster anfragen",
+    "seoDescription": "Großer Druck oder Serie geplant? Frag uns nach einem Probedruck deines Fotos in 13 × 18 cm oder nach Mustern unserer Papiere von Hahnemühle und Canson.",
+    "eyebrow": "Probedruck und Papiermuster",
+    "title": "Sieh es dir zuerst auf Papier an",
+    "lead": "Ein Bildschirm kann kein Papier zeigen. Frag uns vor einem großen Druck oder einer Serie nach einem Probedruck deines eigenen Fotos, nach Mustern unserer Papiere oder nach beidem.",
+    "who": "Für Fotografinnen und Fotografen, Kunstschaffende und alle, die einen großen Druck oder eine Serie planen. Du hast etwas anderes im Sinn? Frag uns gern.",
+    "print": {
+      "tag": "Dein Foto",
+      "name": "Probedruck",
+      "text": "Dein eigenes Foto in 13 × 18 cm",
+      "yours": "Dein Probedruck",
+      "why": "Um Farbe und Papier bei Tageslicht zu beurteilen"
+    },
+    "samples": {
+      "tag": "Unsere Papiere",
+      "name": "Papiermuster",
+      "text": "Hahnemühle und Canson, in einem Umschlag",
+      "why": "Um Oberfläche, Weißton und Gewicht zu vergleichen"
+    },
+    "kindTitle": "Was möchtest du sehen?",
+    "kindHint": "Wähle eines oder beides.",
+    "choose": "Wählen",
+    "chosen": "Gewählt",
+    "photoTitle": "Dein Foto",
+    "photoReady": "Dein Foto ist hochgeladen",
+    "photoChange": "Ändern",
+    "yourPhotoAlt": "Dein Foto als Probedruck",
+    "exampleAlt": "Beispiel für einen Probedruck: ein See mit einem Türmchen und Bergen",
+    "planTitle": "Was möchtest du drucken lassen?",
+    "planHint": "Die Größe oder die Serie, an die du denkst.",
+    "planPlaceholder": "80 x 120 cm oder eine Serie von 10",
+    "detailsTitle": "Deine Angaben",
+    "send": "Anfrage senden",
+    "sendNote": "Wir lesen jede Anfrage selbst und antworten per E-Mail.",
+    "errors": {
+      "kind": "Wähle einen Probedruck, Papiermuster oder beides.",
+      "photo": "Füge das Foto hinzu, das wir drucken sollen.",
+      "plan": "Beschreib in ein paar Worten, was du drucken lassen möchtest.",
+      "name": "Gib deinen Namen ein.",
+      "email": "Gib eine E-Mail-Adresse ein, an die wir antworten können."
+    },
+    "request": {
+      "print": "Probedruck (13 × 18 cm)",
+      "samples": "Papiermuster",
+      "both": "Probedruck (13 × 18 cm) und Papiermuster"
+    },
+    "sent": {
+      "title": "Anfrage gesendet",
+      "text": "Danke, {{name}}. Wir antworten per E-Mail.",
+      "request": "Deine Anfrage",
+      "replyTo": "Wir antworten an",
+      "again": "Noch eine Anfrage senden"
+    },
+    "how": {
+      "title": "So funktioniert es",
+      "1": {
+        "title": "Schick uns deine Anfrage",
+        "text": "Sag uns, was du drucken lassen möchtest. Für einen Probedruck fügst du dein Foto hinzu."
+      },
+      "2": {
+        "title": "Wir antworten per E-Mail",
+        "text": "Wir lesen jede Anfrage selbst und sagen dir, was wir dir schicken können."
+      },
+      "3": {
+        "title": "Beurteile es bei Tageslicht",
+        "text": "Papier in der Hand zeigt, was ein Bildschirm nicht kann: Farbe, Oberfläche und Gewicht."
+      }
+    },
+    "faq": {
+      "title": "Gut zu wissen",
+      "whatQ": "Was ist ein Probedruck?",
+      "whatA": "Eines deiner eigenen Fotos, gedruckt in 13 × 18 cm. So kannst du Farbe und Papier beurteilen, bevor du einen großen Druck oder eine Serie bestellst.",
+      "papersQ": "Welche Papiere sind bei den Mustern dabei?",
+      "papersA": "Unsere Papiere von Hahnemühle und Canson, zusammen in einem Umschlag. So vergleichst du Oberfläche, Weißton und Gewicht direkt nebeneinander.",
+      "everyQ": "Schickt ihr bei jeder Anfrage etwas?",
+      "everyA": "Wir sehen uns jede Anfrage an und antworten per E-Mail. Es hilft uns, wenn du die Größe oder die Serie nennst, an die du denkst."
+    },
+    "ready": "Lieber gleich loslegen? Gestalte deinen Druck"
   }
 }

@@ -9,6 +9,7 @@ import { languagePaths } from '../../services/i18n/languages';
 import { TranslatePipe } from '../../services/i18n/translate.pipe';
 import { TranslationService } from '../../services/i18n/translation.service';
 import { SeoService } from '../../services/seo/seo.service';
+import { SAMPLES_FRAGMENT, testPrintPath } from '../../shared/test-print-path';
 import { statusKey } from '../paper/paper.component';
 
 /** /nl/papier, /en/paper: every paper we print on */
@@ -23,6 +24,8 @@ export class PapersComponent implements OnInit {
   private readonly seo = inject(SeoService);
   private readonly i18n = inject(TranslationService);
   readonly language = inject(LanguageService).currentLanguageCode();
+  readonly testPrintLink = testPrintPath(this.language);
+  readonly samplesFragment = SAMPLES_FRAGMENT;
 
   readonly papers = PAPER_PAGES.map((paper, index) => ({
     number: String(index + 1).padStart(2, '0'),
