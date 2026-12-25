@@ -9,7 +9,7 @@ import { upscalingPath } from '../../upscaling/upscaling';
 import { LanguageService } from '../../services/i18n/language.service';
 import { languagePaths } from '../../services/i18n/languages';
 import { SeoService } from '../../services/seo/seo.service';
-import { SizeOptions } from '../../shared/constants';
+import { MoreSizeOptions, SizeOptions } from '../../shared/constants';
 import { RouterLink } from '@angular/router';
 import { paperPath } from '../../papers/papers';
 import { designPath } from '../../shared/design-path';
@@ -17,6 +17,8 @@ import { environment } from '../../../environments/environment';
 
 /** The size whose price the first answer spells out, besides the smallest and the largest */
 const MID_SIZE = '50x70';
+/** The usual sizes and the two largest: nobody should read 60 × 90 as the limit */
+const PRICED_SIZES = [...SizeOptions, ...MoreSizeOptions.filter((size) => ['70x100', '80x120'].includes(size.name))];
 const PERKS = ['proof', 'cancel', 'shipping', 'pickup', 'made'] as const;
 
 /** Your design: what a print of your own image costs, and the questions people ask before ordering one */
@@ -88,7 +90,7 @@ export class CustomDesignPricesComponent {
     const product = this.product();
     if (!product?.id) return;
     untracked(() =>
-      this.api.getPriceTable(product, SizeOptions).subscribe((rows) => {
+      this.api.getPriceTable(product, PRICED_SIZES).subscribe((rows) => {
         this.rows.set(rows);
         this.describeForSearch();
       }),

@@ -1333,7 +1333,7 @@
       },
       "maxSize": {
         "label": "Maximales Format",
-        "value": "Bis 60 × 90 cm, im eigenen Haus gedruckt"
+        "value": "Im eigenen Haus gedruckt bis 60 × 90 cm. Erhältlich bis 80 × 120 cm."
       },
       "where": {
         "label": "Wo",
@@ -1719,7 +1719,7 @@
     "organization": "PrintMe Art ist ein Familienstudio in 's-Hertogenbosch. Wir drucken dein eigenes Foto oder Kunstwerk und Gemälde aus Museen auf Fine-Art- und Fotopapier von Hahnemühle und Canson, bis 80 × 120 cm. Jede Datei prüfen wir von Hand.",
     "home": {
       "title": "Kunstdrucke in Museumsqualität – fair im Preis",
-      "description": "Kunstdrucke berühmter gemeinfreier Gemälde in Museumsqualität, auf Fine-Art- oder Fotopapier, auf Wunsch im Eichenrahmen. Handgefertigt in unserem Familienstudio in Den Bosch."
+      "description": "Kunstdrucke berühmter Gemälde oder deines eigenen Fotos in Museumsqualität, auf Papier von Hahnemühle und Canson. Handgefertigt in unserem Familienstudio in Den Bosch."
     },
     "collections": {
       "title": "Kunstkollektionen – Alte Meister, Museen und mehr",

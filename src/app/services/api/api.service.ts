@@ -3,7 +3,7 @@ import { HttpClient, HttpContext } from '@angular/common/http';
 import { SILENT_ERRORS, SILENT_STATUSES } from '../../interceptors/error.interceptor';
 import { Inject, Injectable, PLATFORM_ID } from '@angular/core';
 import { CategoryDto } from '../../models/category';
-import { EMPTY, Observable, map, of, shareReplay } from 'rxjs';
+import { EMPTY, Observable, forkJoin, map, of, shareReplay } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import {
   ProductDto,
@@ -87,18 +87,25 @@ export class ApiService {
         ],
       };
     };
-    // One call for the whole table: a rendered page costs the gateway one request, not one per size and paper
-    const items = sizes.flatMap((s) => [item(s, tierOf('poster')), item(s, tierOf('cotton'))]);
-    return this._httpClient
-      .post<({ price: number } | null)[]>(`${this.PRICING_API_URL}/pricing/v1/product/calculate-prices`, { items })
-      .pipe(
-        map((prices) =>
-          sizes
-            .map((s, i) => ({ size: s.name, poster: prices[2 * i]?.price, cotton: prices[2 * i + 1]?.price }))
-            // A size the product is not sold in is left out of the table
-            .filter((row): row is PriceTableRow => row.poster !== undefined && row.cotton !== undefined),
-        ),
+    // As few calls as the gateway allows (12 prices each), not one per size and paper
+    const calls: Observable<PriceTableRow[]>[] = [];
+    for (let start = 0; start < sizes.length; start += 6) {
+      const part = sizes.slice(start, start + 6);
+      const items = part.flatMap((s) => [item(s, tierOf('poster')), item(s, tierOf('cotton'))]);
+      calls.push(
+        this._httpClient
+          .post<({ price: number } | null)[]>(`${this.PRICING_API_URL}/pricing/v1/product/calculate-prices`, { items })
+          .pipe(
+            map((prices) =>
+              part
+                .map((s, i) => ({ size: s.name, poster: prices[2 * i]?.price, cotton: prices[2 * i + 1]?.price }))
+                // A size the product is not sold in is left out of the table
+                .filter((row): row is PriceTableRow => row.poster !== undefined && row.cotton !== undefined),
+            ),
+          ),
       );
+    }
+    return calls.length ? forkJoin(calls).pipe(map((parts) => parts.flat())) : of([]);
   }
 
   calculatePrice(
