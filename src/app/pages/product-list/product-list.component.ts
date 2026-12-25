@@ -507,9 +507,12 @@ export class ProductListComponent extends BasePageComponent implements OnInit, A
     const paths = Object.fromEntries(
       Object.keys(CATEGORY_SLUGS[name]).map((language) => [language, categoryPath(language, name)! + (page ? `?pageIndex=${page}` : '')]),
     );
-    const description = this.i18n.t('seo.category.description', { name: shown });
+    // A category that people search for in words of their own has its own texts; the others share one pattern
+    const text = (key: 'title' | 'description') =>
+      this.i18n.find(`seo.category.own.${name}.${key}`) ?? this.i18n.t(`seo.category.${key}`, { name: shown });
+    const description = text('description');
     this.seo.setPage({
-      title: this.i18n.t('seo.category.title', { name: shown }),
+      title: text('title'),
       description: summary(description),
       path: paths[this.i18n.language],
       paths,
