@@ -49,8 +49,19 @@
           }
           }
         </div>
-        @if (showZoomNote()) {
-          <div class="zoom-note" [style]="zoomNoteStyle()" role="status"><span>{{ 'gallery.zoomNote' | t }}</span></div>
+        @if (hasZoomNote()) {
+          <!-- The card drops in when zoomed; closed, it shrinks into the red label in the same corner -->
+          <div class="zoom-note" [class.zoom-note--on]="zoomNoteOn()" [class.zoom-note--closed]="noteClosed()" [style]="zoomNoteStyle()">
+            <div class="zoom-note__card" role="status" [attr.aria-hidden]="!zoomNoteOn() || noteClosed()" (click)="$event.stopPropagation()">
+              <button type="button" class="zoom-note__close" [attr.aria-label]="'a11y.close' | t" (click)="closeNote($event)">
+                <app-icon iconName="close" class="w-4 h-4"></app-icon>
+              </button>
+              <div class="zoom-note__eyebrow"><span></span>{{ 'gallery.previewTitle' | t }}</div>
+              <p class="zoom-note__headline">{{ 'gallery.previewHeadline' | t }}</p>
+              <p class="zoom-note__text">{{ 'gallery.previewText' | t }}</p>
+            </div>
+            <span class="zoom-note__label" [attr.aria-hidden]="!zoomNoteOn() || !noteClosed()">{{ 'gallery.previewTitle' | t }}</span>
+          </div>
         }
       </div>
 

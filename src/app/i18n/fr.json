@@ -303,7 +303,9 @@
     "detailSubtitle": "La texture vue de près",
     "hoverTitle": "Chaque coup de pinceau, de près",
     "hoverSubtitle": "Un recadrage en pleine résolution de cette œuvre. Imprimé sur Hahnemühle Photo Rag, c’est ce détail qui se retrouvera sur votre mur.",
-    "zoomNote": "Simple aperçu · votre tirage révèle bien plus de détails"
+    "previewTitle": "Simple aperçu",
+    "previewHeadline": "Votre tirage révèle bien plus de détails",
+    "previewText": "Cette image n’est pas le fichier original."
   },
   "rights": {
     "title": "Droits & source",
