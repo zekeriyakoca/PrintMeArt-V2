@@ -302,7 +302,8 @@
     "detailTitle": "Close-up",
     "detailSubtitle": "See the texture up close",
     "hoverTitle": "Every brushstroke, up close",
-    "hoverSubtitle": "A full-resolution crop of this artwork. Printed on Hahnemühle Photo Rag, this is the detail that ends up on your wall."
+    "hoverSubtitle": "A full-resolution crop of this artwork. Printed on Hahnemühle Photo Rag, this is the detail that ends up on your wall.",
+    "zoomNote": "Preview only · your print shows far more detail"
   },
   "rights": {
     "title": "Rights & Source",

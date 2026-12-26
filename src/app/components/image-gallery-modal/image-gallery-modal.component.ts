@@ -1,11 +1,11 @@
 import { TranslatePipe } from '../../services/i18n/translate.pipe';
-import { Component, computed, effect, ElementRef, input, output, signal, viewChild } from '@angular/core';
+import { Component, computed, effect, ElementRef, input, output, signal, untracked, viewChild } from '@angular/core';
 import { IconComponent } from '../shared/icon/icon.component';
 
 export interface GalleryImage {
   id: number;
   url: string;
-  /** The same image at full size (2400 px), shown where the screen has the pixels for it and when zoomed in */
+  /** The same image at full size (2400 px): shown at once on big screens, and on phones as soon as it has loaded */
   full?: string;
   /** A close-up crop of the artwork, labelled as such */
   isDetail?: boolean;
@@ -38,14 +38,65 @@ export class ImageGalleryModalComponent {
       this.thumbs()?.nativeElement.querySelector(`[data-thumb="${index}"]`)?.scrollIntoView(
         column ? { block: 'center', inline: 'nearest', behavior: 'smooth' } : { inline: 'center', block: 'nearest', behavior: 'smooth' });
     });
+
+    // Phones open on the 1200 px image and get the full size behind it, ready before anyone zooms in
+    effect(() => {
+      const full = this.isShowModal() ? this.images()[this.currentIndex()]?.full : undefined;
+      if (!full || this.wideScreen || typeof Image === 'undefined' || untracked(this.loaded).has(full)) return;
+      const image = new Image();
+      image.onload = () => this.loaded.update((urls) => new Set(urls).add(full));
+      image.src = full;
+    });
+
+    // A pinch zooms the whole page: follow it, so the note stays in view at its own size
+    effect((onCleanup) => {
+      const viewport = typeof window !== 'undefined' ? window.visualViewport : null;
+      if (!this.isShowModal() || !viewport) return;
+      const follow = () =>
+        this.pinch.set(viewport.scale > 1.05
+          ? { scale: viewport.scale, left: viewport.offsetLeft, bottom: viewport.offsetTop + viewport.height, width: viewport.width }
+          : undefined);
+      viewport.addEventListener('resize', follow);
+      viewport.addEventListener('scroll', follow);
+      onCleanup(() => {
+        viewport.removeEventListener('resize', follow);
+        viewport.removeEventListener('scroll', follow);
+        this.pinch.set(undefined);
+      });
+    });
   }
 
   /** Screens with more device pixels across than the 1200 px image (desktops, retina, tablets) get the full size */
   private readonly wideScreen = typeof window !== 'undefined' && window.innerWidth * window.devicePixelRatio > 1300;
 
+  /** Full-size images that have finished loading */
+  private loaded = signal<ReadonlySet<string>>(new Set());
+
   srcFor(image: GalleryImage): string {
-    return image.full && (this.wideScreen || this.isZoomed()) ? image.full : image.url;
+    return image.full && (this.wideScreen || this.isZoomed() || this.loaded().has(image.full)) ? image.full : image.url;
   }
+
+  /** Where the visitor is looking after pinching in, in page pixels */
+  private pinch = signal<{ scale: number; left: number; bottom: number; width: number } | undefined>(undefined);
+
+  /** Zooming in on a print gets a line saying the print itself holds more than this picture; close-ups and plain photos do not */
+  showZoomNote = computed(() => {
+    const image = this.images()[this.currentIndex()];
+    return !!image?.full && !image.isDetail && (this.isZoomed() || !!this.pinch());
+  });
+
+  /** Pinched in, the note is pinned to the bottom of what is on screen and scaled back to its normal size */
+  zoomNoteStyle = computed(() => {
+    const pinch = this.pinch();
+    if (!pinch) return null;
+    return {
+      position: 'fixed',
+      inset: '0 auto auto 0',
+      width: `${pinch.width * pinch.scale}px`,
+      transformOrigin: '0 0',
+      transform: `translate(${pinch.left}px, ${pinch.bottom}px) scale(${1 / pinch.scale}) translateY(calc(-100% - 0.75rem))`,
+    };
+  });
 
   // Zoom state
   isZoomed = signal(false);
