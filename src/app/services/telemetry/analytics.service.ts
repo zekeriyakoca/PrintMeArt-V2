@@ -411,6 +411,11 @@ export class AnalyticsService {
     this.track('test_print_requested', { test_print: testPrint, paper_samples: paperSamples }, { ga4: false, posthog: true });
   }
 
+  /** The form on /nl/kunstwerk-aanvragen was sent; fromSearch when the visitor came from a search and its words were handed over */
+  trackArtRequested(fromSearch: boolean): void {
+    this.track('art_request_sent', { from_search: fromSearch }, { ga4: false, posthog: true });
+  }
+
   /** Preview & Design opened, or refused on a phone (it needs a larger screen) */
   trackDesignPreview(name: 'design_preview_opened' | 'room_view_opened', productId: number, props: AnalyticsProperties = {}): void {
     this.track(name, { product_id: productId, ...props }, { ga4: false, posthog: true });

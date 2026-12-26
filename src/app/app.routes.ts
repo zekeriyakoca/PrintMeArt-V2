@@ -2,6 +2,7 @@ import { Route, Routes, UrlSegment } from '@angular/router';
 import { categoryBySlug } from './shared/category-path';
 import { DESIGN_SEGMENT, designPath } from './shared/design-path';
 import { TEST_PRINT_SEGMENT } from './shared/test-print-path';
+import { ART_REQUEST_SEGMENT } from './shared/art-request-path';
 import { UPSCALING_SEGMENT, upscalingPath } from './upscaling/upscaling';
 import { HomeComponent } from './pages/home/home.component';
 import { AuthenticationGuard } from './services/authentication/authentication.guard';
@@ -88,6 +89,11 @@ export const routes: Routes = [
   ...Object.values(TEST_PRINT_SEGMENT).map((path) => ({
     path,
     loadComponent: () => import('./pages/test-print/test-print.component').then((m) => m.TestPrintComponent),
+  })),
+  // Ask for an artwork the shop does not have yet: /nl/kunstwerk-aanvragen, /en/request-artwork; server.ts moves the other language's word to this language's
+  ...Object.values(ART_REQUEST_SEGMENT).map((path) => ({
+    path,
+    loadComponent: () => import('./pages/art-request/art-request.component').then((m) => m.ArtRequestComponent),
   })),
   {
     path: 'profile',

@@ -9,6 +9,7 @@ import { categoryPath } from './app/shared/category-path';
 import { PAPER_PAGES, paperPath } from './app/papers/papers';
 import { designPath } from './app/shared/design-path';
 import { testPrintPath } from './app/shared/test-print-path';
+import { artRequestPath } from './app/shared/art-request-path';
 import { upscalingPath } from './app/upscaling/upscaling';
 
 const STATIC_PAGES = ['/', '/collections', '/products', '/about', '/contact', '/frames', '/how-we-work', '/print-process', '/why-us', '/legal', '/licensing'];
@@ -50,6 +51,7 @@ export async function sitemapXml(): Promise<string> {
     (language) => designPath(language),
     (language) => upscalingPath(language),
     (language) => testPrintPath(language),
+    (language) => artRequestPath(language),
     ...PAPER_PAGES.map((paper) => (language: string) => paperPath(language, paper.slug)),
   ];
   const url = (language: string, path: string) => escapeXml(`${environment.siteUrl}/${language}${path === '/' ? '' : path}`);
