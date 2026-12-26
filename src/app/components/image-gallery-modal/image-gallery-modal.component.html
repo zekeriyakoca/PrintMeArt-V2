@@ -28,7 +28,7 @@
       </button>
 
       <!-- Main image -->
-      <div class="flex-1 min-w-0 flex items-center justify-center p-4 pt-16 pb-0 md:p-4 md:px-16 overflow-hidden"
+      <div class="relative flex-1 min-w-0 flex items-center justify-center p-4 pt-16 pb-0 md:p-4 md:px-16 overflow-hidden"
         [style.touch-action]="isZoomed() ? 'none' : 'pan-y pinch-zoom'"
         (mousemove)="onZoomMouseMove($event)" (touchstart)="onTouchStart($event)" (touchmove)="onTouchMove($event)"
         (touchend)="onTouchEnd($event)">
@@ -49,6 +49,9 @@
           }
           }
         </div>
+        @if (showZoomNote()) {
+          <div class="zoom-note" [style]="zoomNoteStyle()" role="status"><span>{{ 'gallery.zoomNote' | t }}</span></div>
+        }
       </div>
 
       <!-- Thumbnail navigation -->
