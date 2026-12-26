@@ -90,26 +90,127 @@
 }
 
 
-// The line shown while zoomed in: at the foot of the image, or pinned to the screen after a pinch
+// The note shown while zoomed in on a print. Its layer lies over the image area, or over what is on screen after a pinch;
+// the card and the label share the corner under the gallery's close button.
 .zoom-note {
+  --out: cubic-bezier(0.2, 0.9, 0.3, 1);
+  --corner-top: calc(max(0.5rem, env(safe-area-inset-top)) + 3.25rem);
   position: absolute;
-  inset: auto 0 0.75rem 0;
+  inset: 0;
   z-index: 10;
-  display: flex;
-  justify-content: center;
-  padding: 0 0.75rem;
   pointer-events: none;
 
-  span {
-    padding: 0.4rem 0.85rem;
+  // Same entrance as the close-up card on the product page: fades in while dropping into place
+  &__card {
+    position: absolute;
+    top: var(--corner-top);
+    right: 0.75rem;
+    width: max-content;
+    max-width: min(19rem, calc(100% - 1.5rem));
+    padding: 0.875rem 2.5rem 0.875rem 1rem;
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05), 0 12px 32px -12px rgba(15, 23, 42, 0.45);
+    transform-origin: top right;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity 0.25s var(--out), transform 0.4s var(--out), visibility 0s 0.4s;
+  }
+
+  &--on:not(&--closed) &__card {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    pointer-events: auto;
+    transition: opacity 0.4s var(--out) 0.15s, transform 0.6s var(--out) 0.15s, visibility 0s;
+  }
+
+  // Closed: the card shrinks into its corner
+  &--closed &__card {
+    transform: scale(0.3);
+  }
+
+  &__close {
+    position: absolute;
+    top: 0.25rem;
+    right: 0.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
     border-radius: 9999px;
-    background: rgba(15, 23, 42, 0.78);
-    backdrop-filter: blur(6px);
+    color: #64748b;
+
+    &:hover {
+      color: #0f172a;
+      background: rgba(15, 23, 42, 0.06);
+    }
+  }
+
+  &__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #d9435a;
+
+    span {
+      width: 1.25rem;
+      height: 1px;
+      background: #d9435a;
+    }
+  }
+
+  &__headline {
+    margin-top: 0.375rem;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.375;
+    color: #111827;
+  }
+
+  &__text {
+    margin-top: 0.25rem;
+    font-size: 0.75rem;
+    line-height: 1.375;
+    color: #4b5563;
+  }
+
+  // What is left of the card after closing it
+  &__label {
+    position: absolute;
+    top: var(--corner-top);
+    right: 0.75rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 9999px;
+    background: #ef5b6e;
     color: #fff;
-    font-size: 0.8125rem;
-    font-weight: 500;
-    line-height: 1.3;
-    text-align: center;
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35), 0 6px 16px -6px rgba(239, 91, 110, 0.8);
+    transform-origin: top right;
+    opacity: 0;
+    transform: scale(0.7);
+    transition: opacity 0.2s var(--out), transform 0.3s var(--out);
+  }
+
+  &--on#{&}--closed &__label {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.3s var(--out) 0.2s, transform 0.45s var(--out) 0.2s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__card,
+    &__label { transition: none !important; }
   }
 }

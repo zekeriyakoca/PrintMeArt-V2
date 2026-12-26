@@ -303,7 +303,9 @@
     "detailSubtitle": "Die Textur aus der Nähe",
     "hoverTitle": "Jeder Pinselstrich, ganz nah",
     "hoverSubtitle": "Ein Ausschnitt dieses Kunstwerks in voller Auflösung. Gedruckt auf Hahnemühle Photo Rag hängt genau dieses Detail bald an deiner Wand.",
-    "zoomNote": "Nur eine Vorschau · dein Druck zeigt viel mehr Details"
+    "previewTitle": "Nur eine Vorschau",
+    "previewHeadline": "Dein Druck zeigt viel mehr Details",
+    "previewText": "Dieses Bild ist nicht die Originaldatei."
   },
   "rights": {
     "title": "Rechte & Quelle",

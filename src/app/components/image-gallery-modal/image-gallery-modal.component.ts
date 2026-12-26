@@ -11,6 +11,9 @@ export interface GalleryImage {
   isDetail?: boolean;
 }
 
+/** Once closed, the zoom note stays a small label for the rest of the visit */
+const noteClosed = signal(false);
+
 @Component({
   selector: 'app-image-gallery-modal',
   standalone: true,
@@ -54,7 +57,7 @@ export class ImageGalleryModalComponent {
       if (!this.isShowModal() || !viewport) return;
       const follow = () =>
         this.pinch.set(viewport.scale > 1.05
-          ? { scale: viewport.scale, left: viewport.offsetLeft, bottom: viewport.offsetTop + viewport.height, width: viewport.width }
+          ? { scale: viewport.scale, left: viewport.offsetLeft, top: viewport.offsetTop, width: viewport.width, height: viewport.height }
           : undefined);
       viewport.addEventListener('resize', follow);
       viewport.addEventListener('scroll', follow);
@@ -76,16 +79,26 @@ export class ImageGalleryModalComponent {
     return image.full && (this.wideScreen || this.isZoomed() || this.loaded().has(image.full)) ? image.full : image.url;
   }
 
-  /** Where the visitor is looking after pinching in, in page pixels */
-  private pinch = signal<{ scale: number; left: number; bottom: number; width: number } | undefined>(undefined);
+  /** What is on screen after pinching in, in page pixels */
+  private pinch = signal<{ scale: number; left: number; top: number; width: number; height: number } | undefined>(undefined);
 
-  /** Zooming in on a print gets a line saying the print itself holds more than this picture; close-ups and plain photos do not */
-  showZoomNote = computed(() => {
+  /** Prints get a note when zoomed in; close-ups and plain photos do not */
+  hasZoomNote = computed(() => {
     const image = this.images()[this.currentIndex()];
-    return !!image?.full && !image.isDetail && (this.isZoomed() || !!this.pinch());
+    return !!image?.full && !image.isDetail;
   });
 
-  /** Pinched in, the note is pinned to the bottom of what is on screen and scaled back to its normal size */
+  /** Zoomed in by tap, click or pinch: the note says the print itself holds more than this picture */
+  zoomNoteOn = computed(() => this.hasZoomNote() && (this.isZoomed() || !!this.pinch()));
+
+  noteClosed = noteClosed.asReadonly();
+
+  closeNote(event: Event) {
+    event.stopPropagation();
+    noteClosed.set(true);
+  }
+
+  /** Pinched in, the note's layer covers exactly what is on screen, scaled back to its normal size */
   zoomNoteStyle = computed(() => {
     const pinch = this.pinch();
     if (!pinch) return null;
@@ -93,8 +106,9 @@ export class ImageGalleryModalComponent {
       position: 'fixed',
       inset: '0 auto auto 0',
       width: `${pinch.width * pinch.scale}px`,
+      height: `${pinch.height * pinch.scale}px`,
       transformOrigin: '0 0',
-      transform: `translate(${pinch.left}px, ${pinch.bottom}px) scale(${1 / pinch.scale}) translateY(calc(-100% - 0.75rem))`,
+      transform: `translate(${pinch.left}px, ${pinch.top}px) scale(${1 / pinch.scale})`,
     };
   });
 
