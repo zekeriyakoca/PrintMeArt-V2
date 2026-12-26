@@ -2281,5 +2281,36 @@
       "everyA": "Nous étudions chaque demande et répondons par e-mail. Indiquez-nous le format ou la série que vous avez en tête : cela nous aide."
     },
     "ready": "Prêt à vous lancer ? Créez votre tirage"
+  },
+  "artRequest": {
+    "seoTitle": "Demander une œuvre en tirage d’art",
+    "seoDescription": "Une œuvre manque à notre collection ? Indiquez l’œuvre, l’artiste ou le musée. Nous l’obtenons auprès du musée ou de nos partenaires de reproduction et vous répondons par e-mail.",
+    "eyebrow": "Œuvre sur demande",
+    "title": "Vous ne trouvez pas l’œuvre que vous cherchez ?",
+    "lead": "Indiquez l’œuvre, l’artiste ou le musée. Nous l’obtenons auprès du musée ou de nos partenaires de reproduction et revenons vers vous par e-mail.",
+    "artwork": "Œuvre, artiste ou musée",
+    "artworkPlaceholder": "Monet, Les Nymphéas",
+    "email": "Votre adresse e-mail",
+    "send": "Envoyer la demande",
+    "sendNote": "Nous lisons chaque demande nous-mêmes et répondons par e-mail.",
+    "frameEmpty": "Votre œuvre",
+    "mailName": "cher amateur d’art",
+    "errors": {
+      "artwork": "Dites-nous quelle œuvre, quel artiste ou quel musée vous cherchez."
+    },
+    "sent": {
+      "title": "Demande envoyée",
+      "text": "Merci. Nous revenons vers vous dès que nous l’avons trouvée.",
+      "request": "Votre demande",
+      "replyTo": "Nous répondons à",
+      "again": "Demander une autre œuvre"
+    },
+    "card": {
+      "title": "Vous cherchez une œuvre précise ?",
+      "text": "Dites-nous laquelle. Nous la trouvons pour vous.",
+      "cta": "Demander une œuvre",
+      "caption": "Nous répondons par e-mail"
+    },
+    "back": "Voir tous les tirages d’art"
   }
 }

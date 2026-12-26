@@ -2282,5 +2282,36 @@
       "everyA": "We bekijken elke aanvraag en antwoorden per e-mail. Het helpt als je het formaat of de serie noemt die je in gedachten hebt."
     },
     "ready": "Liever meteen beginnen? Maak je print"
+  },
+  "artRequest": {
+    "seoTitle": "Kunstwerk aanvragen als fine-art print",
+    "seoDescription": "Staat een kunstwerk niet in onze collectie? Noem het kunstwerk, de kunstenaar of het museum. Wij halen het op bij het museum of bij onze reproductiepartners en antwoorden per e-mail.",
+    "eyebrow": "Kunstwerk op aanvraag",
+    "title": "Staat het kunstwerk dat je zoekt er niet tussen?",
+    "lead": "Noem het kunstwerk, de kunstenaar of het museum. Wij halen het op bij het museum of bij onze reproductiepartners en laten het je per e-mail weten.",
+    "artwork": "Kunstwerk, kunstenaar of museum",
+    "artworkPlaceholder": "Monet, Waterlelies",
+    "email": "Je e-mailadres",
+    "send": "Aanvraag versturen",
+    "sendNote": "We lezen elke aanvraag zelf en antwoorden per e-mail.",
+    "frameEmpty": "Jouw kunstwerk",
+    "mailName": "kunstliefhebber",
+    "errors": {
+      "artwork": "Vertel welk kunstwerk, welke kunstenaar of welk museum je zoekt."
+    },
+    "sent": {
+      "title": "Aanvraag verstuurd",
+      "text": "Bedankt. Je hoort van ons zodra we het gevonden hebben.",
+      "request": "Je aanvraag",
+      "replyTo": "We antwoorden op",
+      "again": "Nog een kunstwerk aanvragen"
+    },
+    "card": {
+      "title": "Op zoek naar een bepaald kunstwerk?",
+      "text": "Vertel ons welk. Wij regelen het voor je.",
+      "cta": "Kunstwerk aanvragen",
+      "caption": "We antwoorden per e-mail"
+    },
+    "back": "Bekijk alle kunstprints"
   }
 }

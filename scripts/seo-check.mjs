@@ -21,6 +21,7 @@ const FIXED_PAGES = {
   'your-design': '/nl/eigen-foto-afdrukken',
   guides: '/nl/gids',
   'test-print': '/nl/proefdruk',
+  'art-request': '/nl/kunstwerk-aanvragen',
   about: '/nl/about',
 };
 /** One page of each kind whose addresses depend on the catalog, taken from the sitemap */

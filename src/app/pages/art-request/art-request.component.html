@@ -1,0 +1,46 @@
+<div class="pg">
+  <!-- An empty frame on the wall that fills with the visitor's own words -->
+  <div class="wall" aria-hidden="true">
+    <div class="frame">
+      <div class="mat">
+        <p class="work" [class.work--empty]="!shown()">{{ shown() || ('artRequest.frameEmpty' | t) }}</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="ask">
+    <p class="eyebrow">{{ 'artRequest.eyebrow' | t }}</p>
+    <h1>{{ 'artRequest.title' | t }}</h1>
+    <p class="lead">{{ 'artRequest.lead' | t }}</p>
+
+    @if (sent()) {
+      <div #sentBox class="sent" tabindex="-1" role="status">
+        <span class="ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg></span>
+        <h2>{{ 'artRequest.sent.title' | t }}</h2>
+        <p>{{ 'artRequest.sent.text' | t }}</p>
+        <dl>
+          <div><dt>{{ 'artRequest.sent.request' | t }}</dt><dd>{{ shown() }}</dd></div>
+          <div><dt>{{ 'artRequest.sent.replyTo' | t }}</dt><dd>{{ email().trim() }}</dd></div>
+        </dl>
+        <button type="button" class="again" (click)="again()">{{ 'artRequest.sent.again' | t }}</button>
+      </div>
+    } @else {
+      <form #form novalidate (submit)="submit($event)">
+        <label class="l" for="ask-artwork">{{ 'artRequest.artwork' | t }}</label>
+        <textarea class="in" id="ask-artwork" rows="2" enterkeyhint="send" data-field="artwork" [attr.maxlength]="maxArtwork" [placeholder]="'artRequest.artworkPlaceholder' | t"
+          [class.bad]="errors().artwork" [attr.aria-invalid]="!!errors().artwork" [value]="artwork()" (input)="type('artwork', $event)" (keydown.enter)="enter($event)"></textarea>
+        @if (errors().artwork; as error) {<p class="err" role="alert">{{ error | t }}</p>}
+
+        <label class="l l--next" for="ask-email">{{ 'artRequest.email' | t }}</label>
+        <input class="in" id="ask-email" type="email" autocomplete="email" inputmode="email" maxlength="320" required data-field="email"
+          [class.bad]="errors().email" [attr.aria-invalid]="!!errors().email" [value]="email()" (input)="type('email', $event)" />
+        @if (errors().email; as error) {<p class="err" role="alert">{{ error | t }}</p>}
+
+        <button type="submit" class="btn" [disabled]="sending()">{{ (sending() ? 'contact.sending' : 'artRequest.send') | t }}</button>
+        @if (errors().send; as error) {<p class="err" role="alert">{{ error | t }}</p>}
+        <p class="note">{{ 'artRequest.sendNote' | t }}</p>
+      </form>
+    }
+    <p class="back"><a routerLink="/products">{{ 'artRequest.back' | t }} <span aria-hidden="true">→</span></a></p>
+  </section>
+</div>

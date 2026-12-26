@@ -260,6 +260,7 @@
     <!-- Product Catalog -->
     <div class="mt-5 w-full mb-15">
       @if (products().data?.length) {
+        <!-- Every view ends with a card to ask for an artwork that is not among the prints -->
         @switch (viewMode()) {
           @case ('gallery-1') {
             <!-- Gallery View: single column -->
@@ -267,6 +268,7 @@
               @for (product of products().data; track product.id) {
                 <app-product-gallery-card [product]="product" [showLargeImage]="true"></app-product-gallery-card>
               }
+              <app-art-request-card [asked]="selectedFilterOptions().searchTerm"></app-art-request-card>
             </div>
           }
           @case ('gallery-2') {
@@ -275,6 +277,7 @@
               @for (product of products().data; track product.id) {
                 <app-product-gallery-card [product]="product" [showLargeImage]="true" [classic]="true"></app-product-gallery-card>
               }
+              <app-art-request-card [asked]="selectedFilterOptions().searchTerm"></app-art-request-card>
             </div>
           }
           @case ('gallery-3') {
@@ -283,6 +286,7 @@
               @for (product of products().data; track product.id) {
                 <app-product-gallery-card [product]="product"></app-product-gallery-card>
               }
+              <app-art-request-card [asked]="selectedFilterOptions().searchTerm"></app-art-request-card>
             </div>
           }
           @default {
@@ -292,6 +296,7 @@
               @for (product of products().data; track product.id) {
                 <app-product-card [product]="product" class=""></app-product-card>
               }
+              <app-art-request-card class="in-grid" [asked]="selectedFilterOptions().searchTerm"></app-art-request-card>
             </div>
           }
         }
@@ -300,6 +305,8 @@
           <app-icon iconName="search" class="w-16 h-16 text-neutral-300 mb-4"></app-icon>
           <p class="text-neutral-500 text-lg mb-1">{{ 'list.noProducts' | t }}</p>
           <p class="text-neutral-400 text-sm">{{ 'list.tryAdjusting' | t }}</p>
+          <!-- Nothing found: the artwork can be asked for -->
+          <app-art-request-card [wide]="true" [asked]="selectedFilterOptions().searchTerm"></app-art-request-card>
         </div>
       }
       <div class="flex justify-center mt-6">

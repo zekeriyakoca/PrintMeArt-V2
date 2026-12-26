@@ -2281,5 +2281,36 @@
       "everyA": "Wir sehen uns jede Anfrage an und antworten per E-Mail. Es hilft uns, wenn du die Größe oder die Serie nennst, an die du denkst."
     },
     "ready": "Lieber gleich loslegen? Gestalte deinen Druck"
+  },
+  "artRequest": {
+    "seoTitle": "Kunstwerk als Fine-Art-Druck anfragen",
+    "seoDescription": "Ein Kunstwerk fehlt in unserer Kollektion? Nenn uns das Werk, den Künstler oder das Museum. Wir beschaffen es beim Museum oder bei unseren Reproduktionspartnern und antworten per E-Mail.",
+    "eyebrow": "Kunstwerk auf Anfrage",
+    "title": "Du findest das Kunstwerk nicht, das du suchst?",
+    "lead": "Nenn uns das Werk, den Künstler oder das Museum. Wir beschaffen es beim Museum oder bei unseren Reproduktionspartnern und melden uns per E-Mail bei dir.",
+    "artwork": "Kunstwerk, Künstler oder Museum",
+    "artworkPlaceholder": "Monet, Seerosen",
+    "email": "Deine E-Mail-Adresse",
+    "send": "Anfrage senden",
+    "sendNote": "Wir lesen jede Anfrage selbst und antworten per E-Mail.",
+    "frameEmpty": "Dein Kunstwerk",
+    "mailName": "Kunstfan",
+    "errors": {
+      "artwork": "Sag uns, welches Kunstwerk, welchen Künstler oder welches Museum du suchst."
+    },
+    "sent": {
+      "title": "Anfrage gesendet",
+      "text": "Danke. Wir melden uns, sobald wir es gefunden haben.",
+      "request": "Deine Anfrage",
+      "replyTo": "Wir antworten an",
+      "again": "Noch ein Kunstwerk anfragen"
+    },
+    "card": {
+      "title": "Suchst du ein bestimmtes Kunstwerk?",
+      "text": "Sag uns, welches. Wir beschaffen es für dich.",
+      "cta": "Kunstwerk anfragen",
+      "caption": "Wir antworten per E-Mail"
+    },
+    "back": "Alle Kunstdrucke ansehen"
   }
 }

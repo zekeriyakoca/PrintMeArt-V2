@@ -18,6 +18,7 @@ import { GUIDE_LINKS } from './app/guides/guide-links';
 import { PAPERS_SEGMENT, paperPath } from './app/papers/papers';
 import { DESIGN_SEGMENT, designPath } from './app/shared/design-path';
 import { TEST_PRINT_SEGMENT, testPrintPath } from './app/shared/test-print-path';
+import { ART_REQUEST_SEGMENT, artRequestPath } from './app/shared/art-request-path';
 import { UPSCALING_SEGMENT, upscalingPath } from './app/upscaling/upscaling';
 import { environment } from './environments/environment';
 import { INCOMPLETE_RENDER_HEADER } from './app/interceptors/server-request';
@@ -401,6 +402,14 @@ app.get(translatedPage(TEST_PRINT_SEGMENT, '/?'), (req, res, next) => {
   if (TEST_PRINT_SEGMENT[language] === segment) return next();
   const query = req.originalUrl.indexOf('?');
   return res.redirect(301, `/${language}${testPrintPath(language)}${query < 0 ? '' : req.originalUrl.slice(query)}`);
+});
+
+// Artwork on request: /nl/kunstwerk-aanvragen and /en/request-artwork, so another language's word moves to the right one
+app.get(translatedPage(ART_REQUEST_SEGMENT, '/?'), (req, res, next) => {
+  const [, language, segment] = req.path.split('/');
+  if (ART_REQUEST_SEGMENT[language] === segment) return next();
+  const query = req.originalUrl.indexOf('?');
+  return res.redirect(301, `/${language}${artRequestPath(language)}${query < 0 ? '' : req.originalUrl.slice(query)}`);
 });
 
 // Tracking tags added by ads and search engines; they never change what a page lists
