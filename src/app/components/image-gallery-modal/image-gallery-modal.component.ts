@@ -11,7 +11,7 @@ export interface GalleryImage {
   isDetail?: boolean;
 }
 
-/** Once closed, the zoom note stays a small label for the rest of the visit */
+/** Once closed, the zoom note stays a small label for the rest of the visit, until the label is tapped */
 const noteClosed = signal(false);
 
 @Component({
@@ -96,6 +96,11 @@ export class ImageGalleryModalComponent {
   closeNote(event: Event) {
     event.stopPropagation();
     noteClosed.set(true);
+  }
+
+  openNote(event: Event) {
+    event.stopPropagation();
+    noteClosed.set(false);
   }
 
   /** Pinched in, the note's layer covers exactly what is on screen, scaled back to its normal size */
