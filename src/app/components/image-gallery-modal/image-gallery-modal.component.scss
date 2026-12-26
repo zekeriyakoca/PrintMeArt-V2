@@ -201,11 +201,20 @@
     opacity: 0;
     transform: scale(0.7);
     transition: opacity 0.2s var(--out), transform 0.3s var(--out);
+
+    // A finger-sized target around the small pill
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -0.625rem;
+    }
   }
 
   &--on#{&}--closed &__label {
     opacity: 1;
     transform: none;
+    pointer-events: auto;
+    cursor: pointer;
     transition: opacity 0.3s var(--out) 0.2s, transform 0.45s var(--out) 0.2s;
   }
 
