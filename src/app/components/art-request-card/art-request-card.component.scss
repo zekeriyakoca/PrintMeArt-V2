@@ -3,31 +3,36 @@
 @media(min-width:768px){:host{margin-bottom:1.5rem}}
 // The small grid's cards carry a padding of their own in place of a margin
 :host(.in-grid){margin-bottom:0;padding:.75rem .25rem}
-:host(.wide){width:100%;max-width:44rem;margin:2.6rem auto 0}
+// Alone under a list without prints
+:host(.wide){width:100%;max-width:21rem;margin:2.6rem auto 0;text-align:left}
 
 .card{display:block;color:inherit;-webkit-tap-highlight-color:transparent}
 .card:focus-visible{outline:2px solid #384f8c;outline-offset:3px}
-.box{position:relative;display:grid;place-items:center;aspect-ratio:4/5;overflow:hidden;border-radius:.125rem;background:linear-gradient(160deg,#0f172a 0%,#18223f 55%,#24346a 100%);color:#f6f1e7}
-// A thin line inside the edge, like the mat of a frame
-.box::before{content:'';position:absolute;inset:min(5cqw,1rem);border:1px solid rgba(246,241,231,.34);pointer-events:none;transition:border-color .3s}
-.card:hover .box::before{border-color:rgba(246,241,231,.7)}
-.in{position:relative;display:flex;flex-direction:column;align-items:center;padding:min(11cqw,3rem);text-align:center}
-.mark{width:clamp(1.6rem,11cqw,2.6rem);height:clamp(1.6rem,11cqw,2.6rem);margin-bottom:clamp(.6rem,4cqw,1.1rem);opacity:.85}
-.title{font-family:'Fraunces',Georgia,serif;font-size:clamp(1.05rem,8.2cqw,2rem);font-weight:500;line-height:1.18;text-wrap:balance}
-.text{margin-top:clamp(.4rem,3cqw,.8rem);font-size:clamp(.8rem,4.4cqw,1.05rem);line-height:1.5;text-wrap:balance;color:rgba(246,241,231,.78)}
-.cta{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:2.5rem;margin-top:clamp(.8rem,6cqw,1.6rem);padding:0 1.15rem;border-radius:999px;background:#f6f1e7;font-size:clamp(.8rem,4.2cqw,.95rem);font-weight:600;line-height:1.2;color:#0f172a;transition:background .2s,transform .2s}
-.card:hover .cta{background:#fff;transform:translateY(-1px)}
+.box{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;border-radius:.125rem;background:#ecebe8}
+// Until the image is there: the frame and its sheet, drawn
+.box::before{content:'';position:absolute;left:14%;top:14.64%;width:72%;height:70.72%;border:3.2cqw solid #3b2a22;background:#f4f3f1}
+.wall{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+// The sheet inside the frame (its place in the image: scripts/art-request/empty-frame.mts)
+.sheet{position:absolute;left:17.2%;top:17.2%;display:flex;flex-direction:column;align-items:center;justify-content:center;width:65.6%;height:65.6%;padding:6cqw 4cqw;text-align:center;color:#0f172a}
+.title{font-family:'Fraunces',Georgia,serif;font-size:clamp(.78rem,6.5cqw,1.9rem);font-weight:600;line-height:1.2;letter-spacing:-.01em;text-wrap:balance}
+.text{display:none;margin-top:3cqw;font-size:clamp(.8rem,3.5cqw,1.05rem);line-height:1.5;text-wrap:balance;color:#535981}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:.4em;min-height:2.6em;margin-top:6cqw;padding:0 1.15em;border-radius:999px;background:#0f172a;box-shadow:0 8px 16px -8px rgba(15,23,42,.55);font-size:clamp(.72rem,4.4cqw,1rem);font-weight:500;line-height:1;white-space:nowrap;color:#fff;transition:background .2s,box-shadow .2s}
+.cta svg{flex:none;width:1.15em;height:1.15em;transition:transform .25s}
+.card:hover .cta{background:#384f8c;box-shadow:0 10px 18px -8px rgba(56,79,140,.6)}
+.card:hover .cta svg{transform:translateX(.2em)}
 
 // The two lines the prints have below their image
 .cap{display:flex;flex-direction:column;padding:.75rem .25rem 0}
 .cap-name{overflow:hidden;font-size:.875rem;font-weight:200;line-height:1.3rem;letter-spacing:-.025em;text-transform:uppercase;white-space:nowrap;text-overflow:ellipsis;color:#374151}
-.cap-text{margin-top:.25rem;font-size:.875rem;line-height:18px;letter-spacing:-.025em;color:#535981}
+.cap-text{overflow:hidden;font-size:.875rem;line-height:18px;letter-spacing:-.025em;white-space:nowrap;text-overflow:ellipsis;color:#535981}
+:host(.in-grid) .cap{padding:.75rem 0 0}
 
 // Two cards beside each other on a phone: the question and an arrow, nothing more
-@container (max-width:219px){
-  .text,.cta-label{display:none}
-  .cta{width:2.5rem;padding:0}
+@container (max-width:189px){
+  .cta-label{display:none}
+  .cta{width:2.6em;padding:0;font-size:.8rem}
 }
-
-:host(.wide) .box{aspect-ratio:auto;border-radius:16px}
-:host(.wide) .in{padding:2.6rem 1.6rem}
+// A single wide column has room for the second line
+@container (min-width:320px){
+  .text{display:block}
+}
