@@ -1,63 +1,75 @@
 // The page to ask for an artwork the shop does not have yet. Sizes are in rem on the shop's 14.4 px root
-:host{display:block;--ink:#0f172a;--soft:#64748b;--line:#e2e8f0;--accent:#384f8c}
+:host{display:block;--ink:#0f172a;--soft:#535981;--accent:#384f8c}
 .pg{max-width:1216px;margin:0 auto;padding:1.2rem 1rem 3.4rem;color:var(--ink)}
 
-// The wall with the frame: the frame's own width sizes the words inside it
-.wall{display:grid;place-items:center;padding:1.8rem 1rem 2.2rem;border-radius:18px;background:linear-gradient(180deg,#f6f3ee 0%,#ebe6dd 100%)}
-.frame{container-type:inline-size;width:10.5rem;aspect-ratio:4/5;padding:.5rem;background:linear-gradient(135deg,#2b2622 0%,#14110f 55%,#2b2622 100%);box-shadow:0 1px 2px rgba(15,23,42,.22),0 24px 36px -16px rgba(15,23,42,.55)}
-.mat{display:grid;place-items:center;height:100%;padding:12%;background:#fdfcf8;box-shadow:inset 0 0 0 1px rgba(15,23,42,.08)}
-.work{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden;margin:0;font-family:'Fraunces',Georgia,serif;font-size:9cqw;font-style:italic;line-height:1.3;text-align:center;text-wrap:balance;overflow-wrap:anywhere;color:var(--ink)}
-.work--empty{color:#b9b0a1}
+// The studio wall: a wide image on phones, the prints' own 4:5 on a computer. The wall's width sizes the words on the sheet
+.wall{position:relative;container-type:inline-size;aspect-ratio:3/2;overflow:hidden;border-radius:14px;background:#ecebe8}
+.wall img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+// The sheet's place in each image: scripts/art-request/empty-frame.mts
+.sheet{position:absolute;left:30.21%;top:12.89%;display:grid;place-items:center;width:39.58%;height:74.21%;padding:3.4cqw 3cqw}
+.work{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:7;overflow:hidden;margin:0;font-family:'Fraunces',Georgia,serif;font-size:4.1cqw;font-weight:600;line-height:1.22;letter-spacing:-.01em;text-align:center;text-wrap:balance;overflow-wrap:anywhere;color:var(--ink)}
+.work[data-size='m']{font-size:3.6cqw}
+.work[data-size='s']{font-size:2.8cqw;font-weight:500;-webkit-line-clamp:9}
+.work--empty{font-size:3.4cqw;font-style:italic;font-weight:400;color:#b4b2ac}
 
-.ask{margin-top:1.8rem}
-.eyebrow{font-size:.84rem;line-height:1.5;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-h1{text-wrap:balance;margin:.5rem 0 .7rem;font-size:1.95rem;font-weight:700;line-height:1.15}
-.lead{font-size:1rem;line-height:1.65;color:var(--soft)}
+.ask{margin-top:1.7rem}
+.eyebrow{display:flex;align-items:center;gap:.7rem;font-size:.8rem;line-height:1.5;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.eyebrow::before{content:'';flex:none;width:1.6rem;height:1px;background:currentColor}
+h1{text-wrap:balance;margin:.7rem 0 .8rem;font-size:1.9rem;font-weight:600;line-height:1.16;letter-spacing:-.015em}
+.lead{font-size:1rem;line-height:1.7;color:var(--soft)}
 
-form{margin-top:1.6rem}
-.l{display:block;margin-bottom:.4rem;font-size:.875rem;font-weight:500;color:#334155}
-.l--next{margin-top:1rem}
+form{margin-top:1.7rem}
+.l{display:block;margin-bottom:.45rem;font-size:.875rem;font-weight:500;color:var(--ink)}
+.l--next{margin-top:1.1rem}
 // 16 px, or an iPhone zooms in on the field
-.in{display:block;width:100%;min-height:48px;padding:.75rem 1rem;border:1px solid #d4d4d4;border-radius:8px;background:#fff;font-size:16px;line-height:1.4;color:var(--ink)}
+.in{display:block;width:100%;min-height:52px;padding:.85rem 1.05rem;border:1px solid #d5d8e3;border-radius:12px;background:#fff;font-size:16px;line-height:1.45;color:var(--ink);transition:border-color .15s,box-shadow .15s}
 textarea.in{resize:none}
-.in::placeholder{color:#74839a}
-.in:focus{outline:none;border-color:transparent;box-shadow:0 0 0 2px var(--soft)}
-.in.bad{border-color:#f87171}
-.err{display:flex;align-items:center;gap:.4rem;margin-top:.5rem;padding:.4rem .75rem;border-radius:6px;background:#fef2f2;font-size:.8rem;line-height:1.4;color:#b91c1c}
-.err::before{content:'!';flex:none;display:grid;place-items:center;width:1rem;height:1rem;border-radius:50%;background:#b91c1c;font-size:.68rem;font-weight:700;color:#fff}
-.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:3.25rem;margin-top:1.4rem;padding:0 1.2rem;border-radius:999px;background:var(--ink);font-size:.95rem;font-weight:600;color:#fff;cursor:pointer;transition:background .15s}
-.btn:hover{background:#1e293b}
+.in::placeholder{color:#9499b3}
+.in:hover{border-color:#b6bbd0}
+.in:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(56,79,140,.14)}
+.in.bad{border-color:#e5484d}
+.in.bad:focus{box-shadow:0 0 0 4px rgba(229,72,77,.14)}
+.err{display:flex;align-items:center;gap:.4rem;margin-top:.5rem;font-size:.82rem;line-height:1.4;color:#c22f34}
+.err::before{content:'!';flex:none;display:grid;place-items:center;width:1rem;height:1rem;border-radius:50%;background:#c22f34;font-size:.68rem;font-weight:700;color:#fff}
+.btn{display:flex;align-items:center;justify-content:center;gap:.6rem;width:100%;min-height:3.6rem;margin-top:1.5rem;padding:0 1.4rem;border-radius:999px;background:var(--ink);box-shadow:0 14px 24px -12px rgba(15,23,42,.6);font-size:1rem;font-weight:500;color:#fff;cursor:pointer;transition:background .2s,box-shadow .2s}
+.btn svg{flex:none;width:1.2rem;height:1.2rem;transition:transform .25s}
+.btn:hover{background:var(--accent);box-shadow:0 14px 24px -12px rgba(56,79,140,.7)}
+.btn:hover svg{transform:translateX(.25rem)}
 .btn:disabled{opacity:.6;cursor:default}
-.btn:focus-visible,.again:focus-visible,.back a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.note{text-wrap:balance;margin-top:.7rem;font-size:.8rem;line-height:1.5;text-align:center;color:var(--soft)}
+.btn:focus-visible,.again:focus-visible,.back a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.note{text-wrap:balance;margin-top:.9rem;font-size:.82rem;line-height:1.5;text-align:center;color:var(--soft)}
 
-.sent{margin-top:1.6rem;padding:1.6rem 1.2rem;border:1px solid #bbf7d0;border-radius:12px;background:#f0fdf4;text-align:center;color:#166534}
+// Sent: calm, in the page's own colours; the frame on the wall keeps the words
+.sent{margin-top:1.7rem;padding:1.6rem 1.4rem 1.2rem;border-radius:14px;background:#f5f5f8}
 .sent:focus{outline:none}
-.ok{display:grid;place-items:center;width:4rem;height:4rem;margin:0 auto 1rem;border-radius:50%;background:#dcfce7;color:#15803d}
-.ok svg{width:2rem;height:2rem}
-.sent h2{margin-bottom:.4rem;font-size:1.35rem;font-weight:600}
-.sent>p{font-size:.95rem;line-height:1.6}
-.sent dl{display:grid;gap:.6rem;margin:1.1rem 0 0;padding:.9rem 1rem;border:1px solid #dcfce7;border-radius:10px;background:#fff;text-align:left}
-.sent dt{font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
-.sent dd{margin:.1rem 0 0;font-size:.9rem;color:var(--ink);overflow-wrap:anywhere}
-.again{min-height:44px;margin-top:.6rem;padding:0 .5rem;font-size:.875rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ok{display:grid;place-items:center;width:2.9rem;height:2.9rem;margin-bottom:1rem;border-radius:50%;background:var(--ink);color:#fff}
+.ok svg{width:1.4rem;height:1.4rem}
+.sent h2{margin-bottom:.35rem;font-size:1.4rem;font-weight:600}
+.sent>p{font-size:.98rem;line-height:1.6;color:var(--soft)}
+.sent dl{display:grid;gap:.8rem;margin:1.2rem 0 0;padding-top:1.1rem;border-top:1px solid #dfe1ea}
+.sent dt{font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.sent dd{margin:.15rem 0 0;font-size:.98rem;color:var(--ink);overflow-wrap:anywhere}
+.again{min-height:44px;margin-top:.7rem;font-size:.9rem;font-weight:500;text-decoration:underline;text-decoration-color:#b6bbd0;text-underline-offset:4px;color:var(--accent);cursor:pointer}
 
-.back{margin-top:1.4rem;font-size:.92rem;text-align:center}
-.back a{display:inline-flex;align-items:center;gap:.3rem;min-height:44px;font-weight:500;text-decoration:underline;text-decoration-color:#cbd5e1;text-underline-offset:4px}
+.back{margin-top:1.3rem;font-size:.9rem;text-align:center}
+.back a{display:inline-flex;align-items:center;gap:.3rem;min-height:44px;color:var(--soft);text-decoration:underline;text-decoration-color:#cfd2e0;text-underline-offset:4px;transition:color .15s}
+.back a:hover{color:var(--ink)}
 
-// Between phone and computer the form keeps a readable width
+// Between phone and computer the page keeps a readable width
 @media(min-width:640px) and (max-width:1023px){
-  .pg{max-width:36rem;padding-top:2.4rem}
-  .wall{padding:2.6rem 1rem 3rem}
-  .frame{width:13rem}
+  .pg{max-width:40rem;padding-top:1.4rem}
 }
 @media(min-width:1024px){
-  .pg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;gap:3.6rem;padding:2.6rem 2.2rem 4.6rem}
-  .wall{min-height:36rem;padding:3rem 2rem}
-  .frame{width:min(58%,21rem);padding:.75rem}
-  .ask{align-self:center;max-width:30rem;margin-top:0}
-  h1{font-size:2.6rem}
+  .pg{display:grid;grid-template-columns:minmax(0,35rem) minmax(0,30rem);justify-content:center;align-items:center;gap:5.5rem;padding:1.2rem 2.2rem 4.6rem}
+  .wall{aspect-ratio:4/5}
+  .sheet{left:17.2%;top:17.2%;width:65.6%;height:65.6%;padding:6cqw 5.4cqw}
+  .work{font-size:6.6cqw}
+  .work--empty{font-size:5.6cqw}
+  .work[data-size='m']{font-size:5cqw}
+  .work[data-size='s']{font-size:3.7cqw}
+  .ask{margin-top:0}
+  h1{font-size:2.5rem}
   .lead{font-size:1.05rem}
-  form{margin-top:2rem}
-  .back{text-align:left}
+  form{margin-top:2.1rem}
+  .note,.back{text-align:left}
 }

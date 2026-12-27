@@ -1,10 +1,12 @@
 <div class="pg">
-  <!-- An empty frame on the wall that fills with the visitor's own words -->
+  <!-- The prints' studio wall with a blank sheet in the frame, which fills with the visitor's own words -->
   <div class="wall" aria-hidden="true">
-    <div class="frame">
-      <div class="mat">
-        <p class="work" [class.work--empty]="!shown()">{{ shown() || ('artRequest.frameEmpty' | t) }}</p>
-      </div>
+    <picture>
+      <source media="(min-width: 1024px)" srcset="/art-request/frame-960.webp 960w, /art-request/frame-1600.webp 1600w" sizes="(min-width: 1280px) 560px, 45vw" />
+      <img src="/art-request/frame-wide-960.webp" srcset="/art-request/frame-wide-960.webp 960w, /art-request/frame-wide-1600.webp 1600w" sizes="(min-width: 640px) 560px, 100vw" alt="" fetchpriority="high" decoding="async" />
+    </picture>
+    <div class="sheet">
+      <p class="work" [class.work--empty]="!shown()" [attr.data-size]="size()">{{ shown() || ('artRequest.frameEmpty' | t) }}</p>
     </div>
   </div>
 
@@ -15,7 +17,7 @@
 
     @if (sent()) {
       <div #sentBox class="sent" tabindex="-1" role="status">
-        <span class="ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg></span>
+        <span class="ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg></span>
         <h2>{{ 'artRequest.sent.title' | t }}</h2>
         <p>{{ 'artRequest.sent.text' | t }}</p>
         <dl>
@@ -36,7 +38,10 @@
           [class.bad]="errors().email" [attr.aria-invalid]="!!errors().email" [value]="email()" (input)="type('email', $event)" />
         @if (errors().email; as error) {<p class="err" role="alert">{{ error | t }}</p>}
 
-        <button type="submit" class="btn" [disabled]="sending()">{{ (sending() ? 'contact.sending' : 'artRequest.send') | t }}</button>
+        <button type="submit" class="btn" [disabled]="sending()">
+          {{ (sending() ? 'contact.sending' : 'artRequest.send') | t }}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+        </button>
         @if (errors().send; as error) {<p class="err" role="alert">{{ error | t }}</p>}
         <p class="note">{{ 'artRequest.sendNote' | t }}</p>
       </form>

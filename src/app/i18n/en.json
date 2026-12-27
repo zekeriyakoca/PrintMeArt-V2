@@ -2158,8 +2158,8 @@
     "card": {
       "title": "Looking for a specific artwork?",
       "text": "Tell us which one. We’ll source it for you.",
-      "cta": "Request an artwork",
-      "caption": "We reply by e-mail"
+      "cta": "Request it",
+      "caption": "Reply by e-mail"
     },
     "back": "Browse all art prints"
   }

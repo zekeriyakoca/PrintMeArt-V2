@@ -6,7 +6,8 @@ import { artRequestPath, ASKED_STATE } from '../../shared/art-request-path';
 
 /**
  * The last card of a list of prints: looking for an artwork that is not here? It leads to the page where it can be asked for.
- * Among the prints it has their shape (the 4:5 image with two lines below); a list without prints shows it as a wide band.
+ * It is the prints' own studio image with a blank sheet in the frame, the question set on it, and their two lines below;
+ * a list without prints shows it alone, a little larger.
  */
 @Component({
   selector: 'app-art-request-card',
@@ -19,7 +20,7 @@ import { artRequestPath, ASKED_STATE } from '../../shared/art-request-path';
 export class ArtRequestCardComponent {
   /** What the visitor searched for in this list; the page opens with it filled in */
   readonly asked = input<string>();
-  /** A band across a list without prints, in place of a card among them */
+  /** Alone under a list without prints, in place of a card among them */
   readonly wide = input(false);
 
   /** The router adds the language itself */

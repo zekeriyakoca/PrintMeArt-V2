@@ -2308,8 +2308,8 @@
     "card": {
       "title": "Vous cherchez une œuvre précise ?",
       "text": "Dites-nous laquelle. Nous la trouvons pour vous.",
-      "cta": "Demander une œuvre",
-      "caption": "Nous répondons par e-mail"
+      "cta": "Demander",
+      "caption": "Réponse par e-mail"
     },
     "back": "Voir tous les tirages d’art"
   }

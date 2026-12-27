@@ -48,6 +48,8 @@ export class ArtRequestComponent implements OnInit {
 
   /** What the frame on the wall shows: the visitor's own words as they type */
   readonly shown = computed(() => this.artwork().trim());
+  /** The longer the words, the smaller they are set on the sheet */
+  readonly size = computed(() => (this.shown().length > 90 ? 's' : this.shown().length > 34 ? 'm' : 'l'));
   /** What the visitor searched for in the list they came from */
   private searched = '';
 
