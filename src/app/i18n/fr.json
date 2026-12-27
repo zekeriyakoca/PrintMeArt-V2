@@ -2320,6 +2320,12 @@
       "cta": "Demander",
       "caption": "Réponse par e-mail"
     },
+    "empty": {
+      "title": "Aucun tirage trouvé",
+      "titleFor": "Aucun tirage trouvé pour « {{term}} »",
+      "lead": "Pas encore dans la boutique ? Nous pouvons tout de même l’imprimer. Indiquez l’œuvre, l’artiste ou le musée : nous l’obtenons auprès du musée ou de nos partenaires de reproduction et répondons par e-mail.",
+      "cta": "Demander cette œuvre"
+    },
     "search": {
       "text": "Vous ne la trouvez pas ?",
       "link": "Demander une œuvre"

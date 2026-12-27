@@ -2320,6 +2320,12 @@
       "cta": "Jetzt anfragen",
       "caption": "Antwort per E-Mail"
     },
+    "empty": {
+      "title": "Keine Drucke gefunden",
+      "titleFor": "Keine Drucke gefunden für „{{term}}“",
+      "lead": "Noch nicht im Shop? Wir drucken es trotzdem für dich. Nenn uns das Werk, den Künstler oder das Museum: Wir beschaffen es beim Museum oder bei unseren Reproduktionspartnern und antworten per E-Mail.",
+      "cta": "Dieses Kunstwerk anfragen"
+    },
     "search": {
       "text": "Nicht dabei?",
       "link": "Kunstwerk anfragen"

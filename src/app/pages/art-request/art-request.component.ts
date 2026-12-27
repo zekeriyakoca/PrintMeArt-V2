@@ -1,5 +1,4 @@
-import { afterNextRender, ChangeDetectionStrategy, Component, computed, DestroyRef, effect, ElementRef, inject, Injector, OnInit, PLATFORM_ID, Signal, signal, untracked, viewChild, WritableSignal } from '@angular/core';
-import { isPlatformBrowser } from '@angular/common';
+import { afterNextRender, ChangeDetectionStrategy, Component, computed, ElementRef, inject, Injector, OnInit, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { environment } from '../../../environments/environment';
 import { ContactService } from '../../services/contact/contact.service';
@@ -10,6 +9,7 @@ import { TranslationService } from '../../services/i18n/translation.service';
 import { SeoService } from '../../services/seo/seo.service';
 import { AnalyticsService } from '../../services/telemetry/analytics.service';
 import { artRequestPath, ASKED_STATE } from '../../shared/art-request-path';
+import { typeAlong } from '../../shared/type-along';
 
 /** As long as the field takes; the contact form's subject and message leave far more room */
 const MAX_ARTWORK = 300;
@@ -17,9 +17,6 @@ const MAX_ARTWORK = 300;
 const QUOTED_CHARACTERS = 100;
 
 type Field = 'artwork' | 'email' | 'send';
-
-/** The letter gets one more character of a field's words every so many ms, like a typewriter */
-const KEY_MS = 32;
 
 /**
  * /nl/kunstwerk-aanvragen, /en/request-artwork: ask for an artwork the shop does not have yet. A small form with two
@@ -39,8 +36,6 @@ export class ArtRequestComponent implements OnInit {
   private readonly seo = inject(SeoService);
   private readonly i18n = inject(TranslationService);
   private readonly injector = inject(Injector);
-  private readonly destroyRef = inject(DestroyRef);
-  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly language = inject(LanguageService).currentLanguageCode();
 
   private readonly form = viewChild<ElementRef<HTMLElement>>('form');
@@ -64,41 +59,14 @@ export class ArtRequestComponent implements OnInit {
   private searched = '';
 
   constructor() {
-    this.typeAlong(this.artwork, this.typedArtwork);
-    this.typeAlong(this.email, this.typedEmail);
+    typeAlong(this.artwork, this.typedArtwork);
+    typeAlong(this.email, this.typedEmail);
     // The list hands over the search in the navigation state, which only the browser has
     afterNextRender(() => {
       const asked: unknown = history.state?.[ASKED_STATE];
       if (typeof asked !== 'string' || !asked.trim()) return;
       this.searched = asked.trim().slice(0, MAX_ARTWORK);
       if (!this.artwork()) this.artwork.set(this.searched);
-    });
-  }
-
-  /**
-   * Keeps `typed` behind `field`: a typed character shows at once, words that arrive together (the search of the list,
-   * a paste, the browser's own fill) are typed out one character at a time, and what was deleted goes at once.
-   */
-  private typeAlong(field: Signal<string>, typed: WritableSignal<string>): void {
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    this.destroyRef.onDestroy(() => clearTimeout(timer));
-    effect(() => {
-      const target = field();
-      untracked(() => {
-        clearTimeout(timer);
-        if (!this.isBrowser) return typed.set(target);
-        const key = () => {
-          const now = typed();
-          if (target.startsWith(now)) typed.set(target.slice(0, now.length + 1));
-          else {
-            let same = 0;
-            while (same < now.length && now[same] === target[same]) same++;
-            typed.set(target.slice(0, same));
-          }
-          if (typed() !== target) timer = setTimeout(key, KEY_MS);
-        };
-        if (typed() !== target) key();
-      });
     });
   }
 

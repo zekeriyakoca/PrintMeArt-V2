@@ -5,6 +5,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ProductCardComponent } from '../../components/product-card/product-card.component';
 import { ProductGalleryCardComponent } from '../../components/product-gallery-card/product-gallery-card.component';
 import { ArtRequestCardComponent } from '../../components/art-request-card/art-request-card.component';
+import { ArtRequestEmptyComponent } from '../../components/art-request-empty/art-request-empty.component';
 import { ApiService } from '../../services/api/api.service';
 import { FilterGroupDto, PaginatedListDto, ProductFilterRequestDto, ProductSimpleDto, ProductTags } from '../../models/product';
 import { combineLatest, takeUntil } from 'rxjs';
@@ -62,7 +63,7 @@ const FOLDED_OPTIONS = 8;
 
 @Component({
   selector: 'app-product-list',
-  imports: [TranslatePipe, LinkPipe, RouterLink, NgTemplateOutlet, ProductCardComponent, ProductGalleryCardComponent, ArtRequestCardComponent, FormsModule, IconComponent, PaginationComponent],
+  imports: [TranslatePipe, LinkPipe, RouterLink, NgTemplateOutlet, ProductCardComponent, ProductGalleryCardComponent, ArtRequestCardComponent, ArtRequestEmptyComponent, FormsModule, IconComponent, PaginationComponent],
   templateUrl: './product-list.component.html',
   styleUrl: './product-list.component.scss',
   host: { '(document:keydown.escape)': 'closeFilterSheet()' },
