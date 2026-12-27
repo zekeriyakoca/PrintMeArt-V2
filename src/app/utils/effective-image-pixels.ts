@@ -1,4 +1,3 @@
-import { MUSEUMS_SPECIAL } from '../data/museums';
 import { ProductMetadata } from '../models/product';
 import { SizeOption } from '../models/size-option';
 import { DimensionParser } from './dimension-parser';
@@ -22,8 +21,13 @@ export class EffectiveImagePixelsResolver {
    * gain is credited when reporting print quality.
    */
   static readonly UPSCALED_CREDIT_FACTOR = 0.7;
-  /** The paid image enhancement upscales the upload this many times */
+  /**
+   * How many times an image can be upscaled: by the paid image enhancement for an upload, and before
+   * printing for a museum work whose own file is small for the chosen size
+   */
   static readonly ENHANCEMENT_SCALE = 5;
+  /** Past this an upscale adds nothing a print could show */
+  static readonly UPSCALE_MAX_LONG_EDGE_PX = 30_000;
   static readonly TRUSTED_FALLBACK_LONG_EDGE_PX = 12_000;
   static readonly ASPECT_RATIO_TOLERANCE = 0.08;
 
@@ -82,16 +86,34 @@ export class EffectiveImagePixelsResolver {
     meta: ProductMetadata | null | undefined,
   ): EffectiveImagePixels {
     const actual = EffectiveImagePixelsResolver.parsePixels(meta);
-    const trusted = EffectiveImagePixelsResolver.isTrustedMuseumName(
-      meta?.Museum,
-    );
-
-    if (!trusted) {
+    if (!EffectiveImagePixelsResolver.isMuseumWork(meta)) {
       return actual
         ? { ...actual, mode: 'exact' }
         : EffectiveImagePixelsResolver.unknown();
     }
 
+    const print = EffectiveImagePixelsResolver.museumPrint(meta, actual);
+    if (!actual || !print) return print ?? EffectiveImagePixelsResolver.unknown();
+
+    // We upscale a museum file before printing when the size asks for it, so that is what the print is judged on
+    const upscaled = EffectiveImagePixelsResolver.scaleToLongEdge(
+      actual.widthPx,
+      actual.heightPx,
+      Math.min(
+        Math.max(actual.widthPx, actual.heightPx) * EffectiveImagePixelsResolver.ENHANCEMENT_SCALE,
+        EffectiveImagePixelsResolver.UPSCALE_MAX_LONG_EDGE_PX,
+      ),
+    );
+    return EffectiveImagePixelsResolver.preferHigherQuality(print, upscaled) === print
+      ? print
+      : { ...upscaled, mode: 'estimated' };
+  }
+
+  /** The museum's file, or what the museum has of the work: 300 ppi at the size of the original */
+  private static museumPrint(
+    meta: ProductMetadata | null | undefined,
+    actual: Omit<EffectiveImagePixels, 'mode'> | null,
+  ): EffectiveImagePixels | null {
     const parsed = DimensionParser.parse(meta?.Dimensions ?? '');
     if (
       actual &&
@@ -149,25 +171,12 @@ export class EffectiveImagePixelsResolver {
       };
     }
 
-    return EffectiveImagePixelsResolver.unknown();
+    return null;
   }
 
-  static isTrustedMuseumName(
-    museumName: string | null | undefined,
-  ): boolean {
-    const candidate = EffectiveImagePixelsResolver.normalize(museumName);
-    if (!candidate) return false;
-
-    for (const museum of MUSEUMS_SPECIAL) {
-      const known = EffectiveImagePixelsResolver.normalize(museum);
-      if (!known) continue;
-
-      if (candidate === known) return true;
-      if (candidate.includes(known)) return true;
-      if (known.includes(candidate)) return true;
-    }
-
-    return false;
+  private static isMuseumWork(meta: ProductMetadata | null | undefined): boolean {
+    const museum = String(meta?.Museum ?? '').trim().toLowerCase();
+    return museum !== '' && museum !== 'null';
   }
 
   private static parsePixels(
@@ -299,12 +308,5 @@ export class EffectiveImagePixelsResolver {
 
   private static unknown(): EffectiveImagePixels {
     return { widthPx: NaN, heightPx: NaN, mode: 'unknown' };
-  }
-
-  private static normalize(value: string | null | undefined): string {
-    return String(value ?? '')
-      .trim()
-      .toLowerCase()
-      .replace(/\s+/g, ' ');
   }
 }
