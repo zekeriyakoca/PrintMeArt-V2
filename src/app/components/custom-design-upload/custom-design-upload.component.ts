@@ -3,7 +3,7 @@ import { Component, ElementRef, input, output, ViewChild, signal, inject } from 
 import { IconComponent } from '../shared/icon/icon.component';
 import { AnalyticsService } from '../../services/telemetry/analytics.service';
 import { CommonApiService } from '../../services/api/common-api.service';
-import { isImageFile } from '../../shared/web-image-file';
+import { canShowImage, isImageFile } from '../../shared/web-image-file';
 import { Subscription } from 'rxjs';
 
 @Component({
@@ -33,6 +33,8 @@ export class CustomDesignUploadComponent {
   isDragging = signal(false);
   isUploading = signal(false);
   private upload: Subscription | null = null;
+  /** The file chosen last: a check still running for an earlier one no longer counts */
+  private checking: File | null = null;
 
   openFileDialog(): void {
     this.fileInput?.nativeElement?.click();
@@ -75,17 +77,23 @@ export class CustomDesignUploadComponent {
 
   /** The photo is taken off the page: an upload still on its way is dropped too */
   reset(): void {
+    this.checking = null;
     this.upload?.unsubscribe();
     this.upload = null;
     this.isUploading.set(false);
     this.isDragging.set(false);
     this.selectedFile.set(null);
+    this.clearInput();
+  }
+
+  /** So the same file can be chosen again */
+  private clearInput(): void {
     if (this.fileInput?.nativeElement) {
       this.fileInput.nativeElement.value = '';
     }
   }
 
-  private processFile(file: File): void {
+  private async processFile(file: File): Promise<void> {
     const sizeMb = file.size / (1024 * 1024);
 
     if (sizeMb > 150) {
@@ -95,6 +103,22 @@ export class CustomDesignUploadComponent {
         mimeType: file.type,
       });
       this.uploadError.emit('upload.tooLarge');
+      return;
+    }
+
+    // HEIC outside Safari, TIFF, raw: the page could not show the design, so a JPG is asked for. The photo before stays
+    this.checking = file;
+    const shows = await canShowImage(file);
+    if (this.checking !== file) return;
+    this.checking = null;
+    if (!shows) {
+      this.analytics.trackCustomUpload('custom_upload_rejected', {
+        reason: 'no_preview',
+        sizeMb,
+        mimeType: file.type,
+      });
+      this.clearInput();
+      this.uploadError.emit('upload.notShown');
       return;
     }
 

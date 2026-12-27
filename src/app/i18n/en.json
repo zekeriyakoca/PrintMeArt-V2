@@ -690,6 +690,7 @@
     "imageAlt": "Your uploaded image",
     "retention": "Your images are deleted within 90 days or once your order is completed, whichever comes first.",
     "tooLarge": "Your file is larger than 150 MB. Please choose a smaller version.",
+    "notShown": "Your browser cannot show this photo. Please upload it as a JPG.",
     "sampleBadge": "Example",
     "sampleTitle": "Your photo goes here",
     "sampleNote": "Flèche is only keeping the spot warm for you 🐾",
