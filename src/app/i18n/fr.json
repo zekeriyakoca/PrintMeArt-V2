@@ -840,6 +840,7 @@
     "imageAlt": "Votre image envoyée",
     "retention": "Vos images sont supprimées sous 90 jours ou dès que votre commande est terminée, selon ce qui arrive en premier.",
     "tooLarge": "Votre fichier dépasse 150 Mo. Choisissez une version plus légère.",
+    "notShown": "Votre navigateur ne peut pas afficher cette photo. Envoyez-la en JPG.",
     "sampleBadge": "Exemple",
     "sampleTitle": "Votre photo ici",
     "sampleNote": "Flèche vous garde juste la place au chaud 🐾",

@@ -840,6 +840,7 @@
     "imageAlt": "Dein hochgeladenes Bild",
     "retention": "Deine Bilder werden innerhalb von 90 Tagen oder nach Abschluss deiner Bestellung gelöscht – je nachdem, was zuerst eintritt.",
     "tooLarge": "Deine Datei ist größer als 150 MB. Bitte wähle eine kleinere Version.",
+    "notShown": "Dein Browser kann dieses Foto nicht anzeigen. Bitte lade es als JPG hoch.",
     "sampleBadge": "Beispiel",
     "sampleTitle": "Hier kommt dein Foto hin",
     "sampleNote": "Flèche hält dir nur den Platz warm 🐾",
