@@ -2288,12 +2288,23 @@
     "eyebrow": "Œuvre sur demande",
     "title": "Vous ne trouvez pas l’œuvre que vous cherchez ?",
     "lead": "Indiquez l’œuvre, l’artiste ou le musée. Nous l’obtenons auprès du musée ou de nos partenaires de reproduction et revenons vers vous par e-mail.",
+    "letter": {
+      "dear": "Chère équipe PrintMe Art, géniale et fabuleuse :)",
+      "ask": "J’ai cherché partout dans votre boutique et elle n’y est vraiment pas. Pourriez-vous, s’il vous plaît, s’il vous plaît, me trouver cette œuvre ?",
+      "placeholder": "ce Van Gogh au ciel qui tourbillonne",
+      "writeBack": "Promis, je lui trouverai une belle place. Vous pouvez me répondre à",
+      "emailPlaceholder": "votre adresse e-mail",
+      "sign": "Votre plus grand fan",
+      "ps": "P.-S. Rien ne presse. (Bon, un petit peu.)",
+      "send": "Envoyer ma lettre",
+      "stamp": "Envoyée",
+      "replyDear": "Cher plus grand fan,",
+      "replyText": "Votre lettre est bien arrivée ! Nous fouillons déjà les musées. À très vite.",
+      "replySign": "L’équipe (géniale et fabuleuse) PrintMe Art"
+    },
     "artwork": "Œuvre, artiste ou musée",
-    "artworkPlaceholder": "Monet, Les Nymphéas",
     "email": "Votre adresse e-mail",
-    "send": "Envoyer la demande",
     "sendNote": "Nous lisons chaque demande nous-mêmes et répondons par e-mail.",
-    "frameEmpty": "Votre œuvre",
     "mailName": "cher amateur d’art",
     "errors": {
       "artwork": "Dites-nous quelle œuvre, quel artiste ou quel musée vous cherchez."
@@ -2301,8 +2312,6 @@
     "sent": {
       "title": "Demande envoyée",
       "text": "Merci. Nous revenons vers vous dès que nous l’avons trouvée.",
-      "request": "Votre demande",
-      "replyTo": "Nous répondons à",
       "again": "Demander une autre œuvre"
     },
     "card": {

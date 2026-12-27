@@ -1,8 +1,8 @@
 /**
- * The image of the "artwork on request" card and page: a Dark Walnut frame with a blank sheet on the studio wall,
+ * The image of the "artwork on request" card: a Dark Walnut frame with a blank sheet on the studio wall,
  * drawn by the same code as every print's grey studio image, so it sits among them as one of them.
  * Run from scripts/mockups (its packages are used): npx tsx ../art-request/empty-frame.mts
- * The sheet's place in the image is printed, for the words the page sets on it.
+ * The sheet's place in the image is printed, for the words the card sets on it.
  */
 import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -16,10 +16,7 @@ const { FrameOptionsByValue } = await import('../../src/app/shared/constants');
 
 /** The sheet's shape (width / height), the image's shape and how much of it the frame fills, as the prints' studio image */
 const SHEET = 4 / 5;
-const SHAPES: { name: string; aspect: number; fill: number; widths: number[] }[] = [
-  { name: 'frame', aspect: 4 / 5, fill: 0.72, widths: [480, 960, 1600] },
-  { name: 'frame-wide', aspect: 3 / 2, fill: 0.8, widths: [960, 1600] },
-];
+const SHAPES: { name: string; aspect: number; fill: number; widths: number[] }[] = [{ name: 'frame', aspect: 4 / 5, fill: 0.72, widths: [480, 960] }];
 const OUT = join(import.meta.dirname, '../../public/art-request');
 
 const assets = new Assets({ cacheDir: process.env['CACHE'] ?? '/tmp/mockup-cache' });

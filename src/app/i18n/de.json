@@ -2288,12 +2288,23 @@
     "eyebrow": "Kunstwerk auf Anfrage",
     "title": "Du findest das Kunstwerk nicht, das du suchst?",
     "lead": "Nenn uns das Werk, den Künstler oder das Museum. Wir beschaffen es beim Museum oder bei unseren Reproduktionspartnern und melden uns per E-Mail bei dir.",
+    "letter": {
+      "dear": "Liebes großartiges, fabelhaftes PrintMe Art-Team :)",
+      "ask": "Ich habe euren ganzen Shop durchsucht und es ist einfach nicht dabei. Könntet ihr dieses Kunstwerk bitte, bitte für mich finden?",
+      "placeholder": "der Van Gogh mit dem wirbelnden Himmel",
+      "writeBack": "Ich verspreche, es bekommt einen schönen Platz. Schreibt mir gern zurück an",
+      "emailPlaceholder": "deine E-Mail-Adresse",
+      "sign": "Euer größter Fan",
+      "ps": "P.S. Keine Eile. (Na gut, ein bisschen Eile.)",
+      "send": "Brief abschicken",
+      "stamp": "Gesendet",
+      "replyDear": "Lieber größter Fan,",
+      "replyText": "Dein Brief ist da! Wir stöbern schon durch die Museen. Bis bald.",
+      "replySign": "Das (großartige, fabelhafte) PrintMe Art-Team"
+    },
     "artwork": "Kunstwerk, Künstler oder Museum",
-    "artworkPlaceholder": "Monet, Seerosen",
     "email": "Deine E-Mail-Adresse",
-    "send": "Anfrage senden",
     "sendNote": "Wir lesen jede Anfrage selbst und antworten per E-Mail.",
-    "frameEmpty": "Dein Kunstwerk",
     "mailName": "Kunstfan",
     "errors": {
       "artwork": "Sag uns, welches Kunstwerk, welchen Künstler oder welches Museum du suchst."
@@ -2301,8 +2312,6 @@
     "sent": {
       "title": "Anfrage gesendet",
       "text": "Danke. Wir melden uns, sobald wir es gefunden haben.",
-      "request": "Deine Anfrage",
-      "replyTo": "Wir antworten an",
       "again": "Noch ein Kunstwerk anfragen"
     },
     "card": {
