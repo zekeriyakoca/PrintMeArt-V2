@@ -15,7 +15,8 @@ export interface EffectiveImagePixels {
 }
 
 export class EffectiveImagePixelsResolver {
-  static readonly TRUSTED_SOURCE_PPI = 300;
+  /** A little over the 300 of "Excellent": the Original size is rounded to whole centimetres */
+  static readonly TRUSTED_SOURCE_PPI = 305;
   /**
    * AI-upscaled files gain pixels but not real detail, so only part of the
    * gain is credited when reporting print quality.
@@ -26,7 +27,7 @@ export class EffectiveImagePixelsResolver {
    * printing for a museum work whose own file is small for the chosen size
    */
   static readonly ENHANCEMENT_SCALE = 5;
-  /** Past this an upscale adds nothing a print could show, and the badge reads silly on a small size (4233 ppi) */
+  /** Past this an upscale adds nothing to a print, unless the original itself is larger; and the badge reads silly on a small size (4233 ppi) */
   static readonly UPSCALE_MAX_LONG_EDGE_PX = 16_000;
   static readonly TRUSTED_FALLBACK_LONG_EDGE_PX = 12_000;
   static readonly ASPECT_RATIO_TOLERANCE = 0.08;
@@ -96,12 +97,16 @@ export class EffectiveImagePixelsResolver {
     if (!actual || !print) return print ?? EffectiveImagePixelsResolver.unknown();
 
     // We upscale a museum file before printing when the size asks for it, so that is what the print is judged on
+    const original = DimensionParser.parse(meta?.Dimensions ?? '');
+    const originalLongEdge = original
+      ? (Math.max(original.widthCm, original.heightCm) / 2.54) * EffectiveImagePixelsResolver.TRUSTED_SOURCE_PPI
+      : 0;
     const upscaled = EffectiveImagePixelsResolver.scaleToLongEdge(
       actual.widthPx,
       actual.heightPx,
       Math.min(
         Math.max(actual.widthPx, actual.heightPx) * EffectiveImagePixelsResolver.ENHANCEMENT_SCALE,
-        EffectiveImagePixelsResolver.UPSCALE_MAX_LONG_EDGE_PX,
+        Math.max(EffectiveImagePixelsResolver.UPSCALE_MAX_LONG_EDGE_PX, originalLongEdge),
       ),
     );
     return EffectiveImagePixelsResolver.preferHigherQuality(print, upscaled) === print
