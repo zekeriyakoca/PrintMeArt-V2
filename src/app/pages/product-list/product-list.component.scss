@@ -498,3 +498,28 @@ $hairline: #e7e5e4;
     transform: none !important;
   }
 }
+
+// The line under the search field that leads to the artwork request page
+.request-link {
+  margin-left: 0.25rem;
+  font-weight: 500;
+  color: #384f8c;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-color: #c5cbe0;
+  text-underline-offset: 4px;
+  transition:
+    color 0.15s,
+    text-decoration-color 0.15s;
+
+  &:hover {
+    color: #2c3e70;
+    text-decoration-color: currentColor;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #384f8c;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}

@@ -2311,6 +2311,10 @@
       "cta": "Jetzt anfragen",
       "caption": "Antwort per E-Mail"
     },
+    "search": {
+      "text": "Nicht dabei?",
+      "link": "Kunstwerk anfragen"
+    },
     "back": "Alle Kunstdrucke ansehen"
   }
 }
