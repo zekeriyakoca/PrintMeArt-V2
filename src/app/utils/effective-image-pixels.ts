@@ -26,8 +26,8 @@ export class EffectiveImagePixelsResolver {
    * printing for a museum work whose own file is small for the chosen size
    */
   static readonly ENHANCEMENT_SCALE = 5;
-  /** Past this an upscale adds nothing a print could show */
-  static readonly UPSCALE_MAX_LONG_EDGE_PX = 30_000;
+  /** Past this an upscale adds nothing a print could show, and the badge reads silly on a small size (4233 ppi) */
+  static readonly UPSCALE_MAX_LONG_EDGE_PX = 16_000;
   static readonly TRUSTED_FALLBACK_LONG_EDGE_PX = 12_000;
   static readonly ASPECT_RATIO_TOLERANCE = 0.08;
 
