@@ -306,13 +306,8 @@
           }
         }
       } @else {
-        <div class="flex flex-col items-center justify-center py-20">
-          <app-icon iconName="search" class="w-16 h-16 text-neutral-300 mb-4"></app-icon>
-          <p class="text-neutral-500 text-lg mb-1">{{ 'list.noProducts' | t }}</p>
-          <p class="text-neutral-400 text-sm">{{ 'list.tryAdjusting' | t }}</p>
-          <!-- Nothing found: the artwork can be asked for -->
-          <app-art-request-card [wide]="true" [asked]="selectedFilterOptions().searchTerm"></app-art-request-card>
-        </div>
+        <!-- Nothing found: say so, and offer to get the artwork -->
+        <app-art-request-empty [asked]="selectedFilterOptions().searchTerm"></app-art-request-empty>
       }
       <div class="flex justify-center mt-6">
         <app-pagination

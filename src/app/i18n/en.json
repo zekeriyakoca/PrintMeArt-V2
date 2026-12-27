@@ -2170,6 +2170,12 @@
       "cta": "Request it",
       "caption": "Reply by e-mail"
     },
+    "empty": {
+      "title": "No prints found",
+      "titleFor": "No prints found for “{{term}}”",
+      "lead": "Not in the shop yet? We can still print it. Tell us the artwork, artist or museum: we source it from the museum or our reproduction partners and reply by e-mail.",
+      "cta": "Request this artwork"
+    },
     "search": {
       "text": "Can’t find it?",
       "link": "Request an artwork"

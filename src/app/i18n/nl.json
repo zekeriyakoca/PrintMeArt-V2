@@ -2321,6 +2321,12 @@
       "cta": "Vraag het aan",
       "caption": "Antwoord per e-mail"
     },
+    "empty": {
+      "title": "Geen prints gevonden",
+      "titleFor": "Geen prints gevonden voor “{{term}}”",
+      "lead": "Staat het nog niet in de winkel? We kunnen het toch voor je printen. Noem het kunstwerk, de kunstenaar of het museum: wij halen het op bij het museum of bij onze reproductiepartners en antwoorden per e-mail.",
+      "cta": "Vraag dit kunstwerk aan"
+    },
     "search": {
       "text": "Niet gevonden?",
       "link": "Vraag een kunstwerk aan"

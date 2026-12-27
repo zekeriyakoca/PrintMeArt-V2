@@ -1,0 +1,23 @@
+<section class="none">
+  <div class="copy">
+    <p class="eyebrow">{{ 'artRequest.eyebrow' | t }}</p>
+    <h2 role="status">{{ term() ? ('artRequest.empty.titleFor' | t: { term: term() }) : ('artRequest.empty.title' | t) }}</h2>
+    <p class="lead">{{ 'artRequest.empty.lead' | t }}</p>
+    <a class="btn" [routerLink]="link" [state]="state()">
+      {{ 'artRequest.empty.cta' | t }}
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+    </a>
+    <p class="hint">{{ 'list.tryAdjusting' | t }}</p>
+  </div>
+
+  <!-- The letter of the request page, the search typed into its blank -->
+  <a class="sheet" [routerLink]="link" [state]="state()" tabindex="-1" aria-hidden="true">
+    <span class="paper">
+      <span class="dear">{{ 'artRequest.letter.dear' | t }}</span>
+      <span class="line">{{ 'artRequest.letter.ask' | t }}</span>
+      <span class="blank">@if (typed()) {<span class="said">{{ typed() }}</span><span class="caret"></span>} @else {<span class="caret"></span><span class="ghost">{{ 'artRequest.letter.placeholder' | t }}</span>}</span>
+      <span class="sign">{{ 'artRequest.letter.sign' | t }}</span>
+    </span>
+    <span class="fold"></span>
+  </a>
+</section>
