@@ -19,6 +19,8 @@ import { PaginationComponent } from '../../components/pagination/pagination.comp
 import { AnalyticsService } from '../../services/telemetry/analytics.service';
 import { SeoService, summary } from '../../services/seo/seo.service';
 import { TranslationService } from '../../services/i18n/translation.service';
+import { LanguageService } from '../../services/i18n/language.service';
+import { artRequestPath, ASKED_STATE } from '../../shared/art-request-path';
 import { CATEGORY_SLUGS, categoryBySlug, categoryPath, listingLink } from '../../shared/category-path';
 import { LinkPipe } from '../../shared/link.pipe';
 import { listingImage } from '../../shared/listing-images';
@@ -141,6 +143,8 @@ export class ProductListComponent extends BasePageComponent implements OnInit, A
   }
 
   private readonly seo = inject(SeoService);
+  /** The page to ask for an artwork that is not in the shop; the router adds the language itself */
+  readonly artRequestLink = artRequestPath(inject(LanguageService).currentLanguageCode());
   private readonly i18n = inject(TranslationService);
 
   private readonly document = inject(DOCUMENT);
@@ -262,6 +266,12 @@ export class ProductListComponent extends BasePageComponent implements OnInit, A
   /** Set on a category's own page (/categorie/landschap), which describes itself as that category */
   categoryPage = signal(false);
 
+
+  /** What stands in the search field goes along to the request page, which opens with it filled in */
+  artRequestState(): Record<string, string> | undefined {
+    const asked = this.selectedFilterOptions().searchTerm?.trim();
+    return asked ? { [ASKED_STATE]: asked } : undefined;
+  }
   ngOnInit() {
     combineLatest([this.route.paramMap, this.route.queryParamMap]).pipe(takeUntil(this.ngUnsubscribe)).subscribe(([path, params]) => {
       const slug = path.get('categorySlug');

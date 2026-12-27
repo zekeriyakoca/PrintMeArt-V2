@@ -2312,6 +2312,10 @@
       "cta": "Vraag het aan",
       "caption": "Antwoord per e-mail"
     },
+    "search": {
+      "text": "Niet gevonden?",
+      "link": "Vraag een kunstwerk aan"
+    },
     "back": "Bekijk alle kunstprints"
   }
 }
