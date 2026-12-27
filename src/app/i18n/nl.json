@@ -2289,12 +2289,23 @@
     "eyebrow": "Kunstwerk op aanvraag",
     "title": "Staat het kunstwerk dat je zoekt er niet tussen?",
     "lead": "Noem het kunstwerk, de kunstenaar of het museum. Wij halen het op bij het museum of bij onze reproductiepartners en laten het je per e-mail weten.",
+    "letter": {
+      "dear": "Beste geweldige, fantastische mensen van PrintMe Art :)",
+      "ask": "Ik heb jullie hele winkel afgezocht en het staat er echt niet tussen. Willen jullie dit kunstwerk alsjeblieft, alsjeblieft voor me vinden?",
+      "placeholder": "die Van Gogh met die kolkende lucht",
+      "writeBack": "Ik beloof dat het een mooi plekje krijgt. Jullie mogen me terugschrijven op",
+      "emailPlaceholder": "je e-mailadres",
+      "sign": "Jullie grootste fan",
+      "ps": "P.S. Geen haast. (Oké, een beetje haast.)",
+      "send": "Verstuur mijn brief",
+      "stamp": "Verzonden",
+      "replyDear": "Beste grootste fan,",
+      "replyText": "Je brief is binnen! We duiken nu al de musea in. Tot snel.",
+      "replySign": "Het (geweldige, fantastische) PrintMe Art-team"
+    },
     "artwork": "Kunstwerk, kunstenaar of museum",
-    "artworkPlaceholder": "Monet, Waterlelies",
     "email": "Je e-mailadres",
-    "send": "Aanvraag versturen",
     "sendNote": "We lezen elke aanvraag zelf en antwoorden per e-mail.",
-    "frameEmpty": "Jouw kunstwerk",
     "mailName": "kunstliefhebber",
     "errors": {
       "artwork": "Vertel welk kunstwerk, welke kunstenaar of welk museum je zoekt."
@@ -2302,8 +2313,6 @@
     "sent": {
       "title": "Aanvraag verstuurd",
       "text": "Bedankt. Je hoort van ons zodra we het gevonden hebben.",
-      "request": "Je aanvraag",
-      "replyTo": "We antwoorden op",
       "again": "Nog een kunstwerk aanvragen"
     },
     "card": {

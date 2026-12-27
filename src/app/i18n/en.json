@@ -2138,12 +2138,23 @@
     "eyebrow": "Artwork on request",
     "title": "Can’t find the artwork you’re looking for?",
     "lead": "Tell us the artwork, artist or museum. We source it from the museum or our reproduction partners and get back to you by e-mail.",
+    "letter": {
+      "dear": "Dear amazing, fabulous PrintMe Art team :)",
+      "ask": "I looked everywhere in your shop and it’s just not there. Could you pretty please find this one for me?",
+      "placeholder": "that Van Gogh with the swirly sky",
+      "writeBack": "I promise to hang it somewhere nice. You can write me back at",
+      "emailPlaceholder": "your e-mail address",
+      "sign": "Your biggest fan",
+      "ps": "P.S. No rush. (Okay, a little rush.)",
+      "send": "Send my letter",
+      "stamp": "Sent",
+      "replyDear": "Dear biggest fan,",
+      "replyText": "Got your letter! We’re already digging through the museums. Talk soon.",
+      "replySign": "The (amazing, fabulous) PrintMe Art team"
+    },
     "artwork": "Artwork, artist or museum",
-    "artworkPlaceholder": "Monet, Water Lilies",
     "email": "Your e-mail address",
-    "send": "Send request",
     "sendNote": "We read every request ourselves and reply by e-mail.",
-    "frameEmpty": "Your artwork",
     "mailName": "art lover",
     "errors": {
       "artwork": "Tell us which artwork, artist or museum you are looking for."
@@ -2151,8 +2162,6 @@
     "sent": {
       "title": "Request sent",
       "text": "Thank you. We’ll be in touch as soon as we’ve found it.",
-      "request": "Your request",
-      "replyTo": "We reply to",
       "again": "Request another artwork"
     },
     "card": {

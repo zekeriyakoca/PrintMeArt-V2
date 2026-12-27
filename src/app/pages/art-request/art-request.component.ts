@@ -1,4 +1,5 @@
-import { afterNextRender, ChangeDetectionStrategy, Component, computed, ElementRef, inject, Injector, OnInit, signal, viewChild } from '@angular/core';
+import { afterNextRender, ChangeDetectionStrategy, Component, computed, DestroyRef, effect, ElementRef, inject, Injector, OnInit, PLATFORM_ID, Signal, signal, untracked, viewChild, WritableSignal } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { environment } from '../../../environments/environment';
 import { ContactService } from '../../services/contact/contact.service';
@@ -17,9 +18,13 @@ const QUOTED_CHARACTERS = 100;
 
 type Field = 'artwork' | 'email' | 'send';
 
+/** The letter gets one more character of a field's words every so many ms, like a typewriter */
+const KEY_MS = 32;
+
 /**
- * /nl/kunstwerk-aanvragen, /en/request-artwork: ask for an artwork the shop does not have yet. Two fields, the artwork
- * in the visitor's own words and an e-mail address; the request goes out through the contact form and we answer by e-mail.
+ * /nl/kunstwerk-aanvragen, /en/request-artwork: ask for an artwork the shop does not have yet. A small form with two
+ * fields, the artwork in the visitor's own words and an e-mail address, and beside it a letter to us that types them
+ * into its two blanks. The request goes out through the contact form and we answer by e-mail.
  */
 @Component({
   selector: 'app-art-request',
@@ -34,6 +39,8 @@ export class ArtRequestComponent implements OnInit {
   private readonly seo = inject(SeoService);
   private readonly i18n = inject(TranslationService);
   private readonly injector = inject(Injector);
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly language = inject(LanguageService).currentLanguageCode();
 
   private readonly form = viewChild<ElementRef<HTMLElement>>('form');
@@ -46,20 +53,52 @@ export class ArtRequestComponent implements OnInit {
   readonly sending = signal(false);
   readonly sent = signal(false);
 
-  /** What the frame on the wall shows: the visitor's own words as they type */
+  /** The artwork in the visitor's own words */
   readonly shown = computed(() => this.artwork().trim());
-  /** The longer the words, the smaller they are set on the sheet */
-  readonly size = computed(() => (this.shown().length > 90 ? 's' : this.shown().length > 34 ? 'm' : 'l'));
+  /** What the letter has typed of each field so far */
+  readonly typedArtwork = signal('');
+  readonly typedEmail = signal('');
+  /** The blank the typewriter stands at: the field the visitor is in */
+  readonly active = signal<'artwork' | 'email'>('artwork');
   /** What the visitor searched for in the list they came from */
   private searched = '';
 
   constructor() {
+    this.typeAlong(this.artwork, this.typedArtwork);
+    this.typeAlong(this.email, this.typedEmail);
     // The list hands over the search in the navigation state, which only the browser has
     afterNextRender(() => {
       const asked: unknown = history.state?.[ASKED_STATE];
       if (typeof asked !== 'string' || !asked.trim()) return;
       this.searched = asked.trim().slice(0, MAX_ARTWORK);
       if (!this.artwork()) this.artwork.set(this.searched);
+    });
+  }
+
+  /**
+   * Keeps `typed` behind `field`: a typed character shows at once, words that arrive together (the search of the list,
+   * a paste, the browser's own fill) are typed out one character at a time, and what was deleted goes at once.
+   */
+  private typeAlong(field: Signal<string>, typed: WritableSignal<string>): void {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    this.destroyRef.onDestroy(() => clearTimeout(timer));
+    effect(() => {
+      const target = field();
+      untracked(() => {
+        clearTimeout(timer);
+        if (!this.isBrowser) return typed.set(target);
+        const key = () => {
+          const now = typed();
+          if (target.startsWith(now)) typed.set(target.slice(0, now.length + 1));
+          else {
+            let same = 0;
+            while (same < now.length && now[same] === target[same]) same++;
+            typed.set(target.slice(0, same));
+          }
+          if (typed() !== target) timer = setTimeout(key, KEY_MS);
+        };
+        if (typed() !== target) key();
+      });
     });
   }
 
@@ -92,15 +131,8 @@ export class ArtRequestComponent implements OnInit {
   }
 
   type(field: 'artwork' | 'email', event: Event): void {
-    this[field].set((event.target as HTMLInputElement | HTMLTextAreaElement).value);
+    this[field].set((event.target as HTMLInputElement).value);
     if (this.errors()[field]) this.errors.update((errors) => ({ ...errors, [field]: undefined }));
-  }
-
-  /** Enter sends the request; the field wraps long names by itself */
-  enter(event: Event): void {
-    if ((event as KeyboardEvent).isComposing) return;
-    event.preventDefault();
-    this.submit(event);
   }
 
   submit(event: Event): void {

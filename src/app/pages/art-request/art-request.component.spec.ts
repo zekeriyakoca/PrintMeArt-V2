@@ -43,7 +43,7 @@ describe('ArtRequestComponent', () => {
   }
 
   const errors = () => page.querySelectorAll('.err').length;
-  const artwork = () => page.querySelector<HTMLTextAreaElement>('#ask-artwork')!;
+  const artwork = () => page.querySelector<HTMLInputElement>('#ask-artwork')!;
 
   async function type(selector: string, value: string) {
     const field = page.querySelector<HTMLInputElement>(selector)!;
@@ -70,12 +70,21 @@ describe('ArtRequestComponent', () => {
     expect(contact.submitContactForm).not.toHaveBeenCalled();
   });
 
-  it('shows the words in the frame as they are typed', async () => {
+  it('types the words into the letter, which keeps them once sent', async () => {
     await open();
-    expect(page.querySelector('.work--empty')).not.toBeNull();
+    expect(page.querySelector('.paper .dear')!.textContent).toBeTruthy();
+    expect(page.querySelectorAll('.paper .blank .ghost').length).toBe(2);
     await type('#ask-artwork', 'The Night Watch');
-    expect(page.querySelector('.work')!.textContent).toContain('The Night Watch');
-    expect(page.querySelector('.work--empty')).toBeNull();
+    // One character at a time
+    await new Promise((resolve) => setTimeout(resolve, 900));
+    await settle();
+    expect(page.querySelector('.paper .said')!.textContent).toBe('The Night Watch');
+    await type('#ask-email', 'anna@example.com');
+    await send();
+    const said = [...page.querySelectorAll('.paper--sent .said')].map((line) => line.textContent);
+    expect(said).toEqual(['The Night Watch', 'anna@example.com']);
+    expect(page.querySelector('.postmark')).not.toBeNull();
+    expect(page.querySelector('.reply')).not.toBeNull();
   });
 
   it('sends the request through the contact form', async () => {
@@ -90,7 +99,8 @@ describe('ArtRequestComponent', () => {
     expect(sent.message.endsWith('Monet, Water Lilies')).toBeTrue();
     expect(analytics.trackArtRequested).toHaveBeenCalledOnceWith(false);
     expect(page.querySelector('form')).toBeNull();
-    expect(page.querySelector('.sent')!.textContent).toContain('anna@example.com');
+    expect(page.querySelector('.sent')).not.toBeNull();
+    expect(page.querySelector('.paper--sent')!.textContent).toContain('anna@example.com');
   });
 
   it('opens with the search of the list the visitor came from, and keeps it for us after the quoted part', async () => {
