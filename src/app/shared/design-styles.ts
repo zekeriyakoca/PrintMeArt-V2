@@ -1,5 +1,5 @@
 import { boxPath } from './design-geometry';
-import type { Radii, RoundBox } from './design-geometry';
+import type { Box, Radii, RoundBox } from './design-geometry';
 import { MAX_SLOTS, lengthOf, tidy } from './design-style-model';
 import type { ColourId, DesignStyle, Hex, PrintWords, StyleId } from './design-style-model';
 import { FONTS, FONT_FILES, INKS, PAIRED, PAPERS, STYLES } from './design-style-data';
@@ -56,6 +56,8 @@ export interface TextRun {
   anchor: 'start' | 'middle' | 'end';
   /** Baseline */
   y: number;
+  /** The line's width */
+  w: number;
   size: number;
   family: string;
   weight: number;
@@ -450,6 +452,23 @@ export function shapePath(shape: StyleShape): string {
   return `M${cx},${t}L${r},${cy}L${cx},${b}L${l},${cy}Z`;
 }
 
+/** A unit after a number: 2 778 m, 40 cm, 3 kg, 12 m² */
+const UNIT = /(\d ?)(mm|cm|km|kg|m)(?![\p{L}\d])/gu;
+
+/**
+ * A text in capitals, as a style sets it. A unit typed in lower case after a number stays so: 2 778 m is not 2 778 M.
+ * Only how the text is drawn: what the customer typed is kept as it is
+ */
+export function capitals(text: string): string {
+  let [set, from] = ['', 0];
+  for (const unit of text.matchAll(UNIT)) {
+    const at = unit.index + unit[1].length;
+    set += text.slice(from, at).toLocaleUpperCase('nl') + unit[2];
+    from = at + unit[2].length;
+  }
+  return set + text.slice(from).toLocaleUpperCase('nl');
+}
+
 /** A name in two: what comes before its last word, and that word */
 function halves(text: string): [first: string, last: string] {
   const at = text.lastIndexOf(' ');
@@ -486,7 +505,7 @@ export function styleRuns(style: DesignStyle, widthCm: number, heightCm: number,
         if (index === (block.stand ?? -1) + 1 && block.stand != null) stand = y;
         const { text, typed } = wordsOf(l);
         if (!text) return;
-        const cased = l.letters === 'upper' ? text.toLocaleUpperCase('nl') : l.letters === 'lower' ? text.toLocaleLowerCase('nl') : text;
+        const cased = l.letters === 'upper' ? capitals(text) : l.letters === 'lower' ? text.toLocaleLowerCase('nl') : text;
         const fit = fitLine(l, cased, l.room ?? block.room);
         if (set.length) y += (l.gap ?? 0) + capOf(l) * fit.size;
         set.push({ line: l, fit, typed, y });
@@ -506,6 +525,7 @@ export function styleRuns(style: DesignStyle, widthCm: number, heightCm: number,
             parts: row.pieces.length > 1 || spacing ? row.pieces.map((text, j) => ({ text, x: round2((x + row.at[j] * fit.size + spacing * j) * k) })).filter((part) => part.text.trim()) : [{ text: row.text, x: round2((block.x + dx) * k) }],
             anchor: row.pieces.length > 1 || spacing ? 'start' : ANCHORS[block.align],
             y: round2(baseline * k),
+            w: round2(width * k),
             size: round2(fit.size * k),
             family: l.family,
             weight: l.weight,
@@ -534,6 +554,17 @@ export function styleRuns(style: DesignStyle, widthCm: number, heightCm: number,
     }
   }
   return runs;
+}
+
+/**
+ * The room a run takes on the sheet, in the units it was laid out in, a turned one as it lies: for what is placed
+ * around the text and never drawn with it (the editor's guides)
+ */
+export function runBox(run: TextRun): Box {
+  const left = (run.parts[0]?.x ?? 0) - (run.anchor === 'start' ? 0 : run.anchor === 'end' ? run.w : run.w / 2);
+  const { x, y, w, h } = run.box ?? { x: left, y: run.y - run.size, w: run.w, h: run.size * 1.25 };
+  if (!run.turn) return { x, y, w, h };
+  return run.turn.down ? { x: run.turn.x - y - h, y: run.turn.y + x, w: h, h: w } : { x: run.turn.x + y, y: run.turn.y - x - w, w: h, h: w };
 }
 
 /** A row of a line: its text, its pieces and where each starts (in em, kerned as the font sets them), and its width */

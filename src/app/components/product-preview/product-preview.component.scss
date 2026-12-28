@@ -489,15 +489,111 @@
 }
 
 // Guides: one quiet mark per area, on screen only (none of it is in the saved design)
-.guided {
-  outline: 1.5px solid $accent;
-}
-
 .guide-line {
   position: absolute;
   outline: 1.5px solid $accent;
   pointer-events: none;
   z-index: 3;
+}
+
+// The sheet's own edge, drawn over the frame that covers it
+.guide-marks {
+  position: absolute;
+  z-index: 12;
+  outline: 1.5px solid $accent;
+  pointer-events: none;
+}
+
+// The paper left blank on a side: a hairline from the sheet's edge to the picture with a tick at each end, cased in
+// white so it reads on a dark paper and on the picture
+.guide-mark {
+  position: absolute;
+  min-width: 1px;
+  min-height: 1px;
+  background: $accent;
+  box-shadow: 0 0 0 1px rgba(#fff, 0.7);
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    background: inherit;
+    box-shadow: inherit;
+  }
+
+  &.left,
+  &.right {
+    &::before,
+    &::after {
+      top: -0.2rem;
+      width: 1px;
+      height: calc(0.4rem + 1px);
+    }
+
+    &::before {
+      left: 0;
+    }
+
+    &::after {
+      right: 0;
+    }
+  }
+
+  &.top,
+  &.bottom {
+    &::before,
+    &::after {
+      left: -0.2rem;
+      width: calc(0.4rem + 1px);
+      height: 1px;
+    }
+
+    &::before {
+      top: 0;
+    }
+
+    &::after {
+      bottom: 0;
+    }
+  }
+
+  // Its length, on the middle of the line where the margin holds it, else beside the line's end, on the picture.
+  // 100% is the margin on screen: the last term is far below nothing while the margin is roomy enough and far above
+  // everything as soon as it is not, so the place is the middle in the one case and past the end in the other
+  .guide-chip {
+    position: absolute;
+    box-sizing: border-box;
+    width: 3.4rem;
+    padding: 0.15rem 0;
+    text-align: center;
+    --along: max(50% - 1.7rem, min(100% + 0.3rem, (3.9rem - 100%) * 1000));
+    --down: max(50% - 0.6rem, min(100% + 0.3rem, (1.8rem - 100%) * 1000));
+  }
+
+  &.inside .guide-chip {
+    --along: calc(100% + 0.3rem);
+    --down: calc(100% + 0.3rem);
+  }
+
+  &.left .guide-chip {
+    left: var(--along);
+    top: -0.6rem;
+  }
+
+  &.right .guide-chip {
+    right: var(--along);
+    top: -0.6rem;
+  }
+
+  &.top .guide-chip {
+    top: var(--down);
+    left: -1.7rem;
+  }
+
+  &.bottom .guide-chip {
+    bottom: var(--down);
+    left: -1.7rem;
+  }
 }
 
 // The mat is not printed: hatched
@@ -530,20 +626,32 @@
   }
 }
 
-// Room under the print for its size
+// Room under the print for its sizes
 .preview-area .artboard-container.guiding {
-  padding-bottom: 1.9rem;
+  --guide-room: 1.9rem;
+  padding-bottom: var(--guide-room);
+}
+
+// A narrow screen sets the mat's chip under the sizes
+@media (max-width: 520px) {
+  .preview-area .artboard-container.guiding:has(.guide-size > :nth-child(2)) {
+    --guide-room: 3.5rem;
+  }
 }
 
 .guide-size {
   position: absolute;
   // Under the artboard, which is centred in the room the padding leaves
-  top: calc(50% - 0.95rem + min(100cqh, 100cqw / var(--ratio)) / 2 + 0.35rem);
+  top: calc(50% - var(--guide-room) / 2 + min(100cqh, 100cqw / var(--ratio)) / 2 + 0.35rem);
   left: 50%;
   transform: translateX(-50%);
   z-index: 26;
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 0.4rem;
+  width: max-content;
+  max-width: 100cqw;
   pointer-events: none;
 }
 

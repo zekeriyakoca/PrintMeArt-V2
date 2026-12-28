@@ -9,9 +9,9 @@ import { DesignActionsComponent } from '../design-actions/design-actions.compone
 import { RoomViewComponent } from '../room-view/room-view.component';
 import { UnsavedChangesDialogComponent } from '../unsaved-changes-dialog/unsaved-changes-dialog.component';
 import { MAT_COLOR, SHEET_IN_FRAME_URL, SHEET_TILE_CM } from '../../shared/design-composer';
-import { clampScale, clipCss, cssBox, imageAround, within } from '../../shared/design-geometry';
+import { Box, Side, blankPaper, clampScale, clipCss, cssBox, imageAround, shownPicture, within } from '../../shared/design-geometry';
 import * as styles from '../../shared/design-styles';
-import { STYLE_IDS, SlotRole, StyleId, newStyle, styleName, styleParts, styleRuns, styleSlots } from '../../shared/design-styles';
+import { STYLE_IDS, SlotRole, StyleId, newStyle, runBox, styleName, styleParts, styleRuns, styleSlots } from '../../shared/design-styles';
 import { ToastService } from '../../services/toast/toast.service';
 import { DesignTab, DesignTabsComponent } from '../design-tabs/design-tabs.component';
 import { DesignStylePanesComponent } from '../design-style-panes/design-style-panes.component';
@@ -22,6 +22,13 @@ import { styleFontsReady } from '../../shared/style-fonts';
 import { DesignSessionDirective } from './design-session.directive';
 import { DesignViewToggleComponent } from './design-view-toggle.component';
 import { DesignToolDockComponent } from './design-tool-dock.component';
+
+const SIDES: readonly Side[] = ['left', 'top', 'right', 'bottom'];
+/** Where a guide's mark may lie along the picture's side: the first place that is free */
+const MARK_PLACES = [0.5, 0.25, 0.75];
+/** The room a mark's length is given on the sheet, as a share of the sheet's longer side; twice that on a phone, where the print is small on screen */
+const LABEL_WIDE = 0.12;
+const LABEL_HIGH = 0.05;
 
 /**
  * Preview & Design, the editor: the view of a design session (DesignSessionDirective, on the element around it, `d`
@@ -173,13 +180,53 @@ export class ProductPreviewComponent {
   hasWhiteBorder = computed(() => this.d.whiteBorder().xCm > 0 || this.d.whiteBorder().yCm > 0);
   sheetTile = computed(() => `${+((SHEET_TILE_CM / this.d.geometry().paper.w) * 100).toFixed(4)}% auto`);
   openingTile = computed(() => `${+((SHEET_TILE_CM / Math.max(0.01, this.d.geometry().opening.w)) * 100).toFixed(4)}% auto`);
-  /** Guides: the print's size and, without a style, its white border, e.g. "Print 13 × 18 cm · witte rand 1,25 cm" */
+  /** A length in cm as the page's language writes it, to the millimetre: 4.3, 12, 11,4 */
+  private cm(value: number): string {
+    const text = `${+value.toFixed(1)}`;
+    return this.i18n.language === 'en' ? text : text.replace('.', ',');
+  }
+  /** Guides: the print's size and the picture's own, as far as it shows, e.g. "Print 90 × 70 cm · afbeelding 81,5 × 53,4 cm" */
   sizeChip = computed(() => {
-    const [size, border] = [this.d.effectiveSize(), this.d.whiteBorder()];
-    const cm = (value: number) => `${parseFloat(value.toFixed(2))}`.replace('.', ',');
-    const edge = border.xCm === border.yCm ? cm(border.xCm) : `${cm(border.xCm)} × ${cm(border.yCm)}`;
+    const [size, shown] = [this.d.effectiveSize(), shownPicture(this.d.geometry())];
     const print = `${this.i18n.t('design.printChip')} ${size.val1} × ${size.val2} cm`;
-    return this.hasWhiteBorder() && !this.d.style() ? `${print} · ${this.i18n.t('design.borderChip')} ${edge} cm` : print;
+    return shown ? `${print} · ${this.i18n.t('design.pictureChip')} ${this.cm(shown.w)} × ${this.cm(shown.h)} cm` : print;
+  });
+  /**
+   * Guides: the paper left blank on each side, from the geometry the print is drawn with: a line from the sheet's edge
+   * to where the picture shows, with its length. A side without blank paper has none. A mark keeps clear of the
+   * style's texts where it can: it lies at the middle of the picture's side or a quarter from one of its ends, and
+   * where its length has no free place in the margin it stands beside the mark's end, on the picture (`inside`; the
+   * screen puts it there as well when the margin is too small for it)
+   */
+  marks = computed(() => {
+    const geometry = this.d.geometry();
+    const [shown, blank] = [shownPicture(geometry), blankPaper(geometry)];
+    if (!this.showGuides() || !shown || !blank) return [];
+    const { paper, opening } = geometry;
+    const texts = this.styleText().map((run) => {
+      const box = runBox(run);
+      return { x: opening.x + box.x / STYLE_UNITS_PER_CM, y: opening.y + box.y / STYLE_UNITS_PER_CM, w: box.w / STYLE_UNITS_PER_CM, h: box.h / STYLE_UNITS_PER_CM };
+    });
+    const free = (box: Box) => !texts.some((text) => text.x < box.x + box.w && box.x < text.x + text.w && text.y < box.y + box.h && box.y < text.y + text.h);
+    return SIDES.filter((side) => +blank[side].toFixed(1) > 0).map((side) => {
+      // Left and right are measured across the sheet, at a height of the picture; top and bottom down it
+      const across = side === 'left' || side === 'right';
+      const margin: Box = across
+        ? { x: side === 'left' ? paper.x : shown.x + shown.w, y: shown.y, w: blank[side], h: shown.h }
+        : { x: shown.x, y: side === 'top' ? paper.y : shown.y + shown.h, w: shown.w, h: blank[side] };
+      const [wide, high] = [(this.narrow ? 2 : 1) * LABEL_WIDE * Math.max(paper.w, paper.h), (this.narrow ? 2 : 1) * LABEL_HIGH * Math.max(paper.w, paper.h)];
+      const [room, reach] = across ? [high, wide] : [wide, high];
+      /** The margin at `at` along the picture's side, as wide as `room`; and the picture beside the mark's end there, where its length stands when the margin is too small for it */
+      const strip = (at: number, room: number): Box => (across ? { ...margin, y: margin.y + at * margin.h - room / 2, h: room } : { ...margin, x: margin.x + at * margin.w - room / 2, w: room });
+      const beside = (at: number): Box => {
+        const from = strip(at, room);
+        if (across) return { ...from, x: side === 'left' ? shown.x : shown.x + shown.w - reach, w: reach };
+        return { ...from, y: side === 'top' ? shown.y : shown.y + shown.h - reach, h: reach };
+      };
+      const clear = MARK_PLACES.find((at) => free(strip(at, room)) && free(beside(at)));
+      const at = clear ?? MARK_PLACES.find((place) => free(strip(place, room / 8)) && free(beside(place))) ?? MARK_PLACES.find((place) => free(strip(place, room / 8))) ?? MARK_PLACES[0];
+      return { side, text: `${this.cm(blank[side])} cm`, inside: clear == null, line: cssBox(within(strip(at, 0), paper)) };
+    });
   });
   /** Guides: the sheet less the mat's opening, as a clip path */
   matHole = computed(() => {

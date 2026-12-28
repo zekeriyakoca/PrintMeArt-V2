@@ -49,6 +49,8 @@ export interface Box {
   h: number;
 }
 
+export type Side = 'left' | 'top' | 'right' | 'bottom';
+
 /** How far each corner is rounded: top left, top right, bottom right, bottom left */
 export type Radii = [number, number, number, number];
 /** A box that may have rounded corners: an arched window, a disc */
@@ -158,6 +160,22 @@ export function designGeometry(print: PrintSpec, layout: DesignLayout, imageRati
   };
 
   return { width, height, paper, opening, area, art, clip: styled || borderX > 0 || borderY > 0 ? art : paper, picture, source, placing };
+}
+
+/** The picture as far as it shows: what of it lies inside where it is cut off. Null when none of it does */
+export function shownPicture({ clip, picture }: DesignGeometry): Box | null {
+  const [x, y] = [Math.max(clip.x, picture.x), Math.max(clip.y, picture.y)];
+  const [w, h] = [Math.min(clip.x + clip.w, picture.x + picture.w) - x, Math.min(clip.y + clip.h, picture.y + picture.h) - y];
+  return w > 0 && h > 0 ? { x, y, w, h } : null;
+}
+
+/** The paper left blank on each side, in cm: from the sheet's edge to where the picture shows. Null when no picture shows */
+export function blankPaper(geometry: DesignGeometry): Record<Side, number> | null {
+  const shown = shownPicture(geometry);
+  const { paper } = geometry;
+  if (!shown) return null;
+  const sides = { left: shown.x - paper.x, top: shown.y - paper.y, right: paper.x + paper.w - shown.x - shown.w, bottom: paper.y + paper.h - shown.y - shown.h };
+  return { left: Math.max(0, sides.left), top: Math.max(0, sides.top), right: Math.max(0, sides.right), bottom: Math.max(0, sides.bottom) };
 }
 
 export function clampScale(scale: number, fitMode: FitMode = 'cover'): number {

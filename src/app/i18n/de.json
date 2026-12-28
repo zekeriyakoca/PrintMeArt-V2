@@ -654,7 +654,13 @@
     "museumMat": "Passepartout in Museumsqualität",
     "matText": "Der weiße Rand um dein Bild ist das Passepartout. Es schafft Raum zwischen Druck und Rahmen.",
     "printChip": "Druck",
-    "borderChip": "weißer Rand",
+    "pictureChip": "Bild",
+    "blank": {
+      "left": "Rand links",
+      "top": "Rand oben",
+      "right": "Rand rechts",
+      "bottom": "Rand unten"
+    },
     "matNotPrinted": "Passepartout · nicht bedruckt",
     "guideInfo": "Erklärung der Hilfslinien",
     "weHandle": "Den Rest machen wir",

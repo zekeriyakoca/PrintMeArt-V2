@@ -653,7 +653,13 @@
     "museumMat": "Passe-partout van museumkwaliteit",
     "matText": "De witte rand rond je afbeelding is het passe-partout. Het zorgt voor ruimte tussen de print en de lijst.",
     "printChip": "Print",
-    "borderChip": "witte rand",
+    "pictureChip": "afbeelding",
+    "blank": {
+      "left": "Marge links",
+      "top": "Marge boven",
+      "right": "Marge rechts",
+      "bottom": "Marge onder"
+    },
     "matNotPrinted": "Passe-partout · niet bedrukt",
     "guideInfo": "Uitleg",
     "weHandle": "Wij doen de rest",

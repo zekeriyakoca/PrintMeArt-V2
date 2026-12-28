@@ -654,7 +654,13 @@
     "museumMat": "Passe-partout qualité musée",
     "matText": "La bordure blanche autour de votre image est le passe-partout. Il crée un espace visuel entre le tirage et le cadre.",
     "printChip": "Tirage",
-    "borderChip": "marge blanche",
+    "pictureChip": "image",
+    "blank": {
+      "left": "Marge gauche",
+      "top": "Marge haute",
+      "right": "Marge droite",
+      "bottom": "Marge basse"
+    },
     "matNotPrinted": "Passe-partout · non imprimé",
     "guideInfo": "À propos des repères",
     "weHandle": "Nous nous occupons du reste",
