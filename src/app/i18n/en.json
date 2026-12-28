@@ -508,7 +508,13 @@
     "museumMat": "Museum-grade passe-partout",
     "matText": "The white border around your image is the passe-partout. It creates a visual gap between the print and the frame.",
     "printChip": "Print",
-    "borderChip": "white border",
+    "pictureChip": "picture",
+    "blank": {
+      "left": "Left margin",
+      "top": "Top margin",
+      "right": "Right margin",
+      "bottom": "Bottom margin"
+    },
     "matNotPrinted": "Mat · not printed",
     "guideInfo": "About the guides",
     "weHandle": "We handle the rest",

@@ -297,6 +297,39 @@ const smallCaps = { font: 'sans', weight: 500, size: 11, spacing: 0.3, letters: 
 const tracked = { font: 'garamond', weight: 500, letters: 'upper' } as const;
 const italic = { font: 'garamond', weight: 400, italic: true } as const;
 
+// Grid's small texts: tracked capitals hanging from one line, 75 above the sheet's foot when they are one row (12.4 is
+// their capitals' height). One too long for its third of the row breaks in two under that line rather than getting small
+const gridSmall = (x: BlockSpec['x'], align: BlockSpec['align'], slot: number): BlockSpec => ({
+  x,
+  y: 'H-87.4',
+  from: 'top',
+  room: 'col-24',
+  align,
+  lines: [{ slots: [slot], font: 'tight', weight: 600, size: 17, spacing: 0.14, letters: 'upper', opacity: 0.9, lines: 2, leading: 1.5, keep: 0.97 }],
+});
+// Legend: the name leaves the line beside it its room (`left` and `right` of the artwork's width, as Headline's does);
+// the italic has one cut, 500
+const legend = (size: number, left: number, right: number): LayoutSpec => {
+  const small = { font: 'garamond', weight: 500, italic: true, size, spacing: 0.01 } as const;
+  return {
+    vars: { left: `(W-150)*${left}`, right: `(W-150)*${right}` },
+    image: { x: 75, y: 75, w: 'W-150', h: 'H-292.3' },
+    strips: [
+      {
+        x: 0,
+        y: 0,
+        shapes: [{ x: 75, y: B(1213), w: 'W-150', h: 2, fill: 'ink' }],
+        blocks: [
+          one(72, 1288, 'left', 'left+3', { slots: [0], font: 'tight', weight: 700, size: 70, spacing: -0.035 }),
+          one('W-75', 1288, 'right', 'right', { ...small, slots: [2] }),
+          one(75, 1334, 'left', 'left', { ...small, slots: [1] }),
+          one('W-75', 1334, 'right', 'right', { ...small, slots: [3] }),
+        ],
+      },
+    ],
+  };
+};
+
 export const STYLES: StyleSpec[] = [
   // 1
   { id: 'cover', name: 'Cover', slots: [artist(26, 'upper'), title(44), year(24, 'yearPlace', 'upper')], paper: 'night', ink: 'white', accent: '#c58f2c', tall: cover(104), wide: cover(92) },
@@ -353,7 +386,7 @@ export const STYLES: StyleSpec[] = [
     }),
   },
 
-  // 4. A Swiss grid: a bold grotesque name under a rule, three columns of details
+  // 4. A Swiss grid: a bold grotesque name under a rule, a row of small capitals at the artwork's left edge, its centre and its right edge
   {
     id: 'grid',
     name: 'Grid',
@@ -369,14 +402,17 @@ export const STYLES: StyleSpec[] = [
           shapes: [{ x: 75, y: B(1213), w: 'W-150', h: 2, fill: 'ink' }],
           blocks: [
             one(72, 1288, 'left', 'W-147', { slots: [0], font: 'tight', weight: 700, size: 70, spacing: -0.035 }),
-            one(75, 1325, 'left', 'col-24', { slots: [1], font: 'tight', weight: 500, size: 14, spacing: 0.01, opacity: 0.85 }),
-            one('75+col', 1325, 'left', 'col-24', { slots: [2], font: 'tight', weight: 500, size: 14, spacing: 0.01, opacity: 0.85 }),
-            one('75+2*col', 1325, 'left', 'col', { slots: [3], font: 'tight', weight: 500, size: 14, spacing: 0.01, opacity: 0.85 }),
+            gridSmall(75, 'left', 1),
+            gridSmall('W/2', 'center', 2),
+            gridSmall('W-75', 'right', 3),
           ],
         },
       ],
     }),
   },
+
+  // 31. Legend: the grid's sheet with an italic serif legend: a subtitle under the name, two lines at the artwork's right edge, on the name's baseline and the subtitle's
+  { id: 'legend', name: 'Legend', slots: [artist(24), title(30), year(26, 'yearPlace'), { role: 'medium', max: 26 }], paper: 'navy', ink: 'cream', accent: '#cdb993', tall: drawn(1050, legend(26, 0.62, 0.34)).tall, wide: drawn(1050, legend(30, 0.6, 0.36)).wide },
 
   // 5. An inner border in the accent around the artwork, the name in large Didone capitals spread over the whole width, a line of details under a hairline
   {

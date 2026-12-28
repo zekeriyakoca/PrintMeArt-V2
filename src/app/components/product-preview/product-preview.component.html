@@ -34,7 +34,6 @@
               [style.background-image]="d.view() === 'framed' ? sheetImage : null"
               [style.background-size]="sheetTile()"
               [class.cover-mode]="d.fitMode() !== 'contain'"
-              [class.guided]="showGuides()"
             >
               <!-- The paper showing in the mat's opening -->
               @if (d.showsMat()) {
@@ -75,9 +74,17 @@
               @if (d.showsMat()) {
                 <div class="guide-mat" [style]="paperBox()" [style.clip-path]="matHole()"></div>
               }
+              <!-- The sheet's own edge, over the frame that covers it, and the paper left blank on each side: a line from that edge to the picture, with its length -->
+              <div class="guide-marks" [style]="paperBox()">
+                @for (mark of marks(); track mark.side) {
+                  <span class="guide-mark" [class]="mark.side" [class.inside]="mark.inside" [style]="mark.line">
+                    <span class="guide-chip"><span class="sr-only">{{ 'design.blank.' + mark.side | t }}</span> {{ mark.text }}</span>
+                  </span>
+                }
+              </div>
             }
           </div>
-          <!-- Guides: the print's size, under it (the artboard cuts off what leaves it) -->
+          <!-- Guides: the print's size and the picture's, under it (the artboard cuts off what leaves it) -->
           @if (showGuides()) {
             <span class="guide-size">
               <span class="guide-chip">{{ sizeChip() }}</span>
