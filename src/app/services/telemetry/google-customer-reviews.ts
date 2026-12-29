@@ -2,6 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { Bootstrap } from '../bootstrap/bootstrap';
 import { LanguageService } from '../i18n/language.service';
+import { readConsent } from './tracking-consent';
 
 /** Our Merchant Center account; the reviews it collects make the store rating on Google */
 const MERCHANT_ID = 5895902030;
@@ -14,7 +15,7 @@ type GoogleApi = { load: (module: string, ready: () => void) => void; surveyopti
 
 /**
  * Google Customer Reviews: after a paid order Google asks the buyer whether it may e-mail a short survey
- * once the order has arrived. Browser only.
+ * once the order has arrived. Browser only, and not after "Only essentials": the script is Google's and gets the e-mail address.
  */
 @Injectable({ providedIn: 'root' })
 export class GoogleCustomerReviewsService {
@@ -24,7 +25,7 @@ export class GoogleCustomerReviewsService {
 
   offerSurvey(order: { orderId: string; email: string; country: string }) {
     const window = this.document.defaultView as (Window & { gapi?: GoogleApi; renderOptIn?: () => void; ___gcfg?: object }) | null;
-    if (!window || !order.email) return;
+    if (!window || !order.email || readConsent() === 'denied') return;
 
     const days = (this.bootstrap.shippingInfo()?.deliveryDays ?? FALLBACK_DELIVERY_DAYS) + DELIVERY_MARGIN_DAYS;
     const delivery = new Date(Date.now() + days * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);

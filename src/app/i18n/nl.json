@@ -138,11 +138,11 @@
     }
   },
   "cookies": {
-    "message": "We gebruiken cookies om je ervaring te verbeteren.",
-    "messageShort": "We gebruiken cookies.",
+    "message": "We gebruiken cookies voor statistieken en advertenties.",
+    "messageShort": "We gebruiken cookies voor statistieken en advertenties.",
     "learnMore": "Meer info",
-    "reject": "Weigeren",
-    "accept": "Accepteren"
+    "onlyEssentials": "Alleen noodzakelijke",
+    "ok": "OK"
   },
   "product": {
     "publicDomain": "Publiek domein",
@@ -1670,13 +1670,12 @@
     "dont": "Wat we niet doen",
     "dontSell": "Je gegevens aan derden verkopen",
     "dontMarketing": "Marketing sturen zonder toestemming",
-    "dontTrack": "Je zonder toestemming volgen op andere websites",
     "dontKeep": "Gegevens langer bewaren dan nodig",
     "cookies": "Cookies & tracking",
-    "cookiesText": "We gebruiken cookies en vergelijkbare technieken om te begrijpen hoe onze website wordt gebruikt en om de resultaten van advertenties te meten. Niet-noodzakelijke tracking zetten we pas aan nadat je toestemming geeft in de cookiebanner. We bewaren een registratie van je keuze (geaccepteerd of geweigerd, met een anonieme sessie-id) als bewijs van toestemming.",
+    "cookiesText": "We gebruiken cookies en vergelijkbare technieken om te begrijpen hoe onze website wordt gebruikt en om de resultaten van advertenties te meten. Deze cookies voor statistieken en advertenties staan aan wanneer je onze website bezoekt. Kies \"Alleen noodzakelijke\" in de cookiebanner om ze uit te zetten. We leggen je keuze vast, met een anonieme sessie-id.",
     "googleText": "Gebruikt voor statistieken en het meten van advertentieconversies. Als dit aanstaat, kan Google cookies of identificatoren plaatsen om bezoeken en campagneresultaten te meten.",
     "insightsText": "Gebruikt om de prestaties en fouten van de site te monitoren (telemetrie). Als dit aanstaat, kan het browseropslag of cookies gebruiken om sessies te begrijpen en problemen op te sporen.",
-    "withdraw": "Je kunt je toestemming altijd intrekken door je browseropslag te wissen. Vragen? Neem contact op via support@printmeart.nl.",
+    "withdraw": "Je kunt je keuze altijd wijzigen: wis de browseropslag van deze website, dan verschijnt de cookiebanner bij je volgende bezoek opnieuw. Kies daarna \"Alleen noodzakelijke\". Vragen? Neem contact op via support@printmeart.nl.",
     "rights": "Je rechten (AVG)",
     "rightsText": "Volgens de Europese privacywetgeving heb je het recht op:",
     "rightAccess": "• inzage in je persoonsgegevens",

@@ -138,11 +138,11 @@
     }
   },
   "cookies": {
-    "message": "Wir verwenden Cookies, um dein Erlebnis zu verbessern.",
-    "messageShort": "Wir verwenden Cookies.",
+    "message": "Wir verwenden Cookies für Statistiken und Werbung.",
+    "messageShort": "Wir verwenden Cookies für Statistiken und Werbung.",
     "learnMore": "Mehr Infos",
-    "reject": "Ablehnen",
-    "accept": "Akzeptieren"
+    "onlyEssentials": "Nur notwendige",
+    "ok": "OK"
   },
   "product": {
     "publicDomain": "Gemeinfrei",
@@ -1675,13 +1675,12 @@
     "dont": "Was wir nicht tun",
     "dontSell": "Deine Daten an Dritte verkaufen",
     "dontMarketing": "Werbung ohne deine Einwilligung schicken",
-    "dontTrack": "Dich ohne Einwilligung über andere Websites hinweg verfolgen",
     "dontKeep": "Daten länger als nötig speichern",
     "cookies": "Cookies & Tracking",
-    "cookiesText": "Wir verwenden Cookies und ähnliche Technologien, um zu verstehen, wie unsere Website genutzt wird, und um den Erfolg von Werbung zu messen. Nicht notwendiges Tracking aktivieren wir erst, nachdem du im Cookie-Banner eingewilligt hast. Wir speichern deine Auswahl (akzeptiert oder abgelehnt, mit einer anonymen Sitzungs-ID) als Nachweis der Einwilligung.",
+    "cookiesText": "Wir verwenden Cookies und ähnliche Technologien, um zu verstehen, wie unsere Website genutzt wird, und um den Erfolg von Werbung zu messen. Diese Cookies für Statistiken und Werbung sind aktiv, wenn du unsere Website besuchst. Wähle im Cookie-Banner „Nur notwendige“, um sie auszuschalten. Wir speichern deine Auswahl mit einer anonymen Sitzungs-ID.",
     "googleText": "Wird für Statistiken und die Messung von Werbe-Conversions genutzt. Wenn aktiviert, kann Google Cookies oder Kennungen setzen, um Besuche und Kampagnenergebnisse zu messen.",
     "insightsText": "Wird genutzt, um Leistung und Fehler der Website zu überwachen (Telemetrie). Wenn aktiviert, kann es den Browserspeicher oder Cookies nutzen, um Sitzungen zu verstehen und Probleme zu finden.",
-    "withdraw": "Du kannst deine Einwilligung jederzeit widerrufen, indem du deinen Browserspeicher löschst. Fragen? Schreib uns an support@printmeart.nl.",
+    "withdraw": "Du kannst deine Auswahl jederzeit ändern: Lösche den Browserspeicher für diese Website, dann erscheint das Cookie-Banner bei deinem nächsten Besuch wieder. Wähle dann „Nur notwendige“. Fragen? Schreib uns an support@printmeart.nl.",
     "rights": "Deine Rechte (DSGVO)",
     "rightsText": "Nach europäischem Datenschutzrecht hast du das Recht auf:",
     "rightAccess": "• Auskunft über deine personenbezogenen Daten",

@@ -138,11 +138,11 @@
     }
   },
   "cookies": {
-    "message": "Nous utilisons des cookies pour améliorer votre expérience.",
-    "messageShort": "Nous utilisons des cookies.",
+    "message": "Nous utilisons des cookies pour les statistiques et la publicité.",
+    "messageShort": "Nous utilisons des cookies pour les statistiques et la publicité.",
     "learnMore": "En savoir plus",
-    "reject": "Refuser",
-    "accept": "Accepter"
+    "onlyEssentials": "Essentiels uniquement",
+    "ok": "OK"
   },
   "product": {
     "publicDomain": "Domaine public",
@@ -1675,13 +1675,12 @@
     "dont": "Ce que nous ne faisons pas",
     "dontSell": "Vendre vos données à des tiers",
     "dontMarketing": "Envoyer du marketing sans votre consentement",
-    "dontTrack": "Vous suivre sur d’autres sites sans votre consentement",
     "dontKeep": "Conserver les données plus longtemps que nécessaire",
     "cookies": "Cookies & suivi",
-    "cookiesText": "Nous utilisons des cookies et des technologies similaires pour comprendre l’utilisation de notre site et mesurer la performance publicitaire. Nous n’activons le suivi non essentiel qu’après votre consentement dans le bandeau cookies. Nous conservons une trace de votre choix (accepté ou refusé, avec un identifiant de session anonyme) comme preuve du consentement.",
+    "cookiesText": "Nous utilisons des cookies et des technologies similaires pour comprendre l’utilisation de notre site et mesurer la performance publicitaire. Ces cookies de statistiques et de publicité sont actifs lorsque vous visitez notre site. Choisissez « Essentiels uniquement » dans le bandeau cookies pour les désactiver. Nous enregistrons votre choix, avec un identifiant de session anonyme.",
     "googleText": "Utilisé pour l’analyse d’audience et la mesure des conversions publicitaires. Lorsqu’il est activé, Google peut déposer des cookies/identifiants pour mesurer les visites et la performance des campagnes.",
     "insightsText": "Utilisé pour surveiller les performances et les erreurs du site (télémétrie). Lorsqu’il est activé, il peut utiliser le stockage du navigateur/des cookies pour comprendre les sessions et diagnostiquer les problèmes.",
-    "withdraw": "Vous pouvez retirer votre consentement à tout moment en effaçant le stockage de votre navigateur. Pour toute question, contactez-nous à support@printmeart.nl.",
+    "withdraw": "Vous pouvez modifier votre choix à tout moment : effacez le stockage de votre navigateur pour ce site, et le bandeau cookies réapparaîtra à votre prochaine visite. Choisissez alors « Essentiels uniquement ». Pour toute question, contactez-nous à support@printmeart.nl.",
     "rights": "Vos droits (RGPD)",
     "rightsText": "En vertu du droit européen de la protection des données, vous avez le droit de :",
     "rightAccess": "• Accéder à vos données personnelles",

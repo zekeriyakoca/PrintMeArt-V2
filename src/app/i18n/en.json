@@ -138,11 +138,11 @@
     }
   },
   "cookies": {
-    "message": "We use cookies to improve your experience.",
-    "messageShort": "We use cookies.",
+    "message": "We use cookies for statistics and advertising.",
+    "messageShort": "We use cookies for statistics and advertising.",
     "learnMore": "More info",
-    "reject": "Reject",
-    "accept": "Accept"
+    "onlyEssentials": "Only essentials",
+    "ok": "OK"
   },
   "product": {
     "publicDomain": "Public Domain",
@@ -1525,13 +1525,12 @@
     "dont": "What We Don't Do",
     "dontSell": "Sell your data to third parties",
     "dontMarketing": "Send marketing without consent",
-    "dontTrack": "Track you across websites without your consent",
     "dontKeep": "Keep data longer than needed",
     "cookies": "Cookies & Tracking",
-    "cookiesText": "We use cookies and similar technologies to understand how our website is used and to measure advertising performance. We only enable non-essential tracking after you give consent in the cookie banner. We keep a record of your choice (accepted or declined, with an anonymous session id) as proof of consent.",
+    "cookiesText": "We use cookies and similar technologies to understand how our website is used and to measure advertising performance. These statistics and advertising cookies are on when you visit. Choose \"Only essentials\" in the cookie banner to turn them off. We record your choice, with an anonymous session id.",
     "googleText": "Used for analytics and ad conversion measurement. When enabled, Google may set cookies/identifiers to help measure visits and campaign performance.",
     "insightsText": "Used to monitor site performance and errors (telemetry). When enabled, it may use browser storage/cookies to help understand sessions and diagnose issues.",
-    "withdraw": "You can withdraw consent at any time by clearing your browser storage. If you have questions, contact us at support@printmeart.nl.",
+    "withdraw": "You can change your choice at any time: clear your browser storage for this website, and the cookie banner returns on your next visit. Then choose \"Only essentials\". If you have questions, contact us at support@printmeart.nl.",
     "rights": "Your Rights (AVG/GDPR)",
     "rightsText": "Under European privacy law, you have the right to:",
     "rightAccess": "• Access your personal data",

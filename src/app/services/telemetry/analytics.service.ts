@@ -1,12 +1,14 @@
 import { isPlatformBrowser } from '@angular/common';
 import { Inject, Injectable, PLATFORM_ID } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
-import { filter, fromEvent, interval, map, merge, Subject } from 'rxjs';
+import { filter, fromEvent, interval, map, merge, Subject, Subscription } from 'rxjs';
+import type { PostHogConfig } from 'posthog-js';
 import { environment } from '../../../environments/environment';
 import { CartItemDto } from '../../models/cart-item';
 import { ProductDto, ProductSimpleDto } from '../../models/product';
 import { AuthenticationService } from '../authentication/authentication.service';
 import { setPostHogSessionSource } from './posthog-session';
+import { clearTrackingStorage, ConsentDecision, isRefusalFromOtherTab, readConsent } from './tracking-consent';
 
 declare global {
   interface Window {
@@ -112,6 +114,10 @@ const META_EVENTS: Record<string, string> = {
 })
 export class AnalyticsService {
   private initialized = false;
+  /** The visitor chose "Only essentials": nothing is sent and no tag loads */
+  private refused = false;
+  /** Everything that keeps tracking going; ended when the visitor refuses */
+  private readonly trackingSubscriptions = new Subscription();
   private ga4Initialized = false;
   private metaPixelInitialized = false;
   private posthogInitialized = false;
@@ -131,6 +137,8 @@ export class AnalyticsService {
     stopSessionRecording: () => void;
     get_session_id: () => string;
     captureException: (error: unknown) => void;
+    set_config: (config: Partial<PostHogConfig>) => void;
+    __loaded: boolean;
   };
   private sessionRecordingStarted = false;
   // Name and email a guest typed at checkout, waiting for PostHog to load
@@ -158,19 +166,86 @@ export class AnalyticsService {
     if (this.initialized || !this.isEnabled()) return;
     this.initialized = true;
 
-    this.authService.getAuthState().subscribe((state) => {
-      this.currentUserId = state.user?.id;
-      this.currentUserContact = state.user ? { email: state.user.email, name: state.user.name } : undefined;
-      this.applyUserId();
-    });
+    if (readConsent() === 'denied') {
+      this.refused = true;
+      // Also for a refusal from before it stopped the tags, whose cookies are still there
+      clearTrackingStorage();
+      return;
+    }
+
+    this.trackingSubscriptions.add(
+      this.authService.getAuthState().subscribe((state) => {
+        this.currentUserId = state.user?.id;
+        this.currentUserContact = state.user ? { email: state.user.email, name: state.user.name } : undefined;
+        this.applyUserId();
+      }),
+    );
+    this.trackingSubscriptions.add(
+      fromEvent<StorageEvent>(window, 'storage')
+        .pipe(filter(isRefusalFromOtherTab))
+        .subscribe(() => this.stopTracking()),
+    );
 
     this.initFirstPartyTracking();
     this.initMetaPixel();
     this.afterIdle(() => this.initAdapters());
   }
 
+  /** "Only essentials": ends all tracking on this page at once, drops what was still queued and removes what it stored */
+  private stopTracking(): void {
+    if (this.refused) return;
+    this.refused = true;
+
+    this.trackingSubscriptions.unsubscribe();
+    // Only disconnects its title observer: a refused visitor's page view goes nowhere
+    this.flushPendingPageView();
+    this.queue.length = 0;
+    this.firstPartyQueue.length = 0;
+    this.pendingCheckoutContact = undefined;
+    this.purchaseEmail = undefined;
+
+    this.stopGoogle();
+    this.stopMetaPixel();
+    this.stopPostHog();
+    clearTrackingStorage();
+  }
+
+  private stopGoogle(): void {
+    if (!this.ga4Initialized) return;
+    // Google's own off switch; it also stops what the tag measures by itself (scrolls, outbound clicks)
+    (window as unknown as Record<string, boolean>)[`ga-disable-${this.config.ga4MeasurementId}`] = true;
+    // Commands a tag that is still loading has not read yet
+    window.dataLayer.length = 0;
+    window.gtag('consent', 'update', {
+      ad_personalization: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      analytics_storage: 'denied',
+    });
+  }
+
+  private stopMetaPixel(): void {
+    if (!this.metaPixelInitialized || !window.fbq) return;
+    window.fbq.queue.length = 0;
+    window.fbq('consent', 'revoke');
+  }
+
+  private stopPostHog(): void {
+    setPostHogSessionSource(() => undefined);
+    // Opted out by config, not by opt_out_capturing(), which would leave a flag of its own in the browser
+    this.posthog?.set_config({
+      opt_out_capturing_by_default: true,
+      opt_out_persistence_by_default: true,
+      disable_session_recording: true,
+      capture_exceptions: false,
+    });
+    // Opting out stops new events only; an unloaded client also no longer sends the ones it had queued
+    if (this.posthog) this.posthog.__loaded = false;
+    this.posthog = undefined;
+  }
+
   track(name: string, properties: AnalyticsProperties = {}, options: TrackOptions = {}): void {
-    if (!this.isEnabled()) return;
+    if (!this.isTracking()) return;
 
     const enriched = this.enrich(properties);
     const sendGa4 = options.ga4 ?? GA4_EVENTS.has(name);
@@ -317,7 +392,7 @@ export class AnalyticsService {
 
   /** Puts the name and email typed at checkout on the PostHog person, so a failed checkout can be followed up */
   setCheckoutContact(email: string, name: string): void {
-    if (!this.isEnabled()) return;
+    if (!this.isTracking()) return;
     this.pendingCheckoutContact = { email, name };
     this.applyCheckoutContact();
   }
@@ -350,6 +425,7 @@ export class AnalyticsService {
     /** The discount code the order was placed with */
     coupon?: string;
   }): void {
+    if (!this.isTracking()) return;
     const transactionId = data.orderNumber || (data.orderId ? String(data.orderId) : undefined);
     // The success page can be opened again (reload, back button); an order counts once
     if (transactionId && !this.markOrderTracked(transactionId)) return;
@@ -428,21 +504,30 @@ export class AnalyticsService {
   /**
    * Cookie banner shown / answered. Goes to PostHog, and on its own straight to our API
    * (not batched), so the audit row exists even when PostHog is blocked or the tab closes.
+   * A refusal sends only that row, and then ends all tracking.
    */
-  trackCookieConsent(event: 'shown' | 'decided', decision?: 'granted' | 'denied'): void {
+  trackCookieConsent(event: 'shown' | 'decided', decision?: ConsentDecision): void {
     if (!this.isEnabled()) return;
 
     const name = event === 'shown' ? 'cookie_consent_shown' : 'cookie_consent_decided';
     const properties: AnalyticsProperties = decision ? { decision, path: this.router.url } : { path: this.router.url };
-    this.track(name, properties, { ga4: false, posthog: true });
+    this.sendConsentAudit(name, properties);
 
+    if (decision === 'denied') {
+      this.stopTracking();
+    } else {
+      this.track(name, properties, { ga4: false, posthog: true });
+    }
+  }
+
+  private sendConsentAudit(eventName: string, properties: AnalyticsProperties): void {
     if (!this.prefsApiUrl) return;
     const body = JSON.stringify({
       clientEventId: this.createId(),
       userId: this.currentUserId,
       anonymousId: this.anonymousId ?? this.getOrCreateBrowserId('pma_anonymous_id', localStorage),
       sessionId: this.touchVisitSessionId(),
-      eventName: name,
+      eventName,
       occurredAt: new Date().toISOString(),
       source: 'storefront',
       propertiesJson: JSON.stringify(properties),
@@ -459,6 +544,8 @@ export class AnalyticsService {
   }
 
   private initAdapters(): void {
+    // Refused before the page was idle
+    if (this.refused) return;
     this.loadMetaPixelScript();
     this.initGa4();
     this.startPageViewTracking();
@@ -479,8 +566,7 @@ export class AnalyticsService {
       window.dataLayer.push(arguments);
     };
 
-    // TODO before launch: start these as 'denied' and let the cookie banner grant them (consent mode v2).
-    // Until then every signal is on, so Google Ads can count purchases imported from GA4.
+    // On from the first visit, so Google Ads can count purchases imported from GA4; "Only essentials" turns it off (stopGoogle)
     window.gtag('consent', 'default', {
       ad_personalization: 'granted',
       ad_storage: 'granted',
@@ -602,6 +688,7 @@ export class AnalyticsService {
     if (!key || this.posthogInitialized) return;
 
     const module = await import('posthog-js');
+    if (this.refused) return;
     const posthog = module.default;
     posthog.init(key, {
       api_host: this.config.posthogHost || 'https://eu.i.posthog.com',
@@ -659,7 +746,7 @@ export class AnalyticsService {
     this.anonymousId = this.getOrCreateBrowserId('pma_anonymous_id', localStorage);
     this.sessionId = this.touchVisitSessionId();
 
-    merge(
+    const flushes = merge(
       interval(FIRST_PARTY_FLUSH_INTERVAL_MS).pipe(map(() => false)),
       this.firstPartyFlushRequests$,
       fromEvent(window, 'pagehide').pipe(map(() => true)),
@@ -668,6 +755,7 @@ export class AnalyticsService {
         map(() => true),
       ),
     ).subscribe((useBeacon) => this.flushFirstParty(useBeacon));
+    this.trackingSubscriptions.add(flushes);
   }
 
   private enqueueFirstParty(name: string, properties: AnalyticsProperties): void {
@@ -720,6 +808,7 @@ export class AnalyticsService {
       keepalive: body.length <= KEEPALIVE_MAX_BYTES,
     })
       .catch(() => {
+        if (this.refused) return;
         this.firstPartyQueue.unshift(...batch);
         if (this.firstPartyQueue.length > FIRST_PARTY_MAX_QUEUE_SIZE) {
           this.firstPartyQueue.splice(0, this.firstPartyQueue.length - FIRST_PARTY_MAX_QUEUE_SIZE);
@@ -736,7 +825,7 @@ export class AnalyticsService {
 
     this.trackPageView(this.currentPageUrl());
     this.maybeStartSessionRecording();
-    this.router.events.pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd)).subscribe(() => {
+    const navigations = this.router.events.pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd)).subscribe(() => {
       this.flushPendingPageView();
       if (this.hasRouteTitle()) {
         this.trackPageView(this.currentPageUrl());
@@ -744,7 +833,8 @@ export class AnalyticsService {
         this.trackPageViewOnceTitled(this.currentPageUrl());
       }
     });
-    fromEvent(window, 'pagehide').subscribe(() => this.flushPendingPageView());
+    this.trackingSubscriptions.add(navigations);
+    this.trackingSubscriptions.add(fromEvent(window, 'pagehide').subscribe(() => this.flushPendingPageView()));
   }
 
   // Pages with seo route data get their title on navigation; product and catalog pages set it once their data arrives
@@ -828,6 +918,10 @@ export class AnalyticsService {
       app_user_id: this.currentUserId,
       ...properties,
     };
+  }
+
+  private isTracking(): boolean {
+    return this.isEnabled() && !this.refused;
   }
 
   private isEnabled(): boolean {
