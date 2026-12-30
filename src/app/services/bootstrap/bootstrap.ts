@@ -1,6 +1,7 @@
 import { computed, Injectable, signal, Signal } from '@angular/core';
 import { environment } from '../../../environments/environment';
 import { HttpClient } from '@angular/common/http';
+import { HOME_COUNTRIES } from '../i18n/languages';
 
 export type ShippingZone = {
   name: string;
@@ -54,6 +55,11 @@ export class Bootstrap {
       .subscribe((data) => {
         this._shippingInfo.set(data);
       });
+  }
+
+  /** The zone a page in this language quotes: Germany's on /de, France's on /fr, otherwise the Netherlands' */
+  homeZone(language: string): ShippingZone | undefined {
+    return this._shippingInfo()?.zones.find((zone) => zone.countries.includes(HOME_COUNTRIES[language] ?? 'NL'));
   }
 
   // Mirrors the backend rule; null while shipping info is unknown or nobody ships to the country.

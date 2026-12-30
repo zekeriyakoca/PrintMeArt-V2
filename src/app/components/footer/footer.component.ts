@@ -6,6 +6,7 @@ import { guidePath } from '../../guides/guides';
 import { paperPath } from '../../papers/papers';
 import { upscalingPath } from '../../upscaling/upscaling';
 import { LanguageService } from '../../services/i18n/language.service';
+import { showsIdeal } from '../../services/i18n/languages';
 
 import { IconComponent } from '../shared/icon/icon.component';
 import { COMPANY, PHONE_DIGITS } from '../../shared/company';
@@ -22,6 +23,7 @@ export class FooterComponent {
   currentYear = new Date().getFullYear();
   readonly company = COMPANY;
   readonly phoneDigits = PHONE_DIGITS;
+  readonly showIdeal = showsIdeal(inject(LanguageService).currentLanguageCode());
 
   widgetMenus = [
     {

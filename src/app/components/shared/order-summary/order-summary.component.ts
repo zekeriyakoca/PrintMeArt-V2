@@ -1,6 +1,8 @@
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '../../../services/i18n/translate.pipe';
-import { Component, computed, ElementRef, input, output, viewChild } from '@angular/core';
+import { LanguageService } from '../../../services/i18n/language.service';
+import { showsIdeal } from '../../../services/i18n/languages';
+import { Component, computed, ElementRef, inject, input, output, viewChild } from '@angular/core';
 import { CartItemDto } from '../../../models/cart-item';
 import { CurrencyPipe } from '@angular/common';
 import { Bootstrap } from '../../../services/bootstrap/bootstrap';
@@ -13,6 +15,7 @@ import { IconComponent } from '../icon/icon.component';
   styleUrl: './order-summary.component.scss',
 })
 export class OrderSummaryComponent {
+  readonly showIdeal = showsIdeal(inject(LanguageService).currentLanguageCode());
   cartItems = input<CartItemDto[]>([]);
   country = input<string>('');
   /** Checkout: the address typed so far lives on the page only, so a link away opens in a new tab */

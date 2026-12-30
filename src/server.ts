@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { brotliCompress, brotliDecompressSync, constants as zlib } from 'node:zlib';
 import { promisify } from 'node:util';
 import { AVAILABLE_LANGUAGES, DEFAULT_LANGUAGE, isLanguage, LANGUAGE_COOKIE } from './app/services/i18n/languages';
-import { productFeedXml, refreshProductFeed } from './feed';
+import { productFeedXml, refreshProductFeed, type FeedLanguage } from './feed';
 import { indexedArtists, sitemapXml, wrongArtistsSegment } from './sitemap';
 import { ARTISTS_SEGMENT, artistPath } from './app/shared/artist-path';
 import { CATEGORY_SEGMENT, categoryBySlug, categoryPath } from './app/shared/category-path';
@@ -78,8 +78,9 @@ app.get('/sitemap.xml', (_req, res, next) => {
 });
 
 // Product feeds for Google Merchant Center, Pinterest and Meta; Dutch is the main one
-app.get(['/feeds/products.xml', '/feeds/products-en.xml'], (req, res) => {
-  const xml = productFeedXml(req.path.endsWith('-en.xml') ? 'en' : 'nl');
+app.get(['/feeds/products.xml', '/feeds/products-en.xml', '/feeds/products-de.xml', '/feeds/products-fr.xml'], (req, res) => {
+  const language = req.path.match(/-(en|de|fr)\.xml$/)?.[1] as FeedLanguage | undefined;
+  const xml = productFeedXml(language ?? 'nl');
   // Right after a start the catalog is still being read
   if (!xml) return res.status(503).set({ 'Retry-After': '600', 'Cache-Control': 'no-store' }).send('The product feed is being prepared');
   return res.type('application/xml').set('Cache-Control', 'public, max-age=3600').send(xml);

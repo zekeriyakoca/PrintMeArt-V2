@@ -184,7 +184,7 @@ export class ArtistComponent extends BasePageComponent implements OnInit {
     return at > 0 ? { first: name.slice(0, at).trim(), last: name.slice(at) } : { first: '', last: name };
   });
 
-  shippingRate = computed(() => this.bootstrap.shippingInfo()?.zones.find((z) => z.countries.includes('NL'))?.rate ?? null);
+  shippingRate = computed(() => this.bootstrap.homeZone(this.i18n.language)?.rate ?? null);
   deliveryDays = computed(() => this.bootstrap.shippingInfo()?.deliveryDays ?? null);
 
   faq = computed(() => {

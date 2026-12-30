@@ -30,14 +30,14 @@ export class PolicyComponent {
     if (!info) {
       return [];
     }
-    const freeZone = info.zones.find((zone) => zone.freeShippingFrom != null);
+    const home = this.bootstrap.homeZone(this.i18n.language);
     return [
-      ...(freeZone
+      ...(home?.freeShippingFrom != null
         ? [
             {
               color: 'bg-red-50',
               name: this.i18n.t('policy.freeShipping'),
-              desc: this.i18n.t('policy.freeShippingText', { amount: this.currency.transform(freeZone.freeShippingFrom, 'EUR') ?? '', zone: this.i18n.t('name.' + freeZone.name) }),
+              desc: this.i18n.t('policy.freeShippingText', { amount: this.currency.transform(home.freeShippingFrom, 'EUR') ?? '', zone: this.i18n.t('name.' + home.name) }),
               svg: `truck`,
             },
           ]

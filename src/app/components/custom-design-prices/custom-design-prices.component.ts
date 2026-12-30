@@ -45,7 +45,7 @@ export class CustomDesignPricesComponent {
   product = input.required<ProductDto>();
   rows = signal<PriceTableRow[]>([]);
 
-  private readonly zone = computed(() => this.bootstrap.shippingInfo()?.zones.find((z) => z.countries.includes('NL')));
+  private readonly zone = computed(() => this.bootstrap.homeZone(this.language));
   freeFrom = computed(() => this.zone()?.freeShippingFrom ?? null);
 
   /** What sets the studio apart, above the prices; free shipping only when the shop offers it */
@@ -67,7 +67,7 @@ export class CustomDesignPricesComponent {
     const costMid = mid
       ? ` ${this.i18n.t('designPrices.faq.costMid', { mid: mid.size.replace('x', ' × '), midPoster: euro(mid.poster), midCotton: euro(mid.cotton) })}`
       : '';
-    // What shipping within the Netherlands costs, after the delivery time
+    // What shipping to the reader's country costs, after the delivery time
     const zone = this.zone();
     const deliveryCost = zone
       ? ` ${this.i18n.t(zone.freeShippingFrom != null ? 'designPrices.faq.deliveryCostFree' : 'designPrices.faq.deliveryCost', { rate: euro(zone.rate), free: zone.freeShippingFrom != null ? this.euro(zone.freeShippingFrom, 0) : '' })}`
