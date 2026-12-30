@@ -73,7 +73,7 @@
         <span class="mr-2 text-sm text-neutral-400 ">{{ 'footer.weAccept' | t }}</span>
         <app-icon iconName="stripe" class="w-10 h-7" title="Stripe"></app-icon>
         <app-icon iconName="klarna" class="w-10 h-7" title="Klarna"></app-icon>
-        <app-icon iconName="ideal" class="w-10 h-7" title="ideal"></app-icon>
+        @if (showIdeal) {<app-icon iconName="ideal" class="w-10 h-7" title="ideal"></app-icon>}
         <app-icon iconName="mastercard" class="w-10 h-7" title="Mastercard"></app-icon>
         <app-icon iconName="visa" class="w-10 h-7" title="Visa"></app-icon>
       </div>

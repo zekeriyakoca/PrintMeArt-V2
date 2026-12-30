@@ -5,6 +5,9 @@ import type { ProductDto, ProductSimpleDto } from './app/models/product';
 import type { ShippingInfo } from './app/services/bootstrap/bootstrap';
 import en from './app/i18n/en.json';
 import nl from './app/i18n/nl.json';
+import de from './app/i18n/de.json';
+import fr from './app/i18n/fr.json';
+import { translated } from './app/shared/translated';
 import { backend, catalog, escapeXml } from './sitemap';
 
 /** The product list, prices and shipping are read again after an hour */
@@ -21,12 +24,12 @@ const DETAILS_INTERVAL_MS = 600;
 /** Google's limits */
 const MAX_TITLE = 150;
 // Shopping ads match searches against the title, and people search for "poster" or "kunstprint", not just the name
-const TITLE_SUFFIX: Record<FeedLanguage, string> = { nl: ' – Kunstprint / Poster', en: ' – Art Print / Poster' };
+const TITLE_SUFFIX: Record<FeedLanguage, string> = { nl: ' – Kunstprint / Poster', en: ' – Art Print / Poster', de: ' – Kunstdruck / Poster', fr: ' – Reproduction d’art / Affiche' };
 const MAX_DESCRIPTION = 5000;
 /** Posters, Prints & Visual Artwork */
 const GOOGLE_CATEGORY = 500044;
 
-const DICTIONARIES = { nl, en } as const;
+const DICTIONARIES = { nl, en, de, fr } as const;
 export type FeedLanguage = keyof typeof DICTIONARIES;
 
 interface FeedProduct {
@@ -79,8 +82,8 @@ export function productFeedXml(language: FeedLanguage): string | undefined {
     const facts = (product.metadata ?? {}) as unknown as Record<string, string | undefined>;
     const painter = facts['Painter'];
     const name = productName(product, language);
-    // The page's own wording: the story (Dutch on /nl when written), otherwise the short description
-    const story = (language === 'nl' && facts['Story_nl']) || facts['Story'] || product.description || '';
+    // The page's own wording: the story (in the page's language when written), otherwise the short description
+    const story = translated(facts, 'Story', language) || product.description || '';
     const description = plainText(story) || t('seo', 'product.description').replace('{{name}}', product.name);
     // The 2400 px version: Google rates images under 800 px on the short side as low resolution, which the 1200 px one is for narrow artworks
     const images = (product.images ?? []).map((image) => image.xLarge || image.large).filter(Boolean);

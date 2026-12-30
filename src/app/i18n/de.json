@@ -352,11 +352,11 @@
   },
   "policy": {
     "freeShipping": "Kostenloser Versand",
-    "freeShippingText": "Kostenloser Versand für alle Bestellungen über {{amount}} innerhalb von {{zone}}.",
+    "freeShippingText": "Kostenloser Versand nach Deutschland ab {{amount}} Bestellwert.",
     "easyReturn": "Einfache Rücksendung",
     "easyReturnText": "schreib uns, dann mailen wir dir die Rücksendeadresse.",
-    "netherlands": "Innerhalb der Niederlande",
-    "netherlandsText": "Schnelle Lieferung innerhalb der Niederlande in {{days}} Tagen.",
+    "netherlands": "Nach Deutschland",
+    "netherlandsText": "Schnelle Lieferung nach Deutschland in {{days}} Tagen.",
     "refunds": "Erstattung",
     "refundsText": "{{days}} Tage Rückgabe, egal aus welchem Grund"
   },
@@ -1866,7 +1866,7 @@
     "paperPoster": "Ein echter Fotoabzug mit kräftigen Farben, zum besten Preis",
     "orderTitle": "Bestellen",
     "matOption": "Mit oder ohne Passepartout",
-    "shipping": "Versand innerhalb der Niederlande {{price}}",
+    "shipping": "Versand nach Deutschland {{price}}",
     "delivery": "Lieferung innerhalb von {{days}} Tagen",
     "faqTitle": "Über Drucke von",
     "more": "Weiter entdecken",
@@ -1891,7 +1891,7 @@
       "museumsQ": "Wo befinden sich die Originale?",
       "museumsA": "Die Originale auf dieser Seite befinden sich in {{museums}}.",
       "deliveryQ": "Wie schnell wird ein Druck geliefert?",
-      "deliveryA": "Bestellungen innerhalb der Niederlande werden innerhalb von {{days}} Tagen geliefert, mit Sendungsverfolgung."
+      "deliveryA": "Bestellungen nach Deutschland werden innerhalb von {{days}} Tagen geliefert, mit Sendungsverfolgung."
     },
     "seo": {
       "title": "{{name}} – Kunstdrucke & Poster",
@@ -1954,7 +1954,7 @@
     "perks": {
       "proof": "Optional: ein kostenloser digitaler Proof per E-Mail",
       "cancel": "Kostenlos stornieren, bis wir mit dem Druck beginnen",
-      "shipping": "Kostenloser Versand innerhalb der Niederlande ab {{amount}}",
+      "shipping": "Kostenloser Versand nach Deutschland ab {{amount}}",
       "pickup": "Oder hol ihn in unserem Atelier in Den Bosch ab",
       "made": "Jeder Druck von Hand geprüft und beschnitten, in unserem eigenen Atelier"
     },
@@ -1982,8 +1982,8 @@
       "paperA": "Wähle Premium Poster oder Museumspapier; welches Papier innerhalb davon am besten zu deinem Foto passt, wählt unser Atelier zum gleichen Preis aus. Oder du entscheidest selbst. Premium Poster ist ein echter Fotoabzug auf Fujifilm-Papier mit kräftigen Farben und tiefem Schwarz, zum besten Preis. Museumspapier ist ein Giclée-Druck auf Hahnemühle-Papier, gedruckt auf einem Canon imagePROGRAF PRO-2600 mit 12 Pigmenttinten; auf Baumwollpapier ist er über 100 Jahre lichtbeständig.",
       "deliveryQ": "Wie schnell kommt meine Bestellung an?",
       "deliveryA": "Bestellungen werden innerhalb von {{days}} Tagen geliefert, immer mit Sendungsverfolgung.",
-      "deliveryCost": "Der Versand innerhalb der Niederlande kostet {{rate}}.",
-      "deliveryCostFree": "Der Versand innerhalb der Niederlande kostet {{rate}} und ist ab {{free}} kostenlos.",
+      "deliveryCost": "Der Versand nach Deutschland kostet {{rate}}.",
+      "deliveryCostFree": "Der Versand nach Deutschland kostet {{rate}} und ist ab {{free}} kostenlos.",
       "privacyQ": "Was passiert mit meinen Fotos?",
       "privacyA": "Wir verwenden dein Bild nur, um deinen Druck herzustellen. Deine Bilder werden innerhalb von 90 Tagen oder nach Abschluss deiner Bestellung gelöscht – je nachdem, was zuerst eintritt.",
       "qualityQ": "Wie gut ist die Druckqualität?",

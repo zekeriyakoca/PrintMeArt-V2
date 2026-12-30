@@ -1,3 +1,4 @@
+import { showsIdeal } from '../../services/i18n/languages';
 import { TranslatePipe } from '../../services/i18n/translate.pipe';
 import { SizeOption } from './../../models/size-option';
 import { afterNextRender, Component, computed, DestroyRef, effect, ElementRef, inject, input, model, output, signal, untracked, viewChild, linkedSignal } from '@angular/core';
@@ -81,6 +82,7 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
 
   selectedSize = model<SizeOption | null>(null);
   private readonly i18n = inject(TranslationService);
+  readonly showIdeal = showsIdeal(this.i18n.language);
   /** The work's title in the sticky bar: Dutch on /nl when we have it (the cart keeps the English name) */
   name = computed(() => productName(this.product(), this.i18n.language));
   /** The customer prints an image of their own (Your design), not one from the catalog */

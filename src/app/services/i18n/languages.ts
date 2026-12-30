@@ -21,6 +21,12 @@ export function languagePaths(path: (language: string) => string): Record<string
 
 export const DEFAULT_LANGUAGE = 'nl';
 
+/** The country whose delivery costs a page in this language quotes; the checkout uses the real address */
+export const HOME_COUNTRIES: Record<string, string> = { en: 'NL', nl: 'NL', de: 'DE', fr: 'FR' };
+
+/** iDEAL needs a Dutch bank account, so its mark is left off the German and French pages */
+export const showsIdeal = (language: string) => HOME_COUNTRIES[language] === 'NL';
+
 /** Cookie with the language of the last page the visitor opened (set by server.ts) */
 export const LANGUAGE_COOKIE = 'lang';
 

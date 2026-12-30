@@ -352,11 +352,11 @@
   },
   "policy": {
     "freeShipping": "Livraison offerte",
-    "freeShippingText": "Livraison offerte au-delà de {{amount}} d’achat ({{zone}}).",
+    "freeShippingText": "Livraison offerte en France dès {{amount}} d’achat.",
     "easyReturn": "Retour facile",
     "easyReturnText": "contactez-nous et nous vous enverrons l’adresse de retour par e-mail.",
-    "netherlands": "Aux Pays-Bas",
-    "netherlandsText": "Livraison rapide aux Pays-Bas en {{days}} jours.",
+    "netherlands": "En France",
+    "netherlandsText": "Livraison rapide en France en {{days}} jours.",
     "refunds": "Remboursement",
     "refundsText": "Retour sous {{days}} jours, quelle qu’en soit la raison"
   },
@@ -1866,7 +1866,7 @@
     "paperPoster": "Un véritable tirage photo aux couleurs vives, au meilleur prix",
     "orderTitle": "Commander",
     "matOption": "Avec ou sans passe-partout",
-    "shipping": "Livraison aux Pays-Bas {{price}}",
+    "shipping": "Livraison en France {{price}}",
     "delivery": "Livré sous {{days}} jours",
     "faqTitle": "À propos des tirages de",
     "more": "Continuer l’exploration",
@@ -1891,7 +1891,7 @@
       "museumsQ": "Où se trouvent les œuvres originales ?",
       "museumsA": "Les originaux de cette page sont conservés à {{museums}}.",
       "deliveryQ": "En combien de temps un tirage est-il livré ?",
-      "deliveryA": "Les commandes aux Pays-Bas sont livrées sous {{days}} jours, avec suivi."
+      "deliveryA": "Les commandes en France sont livrées sous {{days}} jours, avec suivi."
     },
     "seo": {
       "title": "{{name}} : reproductions d’art & affiches",
@@ -1954,7 +1954,7 @@
     "perks": {
       "proof": "En option : une épreuve numérique gratuite par e-mail",
       "cancel": "Annulation gratuite tant que l’impression n’a pas commencé",
-      "shipping": "Livraison offerte aux Pays-Bas dès {{amount}}",
+      "shipping": "Livraison offerte en France dès {{amount}}",
       "pickup": "Ou retrait à notre atelier de Den Bosch",
       "made": "Chaque tirage contrôlé et découpé à la main dans notre atelier"
     },
@@ -1982,8 +1982,8 @@
       "paperA": "Choisissez Premium Poster ou papier musée ; notre atelier sélectionne ensuite le papier le mieux adapté à votre photo, au même prix. Ou vous choisissez vous-même. Premium Poster est un véritable tirage photo sur papier Fujifilm, aux couleurs vives et aux noirs profonds, au meilleur prix. Le papier musée est un tirage giclée sur papier Hahnemühle, imprimé sur une Canon imagePROGRAF PRO-2600 à 12 encres pigmentaires ; sur papier coton, il résiste à la décoloration plus de 100 ans.",
       "deliveryQ": "En combien de temps est-ce livré ?",
       "deliveryA": "Les commandes sont livrées sous {{days}} jours, toujours avec suivi.",
-      "deliveryCost": "La livraison aux Pays-Bas coûte {{rate}}.",
-      "deliveryCostFree": "La livraison aux Pays-Bas coûte {{rate}}, et est offerte dès {{free}}.",
+      "deliveryCost": "La livraison en France coûte {{rate}}.",
+      "deliveryCostFree": "La livraison en France coûte {{rate}}, et est offerte dès {{free}}.",
       "privacyQ": "Que deviennent mes photos ?",
       "privacyA": "Nous utilisons votre image uniquement pour réaliser votre tirage. Vos images sont supprimées sous 90 jours ou dès que votre commande est terminée, selon ce qui arrive en premier.",
       "qualityQ": "Quelle est la qualité d’impression ?",
