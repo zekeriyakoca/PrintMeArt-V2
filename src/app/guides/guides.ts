@@ -28,11 +28,13 @@ export interface Guide {
   nl: GuideText;
   /** Without English the guide is Dutch only: it is left out of the other languages' lists and sitemap */
   en?: GuideText;
+  /** The languages a guide without English is also written in; its text is in guides.<language>.ts */
+  also?: string[];
 }
 
-/** Whether the guide is written for this language (Dutch-only guides have no English text) */
+/** Whether the guide is written for this language (a guide without English is in Dutch, and in the languages it names) */
 export function guideIn(guide: Guide, language: string): boolean {
-  return language === 'nl' || !!guide.en;
+  return language === 'nl' || !!guide.en || !!guide.also?.includes(language);
 }
 
 /** The guides have a translated address: /nl/gids/welk-papier, /en/guides/which-paper */
@@ -719,8 +721,9 @@ export const GUIDES: Guide[] = [
   {
     id: 'fine-art-print',
     minutes: 4,
-    updated: '2026-12-23',
+    updated: '2026-12-31',
     cta: 'design',
+    also: ['fr'],
     nl: {
       slug: 'fine-art-print-laten-maken',
       title: 'Fine art print laten maken van je eigen foto',

@@ -37,7 +37,10 @@ export const GUIDE_LINKS: Record<string, Record<string, { slug: string; title: s
   lifespan: { nl: { slug: 'hoe-lang-blijft-een-giclee-mooi', title: 'Hoe lang blijft een giclée mooi?' } },
   'black-white': { nl: { slug: 'zwart-wit-foto-afdrukken-welk-papier', title: 'Zwart-witfoto afdrukken: welk papier?' } },
   'rag-or-baryta': { nl: { slug: 'photo-rag-of-baryta', title: 'Photo Rag of Baryta?' } },
-  'fine-art-print': { nl: { slug: 'fine-art-print-laten-maken', title: 'Fine art print laten maken' } },
+  'fine-art-print': {
+    nl: { slug: 'fine-art-print-laten-maken', title: 'Fine art print laten maken' },
+    fr: { slug: 'tirage-photo-d-art', title: 'Tirage photo d’art : papiers, prix et commande' },
+  },
   'den-bosch': { nl: { slug: 'foto-afdrukken-den-bosch', title: 'Foto of kunstwerk laten afdrukken in Den Bosch' } },
   'print-quality': { nl: { slug: 'beste-kunstprint-papierkwaliteit-kleurechtheid', title: 'Welke kunstprint scoort het best?' } },
 };
