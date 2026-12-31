@@ -23,3 +23,11 @@
 
 <!-- Toast Notifications -->
 <app-toast-container />
+
+<!-- Ask a question (the AI assistant): fetched the first time it is asked for -->
+@defer (when desk.wanted()) {
+  <app-service-assistant />
+} @error {
+  <!-- Its code could not be fetched (a page from before a deploy): the buttons that open it go -->
+  <span hidden appAssistantLost="service"></span>
+}

@@ -2343,5 +2343,55 @@
       "link": "Demander une œuvre"
     },
     "back": "Voir tous les tirages d’art"
+  },
+  "assistant": {
+    "aiNote": "Vous échangez avec un assistant IA",
+    "thinking": "Un instant…",
+    "placeholder": "Écrivez votre message",
+    "send": "Envoyer",
+    "left": "Encore {{count}} messages dans cette conversation",
+    "oneLeft": "Encore 1 message dans cette conversation",
+    "conversationFull": "Cette conversation est complète. Commencez-en une nouvelle pour continuer.",
+    "newConversation": "Nouvelle conversation",
+    "notice": {
+      "rate_limited": "C’était rapide. Patientez un instant, puis renvoyez votre message.",
+      "daily_limit": "Le maximum pour aujourd’hui est atteint. Vous pourrez continuer demain.",
+      "unavailable": "L’assistant est momentanément indisponible. Réessayez dans un instant.",
+      "failed": "Le message n’est pas parti. Veuillez réessayer."
+    },
+    "decide": {
+      "title": "Aidez-moi à choisir",
+      "greeting": "Vous hésitez sur le format, le papier ou le cadre ? Dites-moi où le tirage sera accroché et nous y réfléchirons ensemble.",
+      "proposal": "Ma proposition",
+      "apply": "Appliquer",
+      "applied": "Appliqué",
+      "untilApply": "Rien ne change tant que vous n’avez pas choisi Appliquer.",
+      "opensEditor": "Appliquer ouvre l’aperçu. Vous y enregistrez la création.",
+      "fit": "Cadrage",
+      "orientation": "Orientation",
+      "portrait": "Portrait",
+      "landscape": "Paysage",
+      "position": "Position",
+      "centred": "Centré"
+    },
+    "find": {
+      "entry": "Décrivez ce que vous cherchez",
+      "title": "Trouver une œuvre",
+      "greeting": "Décrivez l’œuvre que vous avez en tête : le sujet, les couleurs, l’ambiance, un peintre ou une époque. Je la cherche parmi nos tirages.",
+      "matches": "Tirages correspondants",
+      "emptyAction": "Décrivez-la à notre assistant",
+      "missing": {
+        "both": "Cherchez-vous {{title}} de {{artist}} ? Nous pouvons la demander au musée et l’imprimer pour vous.",
+        "title": "Cherchez-vous {{title}} ? Nous pouvons la demander au musée et l’imprimer pour vous.",
+        "artist": "Cherchez-vous une œuvre de {{artist}} ? Nous pouvons la demander au musée et l’imprimer pour vous."
+      }
+    },
+    "service": {
+      "title": "Poser une question",
+      "greeting": "Que souhaitez-vous savoir ? Je vous parle de nos papiers, formats et cadres, de la livraison et des retours, et de notre façon d’imprimer.",
+      "artworkEntry": "Question sur cette œuvre",
+      "artworkTitle": "Question sur cette œuvre",
+      "artworkGreeting": "Que souhaitez-vous savoir sur cette œuvre ou sur son tirage ?"
+    }
   }
 }

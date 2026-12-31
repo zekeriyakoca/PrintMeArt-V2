@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { TranslatePipe } from '../../services/i18n/translate.pipe';
 import { FREE_MIN_SCALE, MAX_SCALE, MIN_SCALE } from '../../shared/design-geometry';
 import { DesignSessionDirective } from './design-session.directive';
+import { IconComponent } from '../shared/icon/icon.component';
 
 /**
  * The editor's tools under the print: fit, turn, centre, start the zoom over, the guides and the zoom. Each is a call
@@ -10,7 +11,7 @@ import { DesignSessionDirective } from './design-session.directive';
  */
 @Component({
   selector: 'app-design-tool-dock',
-  imports: [TranslatePipe, FormsModule],
+  imports: [TranslatePipe, FormsModule, IconComponent],
   templateUrl: './design-tool-dock.component.html',
   styleUrl: './design-tool-dock.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -1,5 +1,6 @@
 <section class="none">
-  <div class="copy">
+  <!-- relative: the second action hangs under these words -->
+  <div class="copy relative">
     <p class="eyebrow">{{ 'artRequest.eyebrow' | t }}</p>
     <h2 role="status">{{ term() ? ('artRequest.empty.titleFor' | t: { term: term() }) : ('artRequest.empty.title' | t) }}</h2>
     <p class="lead">{{ 'artRequest.empty.lead' | t }}</p>
@@ -8,6 +9,18 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
     </a>
     <p class="hint">{{ 'list.tryAdjusting' | t }}</p>
+    <!-- Describe it to our assistant. It hangs under the words, in the gap above the letter (one column) or the free
+         space beside it (two), so nothing moves when it appears -->
+    @if (assistantOffered()) {
+      <button
+        type="button"
+        class="absolute inset-x-0 top-full mt-1.5 flex cursor-pointer items-center justify-center gap-1.5 text-[0.86rem] leading-normal font-medium text-[#384f8c] underline decoration-[#c5cbe0] underline-offset-4 transition-colors hover:decoration-[#384f8c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#384f8c] @[440px]:justify-start"
+        (click)="describe.emit()"
+      >
+        <svg class="h-4 w-4 flex-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 0 1-2.555-.337A5.972 5.972 0 0 1 5.41 20.97a5.969 5.969 0 0 1-.474-.065 4.48 4.48 0 0 0 .978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25Z" /></svg>
+        {{ 'assistant.find.emptyAction' | t }}
+      </button>
+    }
   </div>
 
   <!-- The letter of the request page, the search typed into its blank -->

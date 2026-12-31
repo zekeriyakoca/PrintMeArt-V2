@@ -1,7 +1,7 @@
 import { RouterLink } from '@angular/router';
 import { LinkPipe } from '../../shared/link.pipe';
 import { TranslatePipe } from '../../services/i18n/translate.pipe';
-import { Component, inject } from '@angular/core';
+import { afterNextRender, Component, inject } from '@angular/core';
 import { guidePath } from '../../guides/guides';
 import { paperPath } from '../../papers/papers';
 import { upscalingPath } from '../../upscaling/upscaling';
@@ -11,6 +11,7 @@ import { showsIdeal } from '../../services/i18n/languages';
 import { IconComponent } from '../shared/icon/icon.component';
 import { COMPANY, PHONE_DIGITS } from '../../shared/company';
 import { designPath } from '../../shared/design-path';
+import { ServiceDesk } from '../../services/assistant/service-desk.service';
 
 @Component({
   selector: 'app-footer',
@@ -24,6 +25,9 @@ export class FooterComponent {
   readonly company = COMPANY;
   readonly phoneDigits = PHONE_DIGITS;
   readonly showIdeal = showsIdeal(inject(LanguageService).currentLanguageCode());
+  /** "Ask a question" (the AI assistant): its button shows once the browser has heard the assistant is there */
+  readonly desk = inject(ServiceDesk);
+  private readonly askAssistant = afterNextRender(() => this.desk.ask());
 
   widgetMenus = [
     {

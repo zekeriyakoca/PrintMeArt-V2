@@ -25,6 +25,10 @@ import { artRequestPath, ASKED_STATE } from '../../shared/art-request-path';
 import { CATEGORY_SLUGS, categoryBySlug, categoryPath, listingLink } from '../../shared/category-path';
 import { LinkPipe } from '../../shared/link.pipe';
 import { listingImage } from '../../shared/listing-images';
+import { AssistantService } from '../../services/assistant/assistant.service';
+import { AssistantLostDirective } from '../../services/assistant/assistant-lost.directive';
+import { FindMyArtComponent } from '../../components/find-my-art/find-my-art.component';
+import type { ListState } from '../../assistant/find-my-art';
 
 /** One row of the filter sidebar: a category, artist, museum or collection */
 interface SidebarOption {
@@ -63,7 +67,7 @@ const FOLDED_OPTIONS = 8;
 
 @Component({
   selector: 'app-product-list',
-  imports: [TranslatePipe, LinkPipe, RouterLink, NgTemplateOutlet, ProductCardComponent, ProductGalleryCardComponent, ArtRequestCardComponent, ArtRequestEmptyComponent, FormsModule, IconComponent, PaginationComponent],
+  imports: [TranslatePipe, LinkPipe, RouterLink, NgTemplateOutlet, ProductCardComponent, ProductGalleryCardComponent, ArtRequestCardComponent, ArtRequestEmptyComponent, FormsModule, IconComponent, PaginationComponent, FindMyArtComponent, AssistantLostDirective],
   templateUrl: './product-list.component.html',
   styleUrl: './product-list.component.scss',
   host: { '(document:keydown.escape)': 'closeFilterSheet()' },
@@ -263,6 +267,46 @@ export class ProductListComponent extends BasePageComponent implements OnInit, A
   ) {
     super();
   }
+
+  /**
+   * "Describe what you are looking for": the AI assistant that searches the prints by meaning. Its entries show only
+   * once the browser has heard it is there (never in the server's page), and its panel is fetched when first opened
+   */
+  private readonly assistant = inject(AssistantService);
+  readonly findAvailable = computed(() => this.assistant.available('find-my-art'));
+  private readonly askAssistant = afterNextRender(() => {
+    const ask = () => void this.assistant.isAvailable('find-my-art');
+    // After the list itself: the entry is an extra
+    if (typeof requestIdleCallback === 'function') requestIdleCallback(ask, { timeout: 4000 });
+    else setTimeout(ask, 1500);
+  });
+  readonly findWanted = signal(false);
+  readonly findOpen = signal(false);
+  readonly findSource = signal<'search' | 'empty'>('search');
+  /** The search that found nothing, as a draft in the panel's box; nothing is sent until the visitor sends it */
+  readonly findSeed = signal('');
+
+  openFind(source: 'search' | 'empty') {
+    this.findSource.set(source);
+    this.findSeed.set(source === 'empty' ? (this.selectedFilterOptions().searchTerm?.trim() ?? '') : '');
+    this.findWanted.set(true);
+    this.findOpen.set(true);
+  }
+
+  /** The list as it is searched and narrowed now, in the visitor's words, for the assistant */
+  readonly listState = (): ListState => {
+    const filters = this.selectedFilterOptions();
+    const named = (name: string) => this.i18n.t('name.' + name);
+    const group = this.namedGroup();
+    return {
+      language: this.i18n.language,
+      searchTerm: filters.searchTerm,
+      category: filters.categoryName ? named(filters.categoryName) : undefined,
+      filter: filters.attributeName ? { group: group ? named(group) : '', name: named(filters.attributeName) } : undefined,
+      option: filters.optionName ? named(filters.optionName) : undefined,
+      resultCount: this.products().count,
+    };
+  };
 
   /** Set on a category's own page (/categorie/landschap), which describes itself as that category */
   categoryPage = signal(false);

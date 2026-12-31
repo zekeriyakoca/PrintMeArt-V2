@@ -43,6 +43,8 @@ export class DesignSessionDirective {
   restoreEdit = input<{ image: string; edit: DesignEdit } | null>(null);
   /** What a style's texts start with: a catalog print's artist, title and year; none for a customer's own photo */
   textSuggestion = input<PrintWords | null>(null);
+  /** The page's assistant (Help me decide) can be asked: the tools under the print show its button */
+  assistantOffered = input(false);
   /** The tab the editor shows as it opens next, when the page asks for one (Try a style); the editor takes it and clears it */
   readonly startTab = signal<'style' | 'text' | null>(null);
 
@@ -50,6 +52,8 @@ export class DesignSessionDirective {
   onClose = output<void>();
   onDesignSaved = output<string>();
   onViewInRoom = output<void>();
+  /** Help me decide was asked for from the editor's tools; the page opens its panel */
+  assistantAsked = output<void>();
 
   private readonly commonApi = inject(CommonApiService);
   private readonly document = inject(DOCUMENT);
@@ -604,6 +608,24 @@ export class DesignSessionDirective {
     const saved = this.savedSnapshot();
     this.view.set(saved && !differs(saved, this.snapshot()) ? viewOf(saved) : 'framed');
     this.onClose.emit();
+  }
+
+  /**
+   * Places the artwork for the customer (the assistant's proposal, once applied): each part the way its own control
+   * does it. Only after the page has rendered the print it belongs to, and the editor it opens in (nextRender): before
+   * that the design still starts over for the new print and wipes it, and an editor that is just opening would take it
+   * for the design it opened on and never ask to save it
+   */
+  arrange(placing: { whiteBorder?: WhiteBorder; fit?: FitMode; landscape?: boolean; scale?: number; pan?: { x: number; y: number } }) {
+    // A style brings its own margins
+    if (placing.whiteBorder && !this.style()) this.whiteBorder.set(placing.whiteBorder);
+    if (placing.fit !== undefined && placing.fit !== this.fitMode()) this.setFitMode(placing.fit);
+    if (placing.landscape !== undefined && placing.landscape !== this.isLandscape()) this.toggleLandscape();
+    if (placing.scale !== undefined) this.scale.set(clampScale(placing.scale, this.fitMode()));
+    if (placing.pan) {
+      this.panX.set(placing.pan.x);
+      this.panY.set(placing.pan.y);
+    }
   }
 
   // Fit mode

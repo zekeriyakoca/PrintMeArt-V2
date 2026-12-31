@@ -1,7 +1,7 @@
 import { GuideLinksComponent } from '../../components/guide-links/guide-links.component';
 import { READ_ALSO } from '../../guides/guide-links';
 import { TranslatePipe } from '../../services/i18n/translate.pipe';
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { afterNextRender, Component, computed, DestroyRef, effect, inject, OnInit, signal, untracked } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { takeUntil } from 'rxjs';
 import { detailUrls, ProductDto } from '../../models/product';
@@ -30,13 +30,17 @@ import { NotFoundComponent } from '../not-found/not-found.component';
 import { artistPath, artistSlug } from '../../shared/artist-path';
 import { translated } from '../../shared/translated';
 import { DesignShelf } from '../../shared/design-shelf';
+import { NgTemplateOutlet } from '@angular/common';
+import { ServiceDesk } from '../../services/assistant/service-desk.service';
+import { artworkContext } from '../../assistant/service-assistant';
+import { IconComponent } from '../../components/shared/icon/icon.component';
 
 const ARTIST_GROUP = 'Artist';
 
 @Component({
   selector: 'app-product-detail',
   standalone: true,
-  imports: [TranslatePipe, RouterLink, ImageGallery1Component, ImageGallery2Component, ProductPurchaseSidebarComponent, AccordionInfoComponent, PolicyComponent, RelatedProductsComponent, NotFoundComponent, GuideLinksComponent],
+  imports: [TranslatePipe, RouterLink, ImageGallery1Component, ImageGallery2Component, ProductPurchaseSidebarComponent, AccordionInfoComponent, PolicyComponent, RelatedProductsComponent, NotFoundComponent, GuideLinksComponent, IconComponent, NgTemplateOutlet],
   // One saved design for the page's two sidebars and its gallery
   providers: [DesignShelf],
   templateUrl: './product-detail.component.html',
@@ -46,6 +50,37 @@ export class ProductDetailComponent extends BasePageComponent implements OnInit 
   private readonly i18n = inject(TranslationService);
   private readonly seo = inject(SeoService);
   private readonly bootstrap = inject(Bootstrap);
+  /**
+   * "Ask about this artwork": the shop's service assistant, told about the work on this page. While the visitor is
+   * here the artwork goes along with every question, also one asked from the footer
+   */
+  readonly desk = inject(ServiceDesk);
+  private readonly artworkForDesk = () => this.artworkForAssistant();
+  private readonly tellAssistant = afterNextRender(() => {
+    this.desk.ask();
+    this.desk.artwork.set(this.artworkForDesk);
+  });
+  /** This page is kept from one artwork to the next: the assistant hears which one it is, and starts its conversation over on another */
+  private readonly artworkTopic = effect(() => {
+    const id = this.missing() ? null : (this.product()?.id ?? null);
+    untracked(() => this.desk.artworkId.set(id));
+  });
+  private readonly leaveAssistant = inject(DestroyRef).onDestroy(() => {
+    // Unless the next product page has put its own artwork there already
+    if (this.desk.artwork() !== this.artworkForDesk) return;
+    this.desk.artwork.set(null);
+    this.desk.artworkId.set(null);
+  });
+
+  /** The work on the page as the assistant is told about it, at the moment a question leaves */
+  private artworkForAssistant(): Record<string, unknown> | null {
+    const product = this.product();
+    if (!product?.id || this.missing()) return null;
+    return artworkContext(
+      { product, language: this.language, title: this.name(), story: this.storyParagraphs().join('\n\n'), prices: this.prices(), currentPrice: this.calculatedPrice() },
+      (key) => this.i18n.t(key),
+    );
+  }
   productId: string = '';
   product = signal<ProductDto>({} as ProductDto);
   /** The product does not exist (any more); the not-found page answers 404 so search engines drop it */
@@ -200,6 +235,7 @@ export class ProductDetailComponent extends BasePageComponent implements OnInit 
           this.describeForSearch(product);
           this.analytics.trackProductViewed(product);
           this.prices.set([]);
+          this.calculatedPrice.set(0);
           this.apiService.getPriceTable(product, SizeOptions).subscribe((rows) => {
             // The answer for a product the visitor has already left is dropped
             if (this.product() === product) this.prices.set(rows);
@@ -251,6 +287,8 @@ export class ProductDetailComponent extends BasePageComponent implements OnInit 
 
   /** Called again with the price once the purchase panel has worked it out */
   describeForSearch(product: ProductDto, price?: number) {
+    // The price of what is chosen on the page; the assistant is told it with a question about this artwork
+    if (price) this.calculatedPrice.set(price);
     const facts = (product.metadata ?? {}) as unknown as Record<string, string | undefined>;
     const painter = facts['Painter'];
     const path = `/products/${productPath(product)}`;

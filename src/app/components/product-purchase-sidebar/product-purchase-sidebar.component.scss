@@ -13,6 +13,8 @@
 
 // Price
 .price-block {
+  // Help me decide sits in its top right corner where there is room
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.125rem;

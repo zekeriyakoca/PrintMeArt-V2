@@ -74,4 +74,12 @@
     </svg>
   </button>
   <span class="zoom-value">{{ zoomPercent() }}%</span>
+  <!-- Help me decide: the AI assistant, when the page says it is there. A group of its own behind a line: it is not one of the zoom's buttons -->
+  @if (d.assistantOffered()) {
+    <span class="assist-divider" aria-hidden="true"></span>
+    <button type="button" class="assist-btn" (click)="d.assistantAsked.emit()" [title]="'assistant.decide.title' | t" [attr.aria-label]="'assistant.decide.title' | t">
+      <app-icon iconName="chat"></app-icon>
+      <span class="tool-label">{{ 'assistant.decide.title' | t }}</span>
+    </button>
+  }
 </div>

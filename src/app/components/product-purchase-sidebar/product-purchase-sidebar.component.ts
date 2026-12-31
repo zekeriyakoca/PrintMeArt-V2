@@ -1,7 +1,7 @@
 import { showsIdeal } from '../../services/i18n/languages';
 import { TranslatePipe } from '../../services/i18n/translate.pipe';
 import { SizeOption } from './../../models/size-option';
-import { afterNextRender, Component, computed, DestroyRef, effect, ElementRef, inject, input, model, output, signal, untracked, viewChild, linkedSignal } from '@angular/core';
+import { afterNextRender, Component, computed, DestroyRef, effect, ElementRef, inject, Injector, input, model, output, signal, untracked, viewChild, linkedSignal } from '@angular/core';
 import { OptionGroupDto, ProductDto, ProductMetadata } from '../../models/product';
 import { ApiService } from '../../services/api/api.service';
 import { CartService } from '../../services/cart/cart.service';
@@ -15,7 +15,7 @@ import { IconComponent } from '../shared/icon/icon.component';
 import { MatOptionsComponent } from '../mat-options/mat-options.component';
 import { PaperOptionsComponent } from '../paper-options/paper-options.component';
 import { SizeOptionsComponent } from '../size-options/size-options.component';
-import { FramedSizeNames, isMatIncludedWithFrame, MoreSizeOptions, isFrameOutOfStock, SHOW_NEW_STYLE_STAMP, SizeOptions } from '../../shared/constants';
+import { isMatIncludedWithFrame, MoreSizeOptions, isFrameOutOfStock, SHOW_NEW_STYLE_STAMP, SizeOptions, sizesInFrame } from '../../shared/constants';
 import { NewStampComponent } from '../shared/new-stamp/new-stamp.component';
 import { CUSTOM_PRINT_PRODUCT_ID, PAPER_TIERS, PaperChoice, PaperTier, defaultPaperChoice, paperChoiceFromSaved, paperChoiceName, paperName } from '../../papers/papers';
 import { TranslationService } from '../../services/i18n/translation.service';
@@ -24,7 +24,7 @@ import { PpiBarComponent } from '../ppi-bar/ppi-bar.component';
 import { AnalyticsService } from '../../services/telemetry/analytics.service';
 import { ToastService } from '../../services/toast/toast.service';
 import { DimensionParser } from '../../utils/dimension-parser';
-import { NO_WHITE_BORDER, WhiteBorder } from '../../shared/white-border';
+import { NO_WHITE_BORDER, WhiteBorder, whiteBorderFromPreset } from '../../shared/white-border';
 import { ProductPreviewComponent } from '../product-preview/product-preview.component';
 import { DesignSessionDirective } from '../product-preview/design-session.directive';
 import { Bootstrap } from '../../services/bootstrap/bootstrap';
@@ -37,10 +37,16 @@ import { customDesignMemory, SavedDesign } from '../../shared/custom-design-memo
 import { DesignShelf } from '../../shared/design-shelf';
 import { STYLE_IDS } from '../../shared/design-styles';
 import { DesignCustomization, DesignEdit, designKeyOf } from '../../shared/design-customization';
+import { nextRender } from '../../shared/next-render';
+import { AssistantService } from '../../services/assistant/assistant.service';
+import { AssistantLostDirective } from '../../services/assistant/assistant-lost.directive';
+import { HelpMeDecideComponent } from '../help-me-decide/help-me-decide.component';
+// Types only: the assistant's own code is fetched with its panel
+import type { DecideHost, DecidePlan, DecideSnapshot } from '../../assistant/help-me-decide';
 
 @Component({
   selector: 'app-product-purchase-sidebar',
-  imports: [TranslatePipe, CommonModule, RouterLink, LinkPipe, FrameOptionsComponent, IconComponent, MatOptionsComponent, PaperOptionsComponent, SizeOptionsComponent, PpiBarComponent, ProductPreviewComponent, DesignSessionDirective, EnhancementOptionsComponent, TooltipComponent, SavedDesignChangedDialogComponent, NewStampComponent],
+  imports: [TranslatePipe, CommonModule, RouterLink, LinkPipe, FrameOptionsComponent, IconComponent, MatOptionsComponent, PaperOptionsComponent, SizeOptionsComponent, PpiBarComponent, ProductPreviewComponent, DesignSessionDirective, EnhancementOptionsComponent, TooltipComponent, SavedDesignChangedDialogComponent, NewStampComponent, HelpMeDecideComponent, AssistantLostDirective],
   templateUrl: './product-purchase-sidebar.component.html',
   styleUrl: './product-purchase-sidebar.component.scss',
 })
@@ -154,13 +160,10 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
     this.enhancementWanted.update((wanted) => !wanted);
   }
 
-  availableSizes = computed<SizeOption[]>(() => {
-    const sizes = DimensionParser.filterSizes(this.product().metadata?.Dimensions ?? '', SizeOptions) ?? SizeOptions;
-    if (!this.isFrameSelected()) return sizes;
-    // Frames come in a few sizes only
-    const framed = sizes.filter((size) => FramedSizeNames.includes(size.name));
-    return framed.length ? framed : sizes;
-  });
+  /** The sizes this work comes in without a frame */
+  private readonly unframedSizes = computed<SizeOption[]>(() => DimensionParser.filterSizes(this.product().metadata?.Dimensions ?? '', SizeOptions) ?? SizeOptions);
+  // Frames come in a few sizes only
+  availableSizes = computed<SizeOption[]>(() => (this.isFrameSelected() ? sizesInFrame(this.unframedSizes()) : this.unframedSizes()));
 
   /** The chosen frame comes with its own passe-partout only */
   matLocked = computed(() => this.isFrameSelected() && isMatIncludedWithFrame(this.selectedFrameName()));
@@ -250,6 +253,113 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
     });
   }
 
+  // Help me decide: the AI assistant that helps choose a size, paper and frame
+  private readonly assistant = inject(AssistantService);
+  /**
+   * The assistant can be talked to now. Asked in the browser only, once the page is up and has a quiet moment: the
+   * server's page is kept for a day and shown to everyone, so it never carries the buttons
+   */
+  readonly assistantAvailable = computed(() => this.assistant.available('help-me-decide'));
+  private readonly askAssistant = afterNextRender(() => {
+    const ask = () => void this.assistant.isAvailable('help-me-decide');
+    if (typeof requestIdleCallback === 'function') requestIdleCallback(ask, { timeout: 4000 });
+    else setTimeout(ask, 1500);
+  });
+  /** The panel is fetched when first asked for and stays on the page: the conversation is still there when it opens again */
+  readonly assistantWanted = signal(false);
+  readonly assistantOpen = signal(false);
+  /** Where it was opened from, for the statistics */
+  readonly assistantSource = signal<'page' | 'editor'>('page');
+  /**
+   * What the panel sees of the page: the sidebar on screen at that moment. The panel stays with the copy it was
+   * opened from, and that copy may be hidden by now (a tablet turned from upright to wide)
+   */
+  readonly decideHost: DecideHost = {
+    decideSnapshot: () => this.sidebarOnScreen().decideSnapshot(),
+    applyDecision: (plan) => this.sidebarOnScreen().applyDecision(plan),
+  };
+  private readonly injector = inject(Injector);
+
+  openAssistant(source: 'page' | 'editor') {
+    this.assistantSource.set(source);
+    this.assistantWanted.set(true);
+    this.assistantOpen.set(true);
+  }
+
+  /** The print as it is chosen now, and what there is to choose from */
+  private decideSnapshot(): DecideSnapshot {
+    const session = this.session();
+    return {
+      language: this.i18n.language,
+      editing: this.showPreview(),
+      ownImage: this.ownImage(),
+      product: this.product(),
+      title: this.name(),
+      imageUrl: this.designImageUrl(),
+      metadata: this.imageMetadata(),
+      sizes: this.unframedSizes(),
+      moreSizes: this.moreSizes,
+      size: this.selectedSize(),
+      frame: this.isFrameSelected() ? this.selectedFrameName() : null,
+      paper: this.paperChoice(),
+      mat: this.isMatIncluded(),
+      whiteBorder: this.whiteBorder(),
+      placing: session ? { fit: session.fitMode(), landscape: session.isLandscape(), scale: session.clampedScale(), panX: session.panX(), panY: session.panY() } : null,
+      openFit: this.customImageUrl() ? 'contain' : 'cover',
+      styled: !!session?.style(),
+      enhancementOffered: this.showEnhancementRow(),
+      enhancementChosen: this.isEnhancementIncluded(),
+      price: this.canPrice() ? this.calculatedPrice() : 0,
+      designSaved: !!this.savedDesignUrl(),
+    };
+  }
+
+  /**
+   * The customer applied the assistant's proposal: the changes are made the way their own clicks make them, so the
+   * price, the sizes a frame comes in and the question about a saved design all follow as they always do. Resolves
+   * once they are on the page; false when nothing could be done
+   */
+  private async applyDecision(plan: DecidePlan): Promise<boolean> {
+    // A page renders two sidebars (phone / desktop); only the one on screen acts
+    if (!this.onScreen()) return false;
+    // The frame first: it decides which sizes there are. One that went out of stock since is never chosen
+    if (plan.frame && !isFrameOutOfStock(plan.frame.value)) this.selectFrame(plan.frame.groupIndex, plan.frame.optionId);
+    if (plan.size) this.selectedSize.set(plan.size);
+    if (plan.paper) {
+      this.paperChoice.set(plan.paper);
+      // The price goes by the paper option, not the name
+      const paperGroupIndex = this.product().optionGroups.findIndex((g) => g.name.toLowerCase().startsWith('paper'));
+      const option = this.product().optionGroups[paperGroupIndex]?.options.find((o) => o.value === plan.paper!.tier.grade);
+      if (option) this.selectOption(paperGroupIndex, option.id);
+    }
+    if (plan.mat !== undefined) this.isMatIncluded.set(plan.mat);
+
+    const placed = plan.whiteBorder !== undefined || plan.fit !== undefined || plan.landscape !== undefined || plan.scale !== undefined || plan.pan !== undefined;
+    if (placed) {
+      if (!this.session()) return false;
+      // How the artwork sits on the print is set in Preview & Design: it opens, so the change shows there and is saved there
+      if (!this.showPreview()) this.onPreviewClick();
+    }
+    // The page renders the choices. With that the design has started over for a new size, frame or mat, and an editor
+    // that just opened has taken the design it opened on: what is placed now stays, and closing asks to save it
+    await nextRender(this.injector);
+    if (!placed) return true;
+
+    const session = this.session();
+    const size = this.selectedSize();
+    if (!session || !size) return false;
+    session.arrange({
+      whiteBorder: plan.whiteBorder !== undefined ? whiteBorderFromPreset(plan.whiteBorder, size.val1, size.val2) : undefined,
+      fit: plan.fit,
+      landscape: plan.landscape,
+      scale: plan.scale,
+      pan: plan.pan,
+    });
+    // And what follows the placing (a white border fitted to the size, a style keeping its window covered)
+    await nextRender(this.injector);
+    return true;
+  }
+
   showPreview = signal(false);
   /** The design itself: there from the moment there is an artwork and a size; the editor is only fetched when opened */
   private readonly session = viewChild(DesignSessionDirective);
@@ -311,6 +421,19 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
   /** This copy of the sidebar is the one on screen (a page renders one for phones and one for desktop) */
   private onScreen(): boolean {
     return this.host.nativeElement.getClientRects().length > 0;
+  }
+  isOnScreen(): boolean {
+    return this.onScreen();
+  }
+  private readonly amongSidebars = (() => {
+    this.shelf.sidebars.add(this);
+    inject(DestroyRef).onDestroy(() => this.shelf.sidebars.delete(this));
+  })();
+  /** This sidebar, or the page's other one when that is the one on screen now */
+  private sidebarOnScreen(): ProductPurchaseSidebarComponent {
+    if (this.onScreen()) return this;
+    const other = [...this.shelf.sidebars].find((sidebar) => sidebar !== this && sidebar.isOnScreen());
+    return other instanceof ProductPurchaseSidebarComponent ? other : this;
   }
   /** The saved design is in a style (not Origineel) */
   savedStyled = computed(() => !!(this.savedDesignUrl() && this.savedDesign()?.edit?.style?.id));
