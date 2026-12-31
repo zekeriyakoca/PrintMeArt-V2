@@ -2338,5 +2338,55 @@
       "link": "Vraag een kunstwerk aan"
     },
     "back": "Bekijk alle kunstprints"
+  },
+  "assistant": {
+    "aiNote": "Je praat met een AI-assistent",
+    "thinking": "Even denken…",
+    "placeholder": "Typ je bericht",
+    "send": "Versturen",
+    "left": "Nog {{count}} berichten in dit gesprek",
+    "oneLeft": "Nog 1 bericht in dit gesprek",
+    "conversationFull": "Dit gesprek is vol. Begin een nieuw gesprek om verder te gaan.",
+    "newConversation": "Nieuw gesprek",
+    "notice": {
+      "rate_limited": "Dat ging snel. Wacht even en verstuur het opnieuw.",
+      "daily_limit": "Voor vandaag is het maximum bereikt. Morgen kun je weer verder.",
+      "unavailable": "De assistent is even niet bereikbaar. Probeer het zo nog eens.",
+      "failed": "Dat lukte niet. Probeer het nog eens."
+    },
+    "decide": {
+      "title": "Help mij kiezen",
+      "greeting": "Twijfel je over formaat, papier of lijst? Vertel waar de print komt te hangen, dan denk ik met je mee.",
+      "proposal": "Mijn voorstel",
+      "apply": "Toepassen",
+      "applied": "Toegepast",
+      "untilApply": "Er verandert niets tot je op Toepassen klikt.",
+      "opensEditor": "Toepassen opent het voorbeeld. Daar sla je het ontwerp op.",
+      "fit": "Plaatsing",
+      "orientation": "Oriëntatie",
+      "portrait": "Staand",
+      "landscape": "Liggend",
+      "position": "Positie",
+      "centred": "Gecentreerd"
+    },
+    "find": {
+      "entry": "Beschrijf wat je zoekt",
+      "title": "Vind een kunstwerk",
+      "greeting": "Beschrijf het kunstwerk dat je voor ogen hebt: wat erop staat, de kleuren, de sfeer, een schilder of een periode. Ik zoek het voor je tussen onze prints.",
+      "matches": "Prints die erbij passen",
+      "emptyAction": "Beschrijf het aan onze assistent",
+      "missing": {
+        "both": "Zoek je {{title}} van {{artist}}? We kunnen het bij het museum aanvragen en voor je printen.",
+        "title": "Zoek je {{title}}? We kunnen het bij het museum aanvragen en voor je printen.",
+        "artist": "Zoek je een werk van {{artist}}? We kunnen het bij het museum aanvragen en voor je printen."
+      }
+    },
+    "service": {
+      "title": "Stel een vraag",
+      "greeting": "Wat wil je weten? Ik vertel je over onze papieren, formaten en lijsten, over bezorging en retourneren, en over hoe wij printen.",
+      "artworkEntry": "Vraag over dit kunstwerk",
+      "artworkTitle": "Vraag over dit kunstwerk",
+      "artworkGreeting": "Wat wil je weten over dit kunstwerk of over de print ervan?"
+    }
   }
 }

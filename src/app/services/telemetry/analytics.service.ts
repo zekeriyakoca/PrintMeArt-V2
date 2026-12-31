@@ -501,6 +501,33 @@ export class AnalyticsService {
     this.track('custom_design_saved', { product_id: productId, ...props }, { ga4: false, posthog: true });
   }
 
+  /** The assistant panel: opened, a message sent, a proposal shown and a proposal applied. `assistant` is its key (help-me-decide, find-my-art, service) */
+  trackAssistantOpened(assistant: string, props: AnalyticsProperties = {}): void {
+    this.track('assistant_opened', { assistant, ...props }, { ga4: false, posthog: true });
+  }
+
+  trackAssistantMessageSent(assistant: string, props: AnalyticsProperties = {}): void {
+    this.track('assistant_message_sent', { assistant, ...props }, { ga4: false, posthog: true });
+  }
+
+  trackAssistantProposalShown(assistant: string, props: AnalyticsProperties = {}): void {
+    this.track('assistant_proposal_shown', { assistant, ...props }, { ga4: false, posthog: true });
+  }
+
+  trackAssistantProposalApplied(assistant: string, props: AnalyticsProperties = {}): void {
+    this.track('assistant_proposal_applied', { assistant, ...props }, { ga4: false, posthog: true });
+  }
+
+  /** A work the assistant found was clicked through to */
+  trackAssistantResultClicked(assistant: string, props: AnalyticsProperties = {}): void {
+    this.track('assistant_result_clicked', { assistant, ...props }, { ga4: false, posthog: true });
+  }
+
+  /** The assistant offered to request a work the shop does not have */
+  trackAssistantRequestOffered(assistant: string, props: AnalyticsProperties = {}): void {
+    this.track('assistant_request_offered', { assistant, ...props }, { ga4: false, posthog: true });
+  }
+
   /**
    * Cookie banner shown / answered. Goes to PostHog, and on its own straight to our API
    * (not batched), so the audit row exists even when PostHog is blocked or the tab closes.

@@ -42,6 +42,12 @@ export const MoreSizeOptions: SizeOption[] = [
 /** Sizes a frame is offered in; the other sizes are sold rolled up only */
 export const FramedSizeNames = ['30x40', '40x60', '50x70'];
 
+/** Of the sizes a print comes in, the ones it can be framed in; all of them where it has none of the framed sizes */
+export function sizesInFrame(sizes: SizeOption[]): SizeOption[] {
+  const framed = sizes.filter((size) => FramedSizeNames.includes(size.name));
+  return framed.length ? framed : sizes;
+}
+
 /** Zonder lijst in the frame picker: the same print and wall as the frame thumbnails, unframed, its corner curling */
 export const RolledUpDefaultThumbnailUrl = '/assets/images/frames/unframed-curl.webp';
 

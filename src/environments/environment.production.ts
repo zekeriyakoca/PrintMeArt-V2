@@ -20,6 +20,8 @@ export const environment = {
     'analytics-api': 'https://printmeart.nl/analytics-api',
     // Cookie banner audit; a path without "analytics" in it, so ad blockers let it through
     'prefs-api': 'https://printmeart.nl/prefs-api',
+    // The AI assistants (Help me decide); anonymous, with its own limits per visitor
+    'assistant-api': 'https://printmeart.nl/assistant-api',
     bff: 'https://printmeart.nl/bff-web',
   },
 };

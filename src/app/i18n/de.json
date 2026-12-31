@@ -2337,5 +2337,55 @@
       "link": "Kunstwerk anfragen"
     },
     "back": "Alle Kunstdrucke ansehen"
+  },
+  "assistant": {
+    "aiNote": "Du chattest mit einem KI-Assistenten",
+    "thinking": "Einen Moment…",
+    "placeholder": "Nachricht schreiben",
+    "send": "Senden",
+    "left": "Noch {{count}} Nachrichten in diesem Gespräch",
+    "oneLeft": "Noch 1 Nachricht in diesem Gespräch",
+    "conversationFull": "Dieses Gespräch ist voll. Starte ein neues, um weiterzumachen.",
+    "newConversation": "Neues Gespräch",
+    "notice": {
+      "rate_limited": "Das ging schnell. Warte kurz und sende es noch einmal.",
+      "daily_limit": "Für heute ist das Maximum erreicht. Morgen kannst du weitermachen.",
+      "unavailable": "Der Assistent ist gerade nicht erreichbar. Bitte versuch es gleich noch einmal.",
+      "failed": "Das hat nicht geklappt. Bitte versuch es noch einmal."
+    },
+    "decide": {
+      "title": "Hilf mir bei der Wahl",
+      "greeting": "Unsicher bei Format, Papier oder Rahmen? Erzähl mir, wo der Druck hängen soll, dann überlege ich mit dir.",
+      "proposal": "Mein Vorschlag",
+      "apply": "Anwenden",
+      "applied": "Angewendet",
+      "untilApply": "Es ändert sich nichts, bis du auf Anwenden klickst.",
+      "opensEditor": "Anwenden öffnet die Vorschau. Dort speicherst du das Design.",
+      "fit": "Einpassung",
+      "orientation": "Ausrichtung",
+      "portrait": "Hochformat",
+      "landscape": "Querformat",
+      "position": "Position",
+      "centred": "Zentriert"
+    },
+    "find": {
+      "entry": "Beschreibe, was du suchst",
+      "title": "Kunstwerk finden",
+      "greeting": "Beschreibe das Kunstwerk, das du im Kopf hast: das Motiv, die Farben, die Stimmung, einen Maler oder eine Epoche. Ich suche es in unseren Drucken.",
+      "matches": "Passende Drucke",
+      "emptyAction": "Beschreibe es unserem Assistenten",
+      "missing": {
+        "both": "Suchst du {{title}} von {{artist}}? Wir können es beim Museum anfragen und für dich drucken.",
+        "title": "Suchst du {{title}}? Wir können es beim Museum anfragen und für dich drucken.",
+        "artist": "Suchst du ein Werk von {{artist}}? Wir können es beim Museum anfragen und für dich drucken."
+      }
+    },
+    "service": {
+      "title": "Frage stellen",
+      "greeting": "Was möchtest du wissen? Ich erzähle dir von unseren Papieren, Formaten und Rahmen, von Lieferung und Rückgabe und davon, wie wir drucken.",
+      "artworkEntry": "Frage zu diesem Kunstwerk",
+      "artworkTitle": "Frage zu diesem Kunstwerk",
+      "artworkGreeting": "Was möchtest du über dieses Kunstwerk oder seinen Druck wissen?"
+    }
   }
 }

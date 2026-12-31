@@ -1,6 +1,6 @@
 <section class="purchase-sidebar">
   <!-- Price -->
-  <div class="price-block" #priceBlock>
+  <div class="price-block @container" #priceBlock>
     <!--
       The exact price is worked out in the browser only (ApiService.calculatePrice), so the server and the first
       render in the browser have none: they show the catalog's from price, the one the product data offers.
@@ -20,6 +20,22 @@
     }
     <p class="paper-spec">{{ paperLabel() }}@if (paperChoice().paper; as paper) { · {{ paper.weightGsm }} g/m²}</p>
     <p class="text-xs text-slate-400 mt-1">{{ 'product.madeIn' | t }} <span style="color: #167a92">Den Bosch</span> {{ 'product.byFamily' | t }}</p>
+    <!-- Help me decide (the AI assistant), just above the sizes. The button comes only once the browser has heard the
+         assistant is there: never in the server's page. Its place is kept from the start, so nothing moves when it
+         appears: in the block's free corner beside the price where there is room for its words, and on a line of its
+         own under the price where there is not (phones, the tablet's side column) -->
+    <div class="mt-2 flex h-8 @[26rem]:absolute @[26rem]:top-0 @[26rem]:right-0 @[26rem]:mt-0">
+      @if (assistantAvailable()) {
+        <button
+          type="button"
+          class="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border border-[#384f8c]/30 bg-white px-3 text-[13px] font-medium whitespace-nowrap text-[#384f8c] transition-colors hover:border-[#384f8c] hover:bg-[#384f8c]/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#384f8c]/45"
+          (click)="openAssistant('page')"
+        >
+          <app-icon iconName="chat" class="h-4 w-4"></app-icon>
+          {{ 'assistant.decide.title' | t }}
+        </button>
+      }
+    </div>
   </div>
 
   <!-- Size first -->
@@ -269,6 +285,8 @@
       [openFit]="customImageUrl() ? 'contain' : 'cover'"
       [restoreEdit]="restoredEdit()"
       [textSuggestion]="textSuggestion()"
+      [assistantOffered]="assistantAvailable()"
+      (assistantAsked)="openAssistant('editor')"
       (onClose)="onPreviewClosed()"
       (onDesignSaved)="onDesignSaved($event)"
       (onViewInRoom)="onViewInRoom()"
@@ -278,6 +296,14 @@
       }
     </ng-container>
   }
+}
+
+<!-- Help me decide: the assistant's panel, fetched when first asked for -->
+@defer (when assistantWanted()) {
+  <app-help-me-decide [host]="decideHost" [source]="assistantSource()" [topic]="product().id" [(open)]="assistantOpen"></app-help-me-decide>
+} @error {
+  <!-- Its code could not be fetched (a page from before a deploy): the buttons that open it go -->
+  <span hidden appAssistantLost="help-me-decide"></span>
 }
 
 @if (showSavedDesignChanged()) {

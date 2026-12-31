@@ -56,9 +56,9 @@ const SESSION_KEY = 'session_id';
 /**
  * The guest's id: the backend keys the guest basket and the guest buyer on it. It lives in localStorage so it
  * survives the trip to Stripe and back, and new tabs. In sessionStorage, mobile Safari sometimes lost it on the way
- * back, and the guest came back as a stranger with an empty basket.
+ * back, and the guest came back as a stranger with an empty basket. The assistant knows a visitor by the same id.
  */
-function getSessionIdBrowser(): string {
+export function getSessionIdBrowser(): string {
   try {
     // An id from before the move to localStorage is kept, so a basket filled just before a deploy is not lost
     let sessionId = localStorage.getItem(SESSION_KEY) ?? sessionStorage.getItem(SESSION_KEY);

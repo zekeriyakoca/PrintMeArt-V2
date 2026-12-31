@@ -1,0 +1,41 @@
+@if (rows().length) {
+  <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm" [attr.aria-label]="'assistant.decide.proposal' | t">
+    <h3 class="m-0 text-sm font-semibold text-slate-900">{{ 'assistant.decide.proposal' | t }}</h3>
+    <dl class="m-0 mt-3 flex flex-col gap-2.5">
+      @for (row of rows(); track row.field) {
+        <div>
+          <dt class="text-[11px] font-medium tracking-wide text-slate-400 uppercase">{{ row.label }}</dt>
+          <dd class="m-0 mt-0.5 flex flex-wrap items-baseline gap-x-1.5 text-sm">
+            @if (row.from) {
+              <span class="text-slate-500">{{ row.from }}</span>
+              <span class="text-slate-400" aria-hidden="true">→</span>
+            }
+            <span class="font-semibold text-slate-900">{{ row.to }}</span>
+          </dd>
+        </div>
+      }
+    </dl>
+    @if (done()) {
+      <p class="m-0 mt-4 flex items-center gap-1.5 text-sm font-medium text-emerald-700" role="status">
+        <app-icon iconName="check" class="h-4 w-4"></app-icon>
+        {{ 'assistant.decide.applied' | t }}
+      </p>
+    } @else {
+      <button
+        type="button"
+        class="mt-4 w-full cursor-pointer rounded-full bg-[#384f8c] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#2f4377] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#384f8c]/45"
+        [class.opacity-60]="busy()"
+        [attr.aria-busy]="busy() ? 'true' : null"
+        (click)="apply()"
+      >
+        {{ 'assistant.decide.apply' | t }}
+      </button>
+      @if (failed()) {
+        <!-- The page is not (all) as proposed: what is still to change stays listed, and Apply can be tried again -->
+        <p class="m-0 mt-2 text-center text-xs text-rose-700" role="alert">{{ 'assistant.notice.failed' | t }}</p>
+      } @else {
+        <p class="m-0 mt-2 text-center text-xs text-slate-500">{{ (opensEditor() ? 'assistant.decide.opensEditor' : 'assistant.decide.untilApply') | t }}</p>
+      }
+    }
+  </section>
+}

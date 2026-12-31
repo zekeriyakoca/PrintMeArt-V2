@@ -226,6 +226,46 @@
   }
 }
 
+// Help me decide, after the zoom and apart from it: a line, then an icon with its words where the other tools show theirs
+.assist-divider {
+  width: 1px;
+  height: 1.4rem;
+  margin: 0 0.15rem;
+  background: #e2e8f0;
+  flex-shrink: 0;
+}
+
+.assist-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.5rem;
+  border: 1px solid rgba(56, 79, 140, 0.3);
+  border-radius: 999px;
+  background: #fff;
+  color: #384f8c;
+  font-size: 0.72rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.12s ease;
+
+  app-icon {
+    display: flex;
+    width: 1rem;
+    height: 1rem;
+  }
+
+  &:hover {
+    border-color: #384f8c;
+    background: #f1f5f9;
+  }
+}
+
 .zoom-slider {
   width: 22rem;
   height: 4px;

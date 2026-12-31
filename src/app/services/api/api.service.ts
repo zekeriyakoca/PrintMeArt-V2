@@ -3,7 +3,7 @@ import { HttpClient, HttpContext } from '@angular/common/http';
 import { SILENT_ERRORS, SILENT_STATUSES } from '../../interceptors/error.interceptor';
 import { Inject, Injectable, PLATFORM_ID } from '@angular/core';
 import { CategoryDto } from '../../models/category';
-import { EMPTY, Observable, forkJoin, map, of, shareReplay } from 'rxjs';
+import { EMPTY, Observable, catchError, forkJoin, map, of, shareReplay } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import {
   ProductDto,
@@ -108,6 +108,27 @@ export class ApiService {
     return calls.length ? forkJoin(calls).pipe(map((parts) => parts.flat())) : of([]);
   }
 
+  /**
+   * The prices of many choices at once, in the order asked: 12 to a call, the most the gateway takes. null where a
+   * choice has no price, or its call failed (quietly: the assistant's price table is then shorter). Browser only.
+   */
+  calculatePrices(items: { productId: string; selectedOptions: SelectedOptionDto[] }[]): Observable<(number | null)[]> {
+    if (this.isSSR || !items.length) return of([]);
+    const calls: Observable<(number | null)[]>[] = [];
+    for (let start = 0; start < items.length; start += 12) {
+      const part = items.slice(start, start + 12);
+      calls.push(
+        this._httpClient
+          .post<({ price: number } | null)[]>(`${this.PRICING_API_URL}/pricing/v1/product/calculate-prices`, { items: part }, { context: new HttpContext().set(SILENT_ERRORS, true) })
+          .pipe(
+            map((prices) => part.map((_, index) => prices?.[index]?.price ?? null)),
+            catchError(() => of(part.map(() => null))),
+          ),
+      );
+    }
+    return forkJoin(calls).pipe(map((parts) => parts.flat()));
+  }
+
   calculatePrice(
     productId: string,
     selectedOptions: SelectedOptionDto[],
@@ -192,6 +213,21 @@ export class ApiService {
       `${this.CATALOG_API_URL}/catalog/v1/storefront/products/search`,
       filterBody,
     );
+  }
+
+  /**
+   * These products, in this order, as the lists show them (the search takes at most 24 ids and then ignores paging and
+   * every other filter). For the assistant's panel: browser only, and quiet, a failure there is the panel's to say
+   */
+  getProductsByIds(ids: number[]): Observable<ProductSimpleDto[]> {
+    if (this.isSSR || !ids.length) return of([]);
+    return this._httpClient
+      .post<PaginatedListDto<ProductSimpleDto>>(
+        `${this.CATALOG_API_URL}/catalog/v1/storefront/products/search`,
+        { ids: ids.slice(0, 24), pageSize: 24, pageIndex: 0 },
+        { context: new HttpContext().set(SILENT_ERRORS, true) },
+      )
+      .pipe(map((page) => page?.data ?? []));
   }
 
   // ============ Stripe Checkout ============

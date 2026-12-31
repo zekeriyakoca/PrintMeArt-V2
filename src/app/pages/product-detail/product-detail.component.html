@@ -56,7 +56,8 @@
             </div>
           </div>
         </div>
-        <div>
+        <!-- relative: "Ask about this artwork" hangs under a short story -->
+        <div class="relative">
           <div class="inline-flex items-center gap-2 mb-3">
             <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path
@@ -84,15 +85,32 @@
               }
             </div>
           }
+          <!-- Show more, and "Ask about this artwork" (the AI assistant): only once the browser has heard the assistant
+               is there, never in the server's page. Nothing moves when it appears: beside Show more it is on that one
+               line (which never wraps), and under a story without Show more it hangs in the space below the story -->
           @if (hasMoreStory()) {
-            <button type="button" (click)="storyExpanded.set(!storyExpanded())"
-              class="mt-3 inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-slate-400 hover:text-[#384f8c] transition-colors">
-              {{ (storyExpanded() ? 'product.showLess' : 'product.showMore') | t }}
-              <svg class="w-3.5 h-3.5 transition-transform" [class.rotate-180]="storyExpanded()" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-              </svg>
-            </button>
+            <div class="mt-3 flex items-center justify-between gap-x-4">
+              <button type="button" (click)="storyExpanded.set(!storyExpanded())"
+                class="inline-flex shrink-0 items-center gap-1 text-xs font-semibold uppercase tracking-wider text-slate-400 hover:text-[#384f8c] transition-colors">
+                {{ (storyExpanded() ? 'product.showLess' : 'product.showMore') | t }}
+                <svg class="w-3.5 h-3.5 transition-transform" [class.rotate-180]="storyExpanded()" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              @if (desk.available()) {
+                <ng-container [ngTemplateOutlet]="askAboutArtwork" [ngTemplateOutletContext]="{ $implicit: 'min-w-0' }" />
+              }
+            </div>
+          } @else if (desk.available()) {
+            <ng-container [ngTemplateOutlet]="askAboutArtwork" [ngTemplateOutletContext]="{ $implicit: 'absolute top-full right-0 mt-2 max-w-full' }" />
           }
+          <ng-template #askAboutArtwork let-place>
+            <button type="button" (click)="desk.show('artwork')"
+              [class]="place + ' inline-flex cursor-pointer items-center gap-1.5 text-xs leading-4 font-semibold uppercase tracking-wider text-[#384f8c] hover:text-[#2c3e70] transition-colors'">
+              <app-icon iconName="chat" class="h-3.5 w-3.5 shrink-0"></app-icon>
+              <span class="truncate">{{ 'assistant.service.artworkEntry' | t }}</span>
+            </button>
+          </ng-template>
         </div>
         <!-- PURCHASE SIDEBAR (mobile/tablet) -->
         <div class="lg:hidden">

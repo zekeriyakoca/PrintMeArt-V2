@@ -24,6 +24,16 @@
           <span class="whitespace-nowrap">{{ company.phone }}</span>
         </a>
         }
+        <!-- Ask a question (the AI assistant), with the other ways to reach us. Only once the browser has heard it is
+             there: never in the server's page. Its line is kept from the start, so nothing moves when it appears -->
+        <div class="flex h-6 items-center">
+          @if (desk.available()) {
+          <button type="button" class="group flex w-fit cursor-pointer items-center gap-2.5 py-0.5 hover:text-black transition-colors" (click)="desk.show('footer')">
+            <app-icon iconName="chat" class="w-4 h-4 shrink-0 text-slate-400 transition-colors group-hover:text-slate-700"></app-icon>
+            <span class="whitespace-nowrap">{{ 'assistant.service.title' | t }}</span>
+          </button>
+          }
+        </div>
         @if (company.profiles.length) {
         <!-- 40 px touch targets (36 px in the narrow desktop column); the negative margins line the icons up with the ones above -->
         <div class="-mt-1 -mb-2.5 -ml-2.5 flex lg:-mb-2 lg:-ml-2">

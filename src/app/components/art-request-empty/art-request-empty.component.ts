@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, output, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LanguageService } from '../../services/i18n/language.service';
 import { TranslatePipe } from '../../services/i18n/translate.pipe';
@@ -19,6 +19,10 @@ import { typeAlong } from '../../shared/type-along';
 export class ArtRequestEmptyComponent {
   /** What the visitor searched for in this list; the request page opens with it filled in */
   readonly asked = input<string>();
+  /** The assistant that finds a print from a description can be asked: a second action leads to it */
+  readonly assistantOffered = input(false);
+  /** That second action was chosen; the list opens the assistant with the search as a draft */
+  readonly describe = output<void>();
 
   readonly term = computed(() => this.asked()?.trim() ?? '');
   /** What the letter has typed of the search so far */

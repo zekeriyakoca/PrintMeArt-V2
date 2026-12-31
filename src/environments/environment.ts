@@ -25,6 +25,8 @@ export const environment = {
     'analytics-api': 'https://lontray.art/analytics-api',
     // Cookie banner audit; a path without "analytics" in it, so ad blockers let it through
     'prefs-api': 'https://lontray.art/prefs-api',
+    // The AI assistants (Help me decide); anonymous, with its own limits per visitor
+    'assistant-api': 'https://lontray.art/assistant-api',
     bff: 'https://lontray.art/bff-web',
   },
 };
