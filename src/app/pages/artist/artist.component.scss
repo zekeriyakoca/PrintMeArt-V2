@@ -104,6 +104,25 @@ section{scroll-margin-top:110px}
 .label{display:grid;grid-template-columns:repeat(3,auto);gap:1.6rem;justify-content:start;margin:1.8rem 0 2rem;padding:1.1rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .label dt{font-size:.68rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem}
 .label dd{font-size:.92rem;color:var(--ink)}
+/* poster (Dutch, artists in artist-posters.ts) */
+.poster{background:var(--wall)}
+.poster__grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:4.5rem;align-items:start}
+.poster .h2{margin-bottom:1.8rem}
+.poster__lead{font-size:1.2rem;line-height:1.7;font-weight:300;color:var(--ink)}
+.poster__lead b{font-weight:500}
+.poster__more{margin-top:1.2rem;font-size:1rem;line-height:1.9;letter-spacing:.3px;color:#475569}
+.poster .also{margin-top:1.8rem}
+.poster .also a{border-color:#d6d0c4;background:rgba(255,255,255,.6)}
+.poster__table{background:#fff;border-radius:1rem;padding:.7rem 1.6rem 1.2rem}
+.poster table{min-width:0}
+.poster th,.poster td{vertical-align:middle}
+.poster tbody th{font-weight:500;color:var(--ink);white-space:nowrap}
+.poster td{white-space:nowrap;color:var(--price)}
+.poster caption{caption-side:bottom;text-align:left;padding-top:.9rem;border-top:1px solid var(--line);font-size:.8rem;line-height:1.6;color:#64748b}
+.poster__note{margin-top:1rem;font-size:.84rem;line-height:1.7;color:#64748b}
+.poster__picks{margin:4rem 0 1.6rem;font-size:1.15rem;font-weight:500}
+.poster__works{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6rem;align-items:start}
+.poster .work{margin:0}
 /* biography */
 .bio{background:var(--ink);color:#e2e8f0}
 .bio .kicker{color:var(--accent-soft)}
@@ -191,7 +210,7 @@ td.num{white-space:nowrap;color:var(--price)}
  .hero__grid{grid-template-columns:1fr;gap:3rem;padding:1.6rem 0 5.5rem}
  .hang{justify-self:center;max-width:560px;transform:none}.hang__label{left:1rem;transform:none}
  .hero__years{display:none}
- .plate,.bio__grid,.faq__grid,.print__grid{grid-template-columns:1fr;gap:2.4rem}
+ .plate,.bio__grid,.faq__grid,.print__grid,.poster__grid{grid-template-columns:1fr;gap:2.4rem}
  .plate--flip .plate__art{order:0}
  .plates{gap:4.5rem}.sec{padding:4.5rem 0}
  .sec__head{flex-direction:column;align-items:flex-start;margin-bottom:2.2rem}
@@ -202,6 +221,12 @@ td.num{white-space:nowrap;color:var(--price)}
  /* Phones: an even two-column grid, every card the same image shape, tight text under it */
  .works-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.75rem .875rem;columns:auto}
  .work{margin:0}
+ .poster__works{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.75rem .875rem}
+ .poster__picks{margin-top:3rem}
+ .poster__lead{font-size:1.08rem}
+ .poster__table{padding:.4rem 1rem 1rem}
+ .poster thead th{letter-spacing:.1em}
+ .poster th,.poster td{padding-right:.6rem}
  .work__img{aspect-ratio:4/5!important}
  .work h3,.work__meta,.work__price{letter-spacing:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
  .work h3{font-size:.82rem;line-height:1.3;margin-top:.65rem}

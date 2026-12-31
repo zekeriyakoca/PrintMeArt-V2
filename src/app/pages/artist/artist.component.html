@@ -57,6 +57,7 @@
       <nav [attr.aria-label]="'artist.onThisPage' | t">
         <a routerLink="." fragment="facts" [class.on]="active() === 'facts'">{{ 'artist.nav.facts' | t }}</a>
         @if (featured().length) {<a routerLink="." fragment="featured" [class.on]="active() === 'featured'">{{ 'artist.nav.featured' | t }}</a>}
+        @if (poster()) {<a routerLink="." fragment="poster" [class.on]="active() === 'poster'">{{ posterLabels.nav }}</a>}
         @if (bio().lead) {<a routerLink="." fragment="biography" [class.on]="active() === 'biography'">{{ 'artist.nav.bio' | t }}</a>}
         <a routerLink="." fragment="works" [class.on]="active() === 'works'">{{ 'artist.nav.works' | t }}</a>
         @if (museums().length) {<a routerLink="." fragment="museums" [class.on]="active() === 'museums'">{{ 'artist.nav.museums' | t }}</a>}
@@ -121,6 +122,58 @@
         </article>
         }
       </div>
+    </div>
+  </section>
+  }
+
+  @if (poster(); as p) {
+  <section class="sec poster" id="poster">
+    <div class="wrap">
+      <div class="poster__grid">
+        <div>
+          <p class="kicker">{{ posterLabels.nav }}</p>
+          <h2 class="h2">{{ p.heading[0] }} <em>{{ p.heading[1] }}</em></h2>
+          <p class="poster__lead" [innerHTML]="p.answer"></p>
+          <p class="poster__more">{{ p.more }}</p>
+          <div class="also">
+            <a [routerLink]="posterGuideLink">{{ posterLabels.guide }}</a>
+            <a [routerLink]="posterPaperLink">{{ posterLabels.paper }}</a>
+          </div>
+        </div>
+        <div>
+          @if (posterPrices(); as prices) {
+          <div class="poster__table">
+            <table>
+              <caption>{{ posterLabels.pricesOf }} {{ prices.work }}, {{ posterLabels.pricesNote }}</caption>
+              <thead>
+                <tr><th scope="col">{{ posterLabels.size }}</th><th scope="col">{{ posterLabels.poster }}</th><th scope="col">{{ posterLabels.cotton }}</th></tr>
+              </thead>
+              <tbody>
+                @for (row of prices.rows; track row.size) {
+                <tr><th scope="row">{{ row.size }}</th><td>{{ row.poster }}</td><td>{{ row.cotton }}</td></tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          }
+          <p class="poster__note">{{ posterLabels.sizesNote }}</p>
+        </div>
+      </div>
+      @if (posterPicks().length) {
+      <h3 class="poster__picks">{{ p.picksTitle }}</h3>
+      <div class="poster__works">
+        @for (w of posterPicks(); track w.product.id) {
+        <a class="work" [routerLink]="w.path">
+          <div class="work__img" [style.aspect-ratio]="w.product.imageRatio?.toFixed(2) ?? '4/3'">
+            <img [src]="w.product.image.small" [alt]="w.name + ' – ' + a.name" loading="lazy" decoding="async" />
+            <span class="work__cta">{{ 'artist.viewPrint' | t }}</span>
+          </div>
+          <h3>{{ w.name }}</h3>
+          <p class="work__price"><small>{{ 'product.fromUpper' | t }}</small> {{ money(w.product.cheapestPrice) }}</p>
+        </a>
+        }
+      </div>
+      }
     </div>
   </section>
   }
