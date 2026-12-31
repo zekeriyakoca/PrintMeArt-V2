@@ -18,6 +18,11 @@ import { INTRO_IMAGES } from '../../shared/intro-images';
 import { NotFoundComponent } from '../not-found/not-found.component';
 import { translated } from '../../shared/translated';
 import { productName } from '../../shared/product-name';
+import { SizeOptions } from '../../shared/constants';
+import { guidePath } from '../../guides/guides';
+import { GUIDE_LINKS } from '../../guides/guide-links';
+import { paperPath } from '../../papers/papers';
+import { ARTIST_POSTERS, POSTER_LABELS, POSTER_PICKS } from './artist-posters';
 
 /** The technique groups the catalogue can be filtered on, recognised in the museum's medium text */
 const TECHNIQUES: { key: string; pattern: RegExp }[] = [
@@ -44,7 +49,7 @@ export interface Work {
   image: string;
 }
 
-const SECTIONS = ['facts', 'featured', 'biography', 'works', 'museums', 'faq'];
+const SECTIONS = ['facts', 'featured', 'poster', 'biography', 'works', 'museums', 'faq'];
 
 @Component({
   selector: 'app-artist',
@@ -128,6 +133,17 @@ export class ArtistComponent extends BasePageComponent implements OnInit {
   });
   hiddenCount = computed(() => (this.technique() === 'all' && !this.showAll() ? Math.max(0, this.count() - FIRST_WORKS) : 0));
 
+  /** The poster section: on the Dutch page of the artists that have a text for it */
+  poster = computed(() => (this.dutch ? (ARTIST_POSTERS[this.artist()?.slug ?? ''] ?? null) : null));
+  posterPicks = computed(() =>
+    (this.poster()?.picks ?? []).map((id) => this.works().find((w) => w.product.id === id)).filter((w): w is Work => !!w).slice(0, POSTER_PICKS),
+  );
+  /** Prices per size of the first pick, on Premium Poster and on cotton paper */
+  posterPrices = signal<{ work: string; rows: { size: string; poster: string; cotton: string }[] } | null>(null);
+  readonly posterLabels = POSTER_LABELS;
+  readonly posterGuideLink = guidePath('nl', GUIDE_LINKS['giclee']['nl'].slug);
+  readonly posterPaperLink = paperPath('nl', 'premium-poster');
+
   museums = computed(() => {
     const byName = new Map<string, { name: string; city: string; count: number }>();
     for (const work of this.works()) {
@@ -205,6 +221,8 @@ export class ArtistComponent extends BasePageComponent implements OnInit {
       { q: this.i18n.t('artist.faq.whichQ', p), a: this.i18n.t('artist.faq.whichA', p) },
       { q: this.i18n.t('artist.faq.sizesQ', p), a: this.i18n.t('artist.faq.sizesA', p) },
     ];
+    const poster = this.poster();
+    if (poster) items.splice(1, 0, { q: poster.faq.q, a: poster.faq.a.replace('{{price}}', p.price) });
     if (p.died) items.push({ q: this.i18n.t('artist.faq.publicQ', p), a: this.i18n.t('artist.faq.publicA', p) });
     if (p.museums) items.push({ q: this.i18n.t('artist.faq.museumsQ', p), a: this.i18n.t('artist.faq.museumsA', p) });
     if (p.days) items.push({ q: this.i18n.t('artist.faq.deliveryQ', p), a: this.i18n.t('artist.faq.deliveryA', p) });
@@ -217,10 +235,12 @@ export class ArtistComponent extends BasePageComponent implements OnInit {
       this.missing.set(false);
       this.technique.set('all');
       this.showAll.set(false);
+      this.posterPrices.set(null);
       this.api.getArtist(slug).subscribe({
         next: (artist) => {
           this.artist.set(artist);
           this.describeForSearch(artist);
+          this.loadPosterPrices(artist);
         },
         error: (error) => this.missing.set(error?.status === 404),
       });
@@ -268,16 +288,40 @@ export class ArtistComponent extends BasePageComponent implements OnInit {
     return key ? this.i18n.t(`artist.technique.${key}`) : '';
   }
 
+  /** Worked out on the server too, so the price table is in the page search engines read; without an answer the section shows no table */
+  private loadPosterPrices(artist: ArtistDetailDto) {
+    const work = this.posterPicks()[0];
+    if (!work) return;
+    this.api.getProductById(String(work.product.id)).subscribe({
+      next: (product) =>
+        this.api.getPriceTable(product, SizeOptions).subscribe({
+          next: (rows) => {
+            // The answer of an artist the visitor has already left is dropped
+            if (this.artist() !== artist || !rows.length) return;
+            this.posterPrices.set({
+              work: work.name,
+              rows: rows.map((row) => ({ size: `${row.size.replace('x', ' × ')} cm`, poster: this.money(row.poster), cotton: this.money(row.cotton) })),
+            });
+          },
+          error: () => undefined,
+        }),
+      error: () => undefined,
+    });
+  }
+
   private describeForSearch(artist: ArtistDetailDto) {
     const path = artistPath(this.language, artist.slug);
     const url = this.seo.absoluteUrl(this.language, path);
     const params = { name: artist.name, count: this.count(), price: this.money(this.fromPrice()), years: this.lifeYears() };
-    const description = summary(this.i18n.t('artist.seo.description', params));
+    const poster = this.poster();
+    const fill = (text: string) => text.replace('{{count}}', String(params.count)).replace('{{price}}', params.price);
+    const title = poster ? poster.seoTitle : this.i18n.t('artist.seo.title', params);
+    const description = summary(poster ? fill(poster.seoDescription) : this.i18n.t('artist.seo.description', params));
     const image = this.hero()?.product.image?.large;
     const person = `${url}#artist`;
 
     this.seo.setPage({
-      title: this.i18n.t('artist.seo.title', params),
+      title,
       description,
       path,
       paths: languagePaths((language) => artistPath(language, artist.slug)),
@@ -288,7 +332,7 @@ export class ArtistComponent extends BasePageComponent implements OnInit {
           '@type': 'CollectionPage',
           '@id': `${url}#page`,
           url,
-          name: this.i18n.t('artist.seo.title', params),
+          name: title,
           description,
           inLanguage: this.language,
           about: { '@id': person },
