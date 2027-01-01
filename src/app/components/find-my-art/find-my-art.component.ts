@@ -17,6 +17,8 @@ import { ArtFindsComponent } from './art-finds.component';
       [assistantKey]="key"
       [title]="'assistant.find.title' | t"
       [greeting]="'assistant.find.greeting' | t"
+      [suggestions]="['assistant.find.suggest1' | t, 'assistant.find.suggest2' | t, 'assistant.find.suggest3' | t]"
+      [remember]="true"
       [contextProvider]="context"
       [dataTemplate]="finds"
       [source]="source()"

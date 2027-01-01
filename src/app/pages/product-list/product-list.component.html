@@ -1,5 +1,5 @@
 <!-- Search Bar  -->
-<div class="flex flex-col mb-10 w-full">
+<div class="flex flex-col mb-[3.75rem] sm:mb-10 w-full">
   <div class="header-background h-24 2xl:h-28 top-0 left-0 right-0 w-full bg-sky-50"></div>
   <header class="relative max-w-2xl mx-auto -mt-10 flex flex-col lg:-mt-7 w-full px-4 sm:px-0">
     <div class="relative w-full">
@@ -49,13 +49,13 @@
     </p>
     <!-- Describe what you are looking for, on phones: a small pill in the space under the header, so nothing moves when it appears -->
     @if (findAvailable()) {
-      <p class="absolute inset-x-0 top-full m-0 mt-1.5 flex justify-center sm:hidden">
+      <p class="absolute inset-x-0 top-full m-0 mt-2 flex justify-center sm:hidden">
         <button
           type="button"
-          class="inline-flex h-6 cursor-pointer items-center gap-1.5 rounded-full border border-[#384f8c]/30 bg-white px-2.5 text-xs font-medium whitespace-nowrap text-[#384f8c] transition-colors hover:border-[#384f8c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#384f8c]/45"
+          class="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border border-[#384f8c]/35 bg-white px-3.5 text-[13px] font-medium shadow-[0_1px_2px_rgba(15,23,42,0.06)] whitespace-nowrap text-[#384f8c] transition-colors hover:border-[#384f8c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#384f8c]/45"
           (click)="openFind('search')"
         >
-          <app-icon iconName="chat" class="h-3.5 w-3.5"></app-icon>
+          <app-icon iconName="chat" class="h-4 w-4"></app-icon>
           {{ 'assistant.find.entry' | t }}
         </button>
       </p>

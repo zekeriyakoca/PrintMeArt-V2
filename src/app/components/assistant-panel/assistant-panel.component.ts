@@ -1,6 +1,7 @@
 import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
 import { afterNextRender, ChangeDetectionStrategy, Component, computed, DestroyRef, effect, ElementRef, inject, input, model, signal, TemplateRef, untracked, viewChild } from '@angular/core';
 import { AnalyticsService } from '../../services/telemetry/analytics.service';
+import { AssistantMemoryService } from '../../services/assistant/assistant-memory.service';
 import { AssistantError, AssistantFailure, AssistantImage, AssistantService } from '../../services/assistant/assistant.service';
 import { ScrollLockService } from '../../services/scroll-lock/scroll-lock.service';
 import { TranslatePipe } from '../../services/i18n/translate.pipe';
@@ -33,8 +34,10 @@ export type AssistantImageProvider = () => Promise<AssistantImage | null>;
 
 /** From this many messages left, the panel says how many there are */
 const REMAINING_HINT_FROM = 3;
-/** From here up the panel is a drawer and a keyboard is likely; below, it is a full-screen sheet (Tailwind's sm) */
-const DRAWER_MIN_WIDTH_PX = 640;
+/** From here up the panel is a card in a corner and the page stays in use; below, it is a full-screen sheet (Tailwind's sm) */
+const CARD_MIN_WIDTH_PX = 640;
+/** The box grows with what is typed, up to this height */
+const FIELD_MAX_HEIGHT_PX = 128;
 
 /** Room left above an answer scrolled to the top of the list */
 const ANSWER_GAP_PX = 12;
@@ -42,7 +45,7 @@ const ANSWER_GAP_PX = 12;
 let instances = 0;
 
 /**
- * The chat panel of an AI assistant: a drawer on the right on desktop, a full-screen sheet on phones. It knows nothing
+ * The chat panel of an AI assistant: a card in the bottom right corner on desktop, a full-screen sheet on phones. It knows nothing
  * of prints: the page gives it the assistant's key, a title, a function that describes the page as it is now, and a
  * template for what the assistant answers besides text. The answer is not streamed, so a turn shows "thinking" until
  * it is there.
@@ -80,11 +83,19 @@ export class AssistantPanelComponent {
    * conversation starts over: what was said about one artwork is not carried to the next
    */
   readonly topic = input<string | number | null>(null);
+  /** A few questions to start from, shown under the greeting until the first message; a tap sends one */
+  readonly suggestions = input<string[]>([]);
+  /**
+   * Keep the conversation when the page the panel lives on is left and come back to (the list of prints). Not for a
+   * panel with a topic: that one belongs to its page
+   */
+  readonly remember = input(false);
   /** The service's limit on one message */
   readonly maxMessageChars = input(500);
   readonly open = model(false);
 
   private readonly assistant = inject(AssistantService);
+  private readonly memory = inject(AssistantMemoryService);
   private readonly analytics = inject(AnalyticsService);
   private readonly i18n = inject(TranslationService);
   private readonly document = inject(DOCUMENT);
@@ -139,6 +150,8 @@ export class AssistantPanelComponent {
   /** On the page and moved to <body>: from here the panel can slide in */
   private readonly mounted = signal(false);
   readonly shown = computed(() => this.open() && this.mounted());
+  /** On a phone the panel is the whole screen and the page behind it is out of reach; as a card it is not */
+  readonly modal = signal(false);
   /** Phones: the part of the screen the keyboard leaves free, so the input stays in view above it */
   readonly viewport = signal<{ height: number; top: number } | null>(null);
   /** What had the focus when the panel opened: it gets the focus back */
@@ -166,6 +179,34 @@ export class AssistantPanelComponent {
         if (this.lastTopic !== null && topic !== this.lastTopic) this.reset();
         this.lastTopic = topic;
       });
+    });
+
+    // What was said before the page was left is there again
+    let recalled = false;
+    effect(() => {
+      const key = this.assistantKey();
+      const remember = this.remember();
+      untracked(() => {
+        if (recalled || !remember) return;
+        recalled = true;
+        const kept = this.memory.recall<AssistantMessage>(key);
+        if (!kept) return;
+        this.messages.set(kept.messages);
+        this.conversationId.set(kept.conversationId);
+        this.remaining.set(kept.remaining);
+        this.imageSent = kept.imageSent;
+        this.sequence = kept.messages.length;
+      });
+    });
+    effect(() => {
+      const conversation = { messages: this.messages(), conversationId: this.conversationId(), remaining: this.remaining(), imageSent: this.imageSent };
+      if (this.remember() && !this.pending()) untracked(() => this.memory.keep(this.assistantKey(), conversation));
+    });
+
+    // The box is as high as what is typed in it
+    effect(() => {
+      this.draft();
+      if (this.mounted()) requestAnimationFrame(() => this.fitField());
     });
 
     // The newest line stays in view
@@ -240,6 +281,13 @@ export class AssistantPanelComponent {
     }
   }
 
+  /** One of the questions under the greeting: sent as it stands */
+  ask(question: string) {
+    if (this.pending() || !this.canType()) return;
+    this.draft.set(question);
+    this.send();
+  }
+
   /** A full conversation is left behind; the next message starts a new one */
   startOver() {
     this.reset();
@@ -259,7 +307,6 @@ export class AssistantPanelComponent {
 
   private onShown() {
     this.opener = this.document.activeElement instanceof HTMLElement ? this.document.activeElement : null;
-    this.scrollLock.lock(this);
     this.analytics.trackAssistantOpened(this.assistantKey(), { source: this.source() });
     const seed = this.seed().trim().slice(0, this.maxMessageChars());
     // Over an empty box, or over the last draft the page put there untouched; never over the visitor's own words
@@ -287,6 +334,12 @@ export class AssistantPanelComponent {
     if (opener?.isConnected) opener.focus({ preventScroll: true });
   }
 
+  private fitField() {
+    const field = this.field().nativeElement;
+    field.style.height = 'auto';
+    field.style.height = `${Math.min(field.scrollHeight, FIELD_MAX_HEIGHT_PX)}px`;
+  }
+
   private focusField() {
     this.field().nativeElement.focus({ preventScroll: true });
   }
@@ -304,11 +357,18 @@ export class AssistantPanelComponent {
     list.scrollTop = answer ? answer.offsetTop - ANSWER_GAP_PX : list.scrollHeight;
   }
 
-  /** Phones only: the sheet is as high as what the keyboard leaves free. The drawer keeps the full height */
+  /**
+   * Phones only: the sheet is as high as what the keyboard leaves free, and the page behind it stands still. The
+   * card keeps its own size and leaves the page free to scroll
+   */
   private readonly fitViewport = () => {
     const view = this.document.defaultView;
     const visual = view?.visualViewport;
-    this.viewport.set(visual && view.innerWidth < DRAWER_MIN_WIDTH_PX ? { height: visual.height, top: visual.offsetTop } : null);
+    const sheet = !!view && view.innerWidth < CARD_MIN_WIDTH_PX;
+    this.modal.set(sheet);
+    if (sheet) this.scrollLock.lock(this);
+    else this.scrollLock.unlock(this);
+    this.viewport.set(visual && sheet ? { height: visual.height, top: visual.offsetTop } : null);
   };
 
   private readonly onKeyDown = (event: KeyboardEvent) => {
@@ -320,8 +380,10 @@ export class AssistantPanelComponent {
       this.close();
       return;
     }
+    // The card leaves the page in use: its keys are its own. The sheet covers the page
+    if (!this.modal()) return;
     if (event.key === 'Tab') this.keepFocusInside(event);
-    // With the focus behind the panel, a key does nothing there either
+    // With the focus behind the sheet, a key does nothing there either
     if (!(event.target instanceof Node && this.host.contains(event.target))) event.stopPropagation();
   };
 

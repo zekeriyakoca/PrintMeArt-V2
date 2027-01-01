@@ -2372,7 +2372,10 @@
       "portrait": "Portrait",
       "landscape": "Paysage",
       "position": "Position",
-      "centred": "Centré"
+      "centred": "Centré",
+      "suggest1": "Il sera accroché au-dessus du canapé",
+      "suggest2": "Quel papier pour une pièce lumineuse ?",
+      "suggest3": "Quel format pour un mur étroit ?"
     },
     "find": {
       "entry": "Décrivez ce que vous cherchez",
@@ -2384,14 +2387,22 @@
         "both": "Cherchez-vous {{title}} de {{artist}} ? Nous pouvons la demander au musée et l’imprimer pour vous.",
         "title": "Cherchez-vous {{title}} ? Nous pouvons la demander au musée et l’imprimer pour vous.",
         "artist": "Cherchez-vous une œuvre de {{artist}} ? Nous pouvons la demander au musée et l’imprimer pour vous."
-      }
+      },
+      "suggest1": "Quelque chose de calme pour la chambre",
+      "suggest2": "Une nature morte colorée avec des fleurs",
+      "suggest3": "Un paysage hollandais au bord de l'eau"
     },
     "service": {
       "title": "Poser une question",
       "greeting": "Que souhaitez-vous savoir ? Je vous parle de nos papiers, formats et cadres, de la livraison et des retours, et de notre façon d’imprimer.",
       "artworkEntry": "Question sur cette œuvre",
       "artworkTitle": "Question sur cette œuvre",
-      "artworkGreeting": "Que souhaitez-vous savoir sur cette œuvre ou sur son tirage ?"
+      "artworkGreeting": "Que souhaitez-vous savoir sur cette œuvre ou sur son tirage ?",
+      "suggest1": "Quel est le délai de livraison ?",
+      "suggest2": "Quel papier choisir ?",
+      "suggest3": "Puis-je retourner un tirage ?",
+      "artworkSuggest1": "Parlez-moi de cette œuvre",
+      "artworkSuggest2": "Quel papier convient à cette œuvre ?"
     }
   }
 }

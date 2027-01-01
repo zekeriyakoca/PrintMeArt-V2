@@ -1,3 +1,4 @@
+import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { DecideHost, DecidePlan, DecideSnapshot } from '../../assistant/help-me-decide';
 import { ProductDto, ProductMetadata } from '../../models/product';
@@ -11,9 +12,15 @@ import { DecideProposalComponent } from './decide-proposal.component';
 const product = { id: 719, name: 'Custom Product', optionGroups: [], metadata: new ProductMetadata(), attributeDetails: [] } as unknown as ProductDto;
 const sizeNamed = (name: string) => SizeOptions.find((size) => size.name === name)!;
 
-/** A sidebar as the card sees it: what is chosen, and what it does when asked to apply a plan */
+/** A sidebar as the card sees it: what is chosen (signals, as on the page), and what it does when asked to apply a plan */
 class Sidebar implements DecideHost {
-  size: SizeOption = sizeNamed('30x40');
+  private readonly chosen = signal<SizeOption>(sizeNamed('30x40'));
+  get size(): SizeOption {
+    return this.chosen();
+  }
+  set size(size: SizeOption) {
+    this.chosen.set(size);
+  }
   plans: DecidePlan[] = [];
   constructor(private readonly carryOut: (sidebar: Sidebar, plan: DecidePlan) => boolean) {}
 
@@ -81,6 +88,24 @@ describe('The proposal card of Help me decide', () => {
     expect(proposal.failed()).toBeFalse();
     expect(applied.length).toBe(1);
     expect(text()).toContain('assistant.decide.applied');
+  });
+
+  it('offers Apply again when the page is changed back after it was applied', async () => {
+    const sidebar = new Sidebar((self, plan) => {
+      self.size = plan.size!;
+      return true;
+    });
+    const proposal = card(sidebar);
+    await proposal.apply();
+    fixture.detectChanges();
+    expect(proposal.done()).toBeTrue();
+
+    sidebar.size = sizeNamed('30x40');
+    fixture.detectChanges();
+
+    expect(proposal.done()).toBeFalse();
+    expect(text()).toContain('assistant.decide.apply');
+    expect(text()).not.toContain('assistant.decide.applied');
   });
 
   it('says it did not go through when the sidebar could do nothing, and keeps Apply', async () => {

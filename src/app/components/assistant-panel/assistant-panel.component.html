@@ -1,29 +1,57 @@
-<!-- Above Preview & Design (z 51/52) and its dialogs (60); toasts (100) stay on top -->
-<div class="fixed inset-0 z-[70] bg-black/30 transition-opacity duration-300" [class.opacity-100]="shown()" [class.opacity-0]="!shown()" [class.pointer-events-none]="!shown()" (click)="close()"></div>
+<!-- Phones: the page dims behind the sheet. From sm up the panel floats in a corner and the page stays in use -->
+<div
+  class="fixed inset-0 z-[70] bg-slate-900/45 transition-opacity duration-300 sm:hidden"
+  [class.opacity-100]="shown()"
+  [class.opacity-0]="!shown()"
+  [class.pointer-events-none]="!shown()"
+  (click)="close()"
+></div>
 
-<!-- A drawer in the look of the cart's from sm up; the whole screen on phones -->
+<!-- Above Preview & Design (z 51/52) and its dialogs (60); toasts (100) stay on top.
+     A card in the bottom right corner from sm up; the whole screen on phones -->
 <aside
   #panel
   role="dialog"
-  aria-modal="true"
+  [attr.aria-modal]="modal() ? 'true' : null"
   [attr.aria-labelledby]="titleId"
   [attr.inert]="shown() ? null : ''"
-  class="fixed top-0 right-0 z-[71] flex h-full w-full flex-col border-l border-slate-200 bg-white transition-transform duration-300 ease-out sm:w-[440px]"
-  [class.shadow-2xl]="shown()"
-  [class.translate-x-0]="shown()"
-  [class.translate-x-full]="!shown()"
+  class="fixed right-0 bottom-0 z-[71] flex h-full w-full origin-bottom-right flex-col overflow-hidden bg-[#f6f5f1] transition-[transform,opacity] duration-300 ease-out sm:right-5 sm:bottom-5 sm:h-[min(42rem,calc(100dvh-2.5rem))] sm:w-[26rem] sm:rounded-[1.75rem] sm:shadow-[0_28px_70px_-18px_rgba(15,23,42,0.45),0_0_0_1px_rgba(15,23,42,0.07)]"
+  [class]="shown() ? 'translate-y-0 scale-100 opacity-100' : 'pointer-events-none translate-y-full opacity-0 sm:translate-y-6 sm:scale-95'"
   [style.height.px]="viewport()?.height"
   [style.top.px]="viewport()?.top"
 >
-  <header class="flex items-center justify-between gap-3 border-b border-slate-100 bg-slate-50/50 px-5 py-4">
-    <div class="min-w-0">
-      <h2 [id]="titleId" class="m-0 text-lg font-semibold tracking-tight text-slate-900">{{ title() }}</h2>
-      <p class="m-0 mt-0.5 text-xs text-slate-500">{{ 'assistant.aiNote' | t }}</p>
+  <header class="flex shrink-0 items-center gap-3 bg-gradient-to-br from-[#2a3b6b] to-[#40589b] px-4 pt-[max(0.875rem,env(safe-area-inset-top))] pb-3.5 sm:px-5">
+    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-white/25" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor">
+        <path d="M10 3.5l1.6 4.4a3 3 0 0 0 1.8 1.8l4.4 1.6-4.4 1.6a3 3 0 0 0-1.8 1.8L10 19.1l-1.6-4.4a3 3 0 0 0-1.8-1.8L2.2 11.3l4.4-1.6a3 3 0 0 0 1.8-1.8L10 3.5z" />
+        <path d="M18.5 2.5l.7 1.9c.2.5.6.9 1.1 1.1l1.9.7-1.9.7c-.5.2-.9.6-1.1 1.1l-.7 1.9-.7-1.9a1.8 1.8 0 0 0-1.1-1.1l-1.9-.7 1.9-.7c.5-.2.9-.6 1.1-1.1l.7-1.9z" opacity=".75" />
+      </svg>
+    </span>
+    <div class="min-w-0 flex-1">
+      <h2 [id]="titleId" class="m-0 truncate text-[17px] leading-tight font-semibold tracking-tight !text-white">{{ title() }}</h2>
+      <p class="m-0 mt-1 flex items-center gap-1.5 text-xs leading-none text-white/70">
+        <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span>
+        <span class="truncate">{{ 'assistant.aiNote' | t }}</span>
+      </p>
     </div>
+    @if (messages().length) {
+      <button
+        type="button"
+        class="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-white/75 transition-colors hover:bg-white/15 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white/70"
+        [attr.aria-label]="'assistant.newConversation' | t"
+        [attr.title]="'assistant.newConversation' | t"
+        (click)="startOver()"
+      >
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 3-6.7" />
+          <path d="M3 4v4.5h4.5" />
+        </svg>
+      </button>
+    }
     <button
       #closeButton
       type="button"
-      class="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#384f8c]/45"
+      class="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-white/75 transition-colors hover:bg-white/15 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white/70"
       [attr.aria-label]="'a11y.close' | t"
       (click)="close()"
     >
@@ -32,16 +60,43 @@
   </header>
 
   <!-- relative: the lines measure their place from the list itself (the newest answer is scrolled to its first line) -->
-  <div #list role="log" aria-live="polite" class="relative flex flex-1 flex-col gap-3 overflow-y-auto overscroll-contain px-5 py-4">
-    @if (greeting(); as hello) {
-      <p class="m-0 max-w-[88%] self-start rounded-2xl rounded-bl-md bg-slate-100 px-3.5 py-2.5 text-[15px] leading-relaxed whitespace-pre-line text-slate-800">{{ hello }}</p>
+  <div #list role="log" aria-live="polite" class="relative flex flex-1 flex-col gap-3 overflow-y-auto overscroll-contain px-4 py-4 sm:px-5">
+    @if (!messages().length && !pending()) {
+      <!-- Before the first message: what the assistant is for, and a few questions to start from -->
+      <div class="my-auto flex flex-col items-center px-2 py-4 text-center">
+        @if (greeting(); as hello) {
+          <p class="m-0 max-w-[21rem] text-[15px] leading-relaxed text-balance text-slate-700">{{ hello }}</p>
+        }
+        @if (suggestions().length) {
+          <ul class="m-0 mt-5 flex w-full list-none flex-col gap-2 p-0">
+            @for (suggestion of suggestions(); track suggestion) {
+              <li>
+                <button
+                  type="button"
+                  class="group flex w-full cursor-pointer items-center justify-between gap-3 rounded-2xl border border-slate-200/90 bg-white px-4 py-3 text-left text-sm leading-snug text-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all hover:border-[#384f8c]/45 hover:shadow-[0_4px_14px_-6px_rgba(56,79,140,0.35)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#384f8c]/45 disabled:cursor-default disabled:opacity-50"
+                  [disabled]="!canType()"
+                  (click)="ask(suggestion)"
+                >
+                  <span>{{ suggestion }}</span>
+                  <svg class="shrink-0 text-slate-300 transition-colors group-hover:text-[#384f8c]" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </button>
+              </li>
+            }
+          </ul>
+        }
+      </div>
     }
 
     @for (message of messages(); track message.id) {
       @if (message.role === 'user') {
-        <p class="m-0 max-w-[88%] self-end rounded-2xl rounded-br-md bg-[#384f8c] px-3.5 py-2.5 text-[15px] leading-relaxed break-words whitespace-pre-line text-white">{{ message.text }}</p>
+        <p class="m-0 max-w-[85%] self-end rounded-[1.25rem] rounded-br-md bg-[#384f8c] px-4 py-2.5 text-[15px] leading-relaxed break-words whitespace-pre-line text-white shadow-[0_1px_2px_rgba(15,23,42,0.12)]">{{ message.text }}</p>
       } @else {
-        <p data-answer class="m-0 max-w-[88%] self-start rounded-2xl rounded-bl-md bg-slate-100 px-3.5 py-2.5 text-[15px] leading-relaxed break-words whitespace-pre-line text-slate-800">
+        <p
+          data-answer
+          class="m-0 max-w-[92%] self-start rounded-[1.25rem] rounded-bl-md border border-slate-200/80 bg-white px-4 py-2.5 text-[15px] leading-relaxed break-words whitespace-pre-line text-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.04)]"
+        >
           {{ message.text }}
         </p>
         <!-- What the assistant answered besides text, drawn by the page (a proposal card, the prints it found, links) -->
@@ -55,23 +110,23 @@
 
     <!-- The answer comes in one piece: until then, three quiet dots -->
     @if (pending()) {
-      <p class="m-0 flex items-center gap-2 self-start rounded-2xl rounded-bl-md bg-slate-100 px-3.5 py-3 text-sm text-slate-500">
+      <p class="m-0 flex items-center gap-2.5 self-start rounded-[1.25rem] rounded-bl-md border border-slate-200/80 bg-white px-4 py-3 text-sm text-slate-500 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
         <span class="flex gap-1" aria-hidden="true">
-          <span class="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-400 [animation-delay:-0.3s]"></span>
-          <span class="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-400 [animation-delay:-0.15s]"></span>
-          <span class="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-400"></span>
+          <span class="h-1.5 w-1.5 animate-bounce rounded-full bg-[#384f8c]/60 [animation-delay:-0.3s]"></span>
+          <span class="h-1.5 w-1.5 animate-bounce rounded-full bg-[#384f8c]/60 [animation-delay:-0.15s]"></span>
+          <span class="h-1.5 w-1.5 animate-bounce rounded-full bg-[#384f8c]/60"></span>
         </span>
         {{ 'assistant.thinking' | t }}
       </p>
     }
 
     @if (noticeKey(); as key) {
-      <div class="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-sm leading-snug text-slate-600" role="status">
+      <div class="rounded-2xl border border-amber-200/80 bg-amber-50 px-4 py-3 text-sm leading-snug text-amber-900" role="status">
         <p class="m-0">{{ key | t }}</p>
         @if (conversationFull()) {
           <button
             type="button"
-            class="mt-2.5 cursor-pointer rounded-full border border-[#384f8c] bg-white px-3.5 py-1.5 text-sm font-medium text-[#384f8c] transition-colors hover:bg-[#384f8c] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#384f8c]/45"
+            class="mt-2.5 cursor-pointer rounded-full bg-[#384f8c] px-4 py-1.5 text-sm font-medium text-white transition-colors hover:bg-[#2f4377] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#384f8c]/45"
             (click)="startOver()"
           >
             {{ 'assistant.newConversation' | t }}
@@ -81,18 +136,18 @@
     }
   </div>
 
-  <form class="border-t border-slate-100 bg-white px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]" (submit)="send($event)">
+  <form class="shrink-0 border-t border-slate-200/70 bg-white px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-4" (submit)="send($event)">
     @if (remainingHint(); as left) {
-      <p class="m-0 mb-2 px-1 text-xs text-slate-500">{{ (left === 1 ? 'assistant.oneLeft' : 'assistant.left') | t: { count: left } }}</p>
+      <p class="m-0 mb-2 px-2 text-xs text-slate-500">{{ (left === 1 ? 'assistant.oneLeft' : 'assistant.left') | t: { count: left } }}</p>
     }
-    <div class="flex items-end gap-2">
+    <div class="flex items-end gap-2 rounded-[1.5rem] border border-slate-200 bg-[#f6f5f1] py-1.5 pr-1.5 pl-4 transition-colors focus-within:border-[#384f8c]/60 focus-within:bg-white">
       <label class="sr-only" [attr.for]="titleId + '-field'">{{ 'assistant.placeholder' | t }}</label>
       <!-- 16 px: iOS zooms in on anything smaller -->
       <textarea
         #field
         [id]="titleId + '-field'"
-        rows="2"
-        class="max-h-36 min-h-[3.25rem] flex-1 resize-none rounded-2xl border border-slate-200 bg-white px-3.5 py-2.5 text-base leading-snug text-slate-900 placeholder:text-slate-400 focus:border-[#384f8c] focus:outline-none disabled:bg-slate-50 disabled:text-slate-400"
+        rows="1"
+        class="max-h-32 min-h-[2.5rem] flex-1 resize-none border-0 bg-transparent px-0 py-2 text-base leading-snug text-slate-900 placeholder:text-slate-400 focus:ring-0 focus:outline-none disabled:text-slate-400"
         [attr.maxlength]="maxMessageChars()"
         [placeholder]="'assistant.placeholder' | t"
         [disabled]="!canType()"
@@ -102,11 +157,11 @@
       ></textarea>
       <button
         type="submit"
-        class="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#384f8c] text-white transition-colors hover:bg-[#2f4377] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#384f8c]/45 disabled:cursor-default disabled:bg-slate-200 disabled:text-slate-400"
+        class="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#384f8c] text-white transition-colors hover:bg-[#2f4377] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#384f8c]/45 disabled:cursor-default disabled:bg-slate-200 disabled:text-slate-400"
         [disabled]="!canSend()"
         [attr.aria-label]="'assistant.send' | t"
       >
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 19V5M5 12l7-7 7 7" />
         </svg>
       </button>

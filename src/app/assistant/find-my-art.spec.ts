@@ -82,7 +82,7 @@ describe('Find my art: the definition file', () => {
     expect(definition.model).toBe('claude-haiku-5-5');
     expect(definition.settings.allowImage).toBeFalse();
     expect(definition.settings.maxOutputTokens).toBe(2000);
-    expect(definition.settings.retrieval).toEqual({ documentTypes: ['product'], topK: 30, minScore: 0.35, queryMessages: 3 });
+    expect(definition.settings.retrieval).toEqual({ documentTypes: ['product'], topK: 12, minScore: 0.35, queryMessages: 3 });
     expect(definition.settings.inlineDocuments).toEqual([]);
   });
 

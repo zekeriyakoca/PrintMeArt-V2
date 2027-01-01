@@ -24,9 +24,11 @@ const MAX_LINKS = 4;
 
 /** A link of an answer, ready to show: an address in this language, and its words (a key of the dictionary, or a name as it is) */
 export interface ServiceLink {
-  kind: 'contact' | 'art-request' | 'test-print' | 'paper' | 'guide' | 'product-list';
+  kind: 'contact' | 'art-request' | 'test-print' | 'paper' | 'guide' | 'product-list' | 'returns' | 'withdraw';
   /** An app address without the language; the router adds it */
   path: string;
+  /** The part of the page the link leads to */
+  fragment?: string;
   labelKey?: string;
   label?: string;
 }
@@ -61,6 +63,10 @@ function linkOf(kind: string, slug: string, language: string): ServiceLink | nul
   switch (kind) {
     case 'contact':
       return { kind, path: '/contact', labelKey: 'footer.contact' };
+    case 'returns':
+      return { kind, path: '/legal', fragment: 'returns', labelKey: 'footer.returns' };
+    case 'withdraw':
+      return { kind, path: '/withdraw', labelKey: 'footer.withdraw' };
     case 'art-request':
       return { kind, path: artRequestPath(language), labelKey: 'artRequest.search.link' };
     case 'test-print':

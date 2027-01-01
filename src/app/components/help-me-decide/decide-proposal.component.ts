@@ -30,7 +30,7 @@ export class DecideProposalComponent {
   private readonly i18n = inject(TranslationService);
   private readonly translate = (key: string, params?: Record<string, string | number>) => this.i18n.t(key, params);
 
-  /** The lines as they were applied: from then on the card no longer follows the page */
+  /** The lines as they were applied: the card shows them for as long as the page stays as proposed */
   private readonly appliedRows = signal<DecideRow[] | null>(null);
   readonly done = computed(() => this.appliedRows() !== null);
   /** The lines being applied at this moment: they stay as they were while the page changes under them */
@@ -43,6 +43,12 @@ export class DecideProposalComponent {
   readonly rows = computed(() => this.appliedRows() ?? this.applying() ?? planRows(this.plan(), this.host().decideSnapshot(), this.translate));
   /** The design is set in Preview & Design: said before Apply opens it */
   readonly opensEditor = computed(() => !this.done() && !this.host().decideSnapshot().editing && planFields(this.plan()).some((field) => DESIGN_FIELDS.includes(field)));
+
+  /** Applied, and the page has since been changed (or the design discarded): the card follows the page again, with Apply */
+  private readonly undone = effect(() => {
+    if (this.appliedRows() === null || this.busy()) return;
+    if (!isEmptyPlan(this.plan())) untracked(() => this.appliedRows.set(null));
+  });
 
   private announced = false;
   private readonly shownEffect = effect(() => {

@@ -134,6 +134,8 @@ All prices include VAT. Payment is processed securely through iDEAL, credit card
 
 Use these in "links". The page opens in the visitor's language.
 - contact: the contact page (email, phone, form).
+- returns: the returns part of the shop's terms (return period, how to send a print back, refunds).
+- withdraw: the form to withdraw from an order.
 - art-request: the page to request an artwork that is not in the collection.
 - test-print: the page to ask for a test print or paper samples.
 - paper: the papers. slug null = all papers; or one of: hahnemuhle-photo-rag, hahnemuhle-museum-etching, hahnemuhle-fineart-baryta, premium-poster, premium-poster-silk, canson-baryta-photographique, hahnemuhle-photo-pearl.

@@ -2217,7 +2217,10 @@
       "portrait": "Portrait",
       "landscape": "Landscape",
       "position": "Position",
-      "centred": "Centred"
+      "centred": "Centred",
+      "suggest1": "It will hang above the sofa",
+      "suggest2": "Which paper suits a bright room?",
+      "suggest3": "Which size fits a narrow wall?"
     },
     "find": {
       "entry": "Describe what you are looking for",
@@ -2229,14 +2232,22 @@
         "both": "Are you looking for {{title}} by {{artist}}? We can request it from the museum and print it for you.",
         "title": "Are you looking for {{title}}? We can request it from the museum and print it for you.",
         "artist": "Are you looking for a work by {{artist}}? We can request it from the museum and print it for you."
-      }
+      },
+      "suggest1": "Something calm for the bedroom",
+      "suggest2": "A colourful still life with flowers",
+      "suggest3": "A Dutch landscape with water"
     },
     "service": {
       "title": "Ask a question",
       "greeting": "What would you like to know? I can tell you about our papers, sizes and frames, about delivery and returns, and about how we print.",
       "artworkEntry": "Ask about this artwork",
       "artworkTitle": "Ask about this artwork",
-      "artworkGreeting": "What would you like to know about this artwork or about its print?"
+      "artworkGreeting": "What would you like to know about this artwork or about its print?",
+      "suggest1": "How long does delivery take?",
+      "suggest2": "Which paper should I choose?",
+      "suggest3": "Can I return a print?",
+      "artworkSuggest1": "Tell me about this artwork",
+      "artworkSuggest2": "Which paper suits this work?"
     }
   }
 }

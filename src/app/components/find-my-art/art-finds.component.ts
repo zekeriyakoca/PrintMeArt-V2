@@ -8,7 +8,8 @@ import { LanguageService } from '../../services/i18n/language.service';
 import { TranslatePipe } from '../../services/i18n/translate.pipe';
 import { AnalyticsService } from '../../services/telemetry/analytics.service';
 import { artRequestPath, ASKED_STATE } from '../../shared/art-request-path';
-import { ProductCardComponent } from '../product-card/product-card.component';
+import { ProductNamePipe } from '../../shared/product-name.pipe';
+import { productPath } from '../../shared/product-path';
 
 /** A work the assistant picked, with the print it stands for */
 interface Found extends ArtFind {
@@ -17,17 +18,18 @@ interface Found extends ArtFind {
 
 /**
  * Under an answer of "Find my art": the prints the assistant picked, each with its reason, and, when the visitor
- * means an artwork the shop does not have, the offer to request it. The prints are the catalogue's own cards, fetched
+ * means an artwork the shop does not have, the offer to request it. The prints are fetched from the catalogue
  * by id; an id the catalogue does not know (any more) is simply not shown.
  */
 @Component({
   selector: 'app-art-finds',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ProductCardComponent, RouterLink, TranslatePipe],
+  imports: [ProductNamePipe, RouterLink, TranslatePipe],
   templateUrl: './art-finds.component.html',
-  host: { class: 'block self-stretch empty:hidden' },
+  host: { class: 'flex flex-col gap-2 self-stretch empty:hidden' },
 })
 export class ArtFindsComponent {
+  readonly productPath = productPath;
   /** `data` of the answer, as it came */
   readonly data = input<unknown>(null);
   readonly conversationId = input<string | null>(null);
