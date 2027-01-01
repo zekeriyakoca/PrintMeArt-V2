@@ -2343,9 +2343,6 @@
     "thinking": "Einen Moment…",
     "placeholder": "Nachricht schreiben",
     "send": "Senden",
-    "left": "Noch {{count}} Nachrichten in diesem Gespräch",
-    "oneLeft": "Noch 1 Nachricht in diesem Gespräch",
-    "conversationFull": "Dieses Gespräch ist voll. Starte ein neues, um weiterzumachen.",
     "newConversation": "Neues Gespräch",
     "notice": {
       "rate_limited": "Das ging schnell. Warte kurz und sende es noch einmal.",
@@ -2367,9 +2364,17 @@
       "landscape": "Querformat",
       "position": "Position",
       "centred": "Zentriert",
-      "suggest1": "Er soll über dem Sofa hängen",
-      "suggest2": "Welches Papier passt zu einem hellen Raum?",
-      "suggest3": "Welches Format passt an eine schmale Wand?"
+      "start": {
+        "art1": "Welches Format über einem 2-Meter-Sofa?",
+        "art2": "Poster oder Fine-Art-Papier für dieses Werk?",
+        "art3": "Es ist ein Geschenk: Was würdest du wählen?",
+        "photo1": "Ist mein Foto scharf genug für einen großen Druck?",
+        "photo2": "Welches Papier passt zu meinem Foto?",
+        "photo3": "Welches Format über einem 2-Meter-Sofa?",
+        "editor1": "Das ganze Bild zeigen oder das Papier füllen?",
+        "editor2": "Passt ein weißer Rand dazu?",
+        "editor3": "Welches Format passt am besten zu diesem Werk?"
+      }
     },
     "find": {
       "entry": "Beschreibe, was du suchst",
@@ -2384,7 +2389,8 @@
       },
       "suggest1": "Etwas Ruhiges fürs Schlafzimmer",
       "suggest2": "Ein farbenfrohes Stillleben mit Blumen",
-      "suggest3": "Eine holländische Landschaft mit Wasser"
+      "suggest3": "Das Gemälde vom Mädchen mit dem Perlenohrring",
+      "suggest4": "Ein Geschenk für jemanden, der das Meer liebt"
     },
     "service": {
       "title": "Frage stellen",
@@ -2396,7 +2402,10 @@
       "suggest2": "Welches Papier soll ich wählen?",
       "suggest3": "Kann ich einen Druck zurückgeben?",
       "artworkSuggest1": "Erzähl mir von diesem Kunstwerk",
-      "artworkSuggest2": "Welches Papier passt zu diesem Werk?"
-    }
+      "artworkSuggest2": "Welches Papier passt zu diesem Werk?",
+      "suggest4": "Könnt ihr ein Werk drucken, das nicht im Shop ist?",
+      "artworkSuggest3": "In welchem Format wirkt es am schönsten?"
+    },
+    "quickReplies": "Schnellantworten"
   }
 }

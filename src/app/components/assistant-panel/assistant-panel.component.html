@@ -92,6 +92,10 @@
     @for (message of messages(); track message.id) {
       @if (message.role === 'user') {
         <p class="m-0 max-w-[85%] self-end rounded-[1.25rem] rounded-br-md bg-[#384f8c] px-4 py-2.5 text-[15px] leading-relaxed break-words whitespace-pre-line text-white shadow-[0_1px_2px_rgba(15,23,42,0.12)]">{{ message.text }}</p>
+      } @else if (message.role === 'divider') {
+        <p class="m-0 my-1 flex items-center gap-3 text-[11px] tracking-wide text-slate-400 uppercase" role="separator">
+          <span class="h-px flex-1 bg-slate-200"></span>{{ 'assistant.newConversation' | t }}<span class="h-px flex-1 bg-slate-200"></span>
+        </p>
       } @else {
         <p
           data-answer
@@ -106,6 +110,23 @@
           }
         }
       }
+    }
+
+    <!-- What the visitor might say next, offered by the assistant under its newest answer: a tap sends it -->
+    @if (quickReplies().length) {
+      <ul class="m-0 flex list-none flex-wrap gap-1.5 p-0" [attr.aria-label]="'assistant.quickReplies' | t">
+        @for (reply of quickReplies(); track reply) {
+          <li class="max-w-full">
+            <button
+              type="button"
+              class="max-w-full cursor-pointer rounded-full border border-[#384f8c]/30 bg-white px-3.5 py-2 text-left text-[13px] leading-snug font-medium text-[#384f8c] shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-colors hover:border-[#384f8c] hover:bg-[#384f8c] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#384f8c]/45"
+              (click)="ask(reply, 'quick_reply')"
+            >
+              {{ reply }}
+            </button>
+          </li>
+        }
+      </ul>
     }
 
     <!-- The answer comes in one piece: until then, three quiet dots -->
@@ -123,23 +144,11 @@
     @if (noticeKey(); as key) {
       <div class="rounded-2xl border border-amber-200/80 bg-amber-50 px-4 py-3 text-sm leading-snug text-amber-900" role="status">
         <p class="m-0">{{ key | t }}</p>
-        @if (conversationFull()) {
-          <button
-            type="button"
-            class="mt-2.5 cursor-pointer rounded-full bg-[#384f8c] px-4 py-1.5 text-sm font-medium text-white transition-colors hover:bg-[#2f4377] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#384f8c]/45"
-            (click)="startOver()"
-          >
-            {{ 'assistant.newConversation' | t }}
-          </button>
-        }
       </div>
     }
   </div>
 
   <form class="shrink-0 border-t border-slate-200/70 bg-white px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-4" (submit)="send($event)">
-    @if (remainingHint(); as left) {
-      <p class="m-0 mb-2 px-2 text-xs text-slate-500">{{ (left === 1 ? 'assistant.oneLeft' : 'assistant.left') | t: { count: left } }}</p>
-    }
     <div class="flex items-end gap-2 rounded-[1.5rem] border border-slate-200 bg-[#f6f5f1] py-1.5 pr-1.5 pl-4 transition-colors focus-within:border-[#384f8c]/60 focus-within:bg-white">
       <label class="sr-only" [attr.for]="titleId + '-field'">{{ 'assistant.placeholder' | t }}</label>
       <!-- 16 px: iOS zooms in on anything smaller -->

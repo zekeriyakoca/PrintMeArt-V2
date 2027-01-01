@@ -2344,9 +2344,6 @@
     "thinking": "Even denken…",
     "placeholder": "Typ je bericht",
     "send": "Versturen",
-    "left": "Nog {{count}} berichten in dit gesprek",
-    "oneLeft": "Nog 1 bericht in dit gesprek",
-    "conversationFull": "Dit gesprek is vol. Begin een nieuw gesprek om verder te gaan.",
     "newConversation": "Nieuw gesprek",
     "notice": {
       "rate_limited": "Dat ging snel. Wacht even en verstuur het opnieuw.",
@@ -2368,9 +2365,17 @@
       "landscape": "Liggend",
       "position": "Positie",
       "centred": "Gecentreerd",
-      "suggest1": "Hij komt boven de bank te hangen",
-      "suggest2": "Welk papier past bij een lichte kamer?",
-      "suggest3": "Welk formaat past op een smalle muur?"
+      "start": {
+        "art1": "Welk formaat boven een bank van 2 meter?",
+        "art2": "Poster of fine-art papier voor dit werk?",
+        "art3": "Het is een cadeau: wat zou jij kiezen?",
+        "photo1": "Is mijn foto scherp genoeg voor een grote print?",
+        "photo2": "Welk papier past bij mijn foto?",
+        "photo3": "Welk formaat boven een bank van 2 meter?",
+        "editor1": "Het hele beeld tonen of het papier vullen?",
+        "editor2": "Staat een witte rand er mooi bij?",
+        "editor3": "Welk formaat past het best bij dit werk?"
+      }
     },
     "find": {
       "entry": "Beschrijf wat je zoekt",
@@ -2385,7 +2390,8 @@
       },
       "suggest1": "Iets rustigs voor de slaapkamer",
       "suggest2": "Een kleurrijk stilleven met bloemen",
-      "suggest3": "Een Hollands landschap met water"
+      "suggest3": "Het schilderij van het meisje met de parel",
+      "suggest4": "Een cadeau voor iemand die van de zee houdt"
     },
     "service": {
       "title": "Stel een vraag",
@@ -2397,7 +2403,10 @@
       "suggest2": "Welk papier moet ik kiezen?",
       "suggest3": "Kan ik een print retourneren?",
       "artworkSuggest1": "Vertel me over dit kunstwerk",
-      "artworkSuggest2": "Welk papier past bij dit werk?"
-    }
+      "artworkSuggest2": "Welk papier past bij dit werk?",
+      "suggest4": "Kunnen jullie een werk printen dat niet in de shop staat?",
+      "artworkSuggest3": "In welk formaat komt het het mooist uit?"
+    },
+    "quickReplies": "Snelle antwoorden"
   }
 }

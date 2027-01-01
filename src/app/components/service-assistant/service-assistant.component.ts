@@ -11,7 +11,7 @@ import { ServiceLinksComponent } from './service-links.component';
 /**
  * "Ask a question" and, on a product page, "Ask about this artwork": the chat panel with the assistant that answers
  * from what the shop says about itself, and points to the page that says more. One for the whole shop, in the app's
- * shell, so a conversation is still there on the next page; on the page of another artwork it starts over. Fetched
+ * shell: the general conversation is one for the whole visit, and each artwork asked about has its own. Fetched
  * when first opened.
  */
 @Component({
@@ -25,13 +25,13 @@ import { ServiceLinksComponent } from './service-links.component';
       [greeting]="(aboutArtwork() ? 'assistant.service.artworkGreeting' : 'assistant.service.greeting') | t"
       [suggestions]="
         aboutArtwork()
-          ? ['assistant.service.artworkSuggest1' | t, 'assistant.service.artworkSuggest2' | t]
-          : ['assistant.service.suggest1' | t, 'assistant.service.suggest2' | t, 'assistant.service.suggest3' | t]
+          ? ['assistant.service.artworkSuggest1' | t, 'assistant.service.artworkSuggest2' | t, 'assistant.service.artworkSuggest3' | t]
+          : ['assistant.service.suggest1' | t, 'assistant.service.suggest2' | t, 'assistant.service.suggest3' | t, 'assistant.service.suggest4' | t]
       "
       [contextProvider]="context"
       [dataTemplate]="links"
       [source]="desk.source()"
-      [topic]="desk.artworkId()"
+      [topic]="aboutArtwork() ? desk.artworkId() : null"
       [(open)]="desk.open"
     />
     <ng-template #links let-data>

@@ -87,7 +87,7 @@ describe('Find my art: the definition file', () => {
   });
 
   it('gives an answer the panel can read: reply, items and notInCatalogue', () => {
-    expect(schema.required).toEqual(['reply', 'items', 'notInCatalogue']);
+    expect(schema.required).toEqual(['reply', 'items', 'notInCatalogue', 'suggestions']);
     expect(schema.properties?.['items'].items?.properties?.['id'].type).toBe('integer');
     expect(schema.properties?.['items'].items?.required).toEqual(['id', 'reason']);
     const missing = schema.properties?.['notInCatalogue'].anyOf?.find((option) => option.type === 'object');
