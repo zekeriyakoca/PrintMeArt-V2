@@ -11,7 +11,8 @@ import { IconComponent } from '../shared/icon/icon.component';
 /** One line of the conversation */
 export interface AssistantMessage {
   id: string;
-  role: 'user' | 'assistant';
+  /** 'divider': the line where a new conversation with the assistant began, drawn between the old lines and the new */
+  role: 'user' | 'assistant' | 'divider';
   text: string;
   /** What the assistant answered besides its text; the page's own template draws it (a proposal, a list of works) */
   data: Record<string, unknown> | null;
@@ -32,8 +33,9 @@ export type AssistantContextProvider = (sent: { withImage: boolean }) => unknown
 /** Gives the picture the assistant may look at, or null while there is none; asked with each message until one has gone along */
 export type AssistantImageProvider = () => Promise<AssistantImage | null>;
 
-/** From this many messages left, the panel says how many there are */
-const REMAINING_HINT_FROM = 3;
+/** Quick replies under an answer: at most this many, each at most this long */
+const MAX_QUICK_REPLIES = 3;
+const MAX_QUICK_REPLY_CHARS = 80;
 /** From here up the panel is a card in a corner and the page stays in use; below, it is a full-screen sheet (Tailwind's sm) */
 const CARD_MIN_WIDTH_PX = 640;
 /** The box grows with what is typed, up to this height */
@@ -50,7 +52,10 @@ let instances = 0;
  * template for what the assistant answers besides text. The answer is not streamed, so a turn shows "thinking" until
  * it is there.
  *
- * It stays on the page once made (closed, it is off screen), so a conversation is still there when it is opened again.
+ * It stays on the page once made (closed, it is off screen), and a conversation is kept for the visit: one per
+ * assistant, and one per topic where the page has such a thing (an artwork). It is there again on the next page, when
+ * the visitor comes back to an artwork, and after a reload. The visitor never has to start a new one: when the
+ * service's conversation is full, the next message quietly opens another.
  * Fetched only when first opened: use it inside `@defer`.
  */
 @Component({
@@ -79,17 +84,17 @@ export class AssistantPanelComponent {
    */
   readonly seed = input('');
   /**
-   * What the conversation is about, where the page has such a thing (the product's id). When it becomes another, the
-   * conversation starts over: what was said about one artwork is not carried to the next
+   * What the conversation is about, where the page has such a thing (the product's id). Each topic has its own
+   * conversation: what was said about one artwork is not carried to the next, and is there again on the way back
    */
   readonly topic = input<string | number | null>(null);
   /** A few questions to start from, shown under the greeting until the first message; a tap sends one */
   readonly suggestions = input<string[]>([]);
   /**
-   * Keep the conversation when the page the panel lives on is left and come back to (the list of prints). Not for a
-   * panel with a topic: that one belongs to its page
+   * Keep the conversation for the visit. Off where what it is about cannot be told apart later (the visitor's own
+   * photo: the next upload is another picture): then it lasts as long as the page
    */
-  readonly remember = input(false);
+  readonly remember = input(true);
   /** The service's limit on one message */
   readonly maxMessageChars = input(500);
   readonly open = model(false);
@@ -126,25 +131,30 @@ export class AssistantPanelComponent {
   private sequence = 0;
   /** Counted up when the conversation starts over */
   private conversation = 0;
-  /** The topic the conversation so far is about */
-  private lastTopic: string | number | null = null;
+  /** The assistant and topic the conversation on screen belongs to */
+  private conversationKey: string | null = null;
+  /** Where that conversation is kept; null while it is not to be kept */
+  private memoryKey: string | null = null;
+  /** How the message being sent came about, for the statistics: typed, or one of the ready-made ones */
+  private via: 'typed' | 'starter' | 'quick_reply' = 'typed';
 
-  /** This conversation takes no more messages: a new one can be started */
-  readonly conversationFull = computed(() => this.notice() === 'conversation_limit' || this.remaining() === 0);
   /** No more messages today */
   readonly dayFull = computed(() => this.notice() === 'daily_limit');
-  readonly canType = computed(() => !this.conversationFull() && !this.dayFull());
+  readonly canType = computed(() => !this.dayFull());
   readonly canSend = computed(() => this.canType() && !this.pending() && this.draft().trim().length > 0);
-  /** Said only near the end, so a conversation does not stop without warning */
-  readonly remainingHint = computed(() => {
-    const left = this.remaining();
-    return left !== null && left > 0 && left <= REMAINING_HINT_FROM ? left : null;
-  });
-  /** The line under the conversation when something stands in the way; a full conversation has its own */
+  /** The line under the conversation when something stands in the way */
   readonly noticeKey = computed(() => {
-    if (this.conversationFull()) return 'assistant.conversationFull';
     const notice = this.notice();
-    return notice ? `assistant.notice.${notice}` : null;
+    return notice && notice !== 'conversation_limit' ? `assistant.notice.${notice}` : null;
+  });
+  /** What the assistant offers as the visitor's next message, under its newest answer: a tap sends one */
+  readonly quickReplies = computed(() => {
+    if (this.pending() || !this.canType()) return [];
+    const last = this.messages().at(-1);
+    const offered = last?.role === 'assistant' ? last.data?.['suggestions'] : null;
+    if (!Array.isArray(offered)) return [];
+    const replies = offered.filter((reply): reply is string => typeof reply === 'string').map((reply) => reply.trim().slice(0, MAX_QUICK_REPLY_CHARS));
+    return [...new Set(replies.filter(Boolean))].slice(0, MAX_QUICK_REPLIES);
   });
 
   /** On the page and moved to <body>: from here the panel can slide in */
@@ -171,25 +181,17 @@ export class AssistantPanelComponent {
       untracked(() => (shown ? this.onShown() : this.onHidden()));
     });
 
-    // Another artwork: a new conversation. A page without a topic (null) leaves the conversation as it is
+    // One conversation per assistant and topic. Another artwork: its own conversation, brought back if there was one
     effect(() => {
       const topic = this.topic();
-      untracked(() => {
-        if (topic === null) return;
-        if (this.lastTopic !== null && topic !== this.lastTopic) this.reset();
-        this.lastTopic = topic;
-      });
-    });
-
-    // What was said before the page was left is there again
-    let recalled = false;
-    effect(() => {
-      const key = this.assistantKey();
+      const key = topic === null ? this.assistantKey() : `${this.assistantKey()}:${topic}`;
       const remember = this.remember();
       untracked(() => {
-        if (recalled || !remember) return;
-        recalled = true;
-        const kept = this.memory.recall<AssistantMessage>(key);
+        this.memoryKey = remember ? key : null;
+        if (key === this.conversationKey) return;
+        this.conversationKey = key;
+        this.reset();
+        const kept = this.memoryKey ? this.memory.recall<AssistantMessage>(this.memoryKey) : null;
         if (!kept) return;
         this.messages.set(kept.messages);
         this.conversationId.set(kept.conversationId);
@@ -198,9 +200,13 @@ export class AssistantPanelComponent {
         this.sequence = kept.messages.length;
       });
     });
+    // Kept as it stands after each answer (not while one is on its way: its question may still come back to the box)
     effect(() => {
       const conversation = { messages: this.messages(), conversationId: this.conversationId(), remaining: this.remaining(), imageSent: this.imageSent };
-      if (this.remember() && !this.pending()) untracked(() => this.memory.keep(this.assistantKey(), conversation));
+      if (this.pending()) return;
+      untracked(() => {
+        if (this.memoryKey) this.memory.keep(this.memoryKey, conversation);
+      });
     });
 
     // The box is as high as what is typed in it
@@ -236,15 +242,25 @@ export class AssistantPanelComponent {
     this.send();
   }
 
-  async send(event?: Event) {
+  async send(event?: Event, again = false) {
     event?.preventDefault();
     if (!this.canSend()) return;
     const text = this.draft().trim().slice(0, this.maxMessageChars());
+    const via = this.via;
+    this.via = 'typed';
+    // The service's conversation is full: this message opens the next one. The lines so far stay where they are
+    const divider: AssistantMessage | null =
+      this.remaining() === 0 && this.conversationId() !== null ? { id: `divider-${++this.sequence}`, role: 'divider', text: '', data: null } : null;
+    if (divider) {
+      this.conversationId.set(null);
+      this.remaining.set(null);
+      this.imageSent = false;
+    }
     const mine: AssistantMessage = { id: `mine-${++this.sequence}`, role: 'user', text, data: null };
     const first = this.conversationId() === null;
     this.notice.set(null);
     this.draft.set('');
-    this.messages.update((messages) => [...messages, mine]);
+    this.messages.update((messages) => [...messages, ...(divider ? [divider] : []), mine]);
     this.pending.set(true);
     const conversation = this.conversation;
 
@@ -254,7 +270,7 @@ export class AssistantPanelComponent {
       const takeImage = this.imageSent ? null : this.imageProvider();
       const image = takeImage ? await takeImage().catch(() => null) : null;
       const context = await this.contextProvider()({ withImage: !!image });
-      this.analytics.trackAssistantMessageSent(this.assistantKey(), { source: this.source(), first, with_image: !!image });
+      this.analytics.trackAssistantMessageSent(this.assistantKey(), { source: this.source(), first, with_image: !!image, via });
       const reply = await this.assistant.chat({
         conversationId: this.conversationId(),
         assistantKey: this.assistantKey(),
@@ -273,22 +289,34 @@ export class AssistantPanelComponent {
     } catch (error) {
       if (conversation !== this.conversation) return;
       // Nothing is lost: the message goes back into the box, to be sent again
-      this.messages.update((messages) => messages.filter((message) => message !== mine));
+      this.messages.update((messages) => messages.filter((message) => message !== mine && message !== divider));
       this.draft.set(text);
-      this.notice.set(error instanceof AssistantError ? error.code : 'failed');
+      const code = error instanceof AssistantError ? error.code : 'failed';
+      // Full without the panel knowing (told so only now): the same message opens the next conversation, once
+      if (code === 'conversation_limit' && !again) {
+        this.remaining.set(0);
+        this.pending.set(false);
+        this.via = via;
+        await this.send(undefined, true);
+        return;
+      }
+      // The next try opens a new conversation again
+      if (divider) this.remaining.set(0);
+      this.notice.set(code);
     } finally {
       if (conversation === this.conversation) this.pending.set(false);
     }
   }
 
-  /** One of the questions under the greeting: sent as it stands */
-  ask(question: string) {
+  /** A ready-made message (a question under the greeting, a quick reply under an answer): sent as it stands */
+  ask(question: string, via: 'starter' | 'quick_reply' = 'starter') {
     if (this.pending() || !this.canType()) return;
+    this.via = via;
     this.draft.set(question);
     this.send();
   }
 
-  /** A full conversation is left behind; the next message starts a new one */
+  /** The conversation is wiped; the next message starts a new one */
   startOver() {
     this.reset();
     this.focusField();

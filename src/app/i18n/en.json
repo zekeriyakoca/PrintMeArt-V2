@@ -2194,9 +2194,6 @@
     "thinking": "Thinking…",
     "placeholder": "Type your message",
     "send": "Send",
-    "left": "{{count}} messages left in this conversation",
-    "oneLeft": "1 message left in this conversation",
-    "conversationFull": "This conversation is full. Start a new one to continue.",
     "newConversation": "New conversation",
     "notice": {
       "rate_limited": "That was quick. Wait a moment and send it again.",
@@ -2218,9 +2215,17 @@
       "landscape": "Landscape",
       "position": "Position",
       "centred": "Centred",
-      "suggest1": "It will hang above the sofa",
-      "suggest2": "Which paper suits a bright room?",
-      "suggest3": "Which size fits a narrow wall?"
+      "start": {
+        "art1": "What size for above a 2-metre sofa?",
+        "art2": "Poster or fine-art paper for this work?",
+        "art3": "It is a gift: what would you choose?",
+        "photo1": "Is my photo sharp enough for a large print?",
+        "photo2": "Which paper suits my photo?",
+        "photo3": "What size for above a 2-metre sofa?",
+        "editor1": "Show the whole image or fill the paper?",
+        "editor2": "Would a white border suit it?",
+        "editor3": "Which size suits this work best?"
+      }
     },
     "find": {
       "entry": "Describe what you are looking for",
@@ -2235,7 +2240,8 @@
       },
       "suggest1": "Something calm for the bedroom",
       "suggest2": "A colourful still life with flowers",
-      "suggest3": "A Dutch landscape with water"
+      "suggest3": "The painting of the girl with the pearl earring",
+      "suggest4": "A gift for someone who loves the sea"
     },
     "service": {
       "title": "Ask a question",
@@ -2247,7 +2253,10 @@
       "suggest2": "Which paper should I choose?",
       "suggest3": "Can I return a print?",
       "artworkSuggest1": "Tell me about this artwork",
-      "artworkSuggest2": "Which paper suits this work?"
-    }
+      "artworkSuggest2": "Which paper suits this work?",
+      "suggest4": "Can you print a work that is not in the shop?",
+      "artworkSuggest3": "Which size does it look best in?"
+    },
+    "quickReplies": "Quick replies"
   }
 }

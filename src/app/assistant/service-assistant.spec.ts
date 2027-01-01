@@ -135,7 +135,7 @@ describe('Ask a question: the definition file', () => {
   it('closes every object and lists all its properties as required, as the Claude API asks', () => {
     const schema = definition.outputSchema;
     const link = schema.properties.links.items;
-    expect(schema.required).toEqual(['reply', 'links']);
+    expect(schema.required).toEqual(['reply', 'links', 'suggestions']);
     expect(link.required).toEqual(['kind', 'slug']);
     expect(schema.additionalProperties).toBeFalse();
     expect(link.additionalProperties).toBeFalse();

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, input, model } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, model } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { assistantImage } from '../../assistant/assistant-image';
 import { DecideHost, DecidePlan, DecidePriceRow, DecideSnapshot, HELP_ME_DECIDE, buildDecideContext, planFields, planSummary, priceAsks, priceRows } from '../../assistant/help-me-decide';
@@ -24,7 +24,8 @@ import { DecideProposalComponent } from './decide-proposal.component';
       [assistantKey]="key"
       [title]="'assistant.decide.title' | t"
       [greeting]="'assistant.decide.greeting' | t"
-      [suggestions]="['assistant.decide.suggest1' | t, 'assistant.decide.suggest2' | t, 'assistant.decide.suggest3' | t]"
+      [suggestions]="starters()"
+      [remember]="!ownPhoto()"
       [contextProvider]="context"
       [imageProvider]="image"
       [dataTemplate]="proposal"
@@ -50,6 +51,15 @@ export class HelpMeDecideComponent {
   private readonly assistant = inject(AssistantService);
   private readonly analytics = inject(AnalyticsService);
   private readonly i18n = inject(TranslationService);
+
+  /** The visitor's own photo: the next upload is another picture, so its conversation lasts as long as the page */
+  readonly ownPhoto = computed(() => this.host().decideSnapshot().ownImage);
+  /** Questions to start from, fitted to what is on screen: the editor, the visitor's own photo, or an artwork */
+  readonly starters = computed(() => {
+    const { editing, ownImage } = this.host().decideSnapshot();
+    const set = editing ? 'editor' : ownImage ? 'photo' : 'art';
+    return [1, 2, 3].map((number) => this.i18n.t(`assistant.decide.start.${set}${number}`));
+  });
 
   /** The price table of the print on the page, asked for once: it changes with the product and its sizes only */
   private priced: { key: string; rows: Promise<DecidePriceRow[]> } | null = null;

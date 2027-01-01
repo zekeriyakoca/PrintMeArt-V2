@@ -2349,9 +2349,6 @@
     "thinking": "Un instant…",
     "placeholder": "Écrivez votre message",
     "send": "Envoyer",
-    "left": "Encore {{count}} messages dans cette conversation",
-    "oneLeft": "Encore 1 message dans cette conversation",
-    "conversationFull": "Cette conversation est complète. Commencez-en une nouvelle pour continuer.",
     "newConversation": "Nouvelle conversation",
     "notice": {
       "rate_limited": "C’était rapide. Patientez un instant, puis renvoyez votre message.",
@@ -2373,9 +2370,17 @@
       "landscape": "Paysage",
       "position": "Position",
       "centred": "Centré",
-      "suggest1": "Il sera accroché au-dessus du canapé",
-      "suggest2": "Quel papier pour une pièce lumineuse ?",
-      "suggest3": "Quel format pour un mur étroit ?"
+      "start": {
+        "art1": "Quel format au-dessus d'un canapé de 2 mètres ?",
+        "art2": "Poster ou papier fine art pour cette œuvre ?",
+        "art3": "C'est un cadeau : que choisiriez-vous ?",
+        "photo1": "Ma photo est-elle assez nette pour un grand tirage ?",
+        "photo2": "Quel papier convient à ma photo ?",
+        "photo3": "Quel format au-dessus d'un canapé de 2 mètres ?",
+        "editor1": "Montrer toute l'image ou remplir le papier ?",
+        "editor2": "Une marge blanche irait-elle bien ?",
+        "editor3": "Quel format convient le mieux à cette œuvre ?"
+      }
     },
     "find": {
       "entry": "Décrivez ce que vous cherchez",
@@ -2390,7 +2395,8 @@
       },
       "suggest1": "Quelque chose de calme pour la chambre",
       "suggest2": "Une nature morte colorée avec des fleurs",
-      "suggest3": "Un paysage hollandais au bord de l'eau"
+      "suggest3": "Le tableau de la jeune fille à la perle",
+      "suggest4": "Un cadeau pour quelqu'un qui aime la mer"
     },
     "service": {
       "title": "Poser une question",
@@ -2402,7 +2408,10 @@
       "suggest2": "Quel papier choisir ?",
       "suggest3": "Puis-je retourner un tirage ?",
       "artworkSuggest1": "Parlez-moi de cette œuvre",
-      "artworkSuggest2": "Quel papier convient à cette œuvre ?"
-    }
+      "artworkSuggest2": "Quel papier convient à cette œuvre ?",
+      "suggest4": "Pouvez-vous imprimer une œuvre absente de la boutique ?",
+      "artworkSuggest3": "Dans quel format rend-elle le mieux ?"
+    },
+    "quickReplies": "Réponses rapides"
   }
 }
