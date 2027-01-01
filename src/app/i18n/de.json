@@ -2366,7 +2366,10 @@
       "portrait": "Hochformat",
       "landscape": "Querformat",
       "position": "Position",
-      "centred": "Zentriert"
+      "centred": "Zentriert",
+      "suggest1": "Er soll über dem Sofa hängen",
+      "suggest2": "Welches Papier passt zu einem hellen Raum?",
+      "suggest3": "Welches Format passt an eine schmale Wand?"
     },
     "find": {
       "entry": "Beschreibe, was du suchst",
@@ -2378,14 +2381,22 @@
         "both": "Suchst du {{title}} von {{artist}}? Wir können es beim Museum anfragen und für dich drucken.",
         "title": "Suchst du {{title}}? Wir können es beim Museum anfragen und für dich drucken.",
         "artist": "Suchst du ein Werk von {{artist}}? Wir können es beim Museum anfragen und für dich drucken."
-      }
+      },
+      "suggest1": "Etwas Ruhiges fürs Schlafzimmer",
+      "suggest2": "Ein farbenfrohes Stillleben mit Blumen",
+      "suggest3": "Eine holländische Landschaft mit Wasser"
     },
     "service": {
       "title": "Frage stellen",
       "greeting": "Was möchtest du wissen? Ich erzähle dir von unseren Papieren, Formaten und Rahmen, von Lieferung und Rückgabe und davon, wie wir drucken.",
       "artworkEntry": "Frage zu diesem Kunstwerk",
       "artworkTitle": "Frage zu diesem Kunstwerk",
-      "artworkGreeting": "Was möchtest du über dieses Kunstwerk oder seinen Druck wissen?"
+      "artworkGreeting": "Was möchtest du über dieses Kunstwerk oder seinen Druck wissen?",
+      "suggest1": "Wie lange dauert die Lieferung?",
+      "suggest2": "Welches Papier soll ich wählen?",
+      "suggest3": "Kann ich einen Druck zurückgeben?",
+      "artworkSuggest1": "Erzähl mir von diesem Kunstwerk",
+      "artworkSuggest2": "Welches Papier passt zu diesem Werk?"
     }
   }
 }

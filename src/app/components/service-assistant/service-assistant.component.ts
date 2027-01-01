@@ -23,6 +23,11 @@ import { ServiceLinksComponent } from './service-links.component';
       [assistantKey]="key"
       [title]="(aboutArtwork() ? 'assistant.service.artworkTitle' : 'assistant.service.title') | t"
       [greeting]="(aboutArtwork() ? 'assistant.service.artworkGreeting' : 'assistant.service.greeting') | t"
+      [suggestions]="
+        aboutArtwork()
+          ? ['assistant.service.artworkSuggest1' | t, 'assistant.service.artworkSuggest2' | t]
+          : ['assistant.service.suggest1' | t, 'assistant.service.suggest2' | t, 'assistant.service.suggest3' | t]
+      "
       [contextProvider]="context"
       [dataTemplate]="links"
       [source]="desk.source()"

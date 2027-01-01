@@ -2367,7 +2367,10 @@
       "portrait": "Staand",
       "landscape": "Liggend",
       "position": "Positie",
-      "centred": "Gecentreerd"
+      "centred": "Gecentreerd",
+      "suggest1": "Hij komt boven de bank te hangen",
+      "suggest2": "Welk papier past bij een lichte kamer?",
+      "suggest3": "Welk formaat past op een smalle muur?"
     },
     "find": {
       "entry": "Beschrijf wat je zoekt",
@@ -2379,14 +2382,22 @@
         "both": "Zoek je {{title}} van {{artist}}? We kunnen het bij het museum aanvragen en voor je printen.",
         "title": "Zoek je {{title}}? We kunnen het bij het museum aanvragen en voor je printen.",
         "artist": "Zoek je een werk van {{artist}}? We kunnen het bij het museum aanvragen en voor je printen."
-      }
+      },
+      "suggest1": "Iets rustigs voor de slaapkamer",
+      "suggest2": "Een kleurrijk stilleven met bloemen",
+      "suggest3": "Een Hollands landschap met water"
     },
     "service": {
       "title": "Stel een vraag",
       "greeting": "Wat wil je weten? Ik vertel je over onze papieren, formaten en lijsten, over bezorging en retourneren, en over hoe wij printen.",
       "artworkEntry": "Vraag over dit kunstwerk",
       "artworkTitle": "Vraag over dit kunstwerk",
-      "artworkGreeting": "Wat wil je weten over dit kunstwerk of over de print ervan?"
+      "artworkGreeting": "Wat wil je weten over dit kunstwerk of over de print ervan?",
+      "suggest1": "Hoe lang duurt de levering?",
+      "suggest2": "Welk papier moet ik kiezen?",
+      "suggest3": "Kan ik een print retourneren?",
+      "artworkSuggest1": "Vertel me over dit kunstwerk",
+      "artworkSuggest2": "Welk papier past bij dit werk?"
     }
   }
 }

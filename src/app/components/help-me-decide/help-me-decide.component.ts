@@ -24,6 +24,7 @@ import { DecideProposalComponent } from './decide-proposal.component';
       [assistantKey]="key"
       [title]="'assistant.decide.title' | t"
       [greeting]="'assistant.decide.greeting' | t"
+      [suggestions]="['assistant.decide.suggest1' | t, 'assistant.decide.suggest2' | t, 'assistant.decide.suggest3' | t]"
       [contextProvider]="context"
       [imageProvider]="image"
       [dataTemplate]="proposal"

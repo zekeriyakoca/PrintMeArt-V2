@@ -18,8 +18,9 @@ import { TranslationService } from '../../services/i18n/translation.service';
         @for (link of links(); track link.path) {
           <li class="min-w-0">
             <a
-              class="inline-flex max-w-full cursor-pointer items-center gap-1.5 rounded-full border border-[#384f8c] bg-white px-3.5 py-1.5 text-sm font-medium text-[#384f8c] transition-colors hover:bg-[#384f8c] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#384f8c]/45"
+              class="inline-flex max-w-full cursor-pointer items-center gap-1.5 rounded-full border border-[#384f8c]/35 bg-white px-3.5 py-1.5 text-sm font-medium text-[#384f8c] shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-colors hover:border-[#384f8c] hover:bg-[#384f8c] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#384f8c]/45"
               [routerLink]="link.path"
+              [fragment]="link.fragment"
               (click)="onFollow($event)"
             >
               <span class="truncate">{{ link.label ?? (link.labelKey ?? '' | t) }}</span>
