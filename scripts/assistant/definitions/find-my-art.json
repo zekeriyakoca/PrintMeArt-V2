@@ -16,7 +16,7 @@
       "documentTypes": [
         "product"
       ],
-      "topK": 30,
+      "topK": 12,
       "minScore": 0.35,
       "queryMessages": 3
     }
