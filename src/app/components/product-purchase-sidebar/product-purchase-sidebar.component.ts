@@ -869,7 +869,7 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
       });
   }
 
-  /** Your design, or a catalog print in a style: everything the line is made with, so it can be opened again and printed from */
+  /** Your design, or a catalog print with a saved design: everything the line is made with, so it can be opened again and printed from */
   private customization(designUrl: string | null): string | undefined {
     const session = this.session();
     const edit = this.designEdit(designUrl);
@@ -898,14 +898,16 @@ export class ProductPurchaseSidebarComponent extends BasePageComponent {
 
   /**
    * The design that goes to the cart with the line: the saved one, else as it is now. A catalog print carries one only
-   * for a saved design in a style (the studio makes the print from it); null where the line carries none
+   * when a design was saved for it (its position, zoom, fit, turn, white border and style: the studio makes the print
+   * from it); null where the line carries none. The page's saved design comes first: it may have been saved in the
+   * page's other sidebar, whose editor this one's knows nothing of
    */
   private designEdit(designUrl: string | null = this.savedDesignUrl()): DesignEdit | null {
     const session = this.session();
     if (!session) return null;
     const saved = !!designUrl && designUrl === this.savedDesignUrl();
-    const edit = (saved ? session.savedEdit() : null) ?? session.currentEdit();
-    return !this.ownImage() && !(saved && edit.style) ? null : edit;
+    if (!saved && !this.ownImage()) return null;
+    return (saved ? (this.savedDesign()?.edit ?? session.savedEdit()) : null) ?? session.currentEdit();
   }
 
   getSelectedOptionName(optionId?: number): string {

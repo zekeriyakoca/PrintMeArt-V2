@@ -17,8 +17,8 @@ export interface DesignEdit {
 }
 
 /**
- * Everything a Your design line was made with, in one place: the basket line's (and later the order item's)
- * Customization. The backend never reads it; the page opens the line again from it, and the studio can print from it
+ * Everything a Your design line, or a catalog print with a saved design, was made with, in one place: the basket
+ * line's (and later the order item's) Customization. The backend never reads it; the page opens the line again from it, and the studio can print from it
  * (the upload and the snapshot stay in the line's CustomProductUrl and PreviewSnapshotUrl options).
  * v2 is v1 with a style in edit.style (which replaces the white border). v3 adds the paper by tier and slug, and is
  * what every line is written as now (with or without a style); v1 and v2 lines are still read.
