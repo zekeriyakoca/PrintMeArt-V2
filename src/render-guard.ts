@@ -1,4 +1,5 @@
 import { lookup, reverse } from 'node:dns/promises';
+import type { ServerResponse } from 'node:http';
 
 /**
  * How many pages one visitor (one IP) may have rendered per minute on one server; a page already kept is free.
@@ -66,16 +67,15 @@ const MAX_WAITING = 32;
 let rendering = 0;
 const waiting: (() => void)[] = [];
 
-/** A render slot, or null when the server is full; the slot must be given back with the returned function */
-export async function takeRenderSlot(): Promise<(() => void) | null> {
-  if (rendering >= MAX_RENDERS) {
-    if (waiting.length >= MAX_WAITING) return null;
-    await new Promise<void>((resolve) => waiting.push(resolve));
-  } else {
-    rendering++;
-  }
+/**
+ * A render slot for this response, 'full' when the server has no room, or 'gone' when the visitor left before their turn.
+ * The slot comes back by itself when the response closes, and a visitor who leaves while waiting leaves the line: on
+ * 2027-01-02 slots handed to visitors already gone never came back, and every page not kept answered 503.
+ */
+export async function takeRenderSlot(res: ServerResponse): Promise<(() => void) | 'full' | 'gone'> {
+  if (res.destroyed || res.closed) return 'gone';
   let given = false;
-  return () => {
+  const release = () => {
     if (given) return;
     given = true;
     // The slot goes straight to the next one waiting, or back to the pool
@@ -83,6 +83,25 @@ export async function takeRenderSlot(): Promise<(() => void) | null> {
     if (next) next();
     else rendering--;
   };
+  if (rendering < MAX_RENDERS) {
+    rendering++;
+    res.once('close', release);
+    return release;
+  }
+  if (waiting.length >= MAX_WAITING) return 'full';
+  return new Promise((resolve) => {
+    const turn = () => {
+      res.off('close', leave);
+      res.once('close', release);
+      resolve(release);
+    };
+    const leave = () => {
+      waiting.splice(waiting.indexOf(turn), 1);
+      resolve('gone');
+    };
+    waiting.push(turn);
+    res.once('close', leave);
+  });
 }
 
 /** The visitor's IP as Traefik saw it; Traefik drops any x-forwarded-for the visitor sent, so the first one is real */

@@ -527,12 +527,12 @@ app.use(async (req, res, next) => {
       return;
     }
 
-    const release = await takeRenderSlot();
-    if (!release) {
+    const release = await takeRenderSlot(res);
+    if (release === 'gone') return;
+    if (release === 'full') {
       res.status(503).set({ 'Retry-After': '5', 'Cache-Control': 'no-store' }).type('text/plain').send('Busy; please try again in a few seconds.');
       return;
     }
-    res.on('close', release);
 
     const language = req.originalUrl.slice(1, 3);
     const page = req.originalUrl.slice(3);
